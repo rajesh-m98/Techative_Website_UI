@@ -5,22 +5,11 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, Transition } from "framer-motion";
+import { motion, Transition, TargetAndTransition } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  ArrowRight,
-  Check,
-  Code,
-  Database,
-  Smartphone,
-  Settings,
-  Users,
-  TrendingUp,
-  Award,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowRight, Code, Database, Smartphone, Settings } from "lucide-react";
 
 /* --- Carousel (local) --- */
 import {
@@ -111,9 +100,6 @@ function MarqueeLogos({
                 role="img"
                 aria-label={`client-logo-${idx}`}
               >
-                {/* Use next/image so Next can optimize these external images.
-                    Ensure hostnames are in next.config.js images.domains
-                */}
                 <div className="relative w-[240px] h-16">
                   <Image
                     src={logoSrc}
@@ -189,10 +175,8 @@ function TechnologiesSection() {
 
   type TechItem = { name: string; logo: string; categories: string[] };
 
-  // allTech wrapped in useMemo to keep stable reference (ESLint react-hooks fix)
   const allTech: TechItem[] = useMemo(
     () => [
-      // Data & AI
       {
         name: "AWS",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
@@ -516,12 +500,38 @@ function TestimonialCompact() {
   );
 }
 
-/* --- BlurText & helpers (unchanged) --- */
-function buildKeyframes(
+/* --- Helpers for BlurText animation keyframes --- */
+/**
+ * Convert snapshots like:
+ * from = { opacity: 0, y: -50 }
+ * toSnapshots = [ { opacity: 0.5, y: 5 }, { opacity: 1, y: 0 } ]
+ *
+ * into target:
+ * { opacity: [0,0.5,1], y: [-50,5,0] }
+ *
+ * This is the shape framer-motion expects for keyframes.
+ */
+function snapshotsToTarget(
   fromSnapshot: Record<string, string | number>,
   toSnapshots: Array<Record<string, string | number>>
-) {
-  return [fromSnapshot, ...toSnapshots];
+): Record<string, Array<number | string>> {
+  const all = [fromSnapshot, ...toSnapshots];
+  const props = new Set<string>();
+  all.forEach((s) => Object.keys(s).forEach((k) => props.add(k)));
+
+  const target: Record<string, Array<number | string>> = {};
+  props.forEach((p) => {
+    target[p] = all.map((snap) => {
+      if (snap[p] !== undefined && snap[p] !== null)
+        return snap[p] as number | string;
+      const firstVal = all[0][p];
+      if (firstVal !== undefined && firstVal !== null)
+        return firstVal as number | string;
+      return 0;
+    });
+  });
+
+  return target;
 }
 
 const BlurText: React.FC<BlurTextProps> = ({
@@ -590,7 +600,18 @@ const BlurText: React.FC<BlurTextProps> = ({
       className={`blur-text ${className} flex flex-wrap items-center justify-center`}
     >
       {elements.map((segment, index) => {
-        const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
+        const isLast = index === elements.length - 1;
+        const display =
+          segment === "" || segment === " " ? "\u00A0" : String(segment);
+
+        const animateKeyframesObject = snapshotsToTarget(
+          fromSnapshot,
+          toSnapshots
+        );
+
+        const animateTarget: TargetAndTransition = {
+          ...animateKeyframesObject,
+        };
 
         const spanTransition: Transition = {
           duration: totalDuration,
@@ -599,15 +620,15 @@ const BlurText: React.FC<BlurTextProps> = ({
           ease: easing as any,
         };
 
-        const isLast = index === elements.length - 1;
-        const display =
-          segment === "" || segment === " " ? "\u00A0" : String(segment);
-
         return (
           <motion.span
             key={index}
             initial={fromSnapshot}
-            animate={inView ? animateKeyframes : fromSnapshot}
+            animate={
+              inView
+                ? animateTarget
+                : (fromSnapshot as unknown as TargetAndTransition)
+            }
             transition={spanTransition}
             onAnimationComplete={isLast ? onAnimationComplete : undefined}
             style={{
@@ -842,11 +863,13 @@ export default function Home(): JSX.Element {
                 direction="top"
                 className="text-base md:text-xl text-center"
               />
+              {/* Changed variant to "default" (was "blueHover" which caused the TS error).
+                  Keeping the custom className to preserve styling. */}
               <Button
-                variant="blueHover"
-                className="text-sm md:text-xl font-extrabold w-fit flex flex-row gap-2 items-center p-8"
+                variant="default"
+                className="text-sm md:text-xl font-extrabold w-fit flex flex-row gap-2 items-center p-8 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
               >
-                Let's Talk Now <ArrowRight className="w-5 h-5" />
+                Let&apos;s Talk Now <ArrowRight className="w-5 h-5" />
               </Button>
             </div>
           </div>
