@@ -1,4 +1,3 @@
-// app/page.tsx
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -25,24 +24,13 @@ import {
   Cloud,
 } from "lucide-react";
 
-/* --- Carousel (local) --- */
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-
-/* --- optional assets (used by marquee fallback) --- */
 import { assets } from "@/app/assets";
 
-/* --- Types --- */
 type EasingFunction = (t: number) => number;
 
 type BlurTextProps = {
   text?: string;
-  delay?: number; // ms per segment index
+  delay?: number;
   className?: string;
   animateBy?: "words" | "letters";
   direction?: "top" | "bottom";
@@ -52,10 +40,9 @@ type BlurTextProps = {
   animationTo?: Array<Record<string, string | number>>;
   easing?: EasingFunction;
   onAnimationComplete?: () => void;
-  stepDuration?: number; // seconds per step between keyframes
+  stepDuration?: number;
 };
 
-/* --- MarqueeLogos component (left-to-right) --- */
 function MarqueeLogos({
   logos = [
     assets?.images?.angel,
@@ -290,8 +277,6 @@ function TechnologiesSection() {
         logo: "https://seeklogo.com/images/A/amazon-redshift-logo-6B6A0B8B05-seeklogo.com.png",
         categories: ["Data & AI"],
       },
-
-      // Business Intelligence
       {
         name: "Power BI",
         logo: "https://upload.wikimedia.org/wikipedia/commons/c/cf/Microsoft_Power_BI_logo.svg",
@@ -307,8 +292,6 @@ function TechnologiesSection() {
         logo: "https://upload.wikimedia.org/wikipedia/commons/9/90/Looker_Logo.png",
         categories: ["Business Intelligence"],
       },
-
-      // E-commerce Platform
       {
         name: "Shopify",
         logo: "https://cdn.worldvectorlogo.com/logos/shopify.svg",
@@ -324,8 +307,6 @@ function TechnologiesSection() {
         logo: "https://seeklogo.com/images/S/salesforce-commerce-cloud-logo-0D5E6AA64C-seeklogo.com.png",
         categories: ["E-commerce Platform"],
       },
-
-      // Mobile Solution
       {
         name: "React Native",
         logo: "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
@@ -336,8 +317,6 @@ function TechnologiesSection() {
         logo: "https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png",
         categories: ["Mobile Solution", "Product Engineering"],
       },
-
-      // Product Engineering
       {
         name: "Kubernetes",
         logo: "https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg",
@@ -359,7 +338,6 @@ function TechnologiesSection() {
 
   const [active, setActive] = useState<string>(categories[0]);
 
-  // filtered uses memo and depends only on active
   const filtered = useMemo(
     () => allTech.filter((t) => t.categories.includes(active)),
     [allTech, active]
@@ -424,7 +402,6 @@ function TechnologiesSection() {
   );
 }
 
-/* --- NEW: TechativeSuite Section --- */
 function TechativeSuite() {
   const suites = [
     {
@@ -453,7 +430,6 @@ function TechativeSuite() {
   return (
     <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="text-left mb-8">
           <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
             Techative Suite
@@ -464,9 +440,7 @@ function TechativeSuite() {
           </p>
         </div>
 
-        {/* Grid - mirrors the visual structure in your screenshot */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Left big card (Retail POS style in screenshot) */}
           <Card className="p-6 bg-white rounded-lg shadow-sm border border-slate-100">
             <CardContent className="p-0">
               <div className="flex items-start gap-4">
@@ -527,9 +501,7 @@ function TechativeSuite() {
             </CardContent>
           </Card>
 
-          {/* Right column: suites list and cards */}
           <div className="flex flex-col gap-6">
-            {/* Top: E-Commerce style card in screenshot */}
             <Card className="p-6 bg-white rounded-lg shadow-sm border border-slate-100">
               <CardContent className="p-0">
                 <div className="flex items-start gap-4">
@@ -593,7 +565,6 @@ function TechativeSuite() {
           </div>
         </div>
 
-        {/* optional small footer / CTA for this section */}
         <div className="mt-6 text-right">
           <Link
             href="/our-work"
@@ -607,7 +578,6 @@ function TechativeSuite() {
   );
 }
 
-/* --- Reputation Section (NEW) --- */
 function ReputationSection() {
   const stats = [
     {
@@ -639,7 +609,6 @@ function ReputationSection() {
 
   return (
     <section className="relative bg-gradient-to-b from-blue-600 via-blue-700 to-blue-900 text-white py-20">
-      {/* subtle decorative shape */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <svg
           className="w-full h-full"
@@ -695,7 +664,6 @@ function ReputationSection() {
   );
 }
 
-/* --- NEW: CaseStudies Section (blue accent) --- */
 function CaseStudies() {
   const router = useRouter();
 
@@ -732,7 +700,6 @@ function CaseStudies() {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
         <div className="text-left mb-8">
           <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
             Where intelligence meets real-world impact
@@ -740,14 +707,12 @@ function CaseStudies() {
           <p className="text-sm text-blue-600 font-medium">Case studies</p>
         </div>
 
-        {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cards.map((c, idx) => (
             <Card
               key={idx}
               className="flex flex-col overflow-hidden border border-slate-200 shadow-sm"
             >
-              {/* Image */}
               <div className="relative h-56 w-full">
                 <Image
                   src={c.img}
@@ -797,7 +762,6 @@ function CaseStudies() {
           ))}
         </div>
 
-        {/* CTA centered */}
         <div className="mt-8 flex items-center justify-center">
           <Link
             href="/insights/case-studies"
@@ -811,7 +775,6 @@ function CaseStudies() {
   );
 }
 
-/* --- TestimonialCompact remains unchanged --- */
 function TestimonialCompact() {
   const testimonials = [
     {
@@ -843,7 +806,6 @@ function TestimonialCompact() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          {/* left: big headline */}
           <div className="flex flex-col justify-start">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
               Real Stories.
@@ -856,7 +818,6 @@ function TestimonialCompact() {
             </p>
           </div>
 
-          {/* right: cards */}
           <div className="flex flex-col sm:flex-row sm:items-start gap-6">
             {testimonials.map((t, idx) => (
               <Card
@@ -864,10 +825,8 @@ function TestimonialCompact() {
                 className="flex-1 bg-white rounded-2xl border border-slate-100 shadow-lg hover:shadow-xl transition-shadow"
               >
                 <CardContent className="p-6 md:p-8">
-                  {/* small title / quote */}
                   <div className="text-sm text-slate-500 mb-3">{t.title}</div>
 
-                  {/* stars */}
                   <div className="flex items-center gap-1 mb-4">
                     {[...Array(5)].map((_, si) => (
                       <svg
@@ -882,12 +841,10 @@ function TestimonialCompact() {
                     ))}
                   </div>
 
-                  {/* quote */}
                   <p className="text-sm md:text-base text-slate-700 mb-5 leading-relaxed line-clamp-5">
                     “{t.quote}”
                   </p>
 
-                  {/* divider */}
                   <div className="border-t border-slate-100 mt-2 pt-4">
                     <button
                       onClick={() => {}}
@@ -904,13 +861,11 @@ function TestimonialCompact() {
         </div>
       </div>
 
-      {/* make sure small screens get spacing below */}
       <div className="h-6 md:h-0" />
     </section>
   );
 }
 
-/* --- helpers for BlurText and snapshots --- */
 function snapshotsToTarget(
   fromSnapshot: Record<string, string | number>,
   toSnapshots: Array<Record<string, string | number>>
@@ -1046,7 +1001,6 @@ const BlurText: React.FC<BlurTextProps> = ({
   );
 };
 
-/* --- Page / Home component --- */
 export default function Home(): JSX.Element {
   const router = useRouter();
 
@@ -1096,7 +1050,6 @@ export default function Home(): JSX.Element {
             </Link>
           </div>
 
-          {/* center nav (desktop) */}
           <div className="hidden md:flex items-center gap-8">
             <button
               onClick={() => router.push("/")}
@@ -1142,7 +1095,6 @@ export default function Home(): JSX.Element {
             </div>
           </div>
 
-          {/* right actions */}
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
@@ -1167,7 +1119,6 @@ export default function Home(): JSX.Element {
               Contact us
             </Link>
 
-            {/* mobile menu: simple - push to contact for demo */}
             <button
               onClick={() => router.push("/contact")}
               className="md:hidden ml-2 w-10 h-10 rounded bg-blue-600 flex items-center justify-center"
@@ -1188,7 +1139,6 @@ export default function Home(): JSX.Element {
               aria-modal="false"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                {/* --- ABOUT panel: left blue column + right cards --- */}
                 {openMenu === "about" && (
                   <div className="flex flex-col md:flex-row md:items-stretch">
                     <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
@@ -1253,7 +1203,6 @@ export default function Home(): JSX.Element {
                   </div>
                 )}
 
-                {/* --- SERVICES panel: left blue column + right cards --- */}
                 {openMenu === "services" && (
                   <div className="flex flex-col md:flex-row md:items-stretch">
                     <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
@@ -1363,7 +1312,6 @@ export default function Home(): JSX.Element {
                   </div>
                 )}
 
-                {/* --- INDUSTRIES panel: left blue column + right cards --- */}
                 {openMenu === "industries" && (
                   <div className="flex flex-col md:flex-row md:items-stretch">
                     <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
@@ -1426,10 +1374,8 @@ export default function Home(): JSX.Element {
                   </div>
                 )}
 
-                {/* --- INSIGHTS panel: kept as original (left blue column + right cards) --- */}
                 {openMenu === "insights" && (
                   <div className="flex flex-col md:flex-row md:items-stretch">
-                    {/* Left vertical blue column */}
                     <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
                       <div>
                         <h3 className="text-xl font-semibold">Resources</h3>
@@ -1439,7 +1385,6 @@ export default function Home(): JSX.Element {
                       </div>
                     </div>
 
-                    {/* Right white area with cards */}
                     <div className="md:flex-1 bg-white p-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Link
@@ -1471,7 +1416,7 @@ export default function Home(): JSX.Element {
                             </p>
                           </div>
                         </Link>
-
+                        {/* 
                         <Link
                           href="/insights/events"
                           className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
@@ -1485,7 +1430,7 @@ export default function Home(): JSX.Element {
                               Know what&apos;s trending in technology
                             </p>
                           </div>
-                        </Link>
+                        </Link> */}
                       </div>
                     </div>
                   </div>
@@ -1496,10 +1441,8 @@ export default function Home(): JSX.Element {
         </div>
       </header>
 
-      {/* MAIN */}
       <main>
         <section className="relative h-[90vh] w-full overflow-hidden flex items-center">
-          {/* Background Video */}
           <video
             className="absolute inset-0 w-full h-full object-cover"
             src="https://www.impigertech.com/wp-content/uploads/2025/07/12817768_3840_2160_30fps-1.mp4"
@@ -1523,7 +1466,6 @@ export default function Home(): JSX.Element {
                 solvers.
               </p>
 
-              {/* CTA Buttons - centered */}
               <div className="flex flex-wrap items-center gap-4 pt-2 justify-center">
                 <Button
                   size="lg"
@@ -1544,10 +1486,8 @@ export default function Home(): JSX.Element {
           </div>
         </section>
 
-        {/* Marquee Logos */}
         <MarqueeLogos duration={18} />
 
-        {/* Digitize Solutions */}
         <section className="py-20 lg:py-28 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
@@ -1626,12 +1566,10 @@ export default function Home(): JSX.Element {
 
         <TechnologiesSection />
 
-        {/* Inserted Techative Suite directly after Technologies We Use */}
         <TechativeSuite />
 
         <ReputationSection />
 
-        {/* <-- INSERTED CASE STUDIES (before testimonials) */}
         <CaseStudies />
 
         <TestimonialCompact />
@@ -1666,7 +1604,6 @@ export default function Home(): JSX.Element {
         </section>
       </main>
 
-      {/* FOOTER (restored to your original layout, not centered) */}
       <div className="font-jakarta">
         <div className="bg-blue-700 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
           <div className="flex flex-col gap-6 col-span-2">
@@ -1881,7 +1818,6 @@ export default function Home(): JSX.Element {
                 Techative
               </h1>
 
-              {/* CENTERED TEXT */}
               <p className="z-10 text-sm text-blue-900/60 mb-4 text-center w-full">
                 © 2025 Techative.INC.
               </p>
