@@ -424,6 +424,189 @@ function TechnologiesSection() {
   );
 }
 
+/* --- NEW: TechativeSuite Section --- */
+function TechativeSuite() {
+  const suites = [
+    {
+      title: "Retail ERP Suite",
+      description:
+        "Comprehensive Retail ERP — POS, inventory, multi-branch, loyalty, and omnichannel capabilities tailored for modern retailers.",
+      icon: FileText,
+      cta: "/solutions/retail-erp",
+    },
+    {
+      title: "Manufacturing ERP Suite",
+      description:
+        "Production planning, shop-floor integration, BOM, MRP and quality controls to optimize manufacturing operations and reduce lead-times.",
+      icon: Database,
+      cta: "/solutions/manufacturing-erp",
+    },
+    {
+      title: "Apparel Manufacturing ERP Suite",
+      description:
+        "End-to-end apparel-focused ERP — PLM, cut & sew planning, line-balancing, size/color matrix and supply-chain visibility.",
+      icon: Briefcase,
+      cta: "/solutions/apparel-erp",
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-left mb-8">
+          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
+            Techative Suite
+          </h2>
+          <p className="text-sm text-slate-600">
+            We provide industry-specific digital solutions to elevate your
+            operations, customer engagement, and growth strategy.
+          </p>
+        </div>
+
+        {/* Grid - mirrors the visual structure in your screenshot */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Left big card (Retail POS style in screenshot) */}
+          <Card className="p-6 bg-white rounded-lg shadow-sm border border-slate-100">
+            <CardContent className="p-0">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-md bg-blue-100 flex items-center justify-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-6 h-6 text-blue-700"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    aria-hidden
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M3 7h18M3 12h18M3 17h18"
+                    />
+                  </svg>
+                </div>
+
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                    Restaurant POS Platform
+                  </h3>
+                  <p className="text-sm text-slate-600 mb-4">
+                    Web & mobile-based Point of Sale system. Simplified billing,
+                    multi-branch tracking, menu automation, and inventory
+                    control. Users: Admins, Waiters, Kitchen Staff.
+                  </p>
+
+                  <div className="flex flex-wrap gap-3">
+                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
+                      AI Solutions
+                    </span>
+                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
+                      Web & Mobile Apps
+                    </span>
+                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
+                      CRM / ERP
+                    </span>
+                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
+                      POS
+                    </span>
+                  </div>
+
+                  <div className="mt-6 text-sm text-slate-700 flex items-center justify-end">
+                    <Link
+                      href="/our-work/restaurant-pos"
+                      className="font-semibold"
+                    >
+                      More Details{" "}
+                      <ArrowRight className="w-4 h-4 inline-block ml-2" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Right column: suites list and cards */}
+          <div className="flex flex-col gap-6">
+            {/* Top: E-Commerce style card in screenshot */}
+            <Card className="p-6 bg-white rounded-lg shadow-sm border border-slate-100">
+              <CardContent className="p-0">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-md bg-blue-100 flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-6 h-6 text-blue-700"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      aria-hidden
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M3 3h18v4H3V3z M5 11h14v10H5V11z"
+                      />
+                    </svg>
+                  </div>
+
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-slate-900 mb-2">
+                      E-Commerce & Q-Commerce Solution
+                    </h3>
+                    <p className="text-sm text-slate-600 mb-4">
+                      SaaS-based platform with Admin, Mobile App & WhatsApp
+                      integration. Faster go-to-market for brands and D2C
+                      sellers with full automation. Integrations: Payments,
+                      logistics, analytics.
+                    </p>
+
+                    <div className="flex flex-wrap gap-3">
+                      <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
+                        AI Solutions
+                      </span>
+                      <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
+                        Web & Mobile Apps
+                      </span>
+                      <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
+                        Admin Panel
+                      </span>
+                      <span className="text-xs border hover:bg-blue-600 hover:text-white rounded-full px-3 py-1">
+                        POS
+                      </span>
+                    </div>
+
+                    <div className="mt-6 text-sm text-slate-700 flex items-center justify-end">
+                      <Link
+                        href="/our-work/e-commerce"
+                        className="font-semibold"
+                      >
+                        More Details{" "}
+                        <ArrowRight className="w-4 h-4 inline-block ml-2" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* optional small footer / CTA for this section */}
+        <div className="mt-6 text-right">
+          <Link
+            href="/our-work"
+            className="text-sm font-semibold text-blue-600 inline-flex items-center gap-2"
+          >
+            View all our work <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* --- Reputation Section (NEW) --- */
 function ReputationSection() {
   const stats = [
@@ -512,6 +695,123 @@ function ReputationSection() {
   );
 }
 
+/* --- NEW: CaseStudies Section (blue accent) --- */
+function CaseStudies() {
+  const router = useRouter();
+
+  const cards = [
+    {
+      category: "Manufacturing",
+      date: "Jul 31, 2025",
+      title: "Optimizing warehouse operations with Impiger’s WMS",
+      excerpt:
+        "Optimizing warehouse operations with Impiger’s WMS implementation for a leading distribution company...",
+      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Daily-Chore-Management.png",
+      slug: "/insights/case-studies/optimizing-warehouse-operations",
+    },
+    {
+      category: "Manufacturing",
+      date: "Jan 31, 2025",
+      title: "Enhancing warehouse efficiency with inventory optimization",
+      excerpt:
+        "Enhancing warehouse efficiency with Impiger’s inventory optimization solution for a global supply chain...",
+      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Optimizing-Warehouse-Operations-with-Impigers-WMS-Implementation-for-a-Leading-Automobile-Manufacturer.png",
+      slug: "/insights/case-studies/enhancing-warehouse-efficiency",
+    },
+    {
+      category: "Application Development",
+      date: "Dec 31, 2024",
+      title: "Simplifying household routines with a daily chore app",
+      excerpt:
+        "Simplifying household routines with Impiger’s daily chore management application for busy families...",
+      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Enhancing-Warehouse-Efficiency-with-Impigers-Inventory-Optimization-Solution-for-a-Global-Automotive-Manufacturer.png",
+      slug: "/insights/case-studies/simplifying-household-routines",
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-left mb-8">
+          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
+            Where intelligence meets real-world impact
+          </h2>
+          <p className="text-sm text-blue-600 font-medium">Case studies</p>
+        </div>
+
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {cards.map((c, idx) => (
+            <Card
+              key={idx}
+              className="flex flex-col overflow-hidden border border-slate-200 shadow-sm"
+            >
+              {/* Image */}
+              <div className="relative h-56 w-full">
+                <Image
+                  src={c.img}
+                  alt={c.title}
+                  fill
+                  sizes="(min-width: 1024px) 420px, (min-width: 768px) 33vw, 100vw"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+
+              <CardContent className="p-6 flex flex-col justify-between bg-white">
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-sm text-blue-600 font-semibold">
+                      {c.category}
+                    </span>
+                    <span className="text-sm text-slate-400">• {c.date}</span>
+                  </div>
+
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                    {c.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 mb-4 line-clamp-3">
+                    {c.excerpt}
+                  </p>
+                </div>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <Link
+                    href={c.slug}
+                    className="text-sm font-semibold text-blue-600 hover:underline"
+                  >
+                    Read case study
+                  </Link>
+
+                  <button
+                    aria-label={`Read case study ${idx + 1}`}
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200"
+                    onClick={() => router.push(c.slug)}
+                  >
+                    <ArrowRight className="w-4 h-4 text-slate-700" />
+                  </button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* CTA centered */}
+        <div className="mt-8 flex items-center justify-center">
+          <Link
+            href="/insights/case-studies"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow"
+          >
+            View all case studies <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --- TestimonialCompact remains unchanged --- */
 function TestimonialCompact() {
   const testimonials = [
     {
@@ -610,6 +910,7 @@ function TestimonialCompact() {
   );
 }
 
+/* --- helpers for BlurText and snapshots --- */
 function snapshotsToTarget(
   fromSnapshot: Record<string, string | number>,
   toSnapshots: Array<Record<string, string | number>>
@@ -1211,7 +1512,7 @@ export default function Home(): JSX.Element {
           <div className="absolute inset-0 bg-black/60 bg-gradient-to-br from-black/70 via-black/40 to-transparent"></div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="max-w-3xl space-y-6 animate-fadeIn">
+            <div className="max-w-3xl space-y-6 animate-fadeIn mx-auto text-center">
               <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
                 ERP That Works for You{" "}
                 <span className="text-blue-300">Not Against You</span>
@@ -1222,8 +1523,8 @@ export default function Home(): JSX.Element {
                 solvers.
               </p>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              {/* CTA Buttons - centered */}
+              <div className="flex flex-wrap items-center gap-4 pt-2 justify-center">
                 <Button
                   size="lg"
                   className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg h-auto rounded-xl shadow-lg shadow-blue-600/20 transition-all duration-300"
@@ -1261,8 +1562,8 @@ export default function Home(): JSX.Element {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                <CardContent className="pt-8 pb-8 text-center">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
                     <Database className="h-6 w-6 text-blue-600" />
                   </div>
                   <h3 className="text-xl font-semibold text-slate-900 mb-3">
@@ -1276,8 +1577,8 @@ export default function Home(): JSX.Element {
               </Card>
 
               <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                <CardContent className="pt-8 pb-8 text-center">
+                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
                     <Smartphone className="h-6 w-6 text-green-600" />
                   </div>
                   <h3 className="text-xl font-semibold text-slate-900 mb-3">
@@ -1291,8 +1592,8 @@ export default function Home(): JSX.Element {
               </Card>
 
               <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8">
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                <CardContent className="pt-8 pb-8 text-center">
+                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
                     <Code className="h-6 w-6 text-orange-600" />
                   </div>
                   <h3 className="text-xl font-semibold text-slate-900 mb-3">
@@ -1306,8 +1607,8 @@ export default function Home(): JSX.Element {
               </Card>
 
               <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8">
-                  <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                <CardContent className="pt-8 pb-8 text-center">
+                  <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
                     <Settings className="h-6 w-6 text-red-600" />
                   </div>
                   <h3 className="text-xl font-semibold text-slate-900 mb-3">
@@ -1325,7 +1626,13 @@ export default function Home(): JSX.Element {
 
         <TechnologiesSection />
 
+        {/* Inserted Techative Suite directly after Technologies We Use */}
+        <TechativeSuite />
+
         <ReputationSection />
+
+        {/* <-- INSERTED CASE STUDIES (before testimonials) */}
+        <CaseStudies />
 
         <TestimonialCompact />
 
@@ -1339,7 +1646,7 @@ export default function Home(): JSX.Element {
               className="font-bold whitespace-nowrap text-3xl md:text-6xl lg:text-7xl xl:text-8xl leading-tight !text-center font-brockmann uppercase"
             />
 
-            <div className="flex flex-col gap-4 text-gray-800 items-center justify-center w-1/2">
+            <div className="flex flex-col gap-4 text-gray-800 items-center justify-center w-full max-w-3xl text-center">
               <BlurText
                 text={`If you already have an awesome idea for your project and do not know how to make it real? Don't worry we are here to help you realize your idea.`}
                 delay={40}
@@ -1359,7 +1666,7 @@ export default function Home(): JSX.Element {
         </section>
       </main>
 
-      {/* FOOTER */}
+      {/* FOOTER (restored to your original layout, not centered) */}
       <div className="font-jakarta">
         <div className="bg-blue-700 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
           <div className="flex flex-col gap-6 col-span-2">
@@ -1564,7 +1871,6 @@ export default function Home(): JSX.Element {
             </div>
           </div>
         </div>
-
         <section className="bg-white text-blue-500">
           <div className="sticky bottom-0 -z-10 bg-white">
             <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
@@ -1574,7 +1880,9 @@ export default function Home(): JSX.Element {
               >
                 Techative
               </h1>
-              <p className="z-10 text-sm text-blue-900/60 mb-4">
+
+              {/* CENTERED TEXT */}
+              <p className="z-10 text-sm text-blue-900/60 mb-4 text-center w-full">
                 © 2025 Techative.INC.
               </p>
             </div>
