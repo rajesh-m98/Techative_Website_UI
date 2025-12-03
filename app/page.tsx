@@ -4,8 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, Transition, TargetAndTransition } from "framer-motion";
-
+import { motion } from "framer-motion";
+import localFont from "next/font/local";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -25,6 +25,11 @@ import {
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
+
+const font = localFont({
+  src: "./fonts/Nordique_Pro_Bold.ttf",
+  display: "swap",
+});
 
 type EasingFunction = (t: number) => number;
 
@@ -94,25 +99,30 @@ function MarqueeLogos({
               } as React.CSSProperties
             }
           >
-            {logosDoubled.map((logoSrc, idx) => (
-              <div
-                key={idx}
-                className="marquee-logo flex-shrink-0 flex items-center justify-center px-6"
-                role="img"
-                aria-label={`client-logo-${idx}`}
-              >
-                <div className="relative w-[240px] h-16">
-                  <Image
-                    src={logoSrc}
-                    alt={`client-${idx}`}
-                    fill
-                    sizes="(min-width: 1024px) 240px, 160px"
-                    style={{ objectFit: "contain" }}
-                    priority={idx < 6}
-                  />
+            {logosDoubled.map((logoSrc, idx) => {
+              const isExternal = !!logoSrc && /^https?:\/\//.test(logoSrc);
+              return (
+                <div
+                  key={idx}
+                  className="marquee-logo flex-shrink-0 flex items-center justify-center px-6"
+                  role="img"
+                  aria-label={`client-logo-${idx}`}
+                >
+                  <div className="relative w-[240px] h-16">
+                    <Image
+                      src={logoSrc}
+                      alt={`client-${idx}`}
+                      fill
+                      sizes="(min-width: 1024px) 240px, 160px"
+                      style={{ objectFit: "contain" }}
+                      priority={idx < 6}
+                      // if external, bypass next/image optimization so it doesn't require next.config changes
+                      unoptimized={isExternal}
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -378,24 +388,28 @@ function TechnologiesSection() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          {filtered.map((t) => (
-            <div
-              key={t.name}
-              className="bg-blue-50 rounded-lg p-6 flex flex-col items-center justify-center text-center shadow-sm"
-            >
-              <div className="relative w-16 h-16 mb-4">
-                <Image
-                  src={t.logo}
-                  alt={t.name}
-                  fill
-                  sizes="64px"
-                  style={{ objectFit: "contain" }}
-                  priority={false}
-                />
+          {filtered.map((t) => {
+            const isExternal = /^https?:\/\//.test(t.logo);
+            return (
+              <div
+                key={t.name}
+                className="bg-blue-50 rounded-lg p-6 flex flex-col items-center justify-center text-center shadow-sm"
+              >
+                <div className="relative w-16 h-16 mb-4">
+                  <Image
+                    src={t.logo}
+                    alt={t.name}
+                    fill
+                    sizes="64px"
+                    style={{ objectFit: "contain" }}
+                    priority={false}
+                    unoptimized={isExternal}
+                  />
+                </div>
+                <div className="text-sm text-slate-700">{t.name}</div>
               </div>
-              <div className="text-sm text-slate-700">{t.name}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -708,58 +722,62 @@ function CaseStudies() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {cards.map((c, idx) => (
-            <Card
-              key={idx}
-              className="flex flex-col overflow-hidden border border-slate-200 shadow-sm"
-            >
-              <div className="relative h-56 w-full">
-                <Image
-                  src={c.img}
-                  alt={c.title}
-                  fill
-                  sizes="(min-width: 1024px) 420px, (min-width: 768px) 33vw, 100vw"
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
+          {cards.map((c, idx) => {
+            const isExternal = /^https?:\/\//.test(c.img);
+            return (
+              <Card
+                key={idx}
+                className="flex flex-col overflow-hidden border border-slate-200 shadow-sm"
+              >
+                <div className="relative h-56 w-full">
+                  <Image
+                    src={c.img}
+                    alt={c.title}
+                    fill
+                    sizes="(min-width: 1024px) 420px, (min-width: 768px) 33vw, 100vw"
+                    style={{ objectFit: "cover" }}
+                    unoptimized={isExternal}
+                  />
+                </div>
 
-              <CardContent className="p-6 flex flex-col justify-between bg-white">
-                <div>
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="text-sm text-blue-600 font-semibold">
-                      {c.category}
-                    </span>
-                    <span className="text-sm text-slate-400">• {c.date}</span>
+                <CardContent className="p-6 flex flex-col justify-between bg-white">
+                  <div>
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="text-sm text-blue-600 font-semibold">
+                        {c.category}
+                      </span>
+                      <span className="text-sm text-slate-400">• {c.date}</span>
+                    </div>
+
+                    <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                      {c.title}
+                    </h3>
+
+                    <p className="text-sm text-slate-600 mb-4 line-clamp-3">
+                      {c.excerpt}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                    {c.title}
-                  </h3>
+                  <div className="mt-2 flex items-center justify-between">
+                    <Link
+                      href={c.slug}
+                      className="text-sm font-semibold text-blue-600 hover:underline"
+                    >
+                      Read case study
+                    </Link>
 
-                  <p className="text-sm text-slate-600 mb-4 line-clamp-3">
-                    {c.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-2 flex items-center justify-between">
-                  <Link
-                    href={c.slug}
-                    className="text-sm font-semibold text-blue-600 hover:underline"
-                  >
-                    Read case study
-                  </Link>
-
-                  <button
-                    aria-label={`Read case study ${idx + 1}`}
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200"
-                    onClick={() => router.push(c.slug)}
-                  >
-                    <ArrowRight className="w-4 h-4 text-slate-700" />
-                  </button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                    <button
+                      aria-label={`Read case study ${idx + 1}`}
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200"
+                      onClick={() => router.push(c.slug)}
+                    >
+                      <ArrowRight className="w-4 h-4 text-slate-700" />
+                    </button>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
 
         <div className="mt-8 flex items-center justify-center">
@@ -964,11 +982,10 @@ const BlurText: React.FC<BlurTextProps> = ({
           toSnapshots
         );
 
-        const animateTarget: TargetAndTransition = {
-          ...animateKeyframesObject,
-        };
+        // animate expects keyframes like { x: [0, 10, 0], opacity: [0, 1] }
+        const animateTarget = animateKeyframesObject as any;
 
-        const spanTransition: Transition = {
+        const spanTransition = {
           duration: totalDuration,
           times,
           delay: (index * delay) / 1000,
@@ -979,11 +996,7 @@ const BlurText: React.FC<BlurTextProps> = ({
           <motion.span
             key={index}
             initial={fromSnapshot}
-            animate={
-              inView
-                ? animateTarget
-                : (fromSnapshot as unknown as TargetAndTransition)
-            }
+            animate={inView ? animateTarget : (fromSnapshot as any)}
             transition={spanTransition}
             onAnimationComplete={isLast ? onAnimationComplete : undefined}
             style={{
@@ -1027,7 +1040,8 @@ export default function Home(): JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    // apply the font class to the root so the font will be used across the page
+    <div className={`${font.className} min-h-screen bg-black`}>
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
@@ -1416,21 +1430,6 @@ export default function Home(): JSX.Element {
                             </p>
                           </div>
                         </Link>
-                        {/* 
-                        <Link
-                          href="/insights/events"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Calendar className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Events</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Know what&apos;s trending in technology
-                            </p>
-                          </div>
-                        </Link> */}
                       </div>
                     </div>
                   </div>
@@ -1575,13 +1574,13 @@ export default function Home(): JSX.Element {
         <TestimonialCompact />
 
         <section className="py-20 lg:py-28 bg-blue-200 text-white">
-          <div className="bg-blue-150/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 font-plus flex flex-col gap-10 font-jakarta items-center justify-center">
+          <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
             <BlurText
               text="Ready to Collaborate With Us?"
               delay={150}
               animateBy="words"
               direction="top"
-              className="font-bold whitespace-nowrap text-3xl md:text-6xl lg:text-7xl xl:text-8xl leading-tight !text-center font-brockmann uppercase"
+              className="font-bold whitespace-nowrap text-3xl md:text-6xl lg:text-7xl xl:text-8xl leading-tight uppercase"
             />
 
             <div className="flex flex-col gap-4 text-gray-800 items-center justify-center w-full max-w-3xl text-center">
@@ -1604,7 +1603,7 @@ export default function Home(): JSX.Element {
         </section>
       </main>
 
-      <div className="font-jakarta">
+      <div>
         <div className="bg-blue-700 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
           <div className="flex flex-col gap-6 col-span-2">
             <Image
@@ -1627,19 +1626,19 @@ export default function Home(): JSX.Element {
               </h3>
               <ul className="flex flex-col gap-3 text-sm">
                 <li
-                  onClick={() => router.push("/industries/retails")}
+                  onClick={() => router.push("/industries/retail-erp")}
                   className="hover:text-gray-300 cursor-pointer"
                 >
                   Retail
                 </li>
                 <li
-                  onClick={() => router.push("/industries/apparel")}
+                  onClick={() => router.push("/industries/apparel-erp")}
                   className="hover:text-gray-300 cursor-pointer"
                 >
                   Apparel
                 </li>
                 <li
-                  onClick={() => router.push("/industries/manufacturing")}
+                  onClick={() => router.push("/industries/manufacturing-erp")}
                   className="hover:text-gray-300 cursor-pointer"
                 >
                   Manufacturing
@@ -1682,7 +1681,7 @@ export default function Home(): JSX.Element {
             </h3>
             <ul className="flex flex-col gap-3 text-sm">
               <li
-                onClick={() => router.push("/about-us")}
+                onClick={() => router.push("/about")}
                 className="hover:text-gray-300 cursor-pointer"
               >
                 About Us
@@ -1808,6 +1807,7 @@ export default function Home(): JSX.Element {
             </div>
           </div>
         </div>
+
         <section className="bg-white text-blue-500">
           <div className="sticky bottom-0 -z-10 bg-white">
             <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
