@@ -1603,8 +1603,8 @@ export default function Home(): JSX.Element {
         </section>
       </main>
 
-      <div>
-        <div className="bg-blue-700 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+      <div className="relative z-30">
+        <div className="bg-blue-700 z-50  text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
           <div className="flex flex-col gap-6 col-span-2">
             <Image
               src="/images/TechativeLogo.png"
@@ -1736,7 +1736,7 @@ export default function Home(): JSX.Element {
           </div>
         </div>
 
-        <div className="w-full bg-blue-700 text-white">
+        <div className="w-full z-50 bg-blue-700 text-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
             <p className="text-sm">
               © Techative Solutions Private Limited 2025 All Rights Reserved
@@ -1808,22 +1808,20 @@ export default function Home(): JSX.Element {
           </div>
         </div>
 
-        <section className="bg-white text-blue-500">
-          <div className="sticky bottom-0 -z-10 bg-white">
-            <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
-              <h1
-                className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2 -bottom-6 md:-bottom-12 text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 z-0 whitespace-nowrap"
-                aria-hidden
-              >
-                Techative
-              </h1>
+        <div className="sticky bottom-0  bg-white -z-10">
+          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
+            <h1
+              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2 -bottom-6 md:-bottom-12 text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+              aria-hidden
+            >
+              Techative
+            </h1>
 
-              <p className="z-10 text-sm text-blue-900/60 mb-4 text-center w-full">
-                © 2025 Techative.INC.
-              </p>
-            </div>
+            <p className="z-10 gap-4 text-sm text-blue-600/60 mb-4 text-center w-full">
+              © 2025 Techative.INC.
+            </p>
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );
