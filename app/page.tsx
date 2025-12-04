@@ -182,9 +182,9 @@ function TechnologiesSection() {
   const categories = [
     "Data & AI",
     "Business Intelligence",
-    "E-commerce Platform",
-    "Mobile Solution",
-    "Product Engineering",
+    "CRM / ERP",
+    "Mobile & Web",
+    "Cloud",
   ];
 
   type TechItem = { name: string; logo: string; categories: string[] };
@@ -309,42 +309,42 @@ function TechnologiesSection() {
       {
         name: "Shopify",
         logo: "https://cdn.worldvectorlogo.com/logos/shopify.svg",
-        categories: ["E-commerce Platform"],
+        categories: ["CRM / ERP"],
       },
       {
         name: "Magento",
         logo: "https://upload.wikimedia.org/wikipedia/commons/7/74/Magento.svg",
-        categories: ["E-commerce Platform"],
+        categories: ["CRM / ERP"],
       },
       {
         name: "Commerce Cloud",
         logo: "https://seeklogo.com/images/S/salesforce-commerce-cloud-logo-0D5E6AA64C-seeklogo.com.png",
-        categories: ["E-commerce Platform"],
+        categories: ["CRM / ERP"],
       },
       {
         name: "React Native",
         logo: "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
-        categories: ["Mobile Solution", "Product Engineering"],
+        categories: ["Mobile & Web", "Cloud"],
       },
       {
         name: "Flutter",
         logo: "https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png",
-        categories: ["Mobile Solution", "Product Engineering"],
+        categories: ["Mobile & Web", "Cloud"],
       },
       {
         name: "Kubernetes",
         logo: "https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg",
-        categories: ["Product Engineering"],
+        categories: ["Cloud"],
       },
       {
         name: "Docker",
         logo: "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-plain.svg",
-        categories: ["Product Engineering"],
+        categories: ["Cloud"],
       },
       {
         name: "GitHub",
         logo: "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
-        categories: ["Product Engineering"],
+        categories: ["Cloud"],
       },
     ],
     []
