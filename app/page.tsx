@@ -22,12 +22,13 @@ import {
   Users,
   Briefcase,
   Cloud,
+  Layers,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
 
 const font = localFont({
-  src: "./fonts/Nordique_Pro_Bold.ttf",
+  src: "./fonts/PlusJakartaSans-Regular.ttf",
   display: "swap",
 });
 
@@ -596,33 +597,29 @@ function ReputationSection() {
   const stats = [
     {
       icon: <Calendar className="w-8 h-8 text-white" />,
-      number: "10+",
-      label: "Years in IT",
+      number: "2023",
+      label: "Founded",
     },
     {
       icon: <Users className="w-8 h-8 text-white" />,
-      number: "100+",
-      label: "Clients",
+      number: "30+",
+      label: "Consultants",
     },
     {
       icon: <Briefcase className="w-8 h-8 text-white" />,
-      number: "200+",
-      label: "Workforce",
+      number: "25+",
+      label: "Clients",
     },
     {
-      icon: <Smartphone className="w-8 h-8 text-white" />,
-      number: "300",
-      label: "Web & Mobile Apps",
-    },
-    {
-      icon: <Cloud className="w-8 h-8 text-white" />,
-      number: "80+",
-      label: "Cloud & Data Project",
+      icon: <Layers className="w-8 h-8 text-white" />,
+      number: "100+",
+      label: "Projects",
     },
   ];
 
   return (
     <section className="relative bg-gradient-to-b from-blue-600 via-blue-700 to-blue-900 text-white py-20">
+      {/* Background SVG Wave */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <svg
           className="w-full h-full"
@@ -650,14 +647,14 @@ function ReputationSection() {
 
         <p className="max-w-3xl mx-auto text-md md:text-lg text-blue-100 mb-12">
           Addressed the digitization needs for businesses through customized
-          solutions and helped them experience 3X productivity
+          solutions and helped them experience 3× productivity.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 items-start">
           {stats.map((s, idx) => (
             <div
               key={idx}
-              className="flex flex-col items-center text-center px-4 py-6"
+              className="flex flex-col items-center text-center px-4 py-6 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10 hover:scale-[1.03] transition-transform duration-200"
             >
               <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 bg-white/10">
                 {s.icon}
@@ -677,7 +674,6 @@ function ReputationSection() {
     </section>
   );
 }
-
 function CaseStudies() {
   const router = useRouter();
 
@@ -982,7 +978,6 @@ const BlurText: React.FC<BlurTextProps> = ({
           toSnapshots
         );
 
-        // animate expects keyframes like { x: [0, 10, 0], opacity: [0, 1] }
         const animateTarget = animateKeyframesObject as any;
 
         const spanTransition = {
@@ -1456,8 +1451,8 @@ export default function Home(): JSX.Element {
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="max-w-3xl space-y-6 animate-fadeIn mx-auto text-center">
               <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
-                ERP That Works for You{" "}
-                <span className="text-blue-300">Not Against You</span>
+                ERP That Works for You
+                <span className="block text-blue-300">Not Against You</span>
               </h1>
 
               <p className="text-lg lg:text-xl text-gray-200 leading-relaxed opacity-90">
@@ -1486,7 +1481,6 @@ export default function Home(): JSX.Element {
         </section>
 
         <MarqueeLogos duration={18} />
-
         <section className="py-20 lg:py-28 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
@@ -1500,62 +1494,102 @@ export default function Home(): JSX.Element {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8 text-center">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                    <Database className="h-6 w-6 text-blue-600" />
+              <Card
+                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+                style={{
+                  backgroundImage:
+                    "url('https://s7d1.scene7.com/is/image/dmqualcommprod/on-device-generative-ai-with-sub-10-billion-parameter-models')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <div className="absolute inset-0 bg-black/50"></div>
+
+                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
+                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
+                    <Database className="h-6 w-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-3">
+                  <h3 className="text-xl font-semibold mb-3">
                     ERP Consultation & Implementation
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="opacity-90 leading-relaxed">
                     Strategic ERP solutions tailored to streamline your business
-                    operations and maximize efficiency.
+                    operations.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8 text-center">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                    <Smartphone className="h-6 w-6 text-green-600" />
+              <Card
+                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+                style={{
+                  backgroundImage:
+                    "url('https://tse4.mm.bing.net/th/id/OIP.W1-f7NC0pn1SiAZHBbMoMAHaEh?pid=ImgDet&w=203&h=124&c=7&o=7&rm=3')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <div className="absolute inset-0 bg-black/50"></div>
+
+                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
+                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
+                    <Smartphone className="h-6 w-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-3">
+                  <h3 className="text-xl font-semibold mb-3">
                     Mobile & Web Application Development
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
-                    Custom applications built with cutting-edge technology for
-                    seamless user experiences.
+                  <p className="opacity-90 leading-relaxed">
+                    Custom applications built using modern and scalable
+                    technologies.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8 text-center">
-                  <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                    <Code className="h-6 w-6 text-orange-600" />
+              <Card
+                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+                style={{
+                  backgroundImage:
+                    "url('https://tse1.mm.bing.net/th/id/OIP.ayIhUOf66mobsWFKH19u5gHaE7?w=1000&h=666&rs=1&pid=ImgDetMain&o=7&rm=3')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <div className="absolute inset-0 bg-black/50"></div>
+
+                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
+                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
+                    <Code className="h-6 w-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-3">
+                  <h3 className="text-xl font-semibold mb-3">
                     Standalone & Custom Product Development
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
-                    Innovative product solutions designed to meet your unique
-                    business requirements.
+                  <p className="opacity-90 leading-relaxed">
+                    Innovative product solutions tailored to your business
+                    needs.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="border-slate-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="pt-8 pb-8 text-center">
-                  <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
-                    <Settings className="h-6 w-6 text-red-600" />
+              <Card
+                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+                style={{
+                  backgroundImage:
+                    "url('https://cdn.analyticsvidhya.com/wp-content/uploads/2024/05/IBM-granite-Foundation-Models-scaled.jpg')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <div className="absolute inset-0 bg-black/50"></div>
+
+                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
+                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
+                    <Settings className="h-6 w-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-900 mb-3">
+                  <h3 className="text-xl font-semibold mb-3">
                     Technical Support & Optimization
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
-                    Continuous support and optimization to ensure peak
-                    performance of your systems.
+                  <p className="opacity-90 leading-relaxed">
+                    Continuous support to keep your systems running at peak
+                    performance.
                   </p>
                 </CardContent>
               </Card>
@@ -1811,13 +1845,13 @@ export default function Home(): JSX.Element {
         <div className="sticky bottom-0  bg-white -z-10">
           <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
             <h1
-              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2 -bottom-6 md:-bottom-12 text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
               aria-hidden
             >
               Techative
             </h1>
 
-            <p className="z-10 gap-4 text-sm text-blue-600/60 mb-4 text-center w-full">
+            <p className="z-10  text-sm text-blue-600/60 mb-4 text-center w-full">
               © 2025 Techative.INC.
             </p>
           </div>
