@@ -23,6 +23,9 @@ import {
   Briefcase,
   Cloud,
   Layers,
+  Store,
+  Factory,
+  Shirt,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
@@ -420,170 +423,127 @@ function TechnologiesSection() {
 function TechativeSuite() {
   const suites = [
     {
-      title: "Retail ERP Suite",
+      title: "End-to-End Retail Automation",
       description:
-        "Comprehensive Retail ERP — POS, inventory, multi-branch, loyalty, and omnichannel capabilities tailored for modern retailers.",
-      icon: FileText,
+        "Techative Retail ERP connects your entire retail ecosystem — real-time sales, inventory, finance, promotions, and vendor operations.",
+      icon: Store, // Lucide icon
+      tags: [
+        "Online POS",
+        "Hybrid POS",
+        "Dynamic Promotions",
+        "Vendor Rebate Automation",
+        "ROL & Inventory",
+        "Defective Management",
+        "Salesperson App",
+      ],
       cta: "/solutions/retail-erp",
     },
     {
-      title: "Manufacturing ERP Suite",
+      title: "Core Manufacturing ERP",
       description:
-        "Production planning, shop-floor integration, BOM, MRP and quality controls to optimize manufacturing operations and reduce lead-times.",
-      icon: Database,
+        "A comprehensive ERP suite offering complete visibility from procurement to finished goods, ensuring optimized production & process flow.",
+      icon: Factory, // Lucide icon
+      tags: [
+        "Purchase Operations",
+        "Inventory",
+        "MRP",
+        "Production Planning",
+        "Subcontracting",
+        "Traceability",
+        "Quality Process",
+        "Gate Entry",
+        "HR & Payroll",
+        "MIS Reports",
+        "Plant Maintenance",
+      ],
       cta: "/solutions/manufacturing-erp",
     },
     {
-      title: "Apparel Manufacturing ERP Suite",
+      title: "Core Apparel ERP Suite",
       description:
-        "End-to-end apparel-focused ERP — PLM, cut & sew planning, line-balancing, size/color matrix and supply-chain visibility.",
-      icon: Briefcase,
+        "Built on SAP Business One, designed for apparel manufacturing — PLM, line balancing, subcontracting, quality control and real-time visibility.",
+      icon: Shirt, // Lucide icon
+      tags: [
+        "Sales Operations",
+        "Purchase Operations",
+        "Inventory",
+        "MRP",
+        "Production Planning",
+        "Job Work",
+        "Traceability",
+        "Quality Control",
+        "Gate Entry",
+        "HR & Payroll",
+        "MIS Reports",
+      ],
       cta: "/solutions/apparel-erp",
     },
   ];
 
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-left mb-8">
-          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
-            Techative Suite
-          </h2>
-          <p className="text-sm text-slate-600">
-            We provide industry-specific digital solutions to elevate your
-            operations, customer engagement, and growth strategy.
-          </p>
-        </div>
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <h2 className="text-4xl font-bold text-slate-900 mb-4 text-center">
+          Techative Suite
+        </h2>
+        <p className="text-slate-600 mb-10 text-center">
+          Modern, industry-ready ERP & automation solutions that elevate how
+          businesses operate.
+        </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="p-6 bg-white rounded-lg shadow-sm border border-slate-100">
-            <CardContent className="p-0">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-md bg-blue-100 flex items-center justify-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-6 h-6 text-blue-700"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    aria-hidden
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M3 7h18M3 12h18M3 17h18"
-                    />
-                  </svg>
+        {/* —— Scrolling Cards —— */}
+        <div className="flex gap-6 pb-4 no-scrollbar">
+          {suites.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={index}
+                className="flex-grow w-full rounded-2xl p-8 text-center border bg-white shadow-md hover:border-blue-500 hover:shadow-blue-200 transition-all duration-300"
+              >
+                {/* Icon */}
+                <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-6">
+                  <Icon className="w-8 h-8 text-blue-600" />
                 </div>
 
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                    Restaurant POS Platform
-                  </h3>
-                  <p className="text-sm text-slate-600 mb-4">
-                    Web & mobile-based Point of Sale system. Simplified billing,
-                    multi-branch tracking, menu automation, and inventory
-                    control. Users: Admins, Waiters, Kitchen Staff.
-                  </p>
+                {/* Title */}
+                <h3 className="text-xl font-bold text-slate-900 mb-3">
+                  {item.title}
+                </h3>
 
-                  <div className="flex flex-wrap gap-3">
-                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
-                      AI Solutions
-                    </span>
-                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
-                      Web & Mobile Apps
-                    </span>
-                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
-                      CRM / ERP
-                    </span>
-                    <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
-                      POS
-                    </span>
-                  </div>
+                {/* Description */}
+                <p className="text-slate-600 mb-6 text-sm">
+                  {item.description}
+                </p>
 
-                  <div className="mt-6 text-sm text-slate-700 flex items-center justify-end">
-                    <Link
-                      href="/our-work/restaurant-pos"
-                      className="font-semibold"
+                {/* Tags */}
+                <div className="flex flex-wrap justify-center gap-2 mb-6">
+                  {item.tags.map((tag, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1 text-xs rounded-full border bg-slate-50 text-slate-700 hover:bg-blue-100 hover:text-blue-600 transition"
                     >
-                      More Details{" "}
-                      <ArrowRight className="w-4 h-4 inline-block ml-2" />
-                    </Link>
-                  </div>
+                      {tag}
+                    </span>
+                  ))}
                 </div>
+
+                {/* CTA */}
+                <Link
+                  href={item.cta}
+                  className="inline-flex items-center text-sm font-semibold text-blue-600 hover:underline"
+                >
+                  More Details <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
               </div>
-            </CardContent>
-          </Card>
-
-          <div className="flex flex-col gap-6">
-            <Card className="p-6 bg-white rounded-lg shadow-sm border border-slate-100">
-              <CardContent className="p-0">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-md bg-blue-100 flex items-center justify-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="w-6 h-6 text-blue-700"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={1.5}
-                      aria-hidden
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M3 3h18v4H3V3z M5 11h14v10H5V11z"
-                      />
-                    </svg>
-                  </div>
-
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                      E-Commerce & Q-Commerce Solution
-                    </h3>
-                    <p className="text-sm text-slate-600 mb-4">
-                      SaaS-based platform with Admin, Mobile App & WhatsApp
-                      integration. Faster go-to-market for brands and D2C
-                      sellers with full automation. Integrations: Payments,
-                      logistics, analytics.
-                    </p>
-
-                    <div className="flex flex-wrap gap-3">
-                      <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
-                        AI Solutions
-                      </span>
-                      <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
-                        Web & Mobile Apps
-                      </span>
-                      <span className="text-xs border rounded-full px-3 py-1 hover:bg-blue-600 hover:text-white">
-                        Admin Panel
-                      </span>
-                      <span className="text-xs border hover:bg-blue-600 hover:text-white rounded-full px-3 py-1">
-                        POS
-                      </span>
-                    </div>
-
-                    <div className="mt-6 text-sm text-slate-700 flex items-center justify-end">
-                      <Link
-                        href="/our-work/e-commerce"
-                        className="font-semibold"
-                      >
-                        More Details{" "}
-                        <ArrowRight className="w-4 h-4 inline-block ml-2" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+            );
+          })}
         </div>
 
-        <div className="mt-6 text-right">
+        <div className="mt-10 text-center">
           <Link
             href="/our-work"
-            className="text-sm font-semibold text-blue-600 inline-flex items-center gap-2"
+            className="text-blue-600 font-semibold inline-flex items-center gap-2"
           >
             View all our work <ArrowRight className="w-4 h-4" />
           </Link>
@@ -592,7 +552,6 @@ function TechativeSuite() {
     </section>
   );
 }
-
 function ReputationSection() {
   const stats = [
     {
