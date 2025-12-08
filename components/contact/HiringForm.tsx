@@ -281,7 +281,7 @@ export default function HiringForm() {
 
       {formError && <p className="text-red-500">{formError}</p>}
 
-      <Button variant="blueHover" type="submit" disabled={isLoading || !agree}>
+      <Button type="submit" disabled={isLoading || !agree}>
         {isLoading ? "Sending..." : "Submit"}
       </Button>
     </form>

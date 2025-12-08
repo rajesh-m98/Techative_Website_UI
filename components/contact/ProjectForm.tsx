@@ -333,7 +333,7 @@ export default function ProjectForm() {
         <span>I agree to share my project details securely.</span>
       </label>
       {formError && <p className="text-red-500">{formError}</p>}
-      <Button variant="blueHover" type="submit" disabled={isLoading || !agree}>
+      <Button type="submit" disabled={isLoading || !agree}>
         {isLoading ? "Sending..." : "Submit"} Inquiry
       </Button>
     </form>
