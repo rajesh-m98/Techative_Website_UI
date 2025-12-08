@@ -994,7 +994,6 @@ export default function Home(): JSX.Element {
   };
 
   return (
-    // apply the font class to the root so the font will be used across the page
     <div className={`${font.className} min-h-screen bg-black`}>
       <header
         ref={headerRef}
