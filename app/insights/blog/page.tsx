@@ -650,6 +650,7 @@ export default function BlogPageClient() {
                     >
                       Apparel
                     </li>
+
                     <li
                       onClick={() =>
                         router.push("/industries/manufacturing-erp")
