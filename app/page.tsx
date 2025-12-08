@@ -1138,7 +1138,7 @@ export default function Home(): JSX.Element {
                         </Link>
 
                         <Link
-                          href="/careers"
+                          href="/contact"
                           className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
@@ -1148,21 +1148,6 @@ export default function Home(): JSX.Element {
                             <h4 className="font-semibold">Careers</h4>
                             <p className="text-sm text-slate-600 mt-1">
                               Open roles & recruitment
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/leadership"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Newspaper className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Leadership</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Meet our leadership team
                             </p>
                           </div>
                         </Link>

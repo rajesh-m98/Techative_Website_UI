@@ -1,0 +1,1280 @@
+"use client";
+
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import localFont from "next/font/local";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  ArrowRight,
+  Code,
+  Database,
+  Smartphone,
+  Settings,
+  Phone,
+  Mail,
+  Newspaper,
+  FileText,
+  Calendar,
+  Users,
+  Briefcase,
+  Cloud,
+  Layers,
+  Store,
+  Factory,
+  Shirt,
+} from "lucide-react";
+
+import { assets } from "@/app/assets";
+
+function MarqueeLogos({
+  logos = [
+    assets?.images?.angel,
+    assets?.images?.chakra,
+    assets?.images?.ifmr,
+    assets?.images?.kalinga,
+    assets?.images?.kicl,
+    assets?.images?.kitser,
+    assets?.images?.krea,
+    assets?.images?.maharastra,
+    assets?.images?.naiduhall,
+    assets?.images?.nandilath,
+    assets?.images?.pai,
+    assets?.images?.raghav,
+    assets?.images?.sathya,
+    assets?.images?.valli,
+    assets?.images?.vsl,
+  ].filter(Boolean) as string[],
+  duration = 18,
+}: {
+  logos?: string[];
+  duration?: number;
+}) {
+  const logosDoubled = [...logos, ...logos];
+
+  return (
+    <section className="bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex justify-center mb-6">
+          <div className="inline-block rounded-full border-2 border-blue-300 px-6 py-2">
+            <span className="text-blue-700 font-medium text-sm">
+              Trusted by customers across industries
+            </span>
+          </div>
+        </div>
+
+        <div
+          className="overflow-hidden"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          }}
+        >
+          <div
+            className="marquee-strip flex items-center"
+            style={
+              {
+                ["--marquee-duration" as any]: `${duration}s`,
+              } as React.CSSProperties
+            }
+          >
+            {logosDoubled.map((logoSrc, idx) => {
+              const isExternal = !!logoSrc && /^https?:\/\//.test(logoSrc);
+              return (
+                <div
+                  key={idx}
+                  className="marquee-logo flex-shrink-0 flex items-center justify-center px-6"
+                  role="img"
+                  aria-label={`client-logo-${idx}`}
+                >
+                  <div className="relative w-[240px] h-16">
+                    <Image
+                      src={logoSrc}
+                      alt={`client-${idx}`}
+                      fill
+                      sizes="(min-width: 1024px) 240px, 160px"
+                      style={{ objectFit: "contain" }}
+                      priority={idx < 6}
+                      unoptimized={isExternal}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .marquee-strip {
+          width: 200%;
+          display: flex;
+          transform: translateX(-50%);
+          animation: marqueeRight var(--marquee-duration) linear infinite;
+          align-items: center;
+        }
+
+        .marquee-logo {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        @keyframes marqueeRight {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0%);
+          }
+        }
+
+        .marquee-logo img,
+        .marquee-logo :global(img) {
+          filter: grayscale(100%) contrast(120%) brightness(95%);
+        }
+
+        @media (min-width: 768px) {
+          .marquee-logo img,
+          .marquee-logo :global(img) {
+            max-height: 56px;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .marquee-logo img,
+          .marquee-logo :global(img) {
+            max-height: 40px;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+function ReputationSection() {
+  const stats = [
+    {
+      icon: <Calendar className="w-8 h-8 text-white" />,
+      number: "2023",
+      label: "Founded",
+    },
+    {
+      icon: <Users className="w-8 h-8 text-white" />,
+      number: "30+",
+      label: "Consultants",
+    },
+    {
+      icon: <Briefcase className="w-8 h-8 text-white" />,
+      number: "25+",
+      label: "Clients",
+    },
+    {
+      icon: <Layers className="w-8 h-8 text-white" />,
+      number: "100+",
+      label: "Projects",
+    },
+  ];
+
+  return (
+    <section className="relative bg-gradient-to-b from-blue-600 via-blue-700 to-blue-900 text-white py-20">
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
+        <svg
+          className="w-full h-full"
+          preserveAspectRatio="none"
+          viewBox="0 0 1200 200"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 160 C 200 40, 400 40, 600 160 C 800 280, 1000 280, 1200 160 L1200 0 L0 0 Z"
+            fill="url(#g)"
+          />
+        </svg>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+          Our Journey So Far
+        </h2>
+
+        <p className="max-w-3xl mx-auto text-md md:text-lg text-blue-100 mb-12">
+          We started with a simple mission — build ERP solutions that make work
+          simpler, not harder. Since then we’ve partnered with businesses to
+          modernize operations, reduce friction and enable growth.
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 items-start">
+          {stats.map((s, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col items-center text-center px-4 py-6 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10 hover:scale-[1.03] transition-transform duration-200"
+            >
+              <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 bg-white/10">
+                {s.icon}
+              </div>
+
+              <div className="text-3xl md:text-4xl font-extrabold text-white mb-1">
+                {s.number}
+              </div>
+
+              <div className="text-sm md:text-base text-blue-100">
+                {s.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CaseStudiesCompact() {
+  const cards = [
+    {
+      category: "Manufacturing",
+      date: "Jul 31, 2025",
+      title: "Optimizing warehouse operations with WMS",
+      excerpt:
+        "A WMS implementation that reduced cycle times and improved order accuracy.",
+      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Daily-Chore-Management.png",
+      slug: "/insights/case-studies/optimizing-warehouse-operations",
+    },
+    {
+      category: "Application Development",
+      date: "Dec 31, 2024",
+      title: "Daily chore management app",
+      excerpt:
+        "A simple, delightful app to help families manage daily tasks and routines.",
+      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Enhancing-Warehouse-Efficiency-with-Impigers-Inventory-Optimization-Solution-for-a-Global-Automotive-Manufacturer.png",
+      slug: "/insights/case-studies/simplifying-household-routines",
+    },
+  ];
+
+  const router = useRouter();
+
+  return (
+    <section className="py-12 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-left mb-6">
+          <h2 className="text-2xl font-bold text-slate-900 mb-1">
+            Impact Stories
+          </h2>
+          <p className="text-sm text-blue-600 font-medium">
+            Selected case studies
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {cards.map((c, idx) => (
+            <Card
+              key={idx}
+              className="flex flex-col overflow-hidden border border-slate-200 shadow-sm"
+            >
+              <div className="relative h-48 w-full">
+                <Image
+                  src={c.img}
+                  alt={c.title}
+                  fill
+                  sizes="(min-width: 1024px) 420px, (min-width: 768px) 33vw, 100vw"
+                  style={{ objectFit: "cover" }}
+                  unoptimized
+                />
+              </div>
+
+              <CardContent className="p-6 flex flex-col justify-between bg-white">
+                <div>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-sm text-blue-600 font-semibold">
+                      {c.category}
+                    </span>
+                    <span className="text-sm text-slate-400">• {c.date}</span>
+                  </div>
+
+                  <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                    {c.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 mb-4 line-clamp-3">
+                    {c.excerpt}
+                  </p>
+                </div>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <Link
+                    href={c.slug}
+                    className="text-sm font-semibold text-blue-600 hover:underline"
+                  >
+                    Read case study
+                  </Link>
+
+                  <button
+                    aria-label={`Read case study ${idx + 1}`}
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200"
+                    onClick={() => router.push(c.slug)}
+                  >
+                    <ArrowRight className="w-4 h-4 text-slate-700" />
+                  </button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="mt-8 flex items-center justify-center">
+          <Link
+            href="/insights/case-studies"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow"
+          >
+            View all case studies <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TeamSection() {
+  const team = [
+    { name: "Ravi", role: "Co-founder & CEO", img: "/images/team/ravi.jpg" },
+    {
+      name: "Priya",
+      role: "Head of Engineering",
+      img: "/images/team/priya.jpg",
+    },
+    { name: "Arun", role: "Product Lead", img: "/images/team/arun.jpg" },
+  ].filter(Boolean);
+
+  return (
+    <section className="py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Team</h2>
+        <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
+          A small group of focused product builders, ERP experts and cloud
+          engineers who care about real outcomes.
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {team.map((m) => (
+            <Card key={m.name} className="p-6 text-center">
+              <div className="relative w-28 h-28 mx-auto rounded-full overflow-hidden mb-4">
+                <Image
+                  src={m.img}
+                  alt={m.name}
+                  fill
+                  style={{ objectFit: "cover" }}
+                  unoptimized
+                />
+              </div>
+              <div className="font-semibold">{m.name}</div>
+              <div className="text-sm text-slate-500">{m.role}</div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ----------------------------------------
+// Small helper components used by BlurText
+// ----------------------------------------
+
+function snapshotsToTarget(
+  fromSnapshot: Record<string, string | number>,
+  toSnapshots: Array<Record<string, string | number>>
+): Record<string, Array<number | string>> {
+  const all = [fromSnapshot, ...toSnapshots];
+  const props = new Set<string>();
+  all.forEach((s) => Object.keys(s).forEach((k) => props.add(k)));
+
+  const target: Record<string, Array<number | string>> = {};
+  props.forEach((p) => {
+    target[p] = all.map((snap) => {
+      if (snap[p] !== undefined && snap[p] !== null)
+        return snap[p] as number | string;
+      const firstVal = all[0][p];
+      if (firstVal !== undefined && firstVal !== null)
+        return firstVal as number | string;
+      return 0;
+    });
+  });
+
+  return target;
+}
+
+type EasingFunction = (t: number) => number;
+
+type BlurTextProps = {
+  text?: string;
+  delay?: number;
+  className?: string;
+  animateBy?: "words" | "letters";
+  direction?: "top" | "bottom";
+  threshold?: number;
+  rootMargin?: string;
+  animationFrom?: Record<string, string | number>;
+  animationTo?: Array<Record<string, string | number>>;
+  easing?: EasingFunction;
+  onAnimationComplete?: () => void;
+  stepDuration?: number;
+};
+
+const BlurText: React.FC<BlurTextProps> = ({
+  text = "",
+  delay = 200,
+  className = "",
+  animateBy = "words",
+  direction = "top",
+  threshold = 0.1,
+  rootMargin = "0px",
+  animationFrom,
+  animationTo,
+  easing = (t) => t,
+  onAnimationComplete,
+  stepDuration = 0.35,
+}) => {
+  const elements = animateBy === "words" ? text.split(" ") : Array.from(text);
+
+  const [inView, setInView] = useState(false);
+  const ref = useRef<HTMLParagraphElement | null>(null);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const current = ref.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          if (current) observer.unobserve(current);
+        }
+      },
+      { threshold, rootMargin }
+    );
+    observer.observe(current);
+    return () => observer.disconnect();
+  }, [threshold, rootMargin]);
+
+  const defaultFrom =
+    direction === "top"
+      ? { filter: "blur(10px)", opacity: 0, y: -50 }
+      : { filter: "blur(10px)", opacity: 0, y: 50 };
+
+  const defaultTo = [
+    { filter: "blur(5px)", opacity: 0.5, y: direction === "top" ? 5 : -5 },
+    { filter: "blur(0px)", opacity: 1, y: 0 },
+  ];
+
+  const fromSnapshot = animationFrom ?? defaultFrom;
+  const toSnapshots = animationTo ?? defaultTo;
+
+  const stepCount = toSnapshots.length + 1;
+  const totalDuration = stepDuration * (stepCount - 1);
+  const times = Array.from({ length: stepCount }, (_, i) =>
+    stepCount === 1 ? 0 : i / (stepCount - 1)
+  );
+
+  return (
+    <p
+      ref={ref}
+      className={`blur-text ${className} flex flex-wrap items-center justify-center`}
+    >
+      {elements.map((segment, index) => {
+        const isLast = index === elements.length - 1;
+        const display =
+          segment === "" || segment === " " ? "\u00A0" : String(segment);
+
+        const animateKeyframesObject = snapshotsToTarget(
+          fromSnapshot,
+          toSnapshots
+        );
+        const animateTarget = animateKeyframesObject as any;
+
+        const spanTransition = {
+          duration: totalDuration,
+          times,
+          delay: (index * delay) / 1000,
+          ease: easing as any,
+        };
+
+        return (
+          <motion.span
+            key={index}
+            initial={fromSnapshot}
+            animate={inView ? animateTarget : (fromSnapshot as any)}
+            transition={spanTransition}
+            onAnimationComplete={isLast ? onAnimationComplete : undefined}
+            style={{
+              display: "inline-block",
+              willChange: "transform, filter, opacity",
+              textAlign: "center",
+            }}
+          >
+            {display}
+            {animateBy === "words" && index < elements.length - 1 && "\u00A0"}
+          </motion.span>
+        );
+      })}
+    </p>
+  );
+};
+
+// -------------------------------------------------------------
+// About page (default export) - replaces the Home page
+// -------------------------------------------------------------
+
+export default function AboutPage(): JSX.Element {
+  const router = useRouter();
+
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [openMenu, setOpenMenu] = useState<
+    "about" | "services" | "industries" | "insights" | null
+  >(null);
+
+  const headerRef = useRef<HTMLElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const threshold = 20;
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > threshold);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const toggle = (menu: "about" | "services" | "industries" | "insights") => {
+    setOpenMenu((prev) => (prev === menu ? null : menu));
+  };
+
+  return (
+    <div className={` min-h-screen bg-black`}>
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-50 transition-all duration-200 ${
+          isScrolled ? "bg-black/90 shadow" : "bg-black/80"
+        }`}
+      >
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between text-white">
+          <div className="flex items-center gap-4">
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/images/TechativeLogo.png"
+                alt="Techative"
+                width={140}
+                height={120}
+                priority
+              />
+            </Link>
+          </div>
+
+          <div className="hidden md:flex items-center gap-8">
+            <button
+              onClick={() => router.push("/")}
+              className="text-sm font-medium hover:text-blue-300"
+            >
+              Home
+            </button>
+
+            <div className="relative">
+              <button
+                onClick={() => toggle("about")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                About Techative ▾
+              </button>
+            </div>
+
+            <div className="relative">
+              <button
+                onClick={() => toggle("services")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                Services ▾
+              </button>
+            </div>
+
+            <div className="relative">
+              <button
+                onClick={() => toggle("industries")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                Industries ▾
+              </button>
+            </div>
+
+            <div className="relative">
+              <button
+                onClick={() => toggle("insights")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                Insights ▾
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:+919788882076"
+              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
+              aria-label="Call"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
+            <a
+              href="mailto:info@techative.in"
+              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
+              aria-label="Email"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+
+            <Link
+              href="/contact"
+              className="ml-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm"
+            >
+              Contact us
+            </Link>
+
+            <button
+              onClick={() => router.push("/contact")}
+              className="md:hidden ml-2 w-10 h-10 rounded bg-blue-600 flex items-center justify-center"
+            >
+              <Mail className="w-4 h-4 text-white" />
+            </button>
+          </div>
+        </nav>
+
+        <div className="relative">
+          {(openMenu === "services" ||
+            openMenu === "industries" ||
+            openMenu === "insights" ||
+            openMenu === "about") && (
+            <div
+              className="absolute left-0 top-full w-full bg-white border-t border-gray-200 shadow-xl z-40"
+              role="dialog"
+              aria-modal="false"
+            >
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                {openMenu === "about" && (
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
+                      <div>
+                        <h3 className="text-xl font-semibold">
+                          About Techative
+                        </h3>
+                        <p className="text-sm opacity-90 mt-1">
+                          Who we are, culture & careers
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="md:flex-1 bg-white p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Link
+                          href="/about"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">About Us</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Company overview & mission
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/contact"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Calendar className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Careers</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Open roles & recruitment
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {openMenu === "services" && (
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
+                      <div>
+                        <h3 className="text-xl font-semibold">Our Services</h3>
+                        <p className="text-sm opacity-90 mt-1">
+                          End-to-end digital & cloud engineering
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="md:flex-1 bg-white p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Link
+                          href="/services/ai-development"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Database className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">AI & Data</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              AI development, ML pipelines & analytics
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/mobile-app"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Smartphone className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">
+                              Digital Engineering
+                            </h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Mobile, web & product engineering
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/sap-b1"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Code className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">CRM / ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              SAP B1, SAP HANA & POS solutions
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/programme-mgmt"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Settings className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Technical Support</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Cloud transformation & managed services
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/chatbot-development"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Newspaper className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Chatbots</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Conversational AI & virtual assistants
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/cloud-platforms"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Cloud Platforms</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              AWS, Azure, GCP & cloud migrations
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {openMenu === "industries" && (
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
+                      <div>
+                        <h3 className="text-xl font-semibold">Industries</h3>
+                        <p className="text-sm opacity-90 mt-1">
+                          Industry-specific solutions & ERP suites
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="md:flex-1 bg-white p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Link
+                          href="/industries/retail-erp"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Retail ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              POS, inventory & omnichannel retail systems
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/industries/manufacturing-erp"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Database className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Manufacturing ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Production planning & process optimization
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/industries/apparel-erp"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Smartphone className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Apparel ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              PLM, production & supply-chain solutions
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {openMenu === "insights" && (
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
+                      <div>
+                        <h3 className="text-xl font-semibold">Resources</h3>
+                        <p className="text-sm opacity-90 mt-1">
+                          Explore insights, trends, and stories
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="md:flex-1 bg-white p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Link
+                          href="/insights/blog"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Newspaper className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Blogs</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Future-ready trends and insights
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/insights/case-studies"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Case studies</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Real success, tech-driven impact
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </header>
+
+      <main>
+        {/* Hero: About */}
+        <section className="relative h-[70vh] w-full overflow-hidden flex items-center bg-gradient-to-br from-black to-slate-900">
+          <div className="absolute inset-0 opacity-20 bg-[url('/images/about-hero.jpg')] bg-cover bg-center" />
+
+          <div className="absolute inset-0 bg-black/60"></div>
+
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="max-w-3xl space-y-6 mx-auto text-left text-white">
+              <h1 className="text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
+                About Techative
+              </h1>
+
+              <p className="text-lg lg:text-xl text-gray-200 leading-relaxed opacity-95">
+                We’re a focused team of ERP specialists, cloud engineers and
+                product builders. Our goal is to help businesses digitize core
+                processes with practical, easy-to-use systems built on SAP
+                Business One and modern cloud-native tools.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Button
+                  size="lg"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
+                >
+                  Contact our team
+                </Button>
+
+                <Link
+                  href="/services"
+                  className="inline-flex items-center text-sm font-semibold text-white/90 hover:text-white"
+                >
+                  Explore services <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid md:grid-cols-2 gap-10 items-center">
+              <div>
+                <h2 className="text-3xl font-bold text-slate-900 mb-4">
+                  Mission & Vision
+                </h2>
+                <p className="text-slate-600 mb-4">
+                  Our mission is to simplify ERP for growing businesses so that
+                  teams can focus on what matters — serving customers and
+                  building products. We believe software should adapt to the
+                  business, not force the business to adapt to software.
+                </p>
+
+                <h3 className="text-xl font-semibold mt-6 mb-2">
+                  Core Principles
+                </h3>
+                <ul className="list-disc list-inside text-slate-600">
+                  <li>
+                    Pragmatic automation: solve the problem with the simplest
+                    reliable solution.
+                  </li>
+                  <li>
+                    Ownership: we take responsibility for outcomes, not just
+                    deliverables.
+                  </li>
+                  <li>Empathy: build products that people enjoy using.</li>
+                </ul>
+              </div>
+
+              <div className="relative h-64 rounded-lg overflow-hidden shadow-md">
+                <Image
+                  src="/images/office-team.jpg"
+                  alt="Our team"
+                  fill
+                  style={{ objectFit: "cover" }}
+                  unoptimized
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <TeamSection />
+
+        <ReputationSection />
+
+        <CaseStudiesCompact />
+
+        <MarqueeLogos duration={18} />
+
+        <section className="py-20 lg:py-28 bg-blue-200 text-white">
+          <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
+            <BlurText
+              text="Ready to collaborate?"
+              delay={150}
+              animateBy="words"
+              direction="top"
+              className="font-bold whitespace-nowrap text-3xl md:text-5xl lg:text-6xl leading-tight uppercase"
+            />
+
+            <div className="flex flex-col gap-4 text-gray-800 items-center justify-center w-full max-w-3xl text-center">
+              <p className="text-base md:text-lg text-center">
+                If you have a project or need help with ERP, cloud migration or
+                product engineering, let’s talk. We love solving messy problems.
+              </p>
+
+              <Button
+                variant="default"
+                className="text-sm md:text-lg font-extrabold w-fit flex flex-row gap-2 items-center p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
+                onClick={() => router.push("/contact")}
+              >
+                Get in touch <ArrowRight className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="relative z-30">
+        <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+          <div className="flex flex-col gap-6 col-span-2">
+            <Image
+              src="/images/TechativeLogo.png"
+              alt="logo"
+              width={270}
+              height={48}
+            />
+            <p className="text-sm text-white">
+              We specialize in delivering comprehensive, customized SAP B1
+              services that streamline operations, enhance efficiency, and drive
+              growth.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-8">
+            <div>
+              <h3 className="font-semibold text-lg mb-4 text-white">
+                Industry
+              </h3>
+              <ul className="flex flex-col gap-3 text-sm">
+                <li
+                  onClick={() => router.push("/industries/retail-erp")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Retail
+                </li>
+                <li
+                  onClick={() => router.push("/industries/apparel-erp")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Apparel
+                </li>
+                <li
+                  onClick={() => router.push("/industries/manufacturing-erp")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Manufacturing
+                </li>
+                <li
+                  onClick={() => router.push("/industries/automotive")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Automotive
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-lg mb-4 text-white">
+                Solutions
+              </h3>
+              <ul className="flex flex-col gap-3 text-sm">
+                <li
+                  onClick={() => router.push("/solutions/sap-business-one")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  SAP Business One
+                </li>
+                <li
+                  onClick={() =>
+                    router.push("/solutions/sap-business-one-hana")
+                  }
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  SAP Business One HANA
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-col">
+            <h3 className="font-semibold text-lg mb-4 text-white">
+              Quick Links
+            </h3>
+            <ul className="flex flex-col gap-3 text-sm">
+              <li
+                onClick={() => router.push("/about")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                About Us
+              </li>
+              <li
+                onClick={() => router.push("/contact")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                Contact Us
+              </li>
+              <li className="hover:text-gray-300 cursor-pointer">Review Us</li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col col-span-2 lg:col-span-1">
+            <h3 className="font-semibold text-lg mb-4 text-white">
+              Contact Us
+            </h3>
+            <div className="flex flex-col gap-4 text-sm">
+              <div className="flex items-start gap-3">
+                <Image
+                  src="/icons/location.svg"
+                  alt="location"
+                  width={20}
+                  height={20}
+                />
+                <span>
+                  No: 4/608, V.O.C Street, Kottivakkam, Chennai-600041.
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/icons/phone.svg"
+                  alt="phone"
+                  width={20}
+                  height={20}
+                />
+                <span>+91 - 9788882076</span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/icons/mail.svg"
+                  alt="mail"
+                  width={20}
+                  height={20}
+                />
+                <span>info@techative.in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full z-50 bg-blue-700 text-white">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
+            <p className="text-sm">
+              © Techative Solutions Private Limited 2025 All Rights Reserved
+            </p>
+
+            <div className="flex flex-row gap-5 text-sm">
+              <span className="hover:text-gray-300 cursor-pointer">
+                Sitemap
+              </span>
+              <span className="hover:text-gray-300 cursor-pointer">
+                Privacy Policy
+              </span>
+            </div>
+
+            <div className="flex flex-row gap-2">
+              <a
+                href="https://www.facebook.com/techativesolutionspvtltd/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Image
+                  alt="Facebook"
+                  src="/icons/fb.svg"
+                  height={24}
+                  width={24}
+                  className="cursor-pointer"
+                />
+              </a>
+              <a
+                href="https://www.instagram.com/TechativeSolutionsPvtLtd/#"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Image
+                  alt="Instagram"
+                  src="/icons/insta.svg"
+                  height={24}
+                  width={24}
+                  className="cursor-pointer"
+                />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/techativesolutionspvtltd/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Image
+                  alt="LinkedIn"
+                  src="/icons/linkedin.svg"
+                  height={24}
+                  width={24}
+                  className="cursor-pointer"
+                />
+              </a>
+              <a
+                href="https://www.youtube.com/@TechativeSolutionsPvtLtd"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Image
+                  alt="YouTube"
+                  src="/icons/yt.svg"
+                  height={24}
+                  width={24}
+                  className="cursor-pointer"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="sticky bottom-0 bg-white -z-10">
+          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
+            <h1
+              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+              aria-hidden
+            >
+              Techative
+            </h1>
+
+            <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
+              © 2025 Techative.INC.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
