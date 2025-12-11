@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Code, Database, Settings, Smartphone } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Phone, Mail, Newspaper, FileText, Calendar } from "lucide-react";
 
@@ -114,9 +114,9 @@ export default function RetailIndustryPageClient() {
     "about" | "services" | "industries" | "insights" | null
   >(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    // Sanity query: fetch case studies where industry == "Retail"
     const query = `*[_type == "caseStudy" && defined(publishedAt) && "Retail" in industries[]->title] | order(publishedAt desc){
       _id,
       title,
@@ -161,7 +161,6 @@ export default function RetailIndustryPageClient() {
     setOpenMenu((prev) => (prev === menu ? null : menu));
 
   const heroStats = useMemo(() => {
-    // aggregate simple metrics from cases for a compelling hero
     const all = cases.flatMap((c) => c.metrics ?? []);
     const unique = new Map<string, string>();
     all.forEach((m) => unique.set(m.label, m.value));
@@ -173,11 +172,12 @@ export default function RetailIndustryPageClient() {
   return (
     <div className={` min-h-screen bg-white`}>
       <header
+        ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
-          isScrolled ? "bg-black shadow" : "bg-black/95"
+          isScrolled ? "bg-black/90 shadow" : "bg-black/80"
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between text-white">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center">
               <Image
@@ -193,7 +193,7 @@ export default function RetailIndustryPageClient() {
           <div className="hidden md:flex items-center gap-8">
             <button
               onClick={() => router.push("/")}
-              className="text-sm font-medium hover:text-blue-300 text-white"
+              className="text-sm font-medium hover:text-blue-300"
             >
               Home
             </button>
@@ -201,7 +201,7 @@ export default function RetailIndustryPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("about")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 About Techative ▾
               </button>
@@ -210,7 +210,7 @@ export default function RetailIndustryPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("services")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 Services ▾
               </button>
@@ -219,7 +219,7 @@ export default function RetailIndustryPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("industries")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 Industries ▾
               </button>
@@ -228,7 +228,7 @@ export default function RetailIndustryPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("insights")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 Insights ▾
               </button>
@@ -238,14 +238,15 @@ export default function RetailIndustryPageClient() {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/20 text-white"
+              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
+              aria-label="Call"
             >
               <Phone className="w-4 h-4" />
             </a>
-
             <a
               href="mailto:info@techative.in"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/20 text-white"
+              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
+              aria-label="Email"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -256,18 +257,247 @@ export default function RetailIndustryPageClient() {
             >
               Contact us
             </Link>
+
+            <button
+              onClick={() => router.push("/contact")}
+              className="md:hidden ml-2 w-10 h-10 rounded bg-blue-600 flex items-center justify-center"
+            >
+              <Mail className="w-4 h-4 text-white" />
+            </button>
           </div>
         </nav>
 
-        {/* dropdown panel (kept simple) */}
         <div className="relative">
           {(openMenu === "services" ||
             openMenu === "industries" ||
             openMenu === "insights" ||
             openMenu === "about") && (
-            <div className="absolute left-0 top-full w-full bg-white border-t border-gray-200 shadow-xl z-40">
+            <div
+              className="absolute left-0 top-full w-full bg-white border-t border-gray-200 shadow-xl z-40"
+              role="dialog"
+              aria-modal="false"
+            >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                {/* panels (same structure as before) */}
+                {openMenu === "about" && (
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
+                      <div>
+                        <h3 className="text-xl font-semibold">
+                          About Techative
+                        </h3>
+                        <p className="text-sm opacity-90 mt-1">
+                          Who we are, culture & careers
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="md:flex-1 bg-white p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Link
+                          href="/about"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">About Us</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Company overview & mission
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/contact"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Calendar className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Careers</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Open roles & recruitment
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {openMenu === "services" && (
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
+                      <div>
+                        <h3 className="text-xl font-semibold">Our Services</h3>
+                        <p className="text-sm opacity-90 mt-1">
+                          End-to-end digital & cloud engineering
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="md:flex-1 bg-white p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Link
+                          href="/services/ai-development"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Database className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">AI & Data</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              AI development, ML pipelines & analytics
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/mobile-app"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Smartphone className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">
+                              Digital Engineering
+                            </h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Mobile, web & product engineering
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/sap-b1"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Code className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">CRM / ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              SAP B1, SAP HANA & POS solutions
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/programme-mgmt"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Settings className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Technical Support</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Cloud transformation & managed services
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/chatbot-development"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Newspaper className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Chatbots</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Conversational AI & virtual assistants
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/cloud-platforms"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Cloud Platforms</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              AWS, Azure, GCP & cloud migrations
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {openMenu === "industries" && (
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
+                      <div>
+                        <h3 className="text-xl font-semibold">Industries</h3>
+                        <p className="text-sm opacity-90 mt-1">
+                          Industry-specific solutions & ERP suites
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="md:flex-1 bg-white p-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <Link
+                          href="/industries/retail-erp"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Retail ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              POS, inventory & omnichannel retail systems
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/industries/manufacturing-erp"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Database className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Manufacturing ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Production planning & process optimization
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/industries/apparel-erp"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Smartphone className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Apparel ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              PLM, production & supply-chain solutions
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {openMenu === "insights" && (
                   <div className="flex flex-col md:flex-row md:items-stretch">
                     <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
