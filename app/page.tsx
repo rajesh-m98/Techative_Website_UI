@@ -83,7 +83,7 @@ function MarqueeLogos({
         <div className="flex justify-center mb-6">
           <div className="inline-block rounded-full border-2 border-blue-300 px-6 py-2">
             <span className="text-blue-700 font-medium text-sm">
-              Delivered Grade-A Solutions To Our Esteemed Customers
+              Trusted by Retail and Manufacturing Business Leaders
             </span>
           </div>
         </div>
@@ -362,8 +362,17 @@ function TechnologiesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-3">
-            Technologies We Use
+            Our Reputation Precedes
           </h2>
+
+          {/* ➤ Added Testimonial Strip */}
+          <p className="text-lg text-blue-500 italic mb-4 max-w-4xl mx-auto">
+            “Techative stood out because of their strong command over SAP B1.
+            Our data flow across 60+ outlets, warehouses and HO is fast,
+            accurate and reliable” — Nandilath G Mart, 60+ retail stores across
+            Kerala
+          </p>
+
           <p className="text-lg text-slate-600 max-w-3xl mx-auto">
             As a trusted digital transformation services company, we use the
             latest AI frameworks, cloud platforms, and big data tools to build
@@ -633,6 +642,98 @@ function ReputationSection() {
     </section>
   );
 }
+
+function TestimonialCompact() {
+  const testimonials = [
+    {
+      name: "CTO of Healthtech",
+      role: "CTO of Healthtech",
+      quote:
+        "Robust, reliable, and performance-driven. Agira team delivers consistent results and the support team is responsive and knowledgeable.",
+      title: "“Quality You Can Count On”",
+    },
+    {
+      name: "VP, Product Strategy – Fintech Enterprise",
+      role: "VP, Product Strategy – Fintech Enterprise",
+      quote:
+        "From deployment to daily use, the experience has been smooth and efficient. It’s a solution we can rely on, and it keeps getting better.",
+      title: "“Built for Performance, Trusted by Teams”",
+    },
+  ];
+
+  return (
+    <section className="relative bg-white text-slate-900 overflow-hidden py-20">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-10 top-0 w-[420px] h-[420px] rounded-full bg-gradient-to-br from-[#fff2f2] to-transparent opacity-50 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 top-10 w-[600px] h-[420px] rounded-full bg-gradient-to-br from-[#e8f6ff] to-transparent opacity-50 blur-3xl"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div className="flex flex-col justify-start">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+              Real Stories.
+              <br />
+              Real Impact.
+            </h2>
+
+            <p className="mt-8 text-lg md:text-xl text-slate-600 max-w-md">
+              Discover how our work is making a difference.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-start gap-6">
+            {testimonials.map((t, idx) => (
+              <Card
+                key={idx}
+                className="flex-1 bg-white rounded-2xl border border-slate-100 shadow-lg hover:shadow-xl transition-shadow"
+              >
+                <CardContent className="p-6 md:p-8">
+                  <div className="text-sm text-slate-500 mb-3">{t.title}</div>
+
+                  <div className="flex items-center gap-1 mb-4">
+                    {[...Array(5)].map((_, si) => (
+                      <svg
+                        key={si}
+                        viewBox="0 0 20 20"
+                        className="w-5 h-5 text-blue-600"
+                        fill="currentColor"
+                        aria-hidden
+                      >
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.1 3.386a1 1 0 00.95.69h3.562c.969 0 1.371 1.24.588 1.81l-2.88 2.09a1 1 0 00-.364 1.118l1.1 3.387c.3.92-.755 1.688-1.54 1.118l-2.88-2.09a1 1 0 00-1.176 0l-2.88 2.09c-.784.57-1.84-.197-1.54-1.118l1.1-3.387a1 1 0 00-.364-1.118L2.788 8.813c-.783-.57-.38-1.81.588-1.81h3.562a1 1 0 00.95-.69l1.1-3.386z" />
+                      </svg>
+                    ))}
+                  </div>
+
+                  <p className="text-sm md:text-base text-slate-700 mb-5 leading-relaxed line-clamp-5">
+                    “{t.quote}”
+                  </p>
+
+                  <div className="border-t border-slate-100 mt-2 pt-4">
+                    <button
+                      onClick={() => {}}
+                      className="text-sm font-semibold text-blue-600 hover:underline"
+                      aria-label={`Read more from ${t.role}`}
+                    >
+                      {t.role}
+                    </button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="h-6 md:h-0" />
+    </section>
+  );
+}
+
 function CaseStudies() {
   const router = useRouter();
 
@@ -744,97 +845,6 @@ function CaseStudies() {
           </Link>
         </div>
       </div>
-    </section>
-  );
-}
-
-function TestimonialCompact() {
-  const testimonials = [
-    {
-      name: "CTO of Healthtech",
-      role: "CTO of Healthtech",
-      quote:
-        "Robust, reliable, and performance-driven. Agira team delivers consistent results and the support team is responsive and knowledgeable.",
-      title: "“Quality You Can Count On”",
-    },
-    {
-      name: "VP, Product Strategy – Fintech Enterprise",
-      role: "VP, Product Strategy – Fintech Enterprise",
-      quote:
-        "From deployment to daily use, the experience has been smooth and efficient. It’s a solution we can rely on, and it keeps getting better.",
-      title: "“Built for Performance, Trusted by Teams”",
-    },
-  ];
-
-  return (
-    <section className="relative bg-white text-slate-900 overflow-hidden py-20">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-10 top-0 w-[420px] h-[420px] rounded-full bg-gradient-to-br from-[#fff2f2] to-transparent opacity-50 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-0 top-10 w-[600px] h-[420px] rounded-full bg-gradient-to-br from-[#e8f6ff] to-transparent opacity-50 blur-3xl"
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          <div className="flex flex-col justify-start">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
-              Real Stories.
-              <br />
-              Real Impact.
-            </h2>
-
-            <p className="mt-8 text-lg md:text-xl text-slate-600 max-w-md">
-              Discover how our work is making a difference.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-start gap-6">
-            {testimonials.map((t, idx) => (
-              <Card
-                key={idx}
-                className="flex-1 bg-white rounded-2xl border border-slate-100 shadow-lg hover:shadow-xl transition-shadow"
-              >
-                <CardContent className="p-6 md:p-8">
-                  <div className="text-sm text-slate-500 mb-3">{t.title}</div>
-
-                  <div className="flex items-center gap-1 mb-4">
-                    {[...Array(5)].map((_, si) => (
-                      <svg
-                        key={si}
-                        viewBox="0 0 20 20"
-                        className="w-5 h-5 text-blue-600"
-                        fill="currentColor"
-                        aria-hidden
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.1 3.386a1 1 0 00.95.69h3.562c.969 0 1.371 1.24.588 1.81l-2.88 2.09a1 1 0 00-.364 1.118l1.1 3.387c.3.92-.755 1.688-1.54 1.118l-2.88-2.09a1 1 0 00-1.176 0l-2.88 2.09c-.784.57-1.84-.197-1.54-1.118l1.1-3.387a1 1 0 00-.364-1.118L2.788 8.813c-.783-.57-.38-1.81.588-1.81h3.562a1 1 0 00.95-.69l1.1-3.386z" />
-                      </svg>
-                    ))}
-                  </div>
-
-                  <p className="text-sm md:text-base text-slate-700 mb-5 leading-relaxed line-clamp-5">
-                    “{t.quote}”
-                  </p>
-
-                  <div className="border-t border-slate-100 mt-2 pt-4">
-                    <button
-                      onClick={() => {}}
-                      className="text-sm font-semibold text-blue-600 hover:underline"
-                      aria-label={`Read more from ${t.role}`}
-                    >
-                      {t.role}
-                    </button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="h-6 md:h-0" />
     </section>
   );
 }
@@ -1394,13 +1404,15 @@ export default function Home(): JSX.Element {
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="max-w-3xl space-y-6 animate-fadeIn mx-auto text-center">
               <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
-                ERP That Works for You
-                <span className="block text-blue-300">Not Against You</span>
+                SAP B1 Solutions,
+                <span className="block text-blue-300">
+                  the Way Your Business Thinks
+                </span>
               </h1>
 
               <p className="text-lg lg:text-xl text-gray-200 leading-relaxed opacity-90">
-                We’re not just SAP Business One partners — we’re ERP problem
-                solvers.
+                15+ Years specializing in SAP Business One for Retail,
+                Manufacturing, and Apparel industries
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2 justify-center">
@@ -1416,7 +1428,7 @@ export default function Home(): JSX.Element {
                   variant="outline"
                   className="border-white text-black  px-8 py-6 text-lg h-auto rounded-xl backdrop-blur-sm transition-all duration-300"
                 >
-                  See Our ERP in Action
+                  Products page
                 </Button>
               </div>
             </div>
@@ -1428,11 +1440,17 @@ export default function Home(): JSX.Element {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 mb-4">
-                Digitize Your Business Solutions
+                Our Expertise
               </h2>
+
+              {/* ➤ Added Text Here */}
+              <p className="text-lg text-blue-500 italic mb-6">
+                “The support of Techative has been a game-changer for us” —
+                Naidu Hall, Apparel Manufacturing & Retail
+              </p>
+
               <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Comprehensive services designed to accelerate your digital
-                transformation journey
+                Your ERP. Streamlined, Smart, and Built Around You
               </p>
             </div>
 
@@ -1545,10 +1563,9 @@ export default function Home(): JSX.Element {
         <TechativeSuite />
 
         <ReputationSection />
+        <TestimonialCompact />
 
         <CaseStudies />
-
-        <TestimonialCompact />
 
         <section className="py-20 lg:py-28 bg-blue-200 text-white">
           <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
