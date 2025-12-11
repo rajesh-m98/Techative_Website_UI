@@ -1,12 +1,23 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Code, Database, Settings, Smartphone } from "lucide-react";
+import {
+  ArrowRight,
+  Database,
+  FileText,
+  Phone,
+  Mail,
+  Newspaper,
+  Smartphone,
+  Settings,
+  Code,
+  Calendar,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
-import { Phone, Mail, Newspaper, FileText, Calendar } from "lucide-react";
 
 type CaseStudy = {
   _id: string;
@@ -22,56 +33,51 @@ type CaseStudy = {
   solution?: string;
 };
 
-// -------------------
-// MANUFACTURING MOCKS
-// -------------------
 const MOCK_CASES: CaseStudy[] = [
   {
     _id: "m1",
-    title: "Production planning overhaul for ProForge Manufacturing",
-    client: "ProForge Manufacturing",
-    slug: { current: "proforge-production-planning" },
+    title: "Shopfloor optimization & MES integration for Valli Steels",
+    client: "Valli Steels",
+    slug: { current: "valli-steels-mes-integration" },
     excerpt:
-      "Implemented MRP, BOM automation and shop-floor digitization to improve output and reduce wastage.",
-    publishedAt: "2025-02-22",
+      "Integrated MES, inventory and maintenance to improve throughput and reduce downtime.",
+    publishedAt: "2025-07-15",
     mainImage: {
       asset: {
-        url: "https://images.unsplash.com/photo-1581091012184-5c7b1a57c7d1?w=1400&q=80",
+        url: "https://images.unsplash.com/photo-1581093588401-5b3f4a6a5b13?w=1400&q=80",
       },
     },
     industry: [{ title: "Manufacturing" }],
     metrics: [
-      { label: "Production efficiency", value: "+32%" },
-      { label: "Material wastage", value: "-18%" },
-      { label: "Forecast accuracy", value: "+28%" },
+      { label: "Overall equipment effectiveness", value: "+18%" },
+      { label: "Unplanned downtime", value: "-34%" },
     ],
     challenge:
-      "Inaccurate demand planning and manual, disconnected production sheets.",
+      "Frequent machine breakdowns, manual work orders and limited OEE visibility.",
     solution:
-      "SAP B1 MRP, automated BOM costing, and IoT-enabled shop-floor monitoring.",
+      "Implemented predictive maintenance, work-order automation and MES-to-ERP sync.",
   },
   {
     _id: "m2",
-    title: "Manufacturing execution digitization for SteelWorks Co.",
-    client: "SteelWorks Co.",
-    slug: { current: "steelworks-execution-digitization" },
+    title: "Production planning & subcontract management for Raghav Polymers",
+    client: "Raghav Polymers",
+    slug: { current: "raghav-polymers-production-planning" },
     excerpt:
-      "Digitized shop floor, improved traceability and integrated SAP B1 with existing MES.",
-    publishedAt: "2025-03-10",
+      "Centralized production planning, vendor jobwork and raw material traceability.",
+    publishedAt: "2025-05-22",
     mainImage: {
       asset: {
-        url: "https://images.unsplash.com/photo-1567784177951-6f3bf32edbb6?w=1400&q=80",
+        url: "https://images.unsplash.com/photo-1556761175-129418cb2dfe?w=1400&q=80",
       },
     },
     industry: [{ title: "Manufacturing" }],
     metrics: [
-      { label: "Downtime reduction", value: "-22%" },
-      { label: "Traceability", value: "+40%" },
+      { label: "On-time delivery", value: "+22%" },
+      { label: "Material carrying cost", value: "-15%" },
     ],
-    challenge:
-      "Legacy MES systems not integrated with SAP B1 leading to reporting delays.",
+    challenge: "Lack of centralized jobwork tracking and variable lead-times.",
     solution:
-      "Custom connector, unified shop-floor dashboard and real-time analytics.",
+      "Introduced MRP-led planning, PO automation and subcontractor dashboards.",
   },
 ];
 
@@ -87,7 +93,9 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
     process.env.SANITY_API_VERSION ??
     "2024-11-01";
 
-  if (!projectId) throw new Error("SANITY_NOT_CONFIGURED");
+  if (!projectId) {
+    throw new Error("SANITY_NOT_CONFIGURED");
+  }
 
   const url = `https://${projectId}.api.sanity.io/v1/data/query/${dataset}?query=${encodeURIComponent(
     query
@@ -99,13 +107,15 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const res = await fetch(url, { headers, cache: "no-store" });
-  if (!res.ok) throw new Error(`Sanity fetch failed: ${res.status}`);
-
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Sanity fetch failed: ${res.status} ${text}`);
+  }
   const json = await res.json();
   return json.result;
 }
 
-export default function ManufacturingIndustryPageClient() {
+export default function ManufacturingERPPageClient(): JSX.Element {
   const router = useRouter();
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
@@ -115,9 +125,6 @@ export default function ManufacturingIndustryPageClient() {
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
 
-  // -----------------------------------------
-  // Fetch Manufacturing case studies
-  // -----------------------------------------
   useEffect(() => {
     const query = `*[_type == "caseStudy" && defined(publishedAt) && "Manufacturing" in industries[]->title] | order(publishedAt desc){
       _id,
@@ -134,18 +141,25 @@ export default function ManufacturingIndustryPageClient() {
     (async () => {
       try {
         const result = await sanityQueryFetch<CaseStudy[]>(query);
-        if (Array.isArray(result) && result.length > 0) setCases(result);
-        else setCases(MOCK_CASES);
+        if (Array.isArray(result) && result.length > 0) {
+          setCases(result);
+        } else {
+          setCases(
+            MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Manufacturing")
+          );
+        }
       } catch (err) {
-        console.error("Sanity fetch error:", err);
-        setCases(MOCK_CASES);
+        // eslint-disable-next-line no-console
+        console.error("Sanity fetch error (falling back to mock):", err);
+        setCases(
+          MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Manufacturing")
+        );
       } finally {
         setLoading(false);
       }
     })();
   }, []);
 
-  // Detect scroll
   useEffect(() => {
     const threshold = 20;
     const onScroll = () => setIsScrolled(window.scrollY > threshold);
@@ -154,7 +168,7 @@ export default function ManufacturingIndustryPageClient() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggle = (menu: any) =>
+  const toggle = (menu: "about" | "services" | "industries" | "insights") =>
     setOpenMenu((prev) => (prev === menu ? null : menu));
 
   const heroStats = useMemo(() => {
@@ -166,8 +180,65 @@ export default function ManufacturingIndustryPageClient() {
       .map(([label, value]) => ({ label, value }));
   }, [cases]);
 
+  // Manufacturing-focused capabilities (show first 8 for grid layout)
+  const capabilities = [
+    {
+      icon: "⚙️",
+      title: "Material Requirement Planning",
+      desc: "Accurate MRP to reduce inventory carrying costs and stockouts.",
+    },
+    {
+      icon: "🧩",
+      title: "Production Planning & Subcontracting",
+      desc: "Streamlined scheduling, jobwork tracking and vendor coordination.",
+    },
+    {
+      icon: "📈",
+      title: "Production Management System",
+      desc: "Allocate, track and optimize resources across lines and plants.",
+    },
+    {
+      icon: "🔍",
+      title: "Cost Traceability & Quality",
+      desc: "End-to-end traceability and in-line quality checks for every batch.",
+    },
+    {
+      icon: "🚪",
+      title: "Gate Entry & Inventory Control",
+      desc: "360° visibility over goods movement and warehouse accuracy.",
+    },
+    {
+      icon: "🛠️",
+      title: "Plant Maintenance & Predictive Mtnce",
+      desc: "Schedule preventive maintenance and predict failures before they happen.",
+    },
+    {
+      icon: "📊",
+      title: "MIS & Analytics",
+      desc: "Real-time operational and financial KPIs to drive decisions.",
+    },
+    {
+      icon: "💬",
+      title: "WhatsApp & SMS Alerts",
+      desc: "Instant executive alerts for exceptions and approvals.",
+    },
+    {
+      icon: "🏷️",
+      title: "Warehouse Management System",
+      desc: "Slotting, bin transfers and faster dispatch workflows.",
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className={`min-h-screen bg-white`}>
+      <Head>
+        <title>Manufacturing ERP — Techative Solutions</title>
+        <meta
+          name="description"
+          content="Techative Manufacturing ERP Suite (SAP Business One) — precision planning, predictive maintenance and shopfloor intelligence."
+        />
+      </Head>
+
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
@@ -454,9 +525,11 @@ export default function ManufacturingIndustryPageClient() {
                             <FileText className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
-                            <h4 className="font-semibold">Retail ERP</h4>
+                            <h4 className="font-semibold">
+                              Manufacturing ERP{" "}
+                            </h4>
                             <p className="text-sm text-slate-600 mt-1">
-                              POS, inventory & omnichannel retail systems
+                              Shopfloor, MRP & predictive maintenance
                             </p>
                           </div>
                         </Link>
@@ -484,9 +557,9 @@ export default function ManufacturingIndustryPageClient() {
                             <Smartphone className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
-                            <h4 className="font-semibold">Apparel ERP</h4>
+                            <h4 className="font-semibold">Industrial ERP</h4>
                             <p className="text-sm text-slate-600 mt-1">
-                              PLM, production & supply-chain solutions
+                              Batch, process & discrete manufacturing solutions
                             </p>
                           </div>
                         </Link>
@@ -547,124 +620,291 @@ export default function ManufacturingIndustryPageClient() {
         </div>
       </header>
 
-      <section className="pt-20 pb-12 bg-black text-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h1 className="text-4xl lg:text-5xl font-bold">
-              Manufacturing ERP — SAP Business One for Manufacturers
-            </h1>
-            <p className="mt-4 text-lg text-blue-100 max-w-2xl">
-              Digitize production, automate planning, and optimize costs with an
-              end-to-end manufacturing ERP suite.
-            </p>
+      <main className="min-h-screen bg-white">
+        {/* Hero - Manufacturing ERP */}
+        <section className="pt-20 pb-12 bg-black text-white">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              <div>
+                <h1 className="text-xl lg:text-2xl font-bold">
+                  Precision-Driven Manufacturing ERP — SAP Business One for
+                  Manufacturers
+                </h1>
+                <p className="mt-4 text-lg text-blue-100 max-w-2xl">
+                  Centralize production planning, MRP, maintenance and shopfloor
+                  intelligence to reduce costs and hit delivery timelines.
+                </p>
 
-            <div className="mt-6 flex flex-col sm:flex-row gap-4">
+                <div className="mt-6 flex flex-col sm:flex-row gap-4">
+                  <button
+                    onClick={() => router.push("/contact")}
+                    className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold"
+                  >
+                    Talk to an expert
+                  </button>
+
+                  <Link
+                    href="/insights/case-studies"
+                    className="inline-flex items-center gap-2 text-white underline"
+                  >
+                    See manufacturing case studies{" "}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                <div className="mt-8 grid grid-cols-3 gap-4">
+                  {heroStats.length > 0 ? (
+                    heroStats.map((s, i) => (
+                      <div key={i} className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">{s.value}</div>
+                        <div className="text-sm opacity-90">{s.label}</div>
+                      </div>
+                    ))
+                  ) : (
+                    <>
+                      <div className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">+18%</div>
+                        <div className="text-sm opacity-90">
+                          Overall equipment effectiveness
+                        </div>
+                      </div>
+                      <div className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">-34%</div>
+                        <div className="text-sm opacity-90">
+                          Unplanned downtime
+                        </div>
+                      </div>
+                      <div className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">+22%</div>
+                        <div className="text-sm opacity-90">
+                          On-time delivery
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
+                <Image
+                  src="https://www.optiproerp.com/wp-content/uploads/7-Key-Integrations-for-Manufacturing-ERP-Software-1.jpg"
+                  alt="Manufacturing ERP"
+                  fill
+                  style={{ objectFit: "cover" }}
+                  unoptimized
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
+              <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
+                <h4 className="font-semibold text-amber-800 mb-2">
+                  The problem (we know this feels stressful)
+                </h4>
+                <p className="text-slate-700">
+                  Manufacturers face delays, production inefficiencies, and
+                  visibility gaps across procurement, inventory, and jobwork —
+                  leading to unnecessary costs and missed deadlines.
+                </p>
+              </article>
+
+              {/* Solution */}
+              <article className="bg-white rounded-lg shadow-md p-6 text-center">
+                <h4 className="font-semibold text-slate-900 mb-2">
+                  Our solution (straightforward)
+                </h4>
+                <p className="text-slate-600">
+                  The <strong>Techative Manufacturing ERP Suite</strong>,
+                  powered by <strong>SAP Business One</strong>, centralizes
+                  planning, maintenance, quality and shopfloor operations so
+                  your manufacturing runs with precision.
+                </p>
+              </article>
+            </div>
+
+            <div className="w-full">
+              <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
+                Key Capabilities
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                {capabilities.map(({ icon, title, desc }) => (
+                  <div
+                    key={title}
+                    className="group bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center 
+            transition-transform hover:scale-105 hover:bg-blue-600 hover:text-white cursor-default"
+                  >
+                    <div className="text-4xl mb-4 transition-colors group-hover:text-white">
+                      {icon}
+                    </div>
+                    <h5 className="font-semibold mb-2 text-lg">{title}</h5>
+                    <p className="text-sm text-slate-600 group-hover:text-white">
+                      {desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* -------------------- OUTCOME + PROOF -------------------- */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
+              {/* Outcome */}
+              <article className="rounded-lg overflow-hidden shadow-md">
+                <div className="px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white">
+                  <h4 className="font-semibold text-xl">Outcome</h4>
+                  <p className="text-sm opacity-90 mt-1">
+                    Tangible, measurable wins we deliver.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-white">
+                  <ul className="list-disc list-inside text-slate-700 space-y-2">
+                    <li>
+                      Streamlined production and predictable delivery timelines.
+                    </li>
+                    <li>Reduced manual errors and rework across lines.</li>
+                    <li>Improved OEE and reduced unplanned downtime.</li>
+                    <li>
+                      Lower inventory carrying and better material planning.
+                    </li>
+                  </ul>
+                </div>
+              </article>
+
+              {/* Proof */}
+              <article className="rounded-lg overflow-hidden shadow-md border-l-4 border-blue-600">
+                <div className="px-6 py-4 bg-white">
+                  <h4 className="font-semibold text-xl">Proof</h4>
+                  <p className="text-sm text-slate-700 mt-1">
+                    Perfected with leading manufacturers.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-white border-t">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="font-semibold">Valli Steels</div>
+                        <div className="text-sm text-slate-600">
+                          Shopfloor optimization & MES integration
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="font-semibold">Raghav Polymers</div>
+                        <div className="text-sm text-slate-600">
+                          Production planning & subcontracting
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-4">
+                      <Link
+                        href="/insights/case-studies"
+                        className="inline-flex items-center gap-2 text-blue-600 font-semibold"
+                      >
+                        Read case studies <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            {/* -------------------- CTA BUTTONS -------------------- */}
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
               <button
                 onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold"
+                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
+        shadow-lg hover:scale-[1.02] transition-transform"
               >
-                Talk to an expert
+                🏭 Explore Manufacturing ERP Demo <span>→</span>
               </button>
 
+              <button
+                onClick={() => router.push("/contact")}
+                className="px-6 py-3 rounded-full border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm 
+        hover:shadow-md"
+              >
+                💬 Talk to a Consultant
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Features & Solutions */}
+        <section className="py-16">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl font-bold">
+                Manufacturing ERP Solutions
+              </h2>
+              <p className="text-slate-600 mt-2 max-w-2xl mx-auto">
+                End-to-end manufacturing capabilities built on SAP Business One
+                — MRP, MES integration, maintenance and analytics.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="p-6">
+                <CardContent>
+                  <h3 className="font-semibold mb-2">
+                    Unified MRP & Material Control
+                  </h3>
+                  <p className="text-sm text-slate-600">
+                    Accurate planning across BOMs, warehouses and
+                    subcontractors.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="p-6">
+                <CardContent>
+                  <h3 className="font-semibold mb-2">
+                    MES & Shopfloor Integration
+                  </h3>
+                  <p className="text-sm text-slate-600">
+                    Real-time production feedback and automated work-order
+                    status sync.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="p-6">
+                <CardContent>
+                  <h3 className="font-semibold mb-2">Maintenance & Quality</h3>
+                  <p className="text-sm text-slate-600">
+                    Predictive maintenance, calibrations and quality checks
+                    embedded in workflows.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Manufacturing case studies */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold">Manufacturing case studies</h3>
               <Link
                 href="/insights/case-studies"
-                className="inline-flex items-center gap-2 text-white underline"
+                className="text-blue-600 font-semibold"
               >
-                See manufacturing case studies{" "}
-                <ArrowRight className="w-4 h-4" />
+                View all
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-4">
-              {(heroStats.length > 0
-                ? heroStats
-                : [
-                    { label: "Production efficiency", value: "+25%" },
-                    { label: "Wastage", value: "-15%" },
-                    { label: "MRP accuracy", value: "+30%" },
-                  ]
-              ).map((s, i) => (
-                <div key={i} className="bg-white/10 p-4 rounded">
-                  <div className="text-2xl font-bold">{s.value}</div>
-                  <div className="text-sm opacity-90">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
-            <Image
-              src="https://www.optiproerp.com/wp-content/uploads/7-Key-Integrations-for-Manufacturing-ERP-Software-1.jpg"
-              alt="Manufacturing ERP"
-              fill
-              style={{ objectFit: "cover" }}
-              unoptimized
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="text-3xl font-bold text-center">
-            Manufacturing ERP Solutions
-          </h2>
-          <p className="text-slate-600 mt-2 text-center max-w-2xl mx-auto">
-            From MRP and shop-floor control to costing and procurement — fully
-            integrated operations.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-            <Card className="p-6">
-              <CardContent>
-                <h3 className="font-semibold mb-2">
-                  MRP & Production Planning
-                </h3>
-                <p className="text-sm text-slate-600">
-                  Accurate material planning, automated scheduling and load
-                  balancing.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="p-6">
-              <CardContent>
-                <h3 className="font-semibold mb-2">Shop Floor Digitization</h3>
-                <p className="text-sm text-slate-600">
-                  Capture real-time production data and track work orders
-                  efficiently.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="p-6">
-              <CardContent>
-                <h3 className="font-semibold mb-2">BOM & Costing</h3>
-                <p className="text-sm text-slate-600">
-                  Automated multi-level BOM management and accurate cost
-                  rollups.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl font-bold">Manufacturing case studies</h3>
-            <Link
-              href="/insights/case-studies"
-              className="text-blue-600 font-semibold"
-            >
-              View all
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {loading
-              ? Array.from({ length: 3 }).map((_, i) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {loading ? (
+                Array.from({ length: 3 }).map((_, i) => (
                   <Card key={i} className="animate-pulse">
                     <div className="h-44 bg-slate-100" />
                     <CardContent className="p-6">
@@ -673,18 +913,24 @@ export default function ManufacturingIndustryPageClient() {
                     </CardContent>
                   </Card>
                 ))
-              : cases.map((c) => {
-                  const img = c.mainImage?.asset?.url;
+              ) : cases.length === 0 ? (
+                <p className="text-slate-600">
+                  No manufacturing case studies available yet.
+                </p>
+              ) : (
+                cases.map((c) => {
+                  const hero =
+                    (c as any).mainImage?.asset?.url ??
+                    "/images/case-placeholder.jpg";
                   const slug =
                     typeof c.slug === "string"
                       ? c.slug
                       : c.slug?.current ?? c._id;
-
                   return (
                     <Card key={c._id} className="overflow-hidden">
                       <div className="relative h-44 w-full">
                         <Image
-                          src={img || "/images/case-placeholder.jpg"}
+                          src={hero}
                           alt={c.title}
                           fill
                           style={{ objectFit: "cover" }}
@@ -720,48 +966,17 @@ export default function ManufacturingIndustryPageClient() {
                       </CardContent>
                     </Card>
                   );
-                })}
+                })
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div>
-            <h3 className="text-2xl font-bold mb-4">
-              Why Techative for Manufacturing ERP
-            </h3>
-            <ul className="list-disc pl-5 text-slate-600 space-y-3">
-              <li>Strong SAP B1 MRP & production module expertise.</li>
-              <li>Experience integrating MES, IoT sensors, and QC systems.</li>
-              <li>
-                Operational analytics to reduce downtime and increase
-                throughput.
-              </li>
-            </ul>
+        {/* Quick contact strip */}
+        <section className="py-12 bg-blue-700 text-white"></section>
 
-            <button
-              onClick={() => router.push("/contact")}
-              className="mt-6 px-6 py-3 rounded bg-blue-600 text-white font-semibold"
-            >
-              Get a manufacturing assessment
-            </button>
-          </div>
-
-          <div className="relative h-64 w-full rounded overflow-hidden shadow bg-white">
-            <Image
-              src="https://img.freepik.com/free-photo/choosing-right-strategy_1098-1823.jpg?semt=ais_hybrid&w=740&q=80"
-              alt="Apparel team"
-              fill
-              style={{ objectFit: "contain" }}
-              unoptimized
-            />
-          </div>
-        </div>
-      </section>
-      <footer>
-        <div className="relative z-30">
-          <div className="bg-blue-700 z-50  text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+        <footer className="relative z-30">
+          <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
             <div className="flex flex-col gap-6 col-span-2">
               <Image
                 src="/images/TechativeLogo.png"
@@ -770,9 +985,9 @@ export default function ManufacturingIndustryPageClient() {
                 height={48}
               />
               <p className="text-sm text-white">
-                We specialize in delivering comprehensive, customized SAP B1
-                services that streamline operations, enhance efficiency, and
-                drive growth.
+                Techative Solutions delivers end-to-end ERP consulting,
+                implementation and support for Manufacturing, Retail and Apparel
+                businesses — with a focus on measurable outcomes.
               </p>
             </div>
 
@@ -800,12 +1015,6 @@ export default function ManufacturingIndustryPageClient() {
                   >
                     Manufacturing
                   </li>
-                  <li
-                    onClick={() => router.push("/industries/automotive")}
-                    className="hover:text-gray-300 cursor-pointer"
-                  >
-                    Automotive
-                  </li>
                 </ul>
               </div>
 
@@ -826,7 +1035,7 @@ export default function ManufacturingIndustryPageClient() {
                     }
                     className="hover:text-gray-300 cursor-pointer"
                   >
-                    SAP Business One HANA
+                    Oracle NetSuite
                   </li>
                 </ul>
               </div>
@@ -967,7 +1176,7 @@ export default function ManufacturingIndustryPageClient() {
             </div>
           </div>
 
-          <div className="sticky bottom-0  bg-white -z-10">
+          <div className="sticky bottom-0 bg-white -z-10">
             <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
               <h1
                 className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
@@ -976,13 +1185,13 @@ export default function ManufacturingIndustryPageClient() {
                 Techative
               </h1>
 
-              <p className="z-10  text-sm text-blue-600/60 mb-4 text-center w-full">
+              <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
                 © 2025 Techative.INC.
               </p>
             </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </main>
     </div>
   );
 }

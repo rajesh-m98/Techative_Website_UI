@@ -1,12 +1,23 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Code, Database, Settings, Smartphone } from "lucide-react";
+import {
+  ArrowRight,
+  Database,
+  FileText,
+  Phone,
+  Mail,
+  Newspaper,
+  Smartphone,
+  Settings,
+  Code,
+  Calendar,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
-import { Phone, Mail, Newspaper, FileText, Calendar } from "lucide-react";
 
 type CaseStudy = {
   _id: string;
@@ -24,50 +35,51 @@ type CaseStudy = {
 
 const MOCK_CASES: CaseStudy[] = [
   {
-    _id: "a1",
-    title: "StyleCraft Apparel – End-to-End Production Tracking",
-    client: "StyleCraft Apparel",
-    slug: { current: "stylecraft-production-tracking" },
+    _id: "c1",
+    title: "Omnichannel retail transformation for Stellar Apparel",
+    client: "Stellar Apparel",
+    slug: { current: "stellar-apparel-omnichannel" },
     excerpt:
-      "Implemented PLM, automated size/fit BOMs and real-time production tracking for stitching units.",
-    publishedAt: "2025-02-28",
+      "Rebuilt POS, inventory and analytics to reduce stockouts and increase same-store sales.",
+    publishedAt: "2025-08-02",
     mainImage: {
       asset: {
-        url: "",
+        url: "https://images.unsplash.com/photo-1542831371-d531d36971e6?w=1400&q=80",
       },
     },
-    industry: [{ title: "Apparel" }],
+    industry: [{ title: "Retail" }],
     metrics: [
-      { label: "Style development speed", value: "+40%" },
-      { label: "QC rejection rate", value: "-22%" },
-      { label: "Production visibility", value: "+60%" },
-    ],
-    challenge: "Manual style sheets, inconsistent BOMs, delayed QC reporting.",
-    solution:
-      "PLM integration, automated BOM matrix, real-time stitching floor app.",
-  },
-  {
-    _id: "a2",
-    title: "FabricFlow – Automated Cut Planning & Material Utilization",
-    client: "FabricFlow Mills",
-    slug: { current: "fabricflow-cut-planning" },
-    excerpt:
-      "Optimized fabric consumption, roll allocation and cut planning through SAP B1 integrations.",
-    publishedAt: "2025-03-15",
-    mainImage: {
-      asset: {
-        url: "",
-      },
-    },
-    industry: [{ title: "Apparel" }],
-    metrics: [
-      { label: "Fabric wastage", value: "-18%" },
-      { label: "Cut-plan efficiency", value: "+26%" },
+      { label: "Inventory accuracy", value: "+27%" },
+      { label: "Stockouts", value: "-42%" },
+      { label: "Checkout time", value: "-35%" },
     ],
     challenge:
-      "Unoptimized lay planning and disconnected cut-sheet management.",
+      "Stellar Apparel had fragmented inventory across channels, causing frequent stockouts and lost sales.",
     solution:
-      "Cut-plan optimizer, fabric roll tracker, and automated consumption calculator.",
+      "Implemented SAP B1-based central inventory, modern POS, and nightly ETL to analytics.",
+  },
+  {
+    _id: "c2",
+    title: "Retail POS & inventory modernization for QuickMart",
+    client: "QuickMart",
+    slug: { current: "quickmart-pos-inventory" },
+    excerpt:
+      "Centralized POS and inventory for a fast-growing convenience-store chain.",
+    publishedAt: "2025-06-10",
+    mainImage: {
+      asset: {
+        url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1400&q=80",
+      },
+    },
+    industry: [{ title: "Retail" }],
+    metrics: [
+      { label: "Shrinkage", value: "-18%" },
+      { label: "Checkout speed", value: "+22%" },
+    ],
+    challenge:
+      "Manual reconciliations and varying POS integrations across stores.",
+    solution:
+      "Unified POS platform, integrated with SAP B1 stock ledger and nightly syncs.",
   },
 ];
 
@@ -83,7 +95,9 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
     process.env.SANITY_API_VERSION ??
     "2024-11-01";
 
-  if (!projectId) throw new Error("SANITY_NOT_CONFIGURED");
+  if (!projectId) {
+    throw new Error("SANITY_NOT_CONFIGURED");
+  }
 
   const url = `https://${projectId}.api.sanity.io/v1/data/query/${dataset}?query=${encodeURIComponent(
     query
@@ -95,13 +109,15 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const res = await fetch(url, { headers, cache: "no-store" });
-  if (!res.ok) throw new Error(`Sanity fetch failed: ${res.status}`);
-
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Sanity fetch failed: ${res.status} ${text}`);
+  }
   const json = await res.json();
   return json.result;
 }
 
-export default function ApparelIndustryPageClient() {
+export default function RetailIndustryPageClient(): JSX.Element {
   const router = useRouter();
   const [cases, setCases] = useState<CaseStudy[]>([]);
   const [loading, setLoading] = useState(true);
@@ -112,7 +128,7 @@ export default function ApparelIndustryPageClient() {
   const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const query = `*[_type == "caseStudy" && defined(publishedAt) && "Apparel" in industries[]->title] | order(publishedAt desc){
+    const query = `*[_type == "caseStudy" && defined(publishedAt) && "Retail" in industries[]->title] | order(publishedAt desc){
       _id,
       title,
       "slug": slug,
@@ -127,18 +143,23 @@ export default function ApparelIndustryPageClient() {
     (async () => {
       try {
         const result = await sanityQueryFetch<CaseStudy[]>(query);
-        if (Array.isArray(result) && result.length > 0) setCases(result);
-        else setCases(MOCK_CASES);
+        if (Array.isArray(result) && result.length > 0) {
+          setCases(result);
+        } else {
+          setCases(
+            MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Retail")
+          );
+        }
       } catch (err) {
-        console.error("Sanity fetch error:", err);
-        setCases(MOCK_CASES);
+        // eslint-disable-next-line no-console
+        console.error("Sanity fetch error (falling back to mock):", err);
+        setCases(MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Retail"));
       } finally {
         setLoading(false);
       }
     })();
   }, []);
 
-  // Detect scroll
   useEffect(() => {
     const threshold = 20;
     const onScroll = () => setIsScrolled(window.scrollY > threshold);
@@ -147,7 +168,7 @@ export default function ApparelIndustryPageClient() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggle = (menu: any) =>
+  const toggle = (menu: "about" | "services" | "industries" | "insights") =>
     setOpenMenu((prev) => (prev === menu ? null : menu));
 
   const heroStats = useMemo(() => {
@@ -159,8 +180,65 @@ export default function ApparelIndustryPageClient() {
       .map(([label, value]) => ({ label, value }));
   }, [cases]);
 
+  // We'll display only first 8 capabilities so they form 4 + 4 grid rows
+  const capabilities = [
+    {
+      icon: "👕",
+      title: "Production Planning & Subcontracting",
+      desc: "Track materials, vendors, and dispatch in real time.",
+    },
+    {
+      icon: "🧵",
+      title: "Material Requirement & Inventory",
+      desc: "Plan purchases precisely and avoid overstock.",
+    },
+    {
+      icon: "🔍",
+      title: "Quality Control & Traceability",
+      desc: "Validate every output and detect bottlenecks fast.",
+    },
+    {
+      icon: "💬",
+      title: "Instant Updates",
+      desc: "Send real-time WhatsApp/SMS alerts to supervisors.",
+    },
+    {
+      icon: "📊",
+      title: "MIS & Financial Reports",
+      desc: "Sync profitability insights with production data.",
+    },
+    {
+      icon: "🏷️",
+      title: "Warehouse Management System",
+      desc: "Real-time stock visibility and faster dispatch.",
+    },
+    {
+      icon: "⚙️",
+      title: "Production Management System",
+      desc: "Allocate, track and optimize production resources.",
+    },
+    {
+      icon: "🛠️",
+      title: "Plant Maintenance",
+      desc: "Schedule maintenance and minimize machine downtime.",
+    },
+    {
+      icon: "🏬",
+      title: "Dealer Management System",
+      desc: "Manage pricing, orders and dealer performance.",
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className={`min-h-screen bg-white`}>
+      <Head>
+        <title>Manufacturing ERP — Techative Solutions</title>
+        <meta
+          name="description"
+          content="Techative RManufacturing ERP  Suite (SAP Business One) — speed, accuracy and omnichannel control for retailers."
+        />
+      </Head>
+
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
@@ -447,7 +525,9 @@ export default function ApparelIndustryPageClient() {
                             <FileText className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
-                            <h4 className="font-semibold">Retail ERP</h4>
+                            <h4 className="font-semibold">
+                              Manufacturing ERP{" "}
+                            </h4>
                             <p className="text-sm text-slate-600 mt-1">
                               POS, inventory & omnichannel retail systems
                             </p>
@@ -539,122 +619,287 @@ export default function ApparelIndustryPageClient() {
           )}
         </div>
       </header>
-      <section className="pt-20 pb-12 bg-black text-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h1 className="text-4xl lg:text-5xl font-bold">
-              Apparel ERP — SAP Business One for Fashion Manufacturing
-            </h1>
-            <p className="mt-4 text-lg text-blue-100 max-w-2xl">
-              Manage styles, sizes, BOM matrix, fabric planning, and stitching
-              workflows with an end-to-end apparel ERP suite.
-            </p>
 
-            <div className="mt-6 flex flex-col sm:flex-row gap-4">
+      <main className="min-h-screen bg-white">
+        {/* Hero - Retail ERP */}
+        <section className="pt-20 pb-12 bg-black text-white">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              <div>
+                <h1 className="text-xl lg:text-2xl font-bold">
+                  Apparel Manufacturing ERP— SAP Business One for Retailers
+                </h1>
+                <p className="mt-4 text-lg text-blue-100 max-w-2xl">
+                  Modernize POS, inventory and omnichannel operations with SAP
+                  Business One and Techative&apos;s retail accelerators.
+                </p>
+
+                <div className="mt-6 flex flex-col sm:flex-row gap-4">
+                  <button
+                    onClick={() => router.push("/contact")}
+                    className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold"
+                  >
+                    Talk to an expert
+                  </button>
+
+                  <Link
+                    href="/insights/case-studies"
+                    className="inline-flex items-center gap-2 text-white underline"
+                  >
+                    See retail case studies <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                <div className="mt-8 grid grid-cols-3 gap-4">
+                  {heroStats.length > 0 ? (
+                    heroStats.map((s, i) => (
+                      <div key={i} className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">{s.value}</div>
+                        <div className="text-sm opacity-90">{s.label}</div>
+                      </div>
+                    ))
+                  ) : (
+                    <>
+                      <div className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">+20%</div>
+                        <div className="text-sm opacity-90">
+                          Inventory accuracy
+                        </div>
+                      </div>
+                      <div className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">-40%</div>
+                        <div className="text-sm opacity-90">Stockouts</div>
+                      </div>
+                      <div className="bg-white/10 p-4 rounded">
+                        <div className="text-2xl font-bold">+25%</div>
+                        <div className="text-sm opacity-90">Checkout speed</div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
+                <Image
+                  src="https://www.optiproerp.com/wp-content/uploads/7-Key-Integrations-for-Manufacturing-ERP-Software-1.jpg"
+                  alt="Retail ERP"
+                  fill
+                  style={{ objectFit: "cover" }}
+                  unoptimized
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Retail ERP Suite Section (updated UI) */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            {/* -------------------- PROBLEM + SOLUTION -------------------- */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
+              {/* Problem */}
+              <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
+                <h4 className="font-semibold text-amber-800 mb-2">
+                  The problem (we know this feels stressful)
+                </h4>
+                <p className="text-slate-700">
+                  Apparel manufacturers often struggle with demand fluctuations,
+                  manual planning, production delays, and lack of real-time
+                  visibility across units — leading to bottlenecks, rework, and
+                  missed delivery timelines.
+                </p>
+              </article>
+
+              {/* Solution */}
+              <article className="bg-white rounded-lg shadow-md p-6 text-center">
+                <h4 className="font-semibold text-slate-900 mb-2">
+                  Our solution (straightforward)
+                </h4>
+                <p className="text-slate-600">
+                  The <strong>Techative Apparel ERP Suite</strong>, powered by{" "}
+                  <strong>SAP Business One</strong>, unifies production,
+                  planning, quality, and dispatch workflows so your apparel
+                  operations run with precision — across every facility.
+                </p>
+              </article>
+            </div>
+
+            {/* -------------------- KEY CAPABILITIES -------------------- */}
+            <div className="w-full">
+              <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
+                Key Capabilities
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                {capabilities.map(({ icon, title, desc }) => (
+                  <div
+                    key={title}
+                    className="group bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center 
+            transition-transform hover:scale-105 hover:bg-blue-600 hover:text-white cursor-default"
+                  >
+                    <div className="text-4xl mb-4 transition-colors group-hover:text-white">
+                      {icon}
+                    </div>
+                    <h5 className="font-semibold mb-2 text-lg">{title}</h5>
+                    <p className="text-sm text-slate-600 group-hover:text-white">
+                      {desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* -------------------- OUTCOME + PROOF -------------------- */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
+              {/* Outcome */}
+              <article className="rounded-lg overflow-hidden shadow-md">
+                <div className="px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white">
+                  <h4 className="font-semibold text-xl">Outcome</h4>
+                  <p className="text-sm opacity-90 mt-1">
+                    Tangible, measurable wins we deliver.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-white">
+                  <ul className="list-disc list-inside text-slate-700 space-y-2">
+                    <li>Smarter material planning.</li>
+                    <li>Reduced rework across production lines.</li>
+                    <li>Improved on-time delivery.</li>
+                    <li>Increased productivity across units.</li>
+                  </ul>
+                </div>
+              </article>
+
+              {/* Proof */}
+              <article className="rounded-lg overflow-hidden shadow-md border-l-4 border-blue-600">
+                <div className="px-6 py-4 bg-white">
+                  <h4 className="font-semibold text-xl">Proof</h4>
+                  <p className="text-sm text-slate-700 mt-1">
+                    Perfected with leading manufacturers.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-white border-t">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="font-semibold">
+                          Naidu Hall Apparel Manufacturing
+                        </div>
+                        <div className="text-sm text-slate-600">
+                          Unified production + multi-facility scaling
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="font-semibold">Angelform</div>
+                        <div className="text-sm text-slate-600">
+                          End-to-end visibility from cutting to packing
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-4">
+                      <Link
+                        href="/insights/case-studies"
+                        className="inline-flex items-center gap-2 text-blue-600 font-semibold"
+                      >
+                        Read case studies <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            {/* -------------------- CTA BUTTONS -------------------- */}
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
               <button
                 onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold"
+                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
+        shadow-lg hover:scale-[1.02] transition-transform"
               >
-                Talk to an expert
+                👗 Get Apparel ERP Demo <span>→</span>
               </button>
 
+              <button
+                onClick={() => router.push("/contact")}
+                className="px-6 py-3 rounded-full border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm 
+        hover:shadow-md"
+              >
+                💬 Consult an ERP Expert
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Features & Solutions */}
+        <section className="py-16">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl font-bold">
+                Manufacturing ERP Solutions
+              </h2>
+              <p className="text-slate-600 mt-2 max-w-2xl mx-auto">
+                End-to-end retail capabilities built on SAP Business One — POS,
+                inventory, promotions, and analytics.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="p-6">
+                <CardContent>
+                  <h3 className="font-semibold mb-2">
+                    Unified Inventory & Catalog
+                  </h3>
+                  <p className="text-sm text-slate-600">
+                    Single source of truth for stock across stores, warehouses
+                    and e-commerce.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="p-6">
+                <CardContent>
+                  <h3 className="font-semibold mb-2">Modern POS & Payments</h3>
+                  <p className="text-sm text-slate-600">
+                    Fast, offline-capable POS integrated with SAP B1 ledger and
+                    promotions engine.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="p-6">
+                <CardContent>
+                  <h3 className="font-semibold mb-2">Omnichannel & Returns</h3>
+                  <p className="text-sm text-slate-600">
+                    Ship-from-store, click-and-collect and unified returns for a
+                    frictionless customer experience.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Retail case studies */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold">Retail case studies</h3>
               <Link
                 href="/insights/case-studies"
-                className="inline-flex items-center gap-2 text-white underline"
+                className="text-blue-600 font-semibold"
               >
-                See apparel case studies <ArrowRight className="w-4 h-4" />
+                View all
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-4">
-              {(heroStats.length > 0
-                ? heroStats
-                : [
-                    { label: "Style dev time", value: "+35%" },
-                    { label: "Fabric wastage", value: "-12%" },
-                    { label: "Order accuracy", value: "+28%" },
-                  ]
-              ).map((s, i) => (
-                <div key={i} className="bg-white/10 p-4 rounded">
-                  <div className="text-2xl font-bold">{s.value}</div>
-                  <div className="text-sm opacity-90">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
-            <Image
-              src="https://www.logicerp.com/blog/wp-content/uploads/2019/01/End-To-End-ERP-System-for-Fashion-Apparel-Business.jpg"
-              alt="Apparel ERP"
-              fill
-              style={{ objectFit: "cover" }}
-              unoptimized
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- FEATURES — UPDATED ---------------- */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="text-3xl font-bold text-center">
-            Apparel ERP Solutions
-          </h2>
-          <p className="text-slate-600 mt-2 text-center max-w-2xl mx-auto">
-            PLM, size matrix BOMs, cut planning, QC workflows & production
-            management — fully integrated.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-            <Card className="p-6">
-              <CardContent>
-                <h3 className="font-semibold mb-2">PLM & Style Development</h3>
-                <p className="text-sm text-slate-600">
-                  Centralized tech packs, size sets, fabric details & approvals.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="p-6">
-              <CardContent>
-                <h3 className="font-semibold mb-2">
-                  Cut Planning & Fabric Use
-                </h3>
-                <p className="text-sm text-slate-600">
-                  Optimize lay planning, fabric rolls & consumption accuracy.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="p-6">
-              <CardContent>
-                <h3 className="font-semibold mb-2">Stitching & QC Tracking</h3>
-                <p className="text-sm text-slate-600">
-                  Real-time stitching progress, operator efficiency & QC alerts.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- CASE STUDIES — AUTO-LOADED ---------------- */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl font-bold">Apparel case studies</h3>
-            <Link
-              href="/insights/case-studies"
-              className="text-blue-600 font-semibold"
-            >
-              View all
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {loading
-              ? Array.from({ length: 3 }).map((_, i) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {loading ? (
+                Array.from({ length: 3 }).map((_, i) => (
                   <Card key={i} className="animate-pulse">
                     <div className="h-44 bg-slate-100" />
                     <CardContent className="p-6">
@@ -663,28 +908,34 @@ export default function ApparelIndustryPageClient() {
                     </CardContent>
                   </Card>
                 ))
-              : cases.map((c) => {
-                  const img = c.mainImage?.asset?.url;
+              ) : cases.length === 0 ? (
+                <p className="text-slate-600">
+                  No retail case studies available yet.
+                </p>
+              ) : (
+                cases.map((c) => {
+                  const hero =
+                    (c as any).mainImage?.asset?.url ??
+                    "/images/case-placeholder.jpg";
                   const slug =
                     typeof c.slug === "string"
                       ? c.slug
                       : c.slug?.current ?? c._id;
-
                   return (
                     <Card key={c._id} className="overflow-hidden">
                       <div className="relative h-44 w-full">
-                        {/* <Image
-                          src={img || "/images/case-placeholder.jpg"}
+                        <Image
+                          src={hero}
                           alt={c.title}
                           fill
                           style={{ objectFit: "cover" }}
                           unoptimized
-                        /> */}
+                        />
                       </div>
 
                       <CardContent>
                         <div className="text-sm text-blue-600 font-semibold mb-1">
-                          {c.industry?.[0]?.title ?? "Apparel"}
+                          {c.industry?.[0]?.title ?? "Retail"}
                         </div>
                         <h4 className="font-semibold text-lg mb-2">
                           {c.title}
@@ -710,44 +961,17 @@ export default function ApparelIndustryPageClient() {
                       </CardContent>
                     </Card>
                   );
-                })}
+                })
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div>
-            <h3 className="text-2xl font-bold mb-4">
-              Why Techative for Apparel ERP
-            </h3>
-            <ul className="list-disc pl-5 text-slate-600 space-y-3">
-              <li>Deep SAP B1 expertise for apparel & garment workflows.</li>
-              <li>Experience integrating PLM, cutting systems, and QC apps.</li>
-              <li>Real-time stitching floor and operator analytics.</li>
-            </ul>
+        {/* Quick contact strip */}
+        <section className="py-12 bg-blue-700 text-white"></section>
 
-            <button
-              onClick={() => router.push("/contact")}
-              className="mt-6 px-6 py-3 rounded bg-blue-600 text-white font-semibold"
-            >
-              Get an apparel industry assessment
-            </button>
-          </div>
-          <div className="relative h-64 w-full rounded overflow-hidden shadow bg-white">
-            <Image
-              src="https://img.freepik.com/free-photo/choosing-right-strategy_1098-1823.jpg?semt=ais_hybrid&w=740&q=80"
-              alt="Apparel team"
-              fill
-              style={{ objectFit: "contain" }}
-              unoptimized
-            />
-          </div>
-        </div>
-      </section>
-      <footer>
-        <div className="relative z-30">
-          <div className="bg-blue-700 z-50  text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+        <footer className="relative z-30">
+          <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
             <div className="flex flex-col gap-6 col-span-2">
               <Image
                 src="/images/TechativeLogo.png"
@@ -756,9 +980,9 @@ export default function ApparelIndustryPageClient() {
                 height={48}
               />
               <p className="text-sm text-white">
-                We specialize in delivering comprehensive, customized SAP B1
-                services that streamline operations, enhance efficiency, and
-                drive growth.
+                Techative Solutions delivers end-to-end ERP consulting,
+                implementation and support for Retail, Manufacturing and Apparel
+                businesses — with a focus on measurable outcomes.
               </p>
             </div>
 
@@ -786,12 +1010,6 @@ export default function ApparelIndustryPageClient() {
                   >
                     Manufacturing
                   </li>
-                  <li
-                    onClick={() => router.push("/industries/automotive")}
-                    className="hover:text-gray-300 cursor-pointer"
-                  >
-                    Automotive
-                  </li>
                 </ul>
               </div>
 
@@ -812,7 +1030,7 @@ export default function ApparelIndustryPageClient() {
                     }
                     className="hover:text-gray-300 cursor-pointer"
                   >
-                    SAP Business One HANA
+                    Oracle NetSuite
                   </li>
                 </ul>
               </div>
@@ -953,7 +1171,7 @@ export default function ApparelIndustryPageClient() {
             </div>
           </div>
 
-          <div className="sticky bottom-0  bg-white -z-10">
+          <div className="sticky bottom-0 bg-white -z-10">
             <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
               <h1
                 className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
@@ -962,13 +1180,13 @@ export default function ApparelIndustryPageClient() {
                 Techative
               </h1>
 
-              <p className="z-10  text-sm text-blue-600/60 mb-4 text-center w-full">
+              <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
                 © 2025 Techative.INC.
               </p>
             </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </main>
     </div>
   );
 }

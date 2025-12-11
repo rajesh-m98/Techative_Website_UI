@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,41 +11,33 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   ArrowRight,
-  Code,
-  Database,
-  Smartphone,
-  Settings,
-  Phone,
-  Mail,
-  Newspaper,
-  FileText,
   Calendar,
   Users,
   Briefcase,
-  Cloud,
   Layers,
-  Store,
-  Factory,
-  Shirt,
+  Phone,
+  Mail,
+  FileText,
+  Newspaper,
+  Database,
+  Smartphone,
+  Settings,
+  Code,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
 
+const font = localFont({
+  src: "../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
+
 function MarqueeLogos({
   logos = [
-    assets?.images?.angel,
-    assets?.images?.chakra,
-    assets?.images?.ifmr,
-    assets?.images?.kalinga,
-    assets?.images?.kicl,
-    assets?.images?.kitser,
-    assets?.images?.krea,
-    assets?.images?.maharastra,
     assets?.images?.naiduhall,
-    assets?.images?.nandilath,
     assets?.images?.pai,
-    assets?.images?.raghav,
     assets?.images?.sathya,
+    assets?.images?.nandilath,
     assets?.images?.valli,
     assets?.images?.vsl,
   ].filter(Boolean) as string[],
@@ -159,8 +152,8 @@ function ReputationSection() {
   const stats = [
     {
       icon: <Calendar className="w-8 h-8 text-white" />,
-      number: "2023",
-      label: "Founded",
+      number: "15+",
+      label: "Years’ experience",
     },
     {
       icon: <Users className="w-8 h-8 text-white" />,
@@ -169,13 +162,13 @@ function ReputationSection() {
     },
     {
       icon: <Briefcase className="w-8 h-8 text-white" />,
-      number: "25+",
-      label: "Clients",
+      number: "50+",
+      label: "Organisations served",
     },
     {
       icon: <Layers className="w-8 h-8 text-white" />,
-      number: "100+",
-      label: "Projects",
+      number: "200+",
+      label: "Projects delivered",
     },
   ];
 
@@ -203,13 +196,14 @@ function ReputationSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-          Our Journey So Far
+          Experience That Transforms Operations into Growth
         </h2>
 
         <p className="max-w-3xl mx-auto text-md md:text-lg text-blue-100 mb-12">
-          We started with a simple mission — build ERP solutions that make work
-          simpler, not harder. Since then we’ve partnered with businesses to
-          modernize operations, reduce friction and enable growth.
+          Techative Solutions combines practical industry experience with deep
+          ERP expertise in SAP Business One and Oracle NetSuite to deliver
+          measurable business outcomes for Retail, Manufacturing and Apparel
+          organisations.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 items-start">
@@ -240,22 +234,22 @@ function ReputationSection() {
 function CaseStudiesCompact() {
   const cards = [
     {
-      category: "Manufacturing",
-      date: "Jul 31, 2025",
-      title: "Optimizing warehouse operations with WMS",
+      category: "Retail",
+      date: "2024",
+      title: "Multi-location inventory & billing optimisation",
       excerpt:
-        "A WMS implementation that reduced cycle times and improved order accuracy.",
-      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Daily-Chore-Management.png",
-      slug: "/insights/case-studies/optimizing-warehouse-operations",
+        "Implemented a unified POS and inventory flow that reduced stockouts and reconciliation time.",
+      img: "/images/case-retail.jpg",
+      slug: "/insights/case-studies/retail-inventory-optimisation",
     },
     {
-      category: "Application Development",
-      date: "Dec 31, 2024",
-      title: "Daily chore management app",
+      category: "Apparel Manufacturing",
+      date: "2023",
+      title: "Streamlined production & PLM integration",
       excerpt:
-        "A simple, delightful app to help families manage daily tasks and routines.",
-      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Enhancing-Warehouse-Efficiency-with-Impigers-Inventory-Optimization-Solution-for-a-Global-Automotive-Manufacturer.png",
-      slug: "/insights/case-studies/simplifying-household-routines",
+        "Improved production throughput by aligning PLM, production and shop-floor processes into SAP B1.",
+      img: "/images/case-apparel.jpg",
+      slug: "/insights/case-studies/apparel-production-streamline",
     },
   ];
 
@@ -266,10 +260,10 @@ function CaseStudiesCompact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-left mb-6">
           <h2 className="text-2xl font-bold text-slate-900 mb-1">
-            Impact Stories
+            Our Clients’ Success
           </h2>
           <p className="text-sm text-blue-600 font-medium">
-            Selected case studies
+            Proven results across Retail, Apparel and Manufacturing
           </p>
         </div>
 
@@ -334,7 +328,7 @@ function CaseStudiesCompact() {
             href="/insights/case-studies"
             className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow"
           >
-            View all case studies <ArrowRight className="w-4 h-4" />
+            Explore our client stories <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
@@ -344,22 +338,32 @@ function CaseStudiesCompact() {
 
 function TeamSection() {
   const team = [
-    { name: "Ravi", role: "Co-founder & CEO", img: "/images/team/ravi.jpg" },
     {
-      name: "Priya",
-      role: "Head of Engineering",
+      name: "Ravi Kumar",
+      role: "Co-founder & ERP Strategist",
+      img: "/images/team/ravi.jpg",
+    },
+    {
+      name: "Priya Menon",
+      role: "Head of Implementation",
       img: "/images/team/priya.jpg",
     },
-    { name: "Arun", role: "Product Lead", img: "/images/team/arun.jpg" },
+    {
+      name: "Arun R",
+      role: "Solutions Architect",
+      img: "/images/team/arun.jpg",
+    },
   ].filter(Boolean);
 
   return (
     <section className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-3xl font-bold text-slate-900 mb-4">Our Team</h2>
+        <h2 className="text-3xl font-bold text-slate-900 mb-4">
+          Our Leadership
+        </h2>
         <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
-          A small group of focused product builders, ERP experts and cloud
-          engineers who care about real outcomes.
+          Experienced ERP leaders who have delivered complex implementations and
+          practical outcomes for India’s retail and manufacturing pioneers.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -379,15 +383,21 @@ function TeamSection() {
             </Card>
           ))}
         </div>
+
+        <div className="mt-6">
+          <Link
+            href="/our-approach"
+            className="text-sm font-semibold text-blue-600 hover:underline"
+          >
+            Learn how we think →
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
-// ----------------------------------------
-// Small helper components used by BlurText
-// ----------------------------------------
-
+// small utility used by BlurText in the original file
 function snapshotsToTarget(
   fromSnapshot: Record<string, string | number>,
   toSnapshots: Array<Record<string, string | number>>
@@ -411,9 +421,7 @@ function snapshotsToTarget(
   return target;
 }
 
-type EasingFunction = (t: number) => number;
-
-type BlurTextProps = {
+const BlurText: React.FC<{
   text?: string;
   delay?: number;
   className?: string;
@@ -423,12 +431,10 @@ type BlurTextProps = {
   rootMargin?: string;
   animationFrom?: Record<string, string | number>;
   animationTo?: Array<Record<string, string | number>>;
-  easing?: EasingFunction;
+  easing?: (t: number) => number;
   onAnimationComplete?: () => void;
   stepDuration?: number;
-};
-
-const BlurText: React.FC<BlurTextProps> = ({
+}> = ({
   text = "",
   delay = 200,
   className = "",
@@ -467,7 +473,6 @@ const BlurText: React.FC<BlurTextProps> = ({
     direction === "top"
       ? { filter: "blur(10px)", opacity: 0, y: -50 }
       : { filter: "blur(10px)", opacity: 0, y: 50 };
-
   const defaultTo = [
     { filter: "blur(5px)", opacity: 0.5, y: direction === "top" ? 5 : -5 },
     { filter: "blur(0px)", opacity: 1, y: 0 },
@@ -527,10 +532,6 @@ const BlurText: React.FC<BlurTextProps> = ({
   );
 };
 
-// -------------------------------------------------------------
-// About page (default export) - replaces the Home page
-// -------------------------------------------------------------
-
 export default function AboutPage(): JSX.Element {
   const router = useRouter();
 
@@ -540,7 +541,6 @@ export default function AboutPage(): JSX.Element {
   >(null);
 
   const headerRef = useRef<HTMLElement | null>(null);
-  const navRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const threshold = 20;
@@ -557,7 +557,18 @@ export default function AboutPage(): JSX.Element {
   };
 
   return (
-    <div className={` min-h-screen bg-black`}>
+    <div className={`${font.className} min-h-screen bg-black`}>
+      <Head>
+        <title>
+          About Techative Solutions | Retail and Apparel ERP with 15+ years of
+          experience
+        </title>
+        <meta
+          name="description"
+          content="Techative Solutions delivers end-to-end ERP consulting, implementation, and support for Retail, Manufacturing, and Apparel sectors. 15+ years of experience in driving measurable business outcomes."
+        />
+      </Head>
+
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
@@ -938,23 +949,22 @@ export default function AboutPage(): JSX.Element {
       </header>
 
       <main>
-        {/* Hero: About */}
+        {/* Hero */}
         <section className="relative h-[70vh] w-full overflow-hidden flex items-center bg-gradient-to-br from-black to-slate-900">
           <div className="absolute inset-0 opacity-20 bg-[url('/images/about-hero.jpg')] bg-cover bg-center" />
-
           <div className="absolute inset-0 bg-black/60"></div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="max-w-3xl space-y-6 mx-auto text-left text-white">
               <h1 className="text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
-                About Techative
+                Experience That Transforms Operations into Growth
               </h1>
 
               <p className="text-lg lg:text-xl text-gray-200 leading-relaxed opacity-95">
-                We’re a focused team of ERP specialists, cloud engineers and
-                product builders. Our goal is to help businesses digitize core
-                processes with practical, easy-to-use systems built on SAP
-                Business One and modern cloud-native tools.
+                Technology meets practical business wisdom — we build ERP
+                systems that think like your business, not like software
+                manuals. For retailers, manufacturers and apparel brands, we
+                deliver practical ERP that drives measurable ROI.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -962,59 +972,121 @@ export default function AboutPage(): JSX.Element {
                   size="lg"
                   className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
                 >
-                  Contact our team
+                  Meet our experts
                 </Button>
 
                 <Link
-                  href="/services"
+                  href="/team"
                   className="inline-flex items-center text-sm font-semibold text-white/90 hover:text-white"
                 >
-                  Explore services <ArrowRight className="w-4 h-4 ml-2" />
+                  Our leadership <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
+        {/* Section: Our Story */}
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
                 <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                  Mission & Vision
+                  From Solving Business Problems to Redefining ERP Possibilities
                 </h2>
+
                 <p className="text-slate-600 mb-4">
-                  Our mission is to simplify ERP for growing businesses so that
-                  teams can focus on what matters — serving customers and
-                  building products. We believe software should adapt to the
-                  business, not force the business to adapt to software.
+                  Techative Solutions was founded with a simple belief — ERP
+                  systems should empower business growth, not slow it down. Over
+                  15 years, our team has worked with dozens of organisations
+                  across Retail, Manufacturing, Apparel Manufacturing and
+                  Trading, helping them modernize operations, streamline
+                  processes, and make confident business decisions.
                 </p>
 
-                <h3 className="text-xl font-semibold mt-6 mb-2">
-                  Core Principles
-                </h3>
-                <ul className="list-disc list-inside text-slate-600">
-                  <li>
-                    Pragmatic automation: solve the problem with the simplest
-                    reliable solution.
-                  </li>
-                  <li>
-                    Ownership: we take responsibility for outcomes, not just
-                    deliverables.
-                  </li>
-                  <li>Empathy: build products that people enjoy using.</li>
-                </ul>
+                <p className="text-slate-600 mb-4">
+                  We’ve built ERP systems that think like your business, not
+                  like software manuals — blending consulting intelligence with
+                  deep technical expertise in SAP Business One and Oracle
+                  NetSuite.
+                </p>
+
+                <div className="mt-6">
+                  <Link
+                    href="/team"
+                    className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg"
+                  >
+                    👉 Meet Our Experts →
+                  </Link>
+                </div>
+
+                {/* Visual suggestion: timeline or photo collage of company milestones */}
               </div>
 
               <div className="relative h-64 rounded-lg overflow-hidden shadow-md">
                 <Image
-                  src="/images/office-team.jpg"
-                  alt="Our team"
+                  src="/images/story-collage.jpg"
+                  alt="Timeline"
                   fill
                   style={{ objectFit: "cover" }}
                   unoptimized
                 />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section: Mission & Philosophy */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-slate-900 mb-2">
+                Every business has its own DNA — and so should its ERP.
+              </h2>
+              <p className="text-slate-600 max-w-3xl mx-auto">
+                We Don’t Just Implement ERP — We Enable Transformation. Our
+                mission is to help leadership teams translate their business
+                vision into technology systems that actually deliver measurable
+                ROI. We combine the agility of a tech startup with the
+                discipline of enterprise consulting.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="p-6 bg-white rounded-lg shadow">
+                <h3 className="font-semibold mb-2">Tailored, not templated</h3>
+                <p className="text-sm text-slate-600">
+                  We design workflows and configurations that map to your unique
+                  processes — not the other way around.
+                </p>
+              </div>
+
+              <div className="p-6 bg-white rounded-lg shadow">
+                <h3 className="font-semibold mb-2">Scalable, not static</h3>
+                <p className="text-sm text-slate-600">
+                  Solutions that grow with your business — from single store
+                  setups to multi-location enterprise landscapes.
+                </p>
+              </div>
+
+              <div className="p-6 bg-white rounded-lg shadow">
+                <h3 className="font-semibold mb-2">
+                  Collaborative, not transactional
+                </h3>
+                <p className="text-sm text-slate-600">
+                  We partner with your leadership and operations teams to ensure
+                  adoption and outcomes, not just deployments.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 text-center">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg"
+              >
+                👉 Schedule a Strategy Session →
+              </Link>
             </div>
           </div>
         </section>
@@ -1065,9 +1137,9 @@ export default function AboutPage(): JSX.Element {
               height={48}
             />
             <p className="text-sm text-white">
-              We specialize in delivering comprehensive, customized SAP B1
-              services that streamline operations, enhance efficiency, and drive
-              growth.
+              Techative Solutions delivers end-to-end ERP consulting,
+              implementation and support for Retail, Manufacturing and Apparel
+              businesses — with a focus on measurable outcomes.
             </p>
           </div>
 
@@ -1095,12 +1167,6 @@ export default function AboutPage(): JSX.Element {
                 >
                   Manufacturing
                 </li>
-                <li
-                  onClick={() => router.push("/industries/automotive")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Automotive
-                </li>
               </ul>
             </div>
 
@@ -1121,7 +1187,7 @@ export default function AboutPage(): JSX.Element {
                   }
                   className="hover:text-gray-300 cursor-pointer"
                 >
-                  SAP Business One HANA
+                  Oracle NetSuite
                 </li>
               </ul>
             </div>
