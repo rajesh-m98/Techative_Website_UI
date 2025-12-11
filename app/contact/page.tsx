@@ -10,11 +10,9 @@ import PageTitleContent from "@/components/common/page-title-content";
 
 import CollaborationForm from "@/components/contact/CollabForm";
 import DonationForm from "@/components/contact/DonationForm";
-import HiringForm from "@/components/contact/HiringForm";
 import ProjectForm from "@/components/contact/ProjectForm";
 
 import { cn } from "@/lib/utils";
-
 import {
   Calendar,
   Code,
@@ -29,11 +27,13 @@ import {
 
 export default function Contact() {
   const router = useRouter();
+
+  // ❌ removed "hiring"
   const [activeForm, setActiveForm] = useState<
-    "project" | "hiring" | "donation" | "collaboration"
+    "project" | "donation" | "collaboration"
   >("project");
 
-  // Header state / refs
+  // Header state
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<
     "about" | "services" | "industries" | "insights" | null
@@ -54,30 +54,23 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-white font-geist">
-      {/* ===== Header ===== */}
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
-          isScrolled ? "bg-black/90 shadow-md" : "bg-black/80"
+          isScrolled ? "bg-black/90 shadow" : "bg-black/80"
         }`}
       >
         <nav
           ref={navRef}
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between text-white"
-          role="navigation"
-          aria-label="Main navigation"
         >
           <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="flex items-center"
-              aria-label="Go to homepage"
-            >
+            <Link href="/" className="flex items-center">
               <Image
                 src="/images/TechativeLogo.png"
-                alt="Techative logo"
+                alt="Techative"
                 width={140}
-                height={40}
+                height={120}
                 priority
               />
             </Link>
@@ -87,53 +80,52 @@ export default function Contact() {
             <button
               onClick={() => router.push("/")}
               className="text-sm font-medium hover:text-blue-300"
-              aria-label="Home"
             >
               Home
             </button>
 
-            <button
-              onClick={() => toggle("about")}
-              className="text-sm font-medium hover:text-blue-300"
-              aria-expanded={openMenu === "about"}
-              aria-controls="menu-about"
-            >
-              About Techative ▾
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => toggle("about")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                About Techative ▾
+              </button>
+            </div>
 
-            <button
-              onClick={() => toggle("services")}
-              className="text-sm font-medium hover:text-blue-300"
-              aria-expanded={openMenu === "services"}
-              aria-controls="menu-services"
-            >
-              Services ▾
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => toggle("services")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                Services ▾
+              </button>
+            </div>
 
-            <button
-              onClick={() => toggle("industries")}
-              className="text-sm font-medium hover:text-blue-300"
-              aria-expanded={openMenu === "industries"}
-              aria-controls="menu-industries"
-            >
-              Industries ▾
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => toggle("industries")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                Industries ▾
+              </button>
+            </div>
 
-            <button
-              onClick={() => toggle("insights")}
-              className="text-sm font-medium hover:text-blue-300"
-              aria-expanded={openMenu === "insights"}
-              aria-controls="menu-insights"
-            >
-              Insights ▾
-            </button>
+            <div className="relative">
+              <button
+                onClick={() => toggle("insights")}
+                className="text-sm font-medium hover:text-blue-300"
+              >
+                Insights ▾
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
               className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
-              aria-label="Call Techative"
+              aria-label="Call"
             >
               <Phone className="w-4 h-4" />
             </a>
@@ -141,7 +133,7 @@ export default function Contact() {
             <a
               href="mailto:info@techative.in"
               className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
-              aria-label="Email Techative"
+              aria-label="Email"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -156,32 +148,26 @@ export default function Contact() {
             <button
               onClick={() => router.push("/contact")}
               className="md:hidden ml-2 w-10 h-10 rounded bg-blue-600 flex items-center justify-center"
-              aria-label="Open contact page"
             >
               <Mail className="w-4 h-4 text-white" />
             </button>
           </div>
         </nav>
 
-        {/* Dropdown Menus */}
         <div className="relative">
-          {(openMenu === "about" ||
-            openMenu === "services" ||
+          {(openMenu === "services" ||
             openMenu === "industries" ||
-            openMenu === "insights") && (
+            openMenu === "insights" ||
+            openMenu === "about") && (
             <div
               className="absolute left-0 top-full w-full bg-white border-t border-gray-200 shadow-xl z-40"
               role="dialog"
               aria-modal="false"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                {/* About */}
                 {openMenu === "about" && (
-                  <div
-                    id="menu-about"
-                    className="flex flex-col md:flex-row gap-6"
-                  >
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 rounded-md flex items-center">
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
                       <div>
                         <h3 className="text-xl font-semibold">
                           About Techative
@@ -192,11 +178,11 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="md:flex-1 bg-white p-6 rounded-md">
+                    <div className="md:flex-1 bg-white p-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Link
                           href="/about"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <FileText className="w-6 h-6 text-blue-600" />
@@ -211,7 +197,7 @@ export default function Contact() {
 
                         <Link
                           href="/careers"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Calendar className="w-6 h-6 text-blue-600" />
@@ -228,13 +214,9 @@ export default function Contact() {
                   </div>
                 )}
 
-                {/* Services */}
                 {openMenu === "services" && (
-                  <div
-                    id="menu-services"
-                    className="flex flex-col md:flex-row gap-6"
-                  >
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 rounded-md flex items-center">
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
                       <div>
                         <h3 className="text-xl font-semibold">Our Services</h3>
                         <p className="text-sm opacity-90 mt-1">
@@ -243,11 +225,11 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="md:flex-1 bg-white p-6 rounded-md">
+                    <div className="md:flex-1 bg-white p-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Link
                           href="/services/ai-development"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Database className="w-6 h-6 text-blue-600" />
@@ -262,7 +244,7 @@ export default function Contact() {
 
                         <Link
                           href="/services/mobile-app"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Smartphone className="w-6 h-6 text-blue-600" />
@@ -279,7 +261,7 @@ export default function Contact() {
 
                         <Link
                           href="/services/sap-b1"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Code className="w-6 h-6 text-blue-600" />
@@ -294,7 +276,7 @@ export default function Contact() {
 
                         <Link
                           href="/services/programme-mgmt"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Settings className="w-6 h-6 text-blue-600" />
@@ -309,7 +291,7 @@ export default function Contact() {
 
                         <Link
                           href="/services/chatbot-development"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Newspaper className="w-6 h-6 text-blue-600" />
@@ -324,7 +306,7 @@ export default function Contact() {
 
                         <Link
                           href="/services/cloud-platforms"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <FileText className="w-6 h-6 text-blue-600" />
@@ -341,13 +323,9 @@ export default function Contact() {
                   </div>
                 )}
 
-                {/* Industries */}
                 {openMenu === "industries" && (
-                  <div
-                    id="menu-industries"
-                    className="flex flex-col md:flex-row gap-6"
-                  >
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 rounded-md flex items-center">
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
                       <div>
                         <h3 className="text-xl font-semibold">Industries</h3>
                         <p className="text-sm opacity-90 mt-1">
@@ -356,11 +334,11 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="md:flex-1 bg-white p-6 rounded-md">
+                    <div className="md:flex-1 bg-white p-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Link
                           href="/industries/retail-erp"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <FileText className="w-6 h-6 text-blue-600" />
@@ -375,7 +353,7 @@ export default function Contact() {
 
                         <Link
                           href="/industries/manufacturing-erp"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Database className="w-6 h-6 text-blue-600" />
@@ -390,7 +368,7 @@ export default function Contact() {
 
                         <Link
                           href="/industries/apparel-erp"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Smartphone className="w-6 h-6 text-blue-600" />
@@ -407,13 +385,9 @@ export default function Contact() {
                   </div>
                 )}
 
-                {/* Insights */}
                 {openMenu === "insights" && (
-                  <div
-                    id="menu-insights"
-                    className="flex flex-col md:flex-row gap-6"
-                  >
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 rounded-md flex items-center">
+                  <div className="flex flex-col md:flex-row md:items-stretch">
+                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
                       <div>
                         <h3 className="text-xl font-semibold">Resources</h3>
                         <p className="text-sm opacity-90 mt-1">
@@ -422,11 +396,11 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="md:flex-1 bg-white p-6 rounded-md">
+                    <div className="md:flex-1 bg-white p-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Link
                           href="/insights/blog"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <Newspaper className="w-6 h-6 text-blue-600" />
@@ -441,7 +415,7 @@ export default function Contact() {
 
                         <Link
                           href="/insights/case-studies"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-sm"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
                             <FileText className="w-6 h-6 text-blue-600" />
@@ -462,8 +436,6 @@ export default function Contact() {
           )}
         </div>
       </header>
-
-      {/* ===== Main (Page title + Contact content) ===== */}
       <main>
         <PageTitleContent
           title="Contact Us"
@@ -472,7 +444,7 @@ export default function Contact() {
 
         <section className="bg-white flex flex-col items-center py-8">
           <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-            {/* Left contact cards */}
+            {/* LEFT CARDS — unchanged */}
             <div className="space-y-10 mt-6 md:mt-8 w-full md:w-[95%] lg:w-[90%]">
               <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
                 <h3 className="text-xl font-semibold text-blue-600">Address</h3>
@@ -499,9 +471,9 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Right: Buttons + Form */}
+            {/* RIGHT — buttons + form */}
             <div className="flex flex-col">
-              {/* Button group — responsive stack on small screens */}
+              {/* BUTTON GROUP — Hiring removed */}
               <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
                 <button
                   onClick={() => setActiveForm("project")}
@@ -511,22 +483,8 @@ export default function Contact() {
                       ? "bg-blue-600 text-white"
                       : "bg-blue-200 text-slate-800 hover:bg-blue-300"
                   )}
-                  aria-pressed={activeForm === "project"}
                 >
                   Project Inquiry
-                </button>
-
-                <button
-                  onClick={() => setActiveForm("hiring")}
-                  className={cn(
-                    "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded shadow-sm transition-colors duration-200",
-                    activeForm === "hiring"
-                      ? "bg-blue-600 text-white"
-                      : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                  )}
-                  aria-pressed={activeForm === "hiring"}
-                >
-                  Hiring
                 </button>
 
                 <button
@@ -537,7 +495,6 @@ export default function Contact() {
                       ? "bg-blue-600 text-white"
                       : "bg-blue-200 text-slate-800 hover:bg-blue-300"
                   )}
-                  aria-pressed={activeForm === "donation"}
                 >
                   Donation / Investment
                 </button>
@@ -550,35 +507,27 @@ export default function Contact() {
                       ? "bg-blue-600 text-white"
                       : "bg-blue-200 text-slate-800 hover:bg-blue-300"
                   )}
-                  aria-pressed={activeForm === "collaboration"}
                 >
                   Collaboration
                 </button>
               </div>
 
-              {/* FORM — Wider, centered, responsive */}
-              <div
-                className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 w-full mx-auto
-                              md:max-w-[760px] lg:max-w-[880px]"
-              >
-                {/* Visual heading for form */}
+              {/* FORM WRAPPER */}
+              <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 w-full mx-auto md:max-w-[760px] lg:max-w-[880px]">
                 <div className="mb-4">
                   <h2 className="text-lg font-semibold text-slate-800">
                     {activeForm === "project" && "Project Inquiry"}
-                    {activeForm === "hiring" && "Hiring / Careers"}
                     {activeForm === "donation" && "Donation / Investment"}
                     {activeForm === "collaboration" && "Collaboration"}
                   </h2>
                   <p className="text-sm text-slate-600 mt-1">
-                    Tell us briefly about your requirement and we&apos;ll get
-                    back to you.
+                    Tell us briefly about your requirement and we’ll get back to
+                    you.
                   </p>
                 </div>
 
-                {/* Render selected form component */}
                 <div className="mt-4">
                   {activeForm === "project" && <ProjectForm />}
-                  {activeForm === "hiring" && <HiringForm />}
                   {activeForm === "donation" && <DonationForm />}
                   {activeForm === "collaboration" && <CollaborationForm />}
                 </div>
