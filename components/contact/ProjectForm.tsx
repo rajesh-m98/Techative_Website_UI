@@ -13,14 +13,12 @@ export default function ProjectForm() {
     mobile: "",
     company: "",
     projectType: "",
-    projectBudget: "",
+    companyTurnover: "",
     timeline: "",
     description: "",
   });
 
   const [agree, setAgree] = useState<boolean>(false);
-
-  const [docs, setDocs] = useState<File | undefined>();
   const [isSuccess, setIsSuccess] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [formError, setFormError] = useState("");
@@ -37,8 +35,8 @@ export default function ProjectForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(projectFormDetails);
     setIsLoading(true);
+    setFormError("");
 
     if (!validateEmail(projectFormDetails.email)) {
       setFormError("Please enter a valid email address.");
@@ -58,25 +56,30 @@ export default function ProjectForm() {
     formData.append("mobile", projectFormDetails.mobile);
     formData.append("company", projectFormDetails.company);
     formData.append("projectType", projectFormDetails.projectType);
-    formData.append("projectBudget", projectFormDetails.projectBudget);
+    formData.append("companyTurnover", projectFormDetails.companyTurnover);
     formData.append("timeline", projectFormDetails.timeline);
     formData.append("description", projectFormDetails.description);
-    if (docs) {
-      formData.append("docs", docs);
-    }
 
-    const response = await fetch("/api/contactTeam", {
-      method: "POST",
-      body: formData,
-    });
+    try {
+      const response = await fetch("/api/contactTeam", {
+        method: "POST",
+        body: formData,
+      });
 
-    if (response.ok) {
-      setIsSuccess(true);
-    } else {
+      if (response.ok) {
+        setIsSuccess(true);
+      } else {
+        // try to get error message if any
+        const text = await response.text();
+        console.error("Server response:", text);
+        alert("Something went wrong!");
+      }
+    } catch (err) {
+      console.error(err);
       alert("Something went wrong!");
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   };
 
   if (isSuccess) {
@@ -88,6 +91,7 @@ export default function ProjectForm() {
       </section>
     );
   }
+
   return (
     <form
       onSubmit={handleSubmit}
@@ -104,12 +108,10 @@ export default function ProjectForm() {
               required
               value={projectFormDetails.name}
               onChange={(e) => {
-                setProjectFromDetails((prev) => {
-                  return {
-                    ...prev,
-                    name: e.target.value,
-                  };
-                });
+                setProjectFromDetails((prev) => ({
+                  ...prev,
+                  name: e.target.value,
+                }));
               }}
             />
           </div>
@@ -121,16 +123,15 @@ export default function ProjectForm() {
               placeholder="Company / Startup Name (Optional)"
               value={projectFormDetails.company}
               onChange={(e) => {
-                setProjectFromDetails((prev) => {
-                  return {
-                    ...prev,
-                    company: e.target.value,
-                  };
-                });
+                setProjectFromDetails((prev) => ({
+                  ...prev,
+                  company: e.target.value,
+                }));
               }}
             />
           </div>
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
             <label className="text-bgWhite font-semibold">Email</label>
@@ -141,12 +142,10 @@ export default function ProjectForm() {
               required
               value={projectFormDetails.email}
               onChange={(e) => {
-                setProjectFromDetails((prev) => {
-                  return {
-                    ...prev,
-                    email: e.target.value,
-                  };
-                });
+                setProjectFromDetails((prev) => ({
+                  ...prev,
+                  email: e.target.value,
+                }));
               }}
             />
           </div>
@@ -159,16 +158,15 @@ export default function ProjectForm() {
               required
               value={projectFormDetails.mobile}
               onChange={(e) => {
-                setProjectFromDetails((prev) => {
-                  return {
-                    ...prev,
-                    mobile: e.target.value,
-                  };
-                });
+                setProjectFromDetails((prev) => ({
+                  ...prev,
+                  mobile: e.target.value,
+                }));
               }}
             />
           </div>
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="flex flex-col gap-1">
             <label className="text-bgWhite font-semibold">
@@ -181,12 +179,10 @@ export default function ProjectForm() {
                 defaultValue=""
                 value={projectFormDetails.projectType}
                 onChange={(e) => {
-                  setProjectFromDetails((prev) => {
-                    return {
-                      ...prev,
-                      projectType: e.target.value,
-                    };
-                  });
+                  setProjectFromDetails((prev) => ({
+                    ...prev,
+                    projectType: e.target.value,
+                  }));
                 }}
               >
                 <option value="" disabled>
@@ -217,26 +213,49 @@ export default function ProjectForm() {
               </div>
             </div>
           </div>
+
           <div className="flex flex-col gap-1">
             <label className="text-bgWhite font-semibold">
-              Project Budget Range
+              Company Turnover
             </label>
-            <input
-              className={inputClass}
-              type="text"
-              placeholder="Project Budget Range"
-              required
-              value={projectFormDetails.projectBudget}
-              onChange={(e) => {
-                setProjectFromDetails((prev) => {
-                  return {
+            <div className="relative">
+              <select
+                className={selectClass}
+                required
+                defaultValue=""
+                value={projectFormDetails.companyTurnover}
+                onChange={(e) => {
+                  setProjectFromDetails((prev) => ({
                     ...prev,
-                    projectBudget: e.target.value,
-                  };
-                });
-              }}
-            />
+                    companyTurnover: e.target.value,
+                  }));
+                }}
+              >
+                <option value="" disabled>
+                  Company Turnover
+                </option>
+                <option>15Cr – 25Cr</option>
+                <option>25Cr – 50Cr</option>
+                <option>50Cr+</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                <svg
+                  className="w-4 h-4 text-gray-500"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </div>
+            </div>
           </div>
+
           <div className="flex flex-col gap-1 md:col-span-2 lg:col-span-1">
             <label className="text-bgWhite font-semibold">Timeline</label>
             <div className="relative">
@@ -246,12 +265,10 @@ export default function ProjectForm() {
                 defaultValue=""
                 value={projectFormDetails.timeline}
                 onChange={(e) => {
-                  setProjectFromDetails((prev) => {
-                    return {
-                      ...prev,
-                      timeline: e.target.value,
-                    };
-                  });
+                  setProjectFromDetails((prev) => ({
+                    ...prev,
+                    timeline: e.target.value,
+                  }));
                 }}
               >
                 <option value="" disabled>
@@ -281,6 +298,7 @@ export default function ProjectForm() {
           </div>
         </div>
       </div>
+
       <div className="flex flex-col gap-1">
         <label className="text-bgWhite font-semibold">
           Description of the Project
@@ -292,47 +310,28 @@ export default function ProjectForm() {
           required
           value={projectFormDetails.description}
           onChange={(e) => {
-            setProjectFromDetails((prev) => {
-              return {
-                ...prev,
-                description: e.target.value,
-              };
-            });
+            setProjectFromDetails((prev) => ({
+              ...prev,
+              description: e.target.value,
+            }));
           }}
         />
       </div>
-      <div className="flex flex-col gap-1">
-        <label className="text-bgWhite font-semibold">
-          Upload your Documents
-        </label>
-        <input
-          className={
-            "text-blue-500 border border-blue-300 p-1 rounded-lg file:bg-blue-300 file:text-white file:shadow-none file:rounded-xl file:font-dmsan file:px-2"
-          }
-          type="file"
-          onChange={(e) => {
-            if (e.target.files !== null) {
-              setDocs(e.target.files[0]);
-            }
-          }}
-        />
-      </div>
+
       <label className="flex items-center space-x-2 text-bgWhite">
         <input
           type="checkbox"
           required
           checked={agree}
           onChange={(e) => {
-            if (e.target.checked) {
-              setAgree(true);
-            } else {
-              setAgree(false);
-            }
+            setAgree(e.target.checked);
           }}
         />
         <span>I agree to share my project details securely.</span>
       </label>
+
       {formError && <p className="text-red-500">{formError}</p>}
+
       <Button type="submit" disabled={isLoading || !agree}>
         {isLoading ? "Sending..." : "Submit"} Inquiry
       </Button>

@@ -1443,7 +1443,6 @@ export default function Home(): JSX.Element {
                 Our Expertise
               </h2>
 
-              {/* ➤ Added Text Here */}
               <p className="text-lg text-blue-500 italic mb-6">
                 “The support of Techative has been a game-changer for us” —
                 Naidu Hall, Apparel Manufacturing & Retail

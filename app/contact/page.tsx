@@ -28,12 +28,10 @@ import {
 export default function Contact() {
   const router = useRouter();
 
-  // ❌ removed "hiring"
   const [activeForm, setActiveForm] = useState<
     "project" | "donation" | "collaboration"
   >("project");
 
-  // Header state
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<
     "about" | "services" | "industries" | "insights" | null
@@ -444,7 +442,6 @@ export default function Contact() {
 
         <section className="bg-white flex flex-col items-center py-8">
           <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-            {/* LEFT CARDS — unchanged */}
             <div className="space-y-10 mt-6 md:mt-8 w-full md:w-[95%] lg:w-[90%]">
               <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
                 <h3 className="text-xl font-semibold text-blue-600">Address</h3>
@@ -471,9 +468,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* RIGHT — buttons + form */}
             <div className="flex flex-col">
-              {/* BUTTON GROUP — Hiring removed */}
               <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
                 <button
                   onClick={() => setActiveForm("project")}
@@ -537,7 +532,6 @@ export default function Contact() {
         </section>
       </main>
 
-      {/* ===== Footer (keeps same layout as original) ===== */}
       <footer className="relative z-30">
         <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
           <div className="flex flex-col gap-6 col-span-2">

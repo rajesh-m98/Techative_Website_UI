@@ -18,6 +18,10 @@ import {
   Calendar,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { assets } from "@/app/assets";
+import { cn } from "@/lib/utils";
+import PageTitleContent from "@/components/common/page-title-content";
+import ProjectForm from "@/components/contact/ProjectForm";
 
 type CaseStudy = {
   _id: string;
@@ -27,7 +31,7 @@ type CaseStudy = {
   excerpt?: string;
   publishedAt?: string;
   mainImage?: { asset?: { _id?: string; url?: string } };
-  industry?: { title?: string }[];
+  industries?: { title?: string }[];
   metrics?: { label: string; value: string }[];
   challenge?: string;
   solution?: string;
@@ -47,7 +51,7 @@ const MOCK_CASES: CaseStudy[] = [
         url: "https://images.unsplash.com/photo-1542831371-d531d36971e6?w=1400&q=80",
       },
     },
-    industry: [{ title: "Retail" }],
+    industries: [{ title: "Retail" }],
     metrics: [
       { label: "Inventory accuracy", value: "+27%" },
       { label: "Stockouts", value: "-42%" },
@@ -71,7 +75,7 @@ const MOCK_CASES: CaseStudy[] = [
         url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1400&q=80",
       },
     },
-    industry: [{ title: "Retail" }],
+    industries: [{ title: "Retail" }],
     metrics: [
       { label: "Shrinkage", value: "-18%" },
       { label: "Checkout speed", value: "+22%" },
@@ -82,6 +86,82 @@ const MOCK_CASES: CaseStudy[] = [
       "Unified POS platform, integrated with SAP B1 stock ledger and nightly syncs.",
   },
 ];
+
+const isExternalUrl = (url?: string) =>
+  typeof url === "string" && /^https?:\/\//.test(url);
+
+function MarqueeLogos({
+  logos = [
+    assets?.images?.pai,
+    assets?.images?.sathya,
+    assets?.images?.naiduhall,
+    assets?.images?.nandilath,
+    assets?.images?.design2,
+  ],
+}: {
+  logos?: string[];
+}) {
+  const logosDoubled = [...logos, ...logos];
+
+  if (!logos || logos.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex justify-center mb-6">
+          <div className="inline-block rounded-full border-2 border-blue-300 px-6 py-2">
+            <span className="text-blue-700 font-medium text-sm">
+              Trusted by Retail and Manufacturing Business Leaders
+            </span>
+          </div>
+        </div>
+
+        <div
+          className="overflow-hidden"
+          style={
+            {
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            } as React.CSSProperties
+          }
+        >
+          <div className="marquee-strip flex items-center">
+            {logosDoubled.map((logoSrc, idx) => {
+              const external = isExternalUrl(logoSrc);
+              const key = `${logoSrc ?? "missing"}-${idx}`;
+              return (
+                <div
+                  key={key}
+                  className="marquee-logo flex-shrink-0 flex items-center justify-center px-6"
+                  role="img"
+                  aria-label={`client-logo-${idx}`}
+                >
+                  <div className="relative w-[240px] h-16">
+                    {logoSrc ? (
+                      <Image
+                        src={logoSrc}
+                        alt={`client-${idx}`}
+                        fill
+                        sizes="(min-width: 1024px) 240px, 160px"
+                        style={{ objectFit: "contain" }}
+                        priority={idx < 6}
+                        unoptimized={external}
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-slate-100" />
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   const projectId =
@@ -126,6 +206,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
   >(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const [activeForm, setActiveForm] = useState("project");
 
   useEffect(() => {
     const query = `*[_type == "caseStudy" && defined(publishedAt) && "Retail" in industries[]->title] | order(publishedAt desc){
@@ -147,13 +228,14 @@ export default function RetailIndustryPageClient(): JSX.Element {
           setCases(result);
         } else {
           setCases(
-            MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Retail")
+            MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail")
           );
         }
       } catch (err) {
-        // eslint-disable-next-line no-console
         console.error("Sanity fetch error (falling back to mock):", err);
-        setCases(MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Retail"));
+        setCases(
+          MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail")
+        );
       } finally {
         setLoading(false);
       }
@@ -180,7 +262,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
       .map(([label, value]) => ({ label, value }));
   }, [cases]);
 
-  // We'll display only first 8 capabilities so they form 4 + 4 grid rows
   const capabilities = [
     {
       icon: "💳",
@@ -189,7 +270,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
     },
     {
       icon: "🔁",
-      title: "Automated Re-Order",
+      title: "Automated Re-Order Levels",
       desc: "Never run out of stock.",
     },
     {
@@ -204,19 +285,28 @@ export default function RetailIndustryPageClient(): JSX.Element {
     },
     {
       icon: "🌐",
-      title: "E-commerce & EDI",
+      title: "E-commerce & Brand EDI Integration",
       desc: "One view across channels.",
     },
     {
       icon: "📊",
-      title: "Finance & Loyalty",
+      title: "Finance & Loyalty Integration",
       desc: "Unified customer experience.",
     },
-    { icon: "📦", title: "WMS", desc: "Real-time stock tracking & dispatch." },
+    {
+      icon: "📦",
+      title: "Warehouse Management System",
+      desc: "Real-time stock tracking & dispatch.",
+    },
     {
       icon: "🧾",
-      title: "CRM",
+      title: "CRM System",
       desc: "Centralized customer data & follow-ups.",
+    },
+    {
+      icon: "🚚",
+      title: "Delivery Planning System",
+      desc: "Route optimization & on-time deliveries.",
     },
   ];
 
@@ -610,7 +700,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
       </header>
 
       <main className="min-h-screen bg-white">
-        {/* Hero - Retail ERP */}
         <section className="pt-20 pb-12 bg-black text-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -670,7 +759,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
               <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
                 <Image
-                  src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=1600&q=80"
+                  src="https://tse3.mm.bing.net/th/id/OIP.eTwb6HorztKifCmEcqrUOAHaE7?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
                   alt="Retail ERP"
                   fill
                   style={{ objectFit: "cover" }}
@@ -680,13 +769,10 @@ export default function RetailIndustryPageClient(): JSX.Element {
             </div>
           </div>
         </section>
-
-        {/* Retail ERP Suite Section (updated UI) */}
+        <MarqueeLogos />
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
-            {/* -------------------- PROBLEM + SOLUTION -------------------- */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
-              {/* Problem */}
               <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
                 <h4 className="font-semibold text-amber-800 mb-2">
                   The problem (we know this feels stressful)
@@ -699,7 +785,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
                 </p>
               </article>
 
-              {/* Solution */}
               <article className="bg-white rounded-lg shadow-md p-6 text-center">
                 <h4 className="font-semibold text-slate-900 mb-2">
                   Our solution (straightforward)
@@ -713,7 +798,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
               </article>
             </div>
 
-            {/* -------------------- KEY CAPABILITIES -------------------- */}
             <div className="w-full">
               <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
                 Key Capabilities
@@ -738,124 +822,13 @@ export default function RetailIndustryPageClient(): JSX.Element {
               </div>
             </div>
 
-            {/* -------------------- OUTCOME + PROOF (FULL GRID) -------------------- */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
-              {/* Outcome */}
-              <article className="rounded-lg overflow-hidden shadow-md">
-                <div className="px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white">
-                  <h4 className="font-semibold text-xl">Outcome</h4>
-                  <p className="text-sm opacity-90 mt-1">
-                    Tangible, measurable wins we deliver.
-                  </p>
-                </div>
-
-                <div className="p-6 bg-white">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        +25%
-                      </div>
-                      <div className="text-sm text-slate-700 mt-1">
-                        Checkout speed
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        +27%
-                      </div>
-                      <div className="text-sm text-slate-700 mt-1">
-                        Inventory accuracy
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        -40%
-                      </div>
-                      <div className="text-sm text-slate-700 mt-1">
-                        Stockouts
-                      </div>
-                    </div>
-                  </div>
-
-                  <ul className="mt-6 list-disc list-inside text-slate-700 space-y-2">
-                    <li>Faster billing and checkout.</li>
-                    <li>Improved margins via better stock control.</li>
-                    <li>Zero operational lag across channels.</li>
-                  </ul>
-                </div>
-              </article>
-
-              {/* Proof */}
-              <article className="rounded-lg overflow-hidden shadow-md border-l-4 border-blue-600">
-                <div className="px-6 py-4 bg-white">
-                  <h4 className="font-semibold text-xl">Proof</h4>
-                  <p className="text-sm text-slate-700 mt-1">
-                    Clients & outcomes that demonstrate impact.
-                  </p>
-                </div>
-
-                <div className="p-6 bg-white border-t">
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-semibold">Pai International</div>
-                        <div className="text-sm text-slate-600">
-                          Omnichannel rollout — reduced stockouts
-                        </div>
-                      </div>
-                      <div className="text-sm font-semibold text-blue-600">
-                        +18% sales
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-semibold">Sathya Agencies</div>
-                        <div className="text-sm text-slate-600">
-                          POS standardization & reporting
-                        </div>
-                      </div>
-                      <div className="text-sm font-semibold text-blue-600">
-                        +12% margin
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-semibold">Nandilath G Mart</div>
-                        <div className="text-sm text-slate-600">
-                          Central inventory & promotions
-                        </div>
-                      </div>
-                      <div className="text-sm font-semibold text-blue-600">
-                        -30% shrinkage
-                      </div>
-                    </div>
-
-                    <div className="pt-4">
-                      <Link
-                        href="/insights/case-studies"
-                        className="inline-flex items-center gap-2 text-blue-600 font-semibold"
-                      >
-                        Read case studies <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            {/* -------------------- CTA BUTTONS -------------------- */}
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <button
                 onClick={() => router.push("/insights/case-studies")}
                 className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
                    shadow-lg hover:scale-[1.02] transition-transform"
               >
-                🛍️ See Retail ERP in Action
-                <span>→</span>
+                🛍️ See Retail ERP in Action <span>→</span>
               </button>
 
               <button
@@ -869,54 +842,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
           </div>
         </section>
 
-        {/* Features & Solutions */}
-        <section className="py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold">Retail ERP Solutions</h2>
-              <p className="text-slate-600 mt-2 max-w-2xl mx-auto">
-                End-to-end retail capabilities built on SAP Business One — POS,
-                inventory, promotions, and analytics.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="p-6">
-                <CardContent>
-                  <h3 className="font-semibold mb-2">
-                    Unified Inventory & Catalog
-                  </h3>
-                  <p className="text-sm text-slate-600">
-                    Single source of truth for stock across stores, warehouses
-                    and e-commerce.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="p-6">
-                <CardContent>
-                  <h3 className="font-semibold mb-2">Modern POS & Payments</h3>
-                  <p className="text-sm text-slate-600">
-                    Fast, offline-capable POS integrated with SAP B1 ledger and
-                    promotions engine.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="p-6">
-                <CardContent>
-                  <h3 className="font-semibold mb-2">Omnichannel & Returns</h3>
-                  <p className="text-sm text-slate-600">
-                    Ship-from-store, click-and-collect and unified returns for a
-                    frictionless customer experience.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* Retail case studies */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="flex items-center justify-between mb-6">
@@ -967,7 +892,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
                       <CardContent>
                         <div className="text-sm text-blue-600 font-semibold mb-1">
-                          {c.industry?.[0]?.title ?? "Retail"}
+                          {c.industries?.[0]?.title ?? "Retail"}
                         </div>
                         <h4 className="font-semibold text-lg mb-2">
                           {c.title}
@@ -999,8 +924,77 @@ export default function RetailIndustryPageClient(): JSX.Element {
           </div>
         </section>
 
-        {/* Quick contact strip */}
         <section className="py-12 bg-blue-700 text-white"></section>
+        <main>
+          <PageTitleContent
+            title="Contact Us"
+            subtitle={`Get in touch today if you're looking to launch a website, refine your existing site, or discuss a potential collaboration — let's find solutions together.`}
+          />
+
+          <section className="bg-white flex flex-col items-center py-8">
+            <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
+              <div className="space-y-10 mt-6 md:mt-8 w-full md:w-[95%] lg:w-[90%]">
+                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
+                  <h3 className="text-xl font-semibold text-blue-600">
+                    Address
+                  </h3>
+                  <p className="mt-3 text-slate-700 leading-relaxed text-base">
+                    No: 4/608, V.O.C Street, Kottivakkam, Chennai - 600041,
+                    Tamilnadu, India.
+                  </p>
+                </div>
+
+                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
+                  <h3 className="text-xl font-semibold text-blue-600">Email</h3>
+                  <p className="mt-3 text-slate-700 text-base">
+                    info@techative.in
+                  </p>
+                </div>
+
+                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
+                  <h3 className="text-xl font-semibold text-blue-600">
+                    Phone Number
+                  </h3>
+                  <p className="mt-3 text-slate-700 text-base">
+                    +91 – 9788882076
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col">
+                <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+                  <button
+                    onClick={() => setActiveForm("project")}
+                    className={cn(
+                      "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded shadow-sm transition-colors duration-200",
+                      activeForm === "project"
+                        ? "bg-blue-600 text-white"
+                        : "bg-blue-200 text-slate-800 hover:bg-blue-300"
+                    )}
+                  >
+                    Project Inquiry
+                  </button>
+                </div>
+
+                <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 w-full mx-auto md:max-w-[760px] lg:max-w-[880px]">
+                  <div className="mb-4">
+                    <h2 className="text-lg font-semibold text-slate-800">
+                      {activeForm === "project" && "Project Inquiry"}
+                    </h2>
+                    <p className="text-sm text-slate-600 mt-1">
+                      Tell us briefly about your requirement and we’ll get back
+                      to you.
+                    </p>
+                  </div>
+
+                  <div className="mt-4">
+                    {activeForm === "project" && <ProjectForm />}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
 
         <footer className="relative z-30">
           <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
