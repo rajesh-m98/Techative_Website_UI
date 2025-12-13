@@ -18,6 +18,10 @@ import {
   Calendar,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { assets } from "@/app/assets";
+import ProjectForm from "@/components/contact/ProjectForm";
+import { cn } from "@/lib/utils";
+import PageTitleContent from "@/components/common/page-title-content";
 
 type CaseStudy = {
   _id: string;
@@ -124,6 +128,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
   >(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const [activeForm, setActiveForm] = useState("project");
 
   useEffect(() => {
     const query = `*[_type == "caseStudy" && defined(publishedAt) && "Manufacturing" in industries[]->title] | order(publishedAt desc){
@@ -149,7 +154,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           );
         }
       } catch (err) {
-        // eslint-disable-next-line no-console
         console.error("Sanity fetch error (falling back to mock):", err);
         setCases(
           MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Manufacturing")
@@ -180,54 +184,120 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       .map(([label, value]) => ({ label, value }));
   }, [cases]);
 
-  // Manufacturing-focused capabilities (show first 8 for grid layout)
   const capabilities = [
     {
       icon: "⚙️",
       title: "Material Requirement Planning",
-      desc: "Accurate MRP to reduce inventory carrying costs and stockouts.",
+      desc: "Efficient production planning and inventory control system .",
     },
     {
       icon: "🧩",
       title: "Production Planning & Subcontracting",
-      desc: "Streamlined scheduling, jobwork tracking and vendor coordination.",
+      desc: "Streamlined scheduling & vendor coordination",
     },
     {
       icon: "📈",
       title: "Production Management System",
-      desc: "Allocate, track and optimize resources across lines and plants.",
+      desc: "Allocate, track, and optimize resources effortlessly. ",
     },
     {
       icon: "🔍",
       title: "Cost Traceability & Quality",
-      desc: "End-to-end traceability and in-line quality checks for every batch.",
+      desc: "Monitor every step, validate every outcome.",
     },
     {
       icon: "🚪",
       title: "Gate Entry & Inventory Control",
-      desc: "360° visibility over goods movement and warehouse accuracy.",
+      desc: "360° control over goods movement.",
     },
-    {
-      icon: "🛠️",
-      title: "Plant Maintenance & Predictive Mtnce",
-      desc: "Schedule preventive maintenance and predict failures before they happen.",
-    },
+
     {
       icon: "📊",
       title: "MIS & Analytics",
-      desc: "Real-time operational and financial KPIs to drive decisions.",
+      desc: "Real-time operational and financial intelligence. ",
     },
     {
       icon: "💬",
       title: "WhatsApp & SMS Alerts",
-      desc: "Instant executive alerts for exceptions and approvals.",
-    },
-    {
-      icon: "🏷️",
-      title: "Warehouse Management System",
-      desc: "Slotting, bin transfers and faster dispatch workflows.",
+      desc: "Quick executive updates without reports lag.",
     },
   ];
+
+  const isExternalUrl = (url?: string) =>
+    typeof url === "string" && /^https?:\/\//.test(url);
+
+  function MarqueeLogos({
+    logos = [
+      assets?.images?.kalinga,
+      assets?.images?.chakra,
+      assets?.images?.raghav,
+      assets?.images?.naiduhall,
+      assets?.images?.valli,
+    ],
+  }: {
+    logos?: string[];
+  }) {
+    const logosDoubled = [...logos, ...logos];
+
+    if (!logos || logos.length === 0) {
+      return null;
+    }
+
+    return (
+      <section className="bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex justify-center mb-6">
+            <div className="inline-block rounded-full border-2 border-blue-300 px-6 py-2">
+              <span className="text-blue-700 font-medium text-sm">
+                Trusted by Retail and Manufacturing Business Leaders
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="overflow-hidden"
+            style={
+              {
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+              } as React.CSSProperties
+            }
+          >
+            <div className="marquee-strip flex items-center">
+              {logosDoubled.map((logoSrc, idx) => {
+                const external = isExternalUrl(logoSrc);
+                const key = `${logoSrc ?? "missing"}-${idx}`;
+                return (
+                  <div
+                    key={key}
+                    className="marquee-logo flex-shrink-0 flex items-center justify-center px-6"
+                    role="img"
+                    aria-label={`client-logo-${idx}`}
+                  >
+                    <div className="relative w-[240px] h-16">
+                      {logoSrc ? (
+                        <Image
+                          src={logoSrc}
+                          alt={`client-${idx}`}
+                          fill
+                          sizes="(min-width: 1024px) 240px, 160px"
+                          style={{ objectFit: "contain" }}
+                          priority={idx < 6}
+                          unoptimized={external}
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-slate-100" />
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <div className={`min-h-screen bg-white`}>
@@ -525,11 +595,9 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                             <FileText className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
-                            <h4 className="font-semibold">
-                              Manufacturing ERP{" "}
-                            </h4>
+                            <h4 className="font-semibold">Retail ERP</h4>
                             <p className="text-sm text-slate-600 mt-1">
-                              Shopfloor, MRP & predictive maintenance
+                              POS, inventory & omnichannel retail systems
                             </p>
                           </div>
                         </Link>
@@ -557,9 +625,9 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                             <Smartphone className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
-                            <h4 className="font-semibold">Industrial ERP</h4>
+                            <h4 className="font-semibold">Apparel ERP</h4>
                             <p className="text-sm text-slate-600 mt-1">
-                              Batch, process & discrete manufacturing solutions
+                              PLM, production & supply-chain solutions
                             </p>
                           </div>
                         </Link>
@@ -621,7 +689,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       </header>
 
       <main className="min-h-screen bg-white">
-        {/* Hero - Manufacturing ERP */}
         <section className="pt-20 pb-12 bg-black text-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -687,7 +754,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
 
               <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
                 <Image
-                  src="https://www.optiproerp.com/wp-content/uploads/7-Key-Integrations-for-Manufacturing-ERP-Software-1.jpg"
+                  src="https://img.freepik.com/premium-photo/engineer-workers-factory-working-steel-heavy-machine-people-standing-industrial-factory_28976-2000.jpg?w=2000"
                   alt="Manufacturing ERP"
                   fill
                   style={{ objectFit: "cover" }}
@@ -697,6 +764,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
             </div>
           </div>
         </section>
+        <MarqueeLogos />
 
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
@@ -750,74 +818,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
               </div>
             </div>
 
-            {/* -------------------- OUTCOME + PROOF -------------------- */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full">
-              {/* Outcome */}
-              <article className="rounded-lg overflow-hidden shadow-md">
-                <div className="px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white">
-                  <h4 className="font-semibold text-xl">Outcome</h4>
-                  <p className="text-sm opacity-90 mt-1">
-                    Tangible, measurable wins we deliver.
-                  </p>
-                </div>
-
-                <div className="p-6 bg-white">
-                  <ul className="list-disc list-inside text-slate-700 space-y-2">
-                    <li>
-                      Streamlined production and predictable delivery timelines.
-                    </li>
-                    <li>Reduced manual errors and rework across lines.</li>
-                    <li>Improved OEE and reduced unplanned downtime.</li>
-                    <li>
-                      Lower inventory carrying and better material planning.
-                    </li>
-                  </ul>
-                </div>
-              </article>
-
-              {/* Proof */}
-              <article className="rounded-lg overflow-hidden shadow-md border-l-4 border-blue-600">
-                <div className="px-6 py-4 bg-white">
-                  <h4 className="font-semibold text-xl">Proof</h4>
-                  <p className="text-sm text-slate-700 mt-1">
-                    Perfected with leading manufacturers.
-                  </p>
-                </div>
-
-                <div className="p-6 bg-white border-t">
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-semibold">Valli Steels</div>
-                        <div className="text-sm text-slate-600">
-                          Shopfloor optimization & MES integration
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-semibold">Raghav Polymers</div>
-                        <div className="text-sm text-slate-600">
-                          Production planning & subcontracting
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-4">
-                      <Link
-                        href="/insights/case-studies"
-                        className="inline-flex items-center gap-2 text-blue-600 font-semibold"
-                      >
-                        Read case studies <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            {/* -------------------- CTA BUTTONS -------------------- */}
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <button
                 onClick={() => router.push("/contact")}
@@ -838,58 +838,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           </div>
         </section>
 
-        {/* Features & Solutions */}
-        <section className="py-16">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold">
-                Manufacturing ERP Solutions
-              </h2>
-              <p className="text-slate-600 mt-2 max-w-2xl mx-auto">
-                End-to-end manufacturing capabilities built on SAP Business One
-                — MRP, MES integration, maintenance and analytics.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="p-6">
-                <CardContent>
-                  <h3 className="font-semibold mb-2">
-                    Unified MRP & Material Control
-                  </h3>
-                  <p className="text-sm text-slate-600">
-                    Accurate planning across BOMs, warehouses and
-                    subcontractors.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="p-6">
-                <CardContent>
-                  <h3 className="font-semibold mb-2">
-                    MES & Shopfloor Integration
-                  </h3>
-                  <p className="text-sm text-slate-600">
-                    Real-time production feedback and automated work-order
-                    status sync.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="p-6">
-                <CardContent>
-                  <h3 className="font-semibold mb-2">Maintenance & Quality</h3>
-                  <p className="text-sm text-slate-600">
-                    Predictive maintenance, calibrations and quality checks
-                    embedded in workflows.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* Manufacturing case studies */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="flex items-center justify-between mb-6">
@@ -972,8 +920,78 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           </div>
         </section>
 
-        {/* Quick contact strip */}
         <section className="py-12 bg-blue-700 text-white"></section>
+
+        <main>
+          <PageTitleContent
+            title="Contact Us"
+            subtitle={`Get in touch today if you're looking to launch a website, refine your existing site, or discuss a potential collaboration — let's find solutions together.`}
+          />
+
+          <section className="bg-white flex flex-col items-center py-8">
+            <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
+              <div className="space-y-10 mt-6 md:mt-8 w-full md:w-[95%] lg:w-[90%]">
+                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
+                  <h3 className="text-xl font-semibold text-blue-600">
+                    Address
+                  </h3>
+                  <p className="mt-3 text-slate-700 leading-relaxed text-base">
+                    No: 4/608, V.O.C Street, Kottivakkam, Chennai - 600041,
+                    Tamilnadu, India.
+                  </p>
+                </div>
+
+                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
+                  <h3 className="text-xl font-semibold text-blue-600">Email</h3>
+                  <p className="mt-3 text-slate-700 text-base">
+                    info@techative.in
+                  </p>
+                </div>
+
+                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
+                  <h3 className="text-xl font-semibold text-blue-600">
+                    Phone Number
+                  </h3>
+                  <p className="mt-3 text-slate-700 text-base">
+                    +91 – 9788882076
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col">
+                <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+                  <button
+                    onClick={() => setActiveForm("project")}
+                    className={cn(
+                      "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded shadow-sm transition-colors duration-200",
+                      activeForm === "project"
+                        ? "bg-blue-600 text-white"
+                        : "bg-blue-200 text-slate-800 hover:bg-blue-300"
+                    )}
+                  >
+                    Project Inquiry
+                  </button>
+                </div>
+
+                <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 w-full mx-auto md:max-w-[760px] lg:max-w-[880px]">
+                  <div className="mb-4">
+                    <h2 className="text-lg font-semibold text-slate-800">
+                      {activeForm === "project" && "Project Inquiry"}
+                    </h2>
+                    <p className="text-sm text-slate-600 mt-1">
+                      Tell us briefly about your requirement and we’ll get back
+                      to you.
+                    </p>
+                  </div>
+
+                  <div className="mt-4">
+                    {activeForm === "project" && <ProjectForm />}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
 
         <footer className="relative z-30">
           <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">

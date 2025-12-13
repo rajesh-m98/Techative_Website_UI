@@ -196,7 +196,8 @@ function ReputationSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-          Experience That Transforms Operations into Growth
+          Their understanding of the domain and industry makes them stand out.”
+          Digi1 Electronics 40+ outlets in Maharashtra and Gujarat.{" "}
         </h2>
 
         <p className="max-w-3xl mx-auto text-md md:text-lg text-blue-100 mb-12">
@@ -957,7 +958,8 @@ export default function AboutPage(): JSX.Element {
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="max-w-3xl space-y-6 mx-auto text-left text-white">
               <h1 className="text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
-                Experience That Transforms Operations into Growth
+                Their understanding of the domain and industry makes them stand
+                out. Digi1 Electronics 40+ outlets in Maharashtra and Gujarat.
               </h1>
 
               <p className="text-lg lg:text-xl text-gray-200 leading-relaxed opacity-95">
@@ -970,13 +972,14 @@ export default function AboutPage(): JSX.Element {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Button
                   size="lg"
+                  onClick={() => router.push("/contact")}
                   className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
                 >
                   Meet our experts
                 </Button>
 
                 <Link
-                  href="/team"
+                  href="/contact"
                   className="inline-flex items-center text-sm font-semibold text-white/90 hover:text-white"
                 >
                   Our leadership <ArrowRight className="w-4 h-4 ml-2" />
@@ -992,7 +995,8 @@ export default function AboutPage(): JSX.Element {
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
                 <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                  From Solving Business Problems to Redefining ERP Possibilities
+                  They understood our unique business needs, ensured smooth
+                  implementation, and continue to provide reliable support.
                 </h2>
 
                 <p className="text-slate-600 mb-4">
@@ -1013,7 +1017,7 @@ export default function AboutPage(): JSX.Element {
 
                 <div className="mt-6">
                   <Link
-                    href="/team"
+                    href="/contact"
                     className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg"
                   >
                     👉 Meet Our Experts →

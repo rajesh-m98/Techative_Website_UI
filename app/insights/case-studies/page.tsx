@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Code, Database, Settings, Smartphone } from "lucide-react";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
 import { Phone, Mail, Newspaper, FileText, Calendar } from "lucide-react";
@@ -138,9 +138,9 @@ export default function CaseStudiesPageClient() {
     "about" | "services" | "industries" | "insights" | null
   >(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    // query for caseStudy documents (if you use Sanity); fallback to mocks
     const query = `*[_type == "caseStudy" && defined(publishedAt)] | order(publishedAt desc){
       _id,
       title,
@@ -184,11 +184,12 @@ export default function CaseStudiesPageClient() {
   return (
     <div className={` min-h-screen bg-white`}>
       <header
+        ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
-          isScrolled ? "bg-black shadow" : "bg-black/95"
+          isScrolled ? "bg-black/90 shadow" : "bg-black/80"
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between text-white">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center">
               <Image
@@ -204,7 +205,7 @@ export default function CaseStudiesPageClient() {
           <div className="hidden md:flex items-center gap-8">
             <button
               onClick={() => router.push("/")}
-              className="text-sm font-medium hover:text-blue-300 text-white"
+              className="text-sm font-medium hover:text-blue-300"
             >
               Home
             </button>
@@ -212,7 +213,7 @@ export default function CaseStudiesPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("about")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 About Techative ▾
               </button>
@@ -221,7 +222,7 @@ export default function CaseStudiesPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("services")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 Services ▾
               </button>
@@ -230,7 +231,7 @@ export default function CaseStudiesPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("industries")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 Industries ▾
               </button>
@@ -239,7 +240,7 @@ export default function CaseStudiesPageClient() {
             <div className="relative">
               <button
                 onClick={() => toggle("insights")}
-                className="text-sm font-medium hover:text-blue-300 text-white"
+                className="text-sm font-medium hover:text-blue-300"
               >
                 Insights ▾
               </button>
@@ -249,14 +250,15 @@ export default function CaseStudiesPageClient() {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/20 text-white"
+              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
+              aria-label="Call"
             >
               <Phone className="w-4 h-4" />
             </a>
-
             <a
               href="mailto:info@techative.in"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/20 text-white"
+              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
+              aria-label="Email"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -267,18 +269,27 @@ export default function CaseStudiesPageClient() {
             >
               Contact us
             </Link>
+
+            <button
+              onClick={() => router.push("/contact")}
+              className="md:hidden ml-2 w-10 h-10 rounded bg-blue-600 flex items-center justify-center"
+            >
+              <Mail className="w-4 h-4 text-white" />
+            </button>
           </div>
         </nav>
 
-        {/* Simple dropdown panel (mirrors your header) */}
         <div className="relative">
           {(openMenu === "services" ||
             openMenu === "industries" ||
             openMenu === "insights" ||
             openMenu === "about") && (
-            <div className="absolute left-0 top-full w-full bg-white border-t border-gray-200 shadow-xl z-40">
+            <div
+              className="absolute left-0 top-full w-full bg-white border-t border-gray-200 shadow-xl z-40"
+              role="dialog"
+              aria-modal="false"
+            >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                {/* same panels as before - unchanged for brevity */}
                 {openMenu === "about" && (
                   <div className="flex flex-col md:flex-row md:items-stretch">
                     <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
@@ -346,7 +357,7 @@ export default function CaseStudiesPageClient() {
                           className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
+                            <Database className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
                             <h4 className="font-semibold">AI & Data</h4>
@@ -361,7 +372,7 @@ export default function CaseStudiesPageClient() {
                           className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
+                            <Smartphone className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
                             <h4 className="font-semibold">
@@ -378,12 +389,57 @@ export default function CaseStudiesPageClient() {
                           className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
+                            <Code className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
                             <h4 className="font-semibold">CRM / ERP</h4>
                             <p className="text-sm text-slate-600 mt-1">
                               SAP B1, SAP HANA & POS solutions
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/programme-mgmt"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Settings className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Technical Support</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Cloud transformation & managed services
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/chatbot-development"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Newspaper className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Chatbots</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              Conversational AI & virtual assistants
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/services/cloud-platforms"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <FileText className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Cloud Platforms</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              AWS, Azure, GCP & cloud migrations
                             </p>
                           </div>
                         </Link>
@@ -425,12 +481,27 @@ export default function CaseStudiesPageClient() {
                           className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
+                            <Database className="w-6 h-6 text-blue-600" />
                           </div>
                           <div>
                             <h4 className="font-semibold">Manufacturing ERP</h4>
                             <p className="text-sm text-slate-600 mt-1">
                               Production planning & process optimization
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          href="/industries/apparel-erp"
+                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
+                        >
+                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
+                            <Smartphone className="w-6 h-6 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold">Apparel ERP</h4>
+                            <p className="text-sm text-slate-600 mt-1">
+                              PLM, production & supply-chain solutions
                             </p>
                           </div>
                         </Link>
