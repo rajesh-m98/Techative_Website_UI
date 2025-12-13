@@ -147,6 +147,60 @@ function MarqueeLogos({
     </section>
   );
 }
+function FAQSection() {
+  const faqs = [
+    {
+      q: "What industries do you specialize in?",
+      a: "Retail, Manufacturing, Apparel Manufacturing and Trading — with pre-configured ERP solutions refined over 15 years of implementation experience.",
+    },
+    {
+      q: "Do you offer ERP consulting even if we’re not ready to buy?",
+      a: "Yes. Our ERP consultation sessions are designed to help you evaluate what’s best for your business — whether SAP Business One, Oracle NetSuite, or another system fits your goals.",
+    },
+    {
+      q: "Where is Techative based?",
+      a: "Our headquarters is in Chennai, Tamil Nadu. We serve clients across India, the Middle East, and the United States.",
+    },
+  ];
+
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <section className="py-20 bg-white border-t border-slate-200">
+      <div className="max-w-4xl mx-auto px-6 lg:px-8">
+        <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
+          Frequently Asked Questions
+        </h2>
+
+        <div className="space-y-4">
+          {faqs.map((faq, index) => (
+            <div
+              key={index}
+              className="border border-slate-200 rounded-lg overflow-hidden"
+            >
+              <button
+                onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                className="w-full flex justify-between items-center p-5 text-left font-semibold text-slate-900 hover:bg-slate-50"
+                aria-expanded={openIndex === index}
+              >
+                <span>{faq.q}</span>
+                <span className="text-xl">
+                  {openIndex === index ? "−" : "+"}
+                </span>
+              </button>
+
+              {openIndex === index && (
+                <div className="p-5 pt-0 text-slate-600 leading-relaxed">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ReputationSection() {
   const stats = [
@@ -540,6 +594,7 @@ export default function AboutPage(): JSX.Element {
   const [openMenu, setOpenMenu] = useState<
     "about" | "services" | "industries" | "insights" | null
   >(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -1102,6 +1157,7 @@ export default function AboutPage(): JSX.Element {
         <CaseStudiesCompact />
 
         <MarqueeLogos duration={18} />
+        <FAQSection />
 
         <section className="py-20 lg:py-28 bg-blue-200 text-white">
           <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
