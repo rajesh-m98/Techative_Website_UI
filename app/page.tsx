@@ -8,6 +8,8 @@ import { motion } from "framer-motion";
 import localFont from "next/font/local";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { format } from "date-fns";
+
 import {
   ArrowRight,
   Code,
@@ -29,6 +31,9 @@ import {
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
+import { CaseStudyItem } from "@/services/models/casestudy.models";
+import TablePaginations from "@/components/common/TablePagination";
+import { getAllCasestudy } from "@/services/casestudy.service";
 
 const font = localFont({
   src: "./fonts/PlusJakartaSans-Regular.ttf",
@@ -734,121 +739,117 @@ function TestimonialCompact() {
   );
 }
 
-function CaseStudies() {
-  const router = useRouter();
+function CaseStudiesSection() {
+  const [items, setItems] = useState<CaseStudyItem[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const cards = [
-    {
-      category: "Manufacturing",
-      date: "Jul 31, 2025",
-      title: "Optimizing warehouse operations with Impiger’s WMS",
-      excerpt:
-        "Optimizing warehouse operations with Impiger’s WMS implementation for a leading distribution company...",
-      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Daily-Chore-Management.png",
-      slug: "/insights/case-studies/optimizing-warehouse-operations",
-    },
-    {
-      category: "Manufacturing",
-      date: "Jan 31, 2025",
-      title: "Enhancing warehouse efficiency with inventory optimization",
-      excerpt:
-        "Enhancing warehouse efficiency with Impiger’s inventory optimization solution for a global supply chain...",
-      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Optimizing-Warehouse-Operations-with-Impigers-WMS-Implementation-for-a-Leading-Automobile-Manufacturer.png",
-      slug: "/insights/case-studies/enhancing-warehouse-efficiency",
-    },
-    {
-      category: "Application Development",
-      date: "Dec 31, 2024",
-      title: "Simplifying household routines with a daily chore app",
-      excerpt:
-        "Simplifying household routines with Impiger’s daily chore management application for busy families...",
-      img: "https://www.impigertech.com/wp-content/uploads/2025/09/Enhancing-Warehouse-Efficiency-with-Impigers-Inventory-Optimization-Solution-for-a-Global-Automotive-Manufacturer.png",
-      slug: "/insights/case-studies/simplifying-household-routines",
-    },
-  ];
+  const [page, setPage] = useState(1);
+  const [row, setRow] = useState(6);
+  const [totalPage, setTotalPage] = useState(0);
+  const [totalCount, setTotalCount] = useState(0);
+  useEffect(() => {
+    loadCaseStudies();
+  }, [page, row]);
+
+  const loadCaseStudies = async () => {
+    try {
+      setLoading(true);
+      const res = await getAllCasestudy({
+        page: String(page),
+        size: String(row),
+      });
+
+      if (res?.data?.status) {
+        setItems(res.data.data.items ?? []);
+        setTotalPage(res.data.data.pages);
+        setTotalCount(res.data.data.total);
+      } else {
+        setItems([]);
+      }
+    } catch (error) {
+      console.error("Failed to load case studies", error);
+      setItems([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  let startPage = 1;
+  let endPage = totalPage;
+
+  if (totalPage > 5) {
+    if (page <= 3) endPage = 5;
+    else if (page >= totalPage - 2) startPage = totalPage - 4;
+    else {
+      startPage = page - 2;
+      endPage = page + 2;
+    }
+  }
 
   return (
     <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-left mb-8">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="mb-10">
           <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
             Where intelligence meets real-world impact
           </h2>
           <p className="text-sm text-blue-600 font-medium">Case studies</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {cards.map((c, idx) => {
-            const isExternal = /^https?:\/\//.test(c.img);
-            return (
+        {loading ? (
+          <p className="text-center text-slate-500">Loading...</p>
+        ) : items.length === 0 ? (
+          <p className="text-center text-slate-500">No case studies found.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {items.map((c) => (
               <Card
-                key={idx}
-                className="flex flex-col overflow-hidden border border-slate-200 shadow-sm"
+                key={c.id}
+                className="overflow-hidden hover:shadow-xl transition"
               >
                 <div className="relative h-56 w-full">
                   <Image
-                    src={c.img}
-                    alt={c.title}
+                    src={String(c.images)}
+                    alt={c.heading}
                     fill
-                    sizes="(min-width: 1024px) 420px, (min-width: 768px) 33vw, 100vw"
-                    style={{ objectFit: "cover" }}
-                    unoptimized={isExternal}
+                    className="object-cover"
                   />
                 </div>
 
-                <CardContent className="p-6 flex flex-col justify-between bg-white">
-                  <div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-sm text-blue-600 font-semibold">
-                        {c.category}
-                      </span>
-                      <span className="text-sm text-slate-400">• {c.date}</span>
-                    </div>
-
-                    <h3 className="text-lg font-semibold text-slate-900 mb-2">
-                      {c.title}
-                    </h3>
-
-                    <p className="text-sm text-slate-600 mb-4 line-clamp-3">
-                      {c.excerpt}
-                    </p>
+                <CardContent className="p-6">
+                  <div className="text-sm text-blue-600 font-semibold mb-2">
+                    {c.created_at
+                      ? format(new Date(c.created_at), "MMM d, yyyy")
+                      : ""}
                   </div>
 
-                  <div className="mt-2 flex items-center justify-between">
-                    <Link
-                      href={c.slug}
-                      className="text-sm font-semibold text-blue-600 hover:underline"
-                    >
-                      Read case study
-                    </Link>
+                  <h3 className="text-xl font-semibold mb-2">{c.heading}</h3>
 
-                    <button
-                      aria-label={`Read case study ${idx + 1}`}
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200"
-                      onClick={() => router.push(c.slug)}
-                    >
-                      <ArrowRight className="w-4 h-4 text-slate-700" />
-                    </button>
-                  </div>
+                  <p className="text-sm text-slate-600 line-clamp-3 mb-4">
+                    {c.subheading}
+                  </p>
                 </CardContent>
               </Card>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
 
-        <div className="mt-8 flex items-center justify-center">
-          <Link
-            href="/insights/case-studies"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow"
-          >
-            View all case studies <ArrowRight className="w-4 h-4" />
-          </Link>
+        <div className="mt-10">
+          <TablePaginations
+            startPage={startPage}
+            endPage={endPage}
+            page={page}
+            row={row}
+            setPage={setPage}
+            setRow={setRow}
+            totalPage={totalPage}
+            totalCount={totalCount}
+          />
         </div>
       </div>
     </section>
   );
 }
-
 function snapshotsToTarget(
   fromSnapshot: Record<string, string | number>,
   toSnapshots: Array<Record<string, string | number>>
@@ -1564,7 +1565,7 @@ export default function Home(): JSX.Element {
         <ReputationSection />
         <TestimonialCompact />
 
-        <CaseStudies />
+        <CaseStudiesSection />
 
         <section className="py-20 lg:py-28 bg-blue-200 text-white">
           <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">

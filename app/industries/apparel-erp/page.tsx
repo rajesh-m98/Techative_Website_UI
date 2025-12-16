@@ -18,10 +18,17 @@ import {
   Calendar,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { format } from "date-fns";
+
 import { assets } from "@/app/assets";
 import ProjectForm from "@/components/contact/ProjectForm";
 import { cn } from "@/lib/utils";
 import PageTitleContent from "@/components/common/page-title-content";
+import TablePaginations from "@/components/common/TablePagination";
+import { FaqItem } from "@/services/models/faq.models";
+import { getAllFaq } from "@/services/faq.service";
+import { getAllCasestudy } from "@/services/casestudy.service";
+import { CaseStudyItem } from "@/services/models/casestudy.models";
 
 type CaseStudy = {
   _id: string;
@@ -357,22 +364,55 @@ export default function RetailIndustryPageClient(): JSX.Element {
     },
   ];
   function FAQSection() {
-    const faqs = [
-      {
-        q: "What industries do you specialize in?",
-        a: "Retail, Manufacturing, Apparel Manufacturing and Trading — with pre-configured ERP solutions refined over 15 years of implementation experience.",
-      },
-      {
-        q: "Do you offer ERP consulting even if we’re not ready to buy?",
-        a: "Yes. Our ERP consultation sessions are designed to help you evaluate what’s best for your business — whether SAP Business One, Oracle NetSuite, or another system fits your goals.",
-      },
-      {
-        q: "Where is Techative based?",
-        a: "Our headquarters is in Chennai, Tamil Nadu. We serve clients across India, the Middle East, and the United States.",
-      },
-    ];
-
+    const [faqs, setFaqs] = useState<FaqItem[]>([]);
     const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+    const [page, setPage] = useState(1);
+    const [row, setRow] = useState(5);
+    const [totalPage, setTotalPage] = useState(0);
+    const [totalCount, setTotalCount] = useState(0);
+
+    /* ---------------- Fetch FAQs ---------------- */
+    useEffect(() => {
+      loadFaqs();
+    }, [page, row]);
+
+    const loadFaqs = async () => {
+      try {
+        const res = await getAllFaq({
+          page: page.toString(),
+          size: row.toString(),
+        });
+
+        if (res?.data?.status) {
+          setFaqs(res.data.data.items ?? []);
+          setTotalPage(res.data.data.pages);
+          setTotalCount(res.data.data.total);
+        } else {
+          setFaqs([]);
+        }
+      } catch (error) {
+        console.error("Failed to load FAQs", error);
+        setFaqs([]);
+      }
+    };
+
+    /* ---------------- Pagination range ---------------- */
+    let startPage = 1;
+    let endPage = totalPage;
+
+    if (totalPage > 5) {
+      if (page <= 3) {
+        startPage = 1;
+        endPage = 5;
+      } else if (page + 2 >= totalPage) {
+        startPage = totalPage - 4;
+        endPage = totalPage;
+      } else {
+        startPage = page - 2;
+        endPage = page + 2;
+      }
+    }
 
     return (
       <section className="py-20 bg-white border-t border-slate-200">
@@ -381,32 +421,165 @@ export default function RetailIndustryPageClient(): JSX.Element {
             Frequently Asked Questions
           </h2>
 
+          {/* FAQ LIST */}
           <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div
-                key={index}
-                className="border border-slate-200 rounded-lg overflow-hidden"
-              >
-                <button
-                  onClick={() =>
-                    setOpenIndex(openIndex === index ? null : index)
-                  }
-                  className="w-full flex justify-between items-center p-5 text-left font-semibold text-slate-900 hover:bg-slate-50"
-                  aria-expanded={openIndex === index}
+            {faqs.length === 0 ? (
+              <p className="text-center text-slate-500">No FAQs available.</p>
+            ) : (
+              faqs.map((faq, index) => (
+                <div
+                  key={faq.id ?? index}
+                  className="border border-slate-200 rounded-lg overflow-hidden"
                 >
-                  <span>{faq.q}</span>
-                  <span className="text-xl">
-                    {openIndex === index ? "−" : "+"}
-                  </span>
-                </button>
+                  <button
+                    onClick={() =>
+                      setOpenIndex(openIndex === index ? null : index)
+                    }
+                    className="w-full flex justify-between items-center p-5 text-left font-semibold text-slate-900 hover:bg-slate-50"
+                    aria-expanded={openIndex === index}
+                  >
+                    <span>{faq.question}</span>
+                    <span className="text-xl">
+                      {openIndex === index ? "−" : "+"}
+                    </span>
+                  </button>
 
-                {openIndex === index && (
-                  <div className="p-5 pt-0 text-slate-600 leading-relaxed">
-                    {faq.a}
+                  {openIndex === index && (
+                    <div className="p-5 pt-0 text-slate-600 leading-relaxed">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* PAGINATION */}
+          {totalPage > 1 && (
+            <div className="mt-10">
+              <TablePaginations
+                startPage={startPage}
+                endPage={endPage}
+                page={page}
+                row={row}
+                setPage={setPage}
+                setRow={setRow}
+                totalPage={totalPage}
+                totalCount={totalCount}
+              />
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  function CaseStudiesSection() {
+    const [items, setItems] = useState<CaseStudyItem[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    const [page, setPage] = useState(1);
+    const [row, setRow] = useState(6);
+    const [totalPage, setTotalPage] = useState(0);
+    const [totalCount, setTotalCount] = useState(0);
+    useEffect(() => {
+      loadCaseStudies();
+    }, [page, row]);
+
+    const loadCaseStudies = async () => {
+      try {
+        setLoading(true);
+        const res = await getAllCasestudy({
+          page: String(page),
+          size: String(row),
+        });
+
+        if (res?.data?.status) {
+          setItems(res.data.data.items ?? []);
+          setTotalPage(res.data.data.pages);
+          setTotalCount(res.data.data.total);
+        } else {
+          setItems([]);
+        }
+      } catch (error) {
+        console.error("Failed to load case studies", error);
+        setItems([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    let startPage = 1;
+    let endPage = totalPage;
+
+    if (totalPage > 5) {
+      if (page <= 3) endPage = 5;
+      else if (page >= totalPage - 2) startPage = totalPage - 4;
+      else {
+        startPage = page - 2;
+        endPage = page + 2;
+      }
+    }
+
+    return (
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-10">
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
+              Where intelligence meets real-world impact
+            </h2>
+            <p className="text-sm text-blue-600 font-medium">Case studies</p>
+          </div>
+
+          {loading ? (
+            <p className="text-center text-slate-500">Loading...</p>
+          ) : items.length === 0 ? (
+            <p className="text-center text-slate-500">No case studies found.</p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {items.map((c) => (
+                <Card
+                  key={c.id}
+                  className="overflow-hidden hover:shadow-xl transition"
+                >
+                  <div className="relative h-56 w-full">
+                    <Image
+                      src={String(c.images)}
+                      alt={c.heading}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
-                )}
-              </div>
-            ))}
+
+                  <CardContent className="p-6">
+                    <div className="text-sm text-blue-600 font-semibold mb-2">
+                      {c.created_at
+                        ? format(new Date(c.created_at), "MMM d, yyyy")
+                        : ""}
+                    </div>
+
+                    <h3 className="text-xl font-semibold mb-2">{c.heading}</h3>
+
+                    <p className="text-sm text-slate-600 line-clamp-3 mb-4">
+                      {c.subheading}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-10">
+            <TablePaginations
+              startPage={startPage}
+              endPage={endPage}
+              page={page}
+              row={row}
+              setPage={setPage}
+              setRow={setRow}
+              totalPage={totalPage}
+              totalCount={totalCount}
+            />
           </div>
         </div>
       </section>
@@ -951,87 +1124,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
           </div>
         </section>
 
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-2xl font-bold">Retail case studies</h3>
-              <Link
-                href="/insights/case-studies"
-                className="text-blue-600 font-semibold"
-              >
-                View all
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {loading ? (
-                Array.from({ length: 3 }).map((_, i) => (
-                  <Card key={i} className="animate-pulse">
-                    <div className="h-44 bg-slate-100" />
-                    <CardContent className="p-6">
-                      <div className="h-4 bg-slate-200 rounded w-3/4 mb-4" />
-                      <div className="h-3 bg-slate-200 rounded w-1/2 mb-3" />
-                    </CardContent>
-                  </Card>
-                ))
-              ) : cases.length === 0 ? (
-                <p className="text-slate-600">
-                  No retail case studies available yet.
-                </p>
-              ) : (
-                cases.map((c) => {
-                  const hero =
-                    (c as any).mainImage?.asset?.url ??
-                    "/images/case-placeholder.jpg";
-                  const slug =
-                    typeof c.slug === "string"
-                      ? c.slug
-                      : c.slug?.current ?? c._id;
-                  return (
-                    <Card key={c._id} className="overflow-hidden">
-                      <div className="relative h-44 w-full">
-                        <Image
-                          src={hero}
-                          alt={c.title}
-                          fill
-                          style={{ objectFit: "cover" }}
-                          unoptimized
-                        />
-                      </div>
-
-                      <CardContent>
-                        <div className="text-sm text-blue-600 font-semibold mb-1">
-                          {c.industry?.[0]?.title ?? "Retail"}
-                        </div>
-                        <h4 className="font-semibold text-lg mb-2">
-                          {c.title}
-                        </h4>
-                        <p className="text-sm text-slate-600 mb-4 line-clamp-3">
-                          {c.excerpt}
-                        </p>
-
-                        <div className="flex items-center justify-between">
-                          <Link
-                            href={`/case-studies/${slug}`}
-                            className="text-sm text-blue-600 font-semibold"
-                          >
-                            Read case study
-                          </Link>
-                          <Link
-                            href={`/case-studies/${slug}`}
-                            className="inline-flex items-center justify-center w-9 h-9 rounded-md border"
-                          >
-                            <ArrowRight className="w-4 h-4" />
-                          </Link>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        </section>
+        <CaseStudiesSection />
         <FAQSection />
 
         <main>

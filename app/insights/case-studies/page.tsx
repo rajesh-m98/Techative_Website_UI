@@ -4,185 +4,95 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Code, Database, Settings, Smartphone } from "lucide-react";
+import {
+  ArrowRight,
+  Phone,
+  Mail,
+  FileText,
+  Newspaper,
+  Smartphone,
+  Database,
+  Settings,
+  Code,
+  Calendar,
+} from "lucide-react";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
-import { Phone, Mail, Newspaper, FileText, Calendar } from "lucide-react";
+import { getAllCasestudy } from "@/services/casestudy.service";
+import { CaseStudyItem } from "@/services/models/casestudy.models";
+import TablePaginations from "@/components/common/TablePagination";
 
-type CaseStudy = {
-  _id: string;
-  title: string;
-  client?: string;
-  slug: { current: string } | string;
-  excerpt?: string;
-  publishedAt?: string;
-  mainImage?: { asset?: { _id?: string; url?: string } };
-  industry?: { title?: string }[];
-  metrics?: { label: string; value: string }[];
-  challenge?: string;
-  solution?: string;
-};
+/* ================= TYPES ================= */
 
-const MOCK_CASES: CaseStudy[] = [
-  {
-    _id: "c1",
-    title: "Omnichannel retail transformation for Stellar Apparel",
-    client: "Stellar Apparel",
-    slug: { current: "stellar-apparel-omnichannel" },
-    excerpt:
-      "Rebuilt POS, inventory and analytics to reduce stockouts and increase same-store sales.",
-    publishedAt: "2025-08-02",
-    mainImage: {
-      asset: {
-        url: "https://images.unsplash.com/photo-1542831371-d531d36971e6?w=1400&q=80",
-      },
-    },
-    industry: [{ title: "Retail" }],
-    metrics: [
-      { label: "Inventory accuracy", value: "+27%" },
-      { label: "Stockouts", value: "-42%" },
-      { label: "Checkout time", value: "-35%" },
-    ],
-    challenge:
-      "Stellar Apparel had fragmented inventory across channels, causing frequent stockouts and lost sales.",
-    solution:
-      "Implemented SAP B1-based central inventory, modern POS, and nightly ETL to analytics.",
-  },
-  {
-    _id: "c2",
-    title: "Data platform & analytics for FastFoods Co.",
-    client: "FastFoods Co.",
-    slug: { current: "fastfoods-data-platform" },
-    excerpt:
-      "Built a resilient data platform powering real-time dashboards and forecasting for operations.",
-    publishedAt: "2025-05-20",
-    mainImage: {
-      asset: {
-        url: "https://images.unsplash.com/photo-1508830524289-0adcbe822b40?w=1400&q=80",
-      },
-    },
-    industry: [{ title: "F&B" }],
-    metrics: [
-      { label: "Report latency", value: "< 60s" },
-      { label: "Forecast accuracy", value: "+12%" },
-    ],
-    challenge:
-      "Manual reporting and slow ETL pipelines led to delayed decisions across operations.",
-    solution:
-      "Designed event-driven ingestion, near-real-time pipelines and dashboards for operations.",
-  },
-  {
-    _id: "c3",
-    title: "SAP B1 performance tuning for Global Manufacturing",
-    client: "Global Manufacturing",
-    slug: { current: "global-manufacturing-sapb1" },
-    excerpt:
-      "Performance and stability improvements to support a rapid growth in transactions.",
-    publishedAt: "2025-03-15",
-    mainImage: {
-      asset: {
-        url: "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=1400&q=80",
-      },
-    },
-    industry: [{ title: "Manufacturing" }],
-    metrics: [
-      { label: "Transaction throughput", value: "+3x" },
-      { label: "Page load", value: "-60%" },
-    ],
-    challenge:
-      "Legacy customizations and DB contention caused slow performance during peak hours.",
-    solution:
-      "Applied query tuning, indexing, and lighter-weight service layer to scale up throughput.",
-  },
-];
-
-async function sanityQueryFetch<T = any>(query: string): Promise<T> {
-  const projectId =
-    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID;
-  const dataset =
-    process.env.NEXT_PUBLIC_SANITY_DATASET ??
-    process.env.SANITY_DATASET ??
-    "production";
-  const apiVersion =
-    process.env.NEXT_PUBLIC_SANITY_API_VERSION ??
-    process.env.SANITY_API_VERSION ??
-    "2024-11-01";
-
-  if (!projectId) {
-    throw new Error("SANITY_NOT_CONFIGURED");
-  }
-
-  const url = `https://${projectId}.api.sanity.io/v1/data/query/${dataset}?query=${encodeURIComponent(
-    query
-  )}&v=${apiVersion}`;
-
-  const headers: Record<string, string> = {};
-  const token =
-    process.env.NEXT_PUBLIC_SANITY_READ_TOKEN || process.env.SANITY_READ_TOKEN;
-  if (token) headers.Authorization = `Bearer ${token}`;
-
-  const res = await fetch(url, { headers, cache: "no-store" });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Sanity fetch failed: ${res.status} ${text}`);
-  }
-  const json = await res.json();
-  return json.result;
-}
+/* ================= COMPONENT ================= */
 
 export default function CaseStudiesPageClient() {
   const router = useRouter();
-  const [cases, setCases] = useState<CaseStudy[]>([]);
-  const [loading, setLoading] = useState(true);
+  const headerRef = useRef<HTMLElement | null>(null);
   const [openMenu, setOpenMenu] = useState<
     "about" | "services" | "industries" | "insights" | null
   >(null);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const headerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const query = `*[_type == "caseStudy" && defined(publishedAt)] | order(publishedAt desc){
-      _id,
-      title,
-      "slug": slug,
-      client,
-      excerpt,
-      publishedAt,
-      mainImage{asset->{_id, url}},
-      industries[]->{title},
-      metrics
-    }`;
-
-    (async () => {
-      try {
-        const result = await sanityQueryFetch<CaseStudy[]>(query);
-        if (Array.isArray(result) && result.length > 0) {
-          setCases(result);
-        } else {
-          setCases(MOCK_CASES);
-        }
-      } catch (err) {
-        console.error("Sanity fetch error (falling back to mock):", err);
-        setCases(MOCK_CASES);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  useEffect(() => {
-    const threshold = 20;
-    const onScroll = () => setIsScrolled(window.scrollY > threshold);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+  const [items, setItems] = useState<CaseStudyItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const toggle = (menu: "about" | "services" | "industries" | "insights") =>
     setOpenMenu((prev) => (prev === menu ? null : menu));
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const [page, setPage] = useState(1);
+  const [row, setRow] = useState(6);
+  const [totalPage, setTotalPage] = useState(0);
+  const [totalCount, setTotalCount] = useState(0);
+
+  /* ================= FETCH CASE STUDIES ================= */
+
+  useEffect(() => {
+    loadCaseStudies();
+  }, [page, row]);
+
+  const loadCaseStudies = async () => {
+    try {
+      setLoading(true);
+
+      const res = await getAllCasestudy({
+        page: String(page),
+        size: String(row),
+      });
+
+      if (res?.data?.status) {
+        setItems(res.data.data.items ?? []);
+        setTotalPage(res.data.data.pages);
+        setTotalCount(res.data.data.total);
+      } else {
+        setItems([]);
+      }
+    } catch (err) {
+      console.error("Failed to load case studies", err);
+      setItems([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  /* ================= PAGINATION RANGE ================= */
+
+  let startPage = 1;
+  let endPage = totalPage;
+
+  if (totalPage > 5) {
+    if (page <= 3) {
+      endPage = 5;
+    } else if (page >= totalPage - 2) {
+      startPage = totalPage - 4;
+    } else {
+      startPage = page - 2;
+      endPage = page + 2;
+    }
+  }
+
+  /* ================= RENDER ================= */
 
   return (
-    <div className={` min-h-screen bg-white`}>
+    <main className="bg-white min-h-screen">
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${
@@ -561,382 +471,299 @@ export default function CaseStudiesPageClient() {
           )}
         </div>
       </header>
+      {/* ===== HERO ===== */}
+      <section className="py-20 bg-black text-white text-center">
+        <h1 className="text-4xl lg:text-5xl font-bold">Case Studies</h1>
+        <p className="text-slate-300 mt-3 max-w-3xl mx-auto">
+          Real client outcomes — how we solved complex business problems.
+        </p>
+      </section>
 
-      {/* ===== Page content (case studies list) ===== */}
-      <main className="min-h-screen bg-white">
-        <section className="py-20 bg-black text-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="text-center mb-12">
-              <h1 className="text-4xl lg:text-5xl font-bold text-white">
-                Case Studies
-              </h1>
-              <p className="text-lg text-slate-300 max-w-3xl mx-auto mt-3">
-                Real client outcomes — how we solved complex business problems
-                and delivered measurable impact.
+      {/* ===== GRID ===== */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        {loading ? (
+          <p className="text-center">Loading...</p>
+        ) : items.length === 0 ? (
+          <p className="text-center text-slate-500">No case studies found.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {items.map((c) => (
+              <Card
+                key={c.id}
+                className="overflow-hidden hover:shadow-xl transition"
+              >
+                <div className="relative h-56 w-full">
+                  <Image
+                    src={String(c.images)}
+                    alt={c.heading}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+
+                <CardContent className="p-6">
+                  <div className="text-sm text-blue-600 font-semibold mb-2">
+                    {c.created_at
+                      ? format(new Date(c.created_at), "MMM d, yyyy")
+                      : ""}
+                  </div>
+
+                  <h2 className="text-xl font-semibold mb-2">{c.heading}</h2>
+
+                  <p className="text-sm text-slate-600 line-clamp-3 mb-4">
+                    {c.subheading}
+                  </p>
+
+                  {/* <Link
+                    href={`/case-studies/${c.slug ?? c.id}`}
+                    className="text-blue-600 font-semibold inline-flex items-center gap-2"
+                  >
+                    Read case study <ArrowRight className="w-4 h-4" />
+                  </Link> */}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* ===== PAGINATION ===== */}
+      <div className="mt-4">
+        <TablePaginations
+          startPage={startPage}
+          endPage={endPage}
+          page={page}
+          row={row}
+          setPage={setPage}
+          setRow={setRow}
+          totalPage={totalPage}
+          totalCount={totalCount}
+        />
+      </div>
+      <footer>
+        <div className="relative z-30">
+          <div className="bg-blue-700 z-50  text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+            <div className="flex flex-col gap-6 col-span-2">
+              <Image
+                src="/images/TechativeLogo.png"
+                alt="logo"
+                width={270}
+                height={48}
+              />
+              <p className="text-sm text-white">
+                We specialize in delivering comprehensive, customized SAP B1
+                services that streamline operations, enhance efficiency, and
+                drive growth.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {loading
-                ? // loading placeholders
-                  Array.from({ length: 6 }).map((_, i) => (
-                    <Card key={i} className="overflow-hidden animate-pulse">
-                      <div className="relative h-56 w-full bg-slate-100" />
-                      <CardContent className="p-6">
-                        <div className="h-6 bg-slate-200 rounded w-3/4 mb-4" />
-                        <div className="h-4 bg-slate-200 rounded w-1/2 mb-3" />
-                        <div className="h-3 bg-slate-200 rounded w-full mb-2" />
-                        <div className="h-3 bg-slate-200 rounded w-full mb-2" />
-                      </CardContent>
-                    </Card>
-                  ))
-                : cases.map((c) => {
-                    const hero =
-                      (c as any).mainImage?.asset?.url ??
-                      "/images/case-placeholder.jpg";
-                    const slug =
-                      typeof c.slug === "string"
-                        ? c.slug
-                        : c.slug?.current ?? c._id;
-
-                    return (
-                      <Card
-                        key={c._id}
-                        className="overflow-hidden hover:shadow-2xl transition"
-                      >
-                        <div className="relative h-56 w-full">
-                          <Image
-                            src={hero}
-                            alt={c.title}
-                            fill
-                            style={{ objectFit: "cover" }}
-                            unoptimized
-                          />
-                        </div>
-
-                        <CardContent className="p-6">
-                          <div className="flex items-center gap-3 mb-3">
-                            <span className="text-sm text-blue-600 font-semibold">
-                              {c.industry?.[0]?.title ?? "Industry"}
-                            </span>
-                            <span className="text-sm text-slate-400">
-                              •{" "}
-                              {c.publishedAt
-                                ? format(new Date(c.publishedAt), "MMM d, yyyy")
-                                : ""}
-                            </span>
-                          </div>
-
-                          <h2 className="text-xl font-semibold text-slate-900 mb-2">
-                            {c.title}
-                          </h2>
-                          <p className="text-sm text-slate-600 mb-3 line-clamp-3">
-                            {c.excerpt}
-                          </p>
-
-                          {c.metrics && c.metrics.length > 0 && (
-                            <div className="flex gap-4 mb-4">
-                              {c.metrics.slice(0, 3).map((m, idx) => (
-                                <div
-                                  key={idx}
-                                  className="text-xs text-slate-700 bg-slate-100 p-2 rounded"
-                                >
-                                  <div className="font-semibold">{m.value}</div>
-                                  <div className="text-[11px]">{m.label}</div>
-                                </div>
-                              ))}
-                            </div>
-                          )}
-
-                          <div className="flex items-center justify-between">
-                            <Link
-                              href={`/case-studies/${slug}`}
-                              className="text-sm font-semibold text-blue-600 hover:underline"
-                            >
-                              Read case study
-                            </Link>
-
-                            <Link
-                              href={`/case-studies/${slug}`}
-                              aria-label={`Read ${c.title}`}
-                              className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-slate-200"
-                            >
-                              <ArrowRight className="w-4 h-4 text-slate-700" />
-                            </Link>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    );
-                  })}
-            </div>
-
-            <div className="mt-10 text-center">
-              <Link
-                href="/case-studies"
-                className="text-blue-600 font-semibold inline-flex items-center gap-2"
-              >
-                View all case studies <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA / Subscribe block */}
-        <section className="py-20 bg-blue-50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center">
-            <h3 className="text-3xl font-bold text-slate-800">
-              Talk to our experts
-            </h3>
-            <p className="mt-6 text-slate-600 max-w-2xl mx-auto">
-              Want results like these? Tell us about your project and we’ll
-              share a tailored approach and timeline.
-            </p>
-
-            <div className="mt-6 flex items-center justify-center gap-3 flex-col sm:flex-row">
-              <input
-                aria-label="Email"
-                placeholder="Your email"
-                className="px-4 py-3 rounded-md border w-72"
-              />
-              <button
-                type="button"
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-md bg-blue-600 text-white font-semibold"
-              >
-                Talk to us
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Footer (unchanged) */}
-        <footer>
-          <div className="relative z-30">
-            <div className="bg-blue-700 z-50  text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
-              <div className="flex flex-col gap-6 col-span-2">
-                <Image
-                  src="/images/TechativeLogo.png"
-                  alt="logo"
-                  width={270}
-                  height={48}
-                />
-                <p className="text-sm text-white">
-                  We specialize in delivering comprehensive, customized SAP B1
-                  services that streamline operations, enhance efficiency, and
-                  drive growth.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-8">
-                <div>
-                  <h3 className="font-semibold text-lg mb-4 text-white">
-                    Industry
-                  </h3>
-                  <ul className="flex flex-col gap-3 text-sm">
-                    <li
-                      onClick={() => router.push("/industries/retail-erp")}
-                      className="hover:text-gray-300 cursor-pointer"
-                    >
-                      Retail
-                    </li>
-                    <li
-                      onClick={() => router.push("/industries/apparel-erp")}
-                      className="hover:text-gray-300 cursor-pointer"
-                    >
-                      Apparel
-                    </li>
-                    <li
-                      onClick={() =>
-                        router.push("/industries/manufacturing-erp")
-                      }
-                      className="hover:text-gray-300 cursor-pointer"
-                    >
-                      Manufacturing
-                    </li>
-                    <li
-                      onClick={() => router.push("/industries/automotive")}
-                      className="hover:text-gray-300 cursor-pointer"
-                    >
-                      Automotive
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-lg mb-4 text-white">
-                    Solutions
-                  </h3>
-                  <ul className="flex flex-col gap-3 text-sm">
-                    <li
-                      onClick={() => router.push("/solutions/sap-business-one")}
-                      className="hover:text-gray-300 cursor-pointer"
-                    >
-                      SAP Business One
-                    </li>
-                    <li
-                      onClick={() =>
-                        router.push("/solutions/sap-business-one-hana")
-                      }
-                      className="hover:text-gray-300 cursor-pointer"
-                    >
-                      SAP Business One HANA
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="flex flex-col">
+            <div className="flex flex-col gap-8">
+              <div>
                 <h3 className="font-semibold text-lg mb-4 text-white">
-                  Quick Links
+                  Industry
                 </h3>
                 <ul className="flex flex-col gap-3 text-sm">
                   <li
-                    onClick={() => router.push("/about")}
+                    onClick={() => router.push("/industries/retail-erp")}
                     className="hover:text-gray-300 cursor-pointer"
                   >
-                    About Us
+                    Retail
                   </li>
                   <li
-                    onClick={() => router.push("/contact")}
+                    onClick={() => router.push("/industries/apparel-erp")}
                     className="hover:text-gray-300 cursor-pointer"
                   >
-                    Contact Us
+                    Apparel
                   </li>
-                  <li className="hover:text-gray-300 cursor-pointer">
-                    Review Us
+                  <li
+                    onClick={() => router.push("/industries/manufacturing-erp")}
+                    className="hover:text-gray-300 cursor-pointer"
+                  >
+                    Manufacturing
+                  </li>
+                  <li
+                    onClick={() => router.push("/industries/automotive")}
+                    className="hover:text-gray-300 cursor-pointer"
+                  >
+                    Automotive
                   </li>
                 </ul>
               </div>
 
-              <div className="flex flex-col col-span-2 lg:col-span-1">
+              <div>
                 <h3 className="font-semibold text-lg mb-4 text-white">
-                  Contact Us
+                  Solutions
                 </h3>
-                <div className="flex flex-col gap-4 text-sm">
-                  <div className="flex items-start gap-3">
-                    <Image
-                      src="/icons/location.svg"
-                      alt="location"
-                      width={20}
-                      height={20}
-                    />
-                    <span>
-                      No: 4/608, V.O.C Street, Kottivakkam, Chennai-600041.
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Image
-                      src="/icons/phone.svg"
-                      alt="phone"
-                      width={20}
-                      height={20}
-                    />
-                    <span>+91 - 9788882076</span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Image
-                      src="/icons/mail.svg"
-                      alt="mail"
-                      width={20}
-                      height={20}
-                    />
-                    <span>info@techative.in</span>
-                  </div>
-                </div>
+                <ul className="flex flex-col gap-3 text-sm">
+                  <li
+                    onClick={() => router.push("/solutions/sap-business-one")}
+                    className="hover:text-gray-300 cursor-pointer"
+                  >
+                    SAP Business One
+                  </li>
+                  <li
+                    onClick={() =>
+                      router.push("/solutions/sap-business-one-hana")
+                    }
+                    className="hover:text-gray-300 cursor-pointer"
+                  >
+                    SAP Business One HANA
+                  </li>
+                </ul>
               </div>
             </div>
 
-            <div className="w-full z-50 bg-blue-700 text-white">
-              <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
-                <p className="text-sm">
-                  © Techative Solutions Private Limited 2025 All Rights Reserved
-                </p>
-
-                <div className="flex flex-row gap-5 text-sm">
-                  <span className="hover:text-gray-300 cursor-pointer">
-                    Sitemap
-                  </span>
-                  <span className="hover:text-gray-300 cursor-pointer">
-                    Privacy Policy
-                  </span>
-                </div>
-
-                <div className="flex flex-row gap-2">
-                  <a
-                    href="https://www.facebook.com/techativesolutionspvtltd/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Image
-                      alt="Facebook"
-                      src="/icons/fb.svg"
-                      height={24}
-                      width={24}
-                      className="cursor-pointer"
-                    />
-                  </a>
-                  <a
-                    href="https://www.instagram.com/TechativeSolutionsPvtLtd/#"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Image
-                      alt="Instagram"
-                      src="/icons/insta.svg"
-                      height={24}
-                      width={24}
-                      className="cursor-pointer"
-                    />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/company/techativesolutionspvtltd/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Image
-                      alt="LinkedIn"
-                      src="/icons/linkedin.svg"
-                      height={24}
-                      width={24}
-                      className="cursor-pointer"
-                    />
-                  </a>
-                  <a
-                    href="https://www.youtube.com/@TechativeSolutionsPvtLtd"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Image
-                      alt="YouTube"
-                      src="/icons/yt.svg"
-                      height={24}
-                      width={24}
-                      className="cursor-pointer"
-                    />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="sticky bottom-0  bg-white -z-10">
-              <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
-                <h1
-                  className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
-                  aria-hidden
+            <div className="flex flex-col">
+              <h3 className="font-semibold text-lg mb-4 text-white">
+                Quick Links
+              </h3>
+              <ul className="flex flex-col gap-3 text-sm">
+                <li
+                  onClick={() => router.push("/about")}
+                  className="hover:text-gray-300 cursor-pointer"
                 >
-                  Techative
-                </h1>
+                  About Us
+                </li>
+                <li
+                  onClick={() => router.push("/contact")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Contact Us
+                </li>
+                <li className="hover:text-gray-300 cursor-pointer">
+                  Review Us
+                </li>
+              </ul>
+            </div>
 
-                <p className="z-10  text-sm text-blue-600/60 mb-4 text-center w-full">
-                  © 2025 Techative.INC.
-                </p>
+            <div className="flex flex-col col-span-2 lg:col-span-1">
+              <h3 className="font-semibold text-lg mb-4 text-white">
+                Contact Us
+              </h3>
+              <div className="flex flex-col gap-4 text-sm">
+                <div className="flex items-start gap-3">
+                  <Image
+                    src="/icons/location.svg"
+                    alt="location"
+                    width={20}
+                    height={20}
+                  />
+                  <span>
+                    No: 4/608, V.O.C Street, Kottivakkam, Chennai-600041.
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Image
+                    src="/icons/phone.svg"
+                    alt="phone"
+                    width={20}
+                    height={20}
+                  />
+                  <span>+91 - 9788882076</span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Image
+                    src="/icons/mail.svg"
+                    alt="mail"
+                    width={20}
+                    height={20}
+                  />
+                  <span>info@techative.in</span>
+                </div>
               </div>
             </div>
           </div>
-        </footer>
-      </main>
-    </div>
+
+          <div className="w-full z-50 bg-blue-700 text-white">
+            <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
+              <p className="text-sm">
+                © Techative Solutions Private Limited 2025 All Rights Reserved
+              </p>
+
+              <div className="flex flex-row gap-5 text-sm">
+                <span className="hover:text-gray-300 cursor-pointer">
+                  Sitemap
+                </span>
+                <span className="hover:text-gray-300 cursor-pointer">
+                  Privacy Policy
+                </span>
+              </div>
+
+              <div className="flex flex-row gap-2">
+                <a
+                  href="https://www.facebook.com/techativesolutionspvtltd/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Image
+                    alt="Facebook"
+                    src="/icons/fb.svg"
+                    height={24}
+                    width={24}
+                    className="cursor-pointer"
+                  />
+                </a>
+                <a
+                  href="https://www.instagram.com/TechativeSolutionsPvtLtd/#"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Image
+                    alt="Instagram"
+                    src="/icons/insta.svg"
+                    height={24}
+                    width={24}
+                    className="cursor-pointer"
+                  />
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/techativesolutionspvtltd/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Image
+                    alt="LinkedIn"
+                    src="/icons/linkedin.svg"
+                    height={24}
+                    width={24}
+                    className="cursor-pointer"
+                  />
+                </a>
+                <a
+                  href="https://www.youtube.com/@TechativeSolutionsPvtLtd"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Image
+                    alt="YouTube"
+                    src="/icons/yt.svg"
+                    height={24}
+                    width={24}
+                    className="cursor-pointer"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="sticky bottom-0  bg-white -z-10">
+            <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
+              <h1
+                className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+                aria-hidden
+              >
+                Techative
+              </h1>
+
+              <p className="z-10  text-sm text-blue-600/60 mb-4 text-center w-full">
+                © 2025 Techative.INC.
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
   );
 }
