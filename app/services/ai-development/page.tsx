@@ -22,8 +22,15 @@ import {
 import { useRouter } from "next/navigation";
 import ProjectForm from "@/components/contact/ProjectForm";
 import PageTitleContent from "@/components/common/page-title-content";
+import TablePaginations from "@/components/common/TablePagination";
+import { FaqItem } from "@/services/models/faq.models";
+import { getAllFaq } from "@/services/faq.service";
+import localFont from "next/font/local";
 
-/* ---------------- AI CAPABILITIES ---------------- */
+const font = localFont({
+  src: "../../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
 
 const capabilities = [
   {
@@ -61,47 +68,111 @@ const capabilities = [
 /* ---------------- FAQ ---------------- */
 
 function FAQSection() {
-  const faqs = [
-    {
-      q: "What AI technologies do you specialize in?",
-      a: "Machine Learning, Deep Learning, NLP, Computer Vision, Generative AI, and Large Language Models.",
-    },
-    {
-      q: "Do you build custom AI models?",
-      a: "Yes. We design and train models tailored to your data, domain, and goals.",
-    },
-    {
-      q: "Can you integrate AI into existing systems?",
-      a: "Absolutely. We integrate AI into web apps, mobile apps, ERPs, CRMs, and cloud platforms.",
-    },
-  ];
-
+  const [faqs, setFaqs] = useState<FaqItem[]>([]);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const [page, setPage] = useState(1);
+  const [row, setRow] = useState(5);
+  const [totalPage, setTotalPage] = useState(0);
+  const [totalCount, setTotalCount] = useState(0);
+
+  /* ---------------- Fetch FAQs ---------------- */
+  useEffect(() => {
+    loadFaqs();
+  }, [page, row]);
+
+  const loadFaqs = async () => {
+    try {
+      const res = await getAllFaq({
+        page: page.toString(),
+        size: row.toString(),
+      });
+
+      if (res?.data?.status) {
+        setFaqs(res.data.data.items ?? []);
+        setTotalPage(res.data.data.pages);
+        setTotalCount(res.data.data.total);
+      } else {
+        setFaqs([]);
+      }
+    } catch (error) {
+      console.error("Failed to load FAQs", error);
+      setFaqs([]);
+    }
+  };
+
+  /* ---------------- Pagination range ---------------- */
+  let startPage = 1;
+  let endPage = totalPage;
+
+  if (totalPage > 5) {
+    if (page <= 3) {
+      startPage = 1;
+      endPage = 5;
+    } else if (page + 2 >= totalPage) {
+      startPage = totalPage - 4;
+      endPage = totalPage;
+    } else {
+      startPage = page - 2;
+      endPage = page + 2;
+    }
+  }
 
   return (
     <section className="py-20 bg-white border-t border-slate-200">
-      <div className="max-w-4xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center mb-8">
+      <div className="max-w-4xl mx-auto px-6 lg:px-8">
+        <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
           Frequently Asked Questions
         </h2>
 
+        {/* FAQ LIST */}
         <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div key={index} className="border rounded-lg">
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex justify-between items-center p-5 font-semibold hover:bg-slate-50"
+          {faqs.length === 0 ? (
+            <p className="text-center text-slate-500">No FAQs available.</p>
+          ) : (
+            faqs.map((faq, index) => (
+              <div
+                key={faq.id ?? index}
+                className="border border-slate-200 rounded-lg overflow-hidden"
               >
-                <span>{faq.q}</span>
-                <span>{openIndex === index ? "−" : "+"}</span>
-              </button>
+                <button
+                  onClick={() =>
+                    setOpenIndex(openIndex === index ? null : index)
+                  }
+                  className="w-full flex justify-between items-center p-5 text-left font-semibold text-slate-900 hover:bg-slate-50"
+                  aria-expanded={openIndex === index}
+                >
+                  <span>{faq.question}</span>
+                  <span className="text-xl">
+                    {openIndex === index ? "−" : "+"}
+                  </span>
+                </button>
 
-              {openIndex === index && (
-                <div className="p-5 pt-0 text-slate-600">{faq.a}</div>
-              )}
-            </div>
-          ))}
+                {openIndex === index && (
+                  <div className="p-5 pt-0 text-slate-600 leading-relaxed">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            ))
+          )}
         </div>
+
+        {/* PAGINATION */}
+        {totalPage > 1 && (
+          <div className="mt-10">
+            <TablePaginations
+              startPage={startPage}
+              endPage={endPage}
+              page={page}
+              row={row}
+              setPage={setPage}
+              setRow={setRow}
+              totalPage={totalPage}
+              totalCount={totalCount}
+            />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -129,9 +200,7 @@ export default function AIDevelopmentPageClient() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* ---------------- HEADER ---------------- */}
-
+    <div className={`${font.className} min-h-screen bg-white`}>
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${

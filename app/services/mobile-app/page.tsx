@@ -20,8 +20,14 @@ import {
 import { useRouter } from "next/navigation";
 import ProjectForm from "@/components/contact/ProjectForm";
 import PageTitleContent from "@/components/common/page-title-content";
+import localFont from "next/font/local";
 
 /* ---------------- DIGITAL ENGINEERING CAPABILITIES ---------------- */
+
+const font = localFont({
+  src: "../../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
 
 const capabilities = [
   {
@@ -127,7 +133,7 @@ export default function DigitalEngineeringPageClient() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className={`${font.className} min-h-screen bg-white`}>
       <header
         ref={headerRef}
         className={`sticky top-0 z-50 transition-all duration-200 ${

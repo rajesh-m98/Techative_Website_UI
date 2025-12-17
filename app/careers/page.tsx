@@ -452,18 +452,23 @@ export default function HiringPage() {
 
       <PageTitleContent title="Careers at Techative" />
 
-      <div className="max-w-3xl mx-auto px-6 py-12">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
-          <h2 className="text-xl font-semibold text-slate-800 mb-2">
-            Apply for a Position
-          </h2>
-          <p className="text-sm text-slate-600 mb-6">
-            Share your details and our HR team will contact you.
-          </p>
+      <div className="max-w-5xl mx-auto px-6 py-16">
+        <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-10">
+          <div className="mb-8">
+            <h2 className="text-2xl font-semibold text-slate-900">
+              Apply for This Role
+            </h2>
+            <p className="text-sm md:text-base text-slate-600 mt-2 max-w-2xl">
+              Interested in joining our team? Submit your application below and
+              our recruitment team will review your profile and get back to you
+              if there’s a match.
+            </p>
+          </div>
 
           <HiringForm />
         </div>
       </div>
+
       {/* ===== Footer (keeps same layout as original) ===== */}
       <footer className="relative z-30">
         <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">

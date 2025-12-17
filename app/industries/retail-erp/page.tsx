@@ -29,6 +29,12 @@ import { getAllCasestudy } from "@/services/casestudy.service";
 import { CaseStudyItem } from "@/services/models/casestudy.models";
 import { FaqItem } from "@/services/models/faq.models";
 import { getAllFaq } from "@/services/faq.service";
+import localFont from "next/font/local";
+
+const font = localFont({
+  src: "../../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
 
 type CaseStudy = {
   _id: string;
@@ -110,48 +116,48 @@ function MarqueeLogos({
 }) {
   const logosDoubled = [...logos, ...logos];
 
-  if (!logos || logos.length === 0) {
-    return null;
-  }
+  if (!logos || logos.length === 0) return null;
 
   return (
     <section className="bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="flex justify-center mb-6">
-          <div className="inline-block rounded-full border-2 border-blue-300 px-6 py-2">
-            <span className="text-blue-700 font-medium text-sm">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+        {/* Header */}
+        <div className="flex justify-center mb-16">
+          <div className="inline-block rounded-full border-2 border-blue-300 px-10 py-4">
+            <span className="text-blue-700 font-semibold text-lg md:text-xl">
               Trusted by Retail and Manufacturing Business Leaders
             </span>
           </div>
         </div>
 
+        {/* Marquee */}
         <div
           className="overflow-hidden"
-          style={
-            {
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-            } as React.CSSProperties
-          }
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
+          }}
         >
           <div className="marquee-strip flex items-center">
             {logosDoubled.map((logoSrc, idx) => {
               const external = isExternalUrl(logoSrc);
               const key = `${logoSrc ?? "missing"}-${idx}`;
+
               return (
                 <div
                   key={key}
-                  className="marquee-logo flex-shrink-0 flex items-center justify-center px-6"
+                  className="marquee-logo flex-shrink-0 flex items-center justify-center px-14"
                   role="img"
                   aria-label={`client-logo-${idx}`}
                 >
-                  <div className="relative w-[240px] h-16">
+                  {/* ~2× logo container */}
+                  <div className="relative w-[460px] h-36 md:w-[520px] md:h-40 lg:w-[600px] lg:h-44">
                     {logoSrc ? (
                       <Image
                         src={logoSrc}
                         alt={`client-${idx}`}
                         fill
-                        sizes="(min-width: 1024px) 240px, 160px"
+                        sizes="(min-width: 1024px) 600px, 460px"
                         style={{ objectFit: "contain" }}
                         priority={idx < 6}
                         unoptimized={external}
@@ -166,7 +172,78 @@ function MarqueeLogos({
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .marquee-strip {
+          width: 200%;
+          transform: translateX(-50%);
+          animation: marqueeRight 26s linear infinite;
+          align-items: center;
+        }
+
+        @keyframes marqueeRight {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0%);
+          }
+        }
+
+        .marquee-logo img,
+        .marquee-logo :global(img) {
+          filter: grayscale(100%) contrast(115%) brightness(98%);
+        }
+      `}</style>
     </section>
+  );
+}
+
+function Contact() {
+  const router = useRouter();
+
+  const [activeForm, setActiveForm] = useState<"project">("project");
+
+  return (
+    <div className="min-h-screen bg-blue-500 font-geist">
+      <main>
+        <PageTitleContent title="Contact Us" />
+
+        <section className="bg-white py-10">
+          <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto">
+            {/* FORM TOGGLE */}
+            <div className="flex justify-center mb-8">
+              <button
+                onClick={() => setActiveForm("project")}
+                className={cn(
+                  "inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold rounded-md shadow-sm transition-colors duration-200",
+                  activeForm === "project"
+                    ? "bg-blue-600 text-white"
+                    : "bg-blue-200 text-slate-800 hover:bg-blue-300"
+                )}
+              >
+                Project Inquiry
+              </button>
+            </div>
+
+            {/* FORM CARD */}
+            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-10 w-full mx-auto max-w-6xl">
+              <div className="mb-6">
+                <h2 className="text-xl font-semibold text-slate-800">
+                  Project Inquiry
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Tell us briefly about your requirement and we’ll get back to
+                  you.
+                </p>
+              </div>
+
+              {activeForm === "project" && <ProjectForm />}
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
 
@@ -540,7 +617,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
   }
 
   return (
-    <div className={`min-h-screen bg-white`}>
+    <div className={`${font.className} min-h-screen bg-white`}>
       <Head>
         <title>Retail ERP — Techative Solutions</title>
         <meta
@@ -1070,80 +1147,117 @@ export default function RetailIndustryPageClient(): JSX.Element {
             </div>
           </div>
         </section>
-
-        <CaseStudiesSection />
-        <FAQSection />
-
-        <main>
-          <PageTitleContent
-            title="Contact Us"
-            subtitle={`Get in touch today if you're looking to launch a website, refine your existing site, or discuss a potential collaboration — let's find solutions together.`}
-          />
-
-          <section className="bg-white flex flex-col items-center py-8">
-            <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-              <div className="space-y-10 mt-6 md:mt-8 w-full md:w-[95%] lg:w-[90%]">
-                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
-                  <h3 className="text-xl font-semibold text-blue-600">
-                    Address
-                  </h3>
-                  <p className="mt-3 text-slate-700 leading-relaxed text-base">
-                    No: 4/608, V.O.C Street, Kottivakkam, Chennai - 600041,
-                    Tamilnadu, India.
+        <section className="py-20 bg-slate-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* ===== Outcome Card ===== */}
+              <div className="rounded-xl bg-white shadow-md border border-slate-100 overflow-hidden">
+                <div className="bg-blue-600 px-6 py-4">
+                  <h3 className="text-white font-semibold text-lg">Outcome</h3>
+                  <p className="text-blue-100 text-sm">
+                    Tangible, measurable wins we deliver.
                   </p>
                 </div>
 
-                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
-                  <h3 className="text-xl font-semibold text-blue-600">Email</h3>
-                  <p className="mt-3 text-slate-700 text-base">
-                    info@techative.in
-                  </p>
-                </div>
+                <div className="p-6">
+                  <div className="grid grid-cols-3 gap-6 text-center mb-6">
+                    <div>
+                      <div className="text-2xl font-bold text-blue-600">
+                        +25%
+                      </div>
+                      <p className="text-sm text-slate-600 mt-1">
+                        Checkout speed
+                      </p>
+                    </div>
 
-                <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
-                  <h3 className="text-xl font-semibold text-blue-600">
-                    Phone Number
-                  </h3>
-                  <p className="mt-3 text-slate-700 text-base">
-                    +91 – 9788882076
-                  </p>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-600">
+                        +27%
+                      </div>
+                      <p className="text-sm text-slate-600 mt-1">
+                        Inventory accuracy
+                      </p>
+                    </div>
+
+                    <div>
+                      <div className="text-2xl font-bold text-blue-600">
+                        -40%
+                      </div>
+                      <p className="text-sm text-slate-600 mt-1">Stockouts</p>
+                    </div>
+                  </div>
+
+                  <ul className="space-y-3 text-sm text-slate-700">
+                    <li>• Faster billing and checkout.</li>
+                    <li>• Improved margins via better stock control.</li>
+                    <li>• Zero operational lag across channels.</li>
+                  </ul>
                 </div>
               </div>
 
-              <div className="flex flex-col">
-                <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-                  <button
-                    onClick={() => setActiveForm("project")}
-                    className={cn(
-                      "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded shadow-sm transition-colors duration-200",
-                      activeForm === "project"
-                        ? "bg-blue-600 text-white"
-                        : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                    )}
-                  >
-                    Project Inquiry
-                  </button>
+              {/* ===== Proof Card ===== */}
+              <div className="rounded-xl bg-white shadow-md border border-slate-100 overflow-hidden">
+                <div className="px-6 py-4 border-b border-slate-100">
+                  <h3 className="font-semibold text-lg text-slate-900">
+                    Proof
+                  </h3>
+                  <p className="text-sm text-slate-500">
+                    Clients & outcomes that demonstrate impact.
+                  </p>
                 </div>
 
-                <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 w-full mx-auto md:max-w-[760px] lg:max-w-[880px]">
-                  <div className="mb-4">
-                    <h2 className="text-lg font-semibold text-slate-800">
-                      {activeForm === "project" && "Project Inquiry"}
-                    </h2>
-                    <p className="text-sm text-slate-600 mt-1">
-                      Tell us briefly about your requirement and we’ll get back
-                      to you.
-                    </p>
+                <div className="p-6 space-y-5">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <p className="font-semibold text-slate-900">
+                        Pai International
+                      </p>
+                      <p className="text-sm text-slate-500">
+                        Omnichannel rollout — reduced stockouts
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-4">
-                    {activeForm === "project" && <ProjectForm />}
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <p className="font-semibold text-slate-900">
+                        Sathya Agencies
+                      </p>
+                      <p className="text-sm text-slate-500">
+                        POS standardization & reporting
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <p className="font-semibold text-slate-900">
+                        Nandilath G Mart
+                      </p>
+                      <p className="text-sm text-slate-500">
+                        Central inventory & promotions
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-100">
+                    <a
+                      href="/case-studies"
+                      className="text-sm font-semibold text-blue-600 hover:underline"
+                    >
+                      Read case studies →
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-          </section>
-        </main>
+          </div>
+        </section>
+
+        <CaseStudiesSection />
+        <FAQSection />
+
+        <Contact />
 
         <footer className="relative z-30">
           <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
