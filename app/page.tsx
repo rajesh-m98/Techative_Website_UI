@@ -1022,7 +1022,14 @@ const BlurText: React.FC<BlurTextProps> = ({
     </p>
   );
 };
-
+const clientLogos = [
+  { label: "Sathya Agencies", src: assets?.images?.sathya },
+  { label: "Pai International", src: assets?.images?.pai },
+  { label: "Nandilath G Mart", src: assets?.images?.nandilath },
+  { label: "Digi1", src: assets?.images?.raghav }, // replace if available
+  { label: "Naidu Hall", src: assets?.images?.naiduhall },
+  { label: "Malabar Group", src: assets?.images?.maharastra }, // replace if available
+];
 export default function Home(): JSX.Element {
   const router = useRouter();
 
@@ -1467,20 +1474,19 @@ export default function Home(): JSX.Element {
                 </span>
                 Learn More
               </button>
-
               <div className="flex items-center gap-4 pt-6">
                 <div className="flex -space-x-3">
-                  {[1, 2, 3].map((i) => (
+                  {clientLogos.slice(0, 3).map((logo, index) => (
                     <div
-                      key={i}
-                      className="relative w-10 h-10 rounded-full border-2 border-[#0b1630] overflow-hidden"
+                      key={index}
+                      className="relative w-10 h-10 rounded-full border-2 border-[#0b1630] overflow-hidden bg-white"
                     >
                       <Image
-                        src={`https://i.pravatar.cc/40?img=${i}`}
-                        alt={`Client avatar ${i}`}
+                        src={logo.src}
+                        alt={logo.label}
                         fill
                         sizes="40px"
-                        className="object-cover"
+                        className="object-contain p-1"
                       />
                     </div>
                   ))}
@@ -1494,7 +1500,7 @@ export default function Home(): JSX.Element {
                   <span className="font-bold text-xl">2M+</span>
                   <br />
                   <span className="text-gray-400 text-sm">
-                    Real result clients.
+                    Trusted by leading brands
                   </span>
                 </p>
               </div>
@@ -1547,7 +1553,7 @@ export default function Home(): JSX.Element {
                 </span>
 
                 <span className="text-sm font-medium text-white tracking-tight">
-                  100% qualified
+                  15+ Years Experience
                 </span>
               </div>
 
@@ -1575,7 +1581,7 @@ export default function Home(): JSX.Element {
 
                 {/* Text */}
                 <p className="text-white text-lg leading-snug">
-                  Increased revenue in <br /> the last 3 years.
+                  Retail, Manufacturing and Apparel Expertise
                 </p>
               </div>
             </div>
