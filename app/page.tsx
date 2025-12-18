@@ -1199,7 +1199,7 @@ export default function Home(): JSX.Element {
                         </Link>
 
                         <Link
-                          href="/carrers"
+                          href="/careers"
                           className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
                         >
                           <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
