@@ -240,6 +240,111 @@ const MOCK_CASES: CaseStudy[] = [
   },
 ];
 
+function ApparelERPTabs() {
+  const tabs = ["Pain Points We Solve", "Modules Included", "Capabilities"];
+  const [activeTab, setActiveTab] = useState(tabs[0]);
+
+  return (
+    <div className="w-full">
+      {/* TAB HEADERS */}
+      <div className="flex flex-wrap justify-center gap-4 mb-10">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`px-6 py-3 rounded-full font-semibold transition-all
+              ${
+                activeTab === tab
+                  ? "bg-blue-600 text-white shadow-md"
+                  : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+              }`}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      {/* TAB CONTENT */}
+      <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-md p-8">
+        {/* PAIN POINTS */}
+        {activeTab === "Pain Points We Solve" && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+            <li>
+              • Disconnected workflows between design, production, and retail
+            </li>
+            <li>• Manual job work tracking causing subcontractor delays</li>
+            <li>• Limited visibility into defects, alterations, and returns</li>
+            <li>• Inaccurate costing due to fabric wastage and rework</li>
+            <li>• Manual payroll, approvals, and gate entry processes</li>
+          </ul>
+        )}
+
+        {/* MODULES */}
+        {activeTab === "Modules Included" && (
+          <ul className="space-y-3 text-slate-700">
+            <li>
+              <strong>Sales Operations:</strong> Distributor sales tracking and
+              retail performance visibility.
+            </li>
+            <li>
+              <strong>Purchase Operations:</strong> Centralized procurement of
+              fabrics, trims, and accessories with supplier contracts.
+            </li>
+            <li>
+              <strong>Inventory Management:</strong> Automated stock monitoring
+              and reorder alerts.
+            </li>
+            <li>
+              <strong>Material Requirement Planning (MRP):</strong> Auto
+              calculation of material requirements and PO generation.
+            </li>
+            <li>
+              <strong>Production Planning:</strong> Capacity-based allocation of
+              machines, manpower, and materials.
+            </li>
+            <li>
+              <strong>Job Work & Subcontracting:</strong> Visibility into
+              stitching, dyeing, washing, and finishing units.
+            </li>
+            <li>
+              <strong>Production Traceability:</strong> Track garments from
+              fabric roll to finished product.
+            </li>
+            <li>
+              <strong>Quality Control:</strong> Automated inspections,
+              rejections, and compliance reports.
+            </li>
+            <li>
+              <strong>Gate Entry Management:</strong> Real-time inward and
+              outward goods tracking.
+            </li>
+            <li>
+              <strong>HR & Payroll:</strong> Attendance-linked payroll and
+              centralized employee records.
+            </li>
+            <li>
+              <strong>MIS & Analytical Reports:</strong> Insights into fabric
+              cost, order profitability, and delivery timelines.
+            </li>
+          </ul>
+        )}
+
+        {/* CAPABILITIES */}
+        {activeTab === "Capabilities" && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+            <li>• Predict production delays before they occur</li>
+            <li>• Identify fabric and trim shortages proactively</li>
+            <li>• Improve resource productivity with PMS insights</li>
+            <li>• Detect profit leakage using cost-per-garment tracking</li>
+            <li>• Automated WhatsApp alerts for management</li>
+            <li>• Visual dashboards by SKU, order, or factory</li>
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
 async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   const projectId =
     process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID;
@@ -1069,79 +1174,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
         </section>
         <MarqueeLogos />
 
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
-              <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
-                <h4 className="font-semibold text-amber-800 mb-2">
-                  The problem (we know this feels stressful)
-                </h4>
-                <p className="text-slate-700">
-                  Apparel manufacturers often struggle with demand fluctuations,
-                  manual planning, production delays, and lack of real-time
-                  visibility across units — leading to bottlenecks, rework, and
-                  missed delivery timelines.
-                </p>
-              </article>
-
-              {/* Solution */}
-              <article className="bg-white rounded-lg shadow-md p-6 text-center">
-                <h4 className="font-semibold text-slate-900 mb-2">
-                  Our solution (straightforward)
-                </h4>
-                <p className="text-slate-600">
-                  The <strong>Techative Apparel ERP Suite</strong>, powered by{" "}
-                  <strong>SAP Business One</strong>, unifies production,
-                  planning, quality, and dispatch workflows so your apparel
-                  operations run with precision — across every facility.
-                </p>
-              </article>
-            </div>
-
-            {/* -------------------- KEY CAPABILITIES -------------------- */}
-            <div className="w-full">
-              <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
-                Key Capabilities
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                {capabilities.map(({ icon, title, desc }) => (
-                  <div
-                    key={title}
-                    className="group bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center 
-            transition-transform hover:scale-105 hover:bg-blue-600 hover:text-white cursor-default"
-                  >
-                    <div className="text-4xl mb-4 transition-colors group-hover:text-white">
-                      {icon}
-                    </div>
-                    <h5 className="font-semibold mb-2 text-lg">{title}</h5>
-                    <p className="text-sm text-slate-600 group-hover:text-white">
-                      {desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
-        shadow-lg hover:scale-[1.02] transition-transform"
-              >
-                👗 Get Apparel ERP Demo <span>→</span>
-              </button>
-
-              <button
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-full border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm 
-        hover:shadow-md"
-              >
-                💬 Consult an ERP Expert
-              </button>
-            </div>
-          </div>
-        </section>
+        <ApparelERPTabs />
 
         <CaseStudiesSection />
         <FAQSection />

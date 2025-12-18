@@ -132,6 +132,119 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   return json.result;
 }
 
+function ManufacturingTabs() {
+  const tabs = ["Pain Points We Solve", "Modules Included", "Capabilities"];
+  const [activeTab, setActiveTab] = useState(tabs[0]);
+
+  return (
+    <div className="w-full mt-16">
+      {/* Tabs Header */}
+      <div className="flex flex-wrap justify-center gap-4 mb-10">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`px-6 py-3 rounded-full font-semibold transition-all
+              ${
+                activeTab === tab
+                  ? "bg-blue-600 text-white shadow-md"
+                  : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+              }`}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      {/* Tabs Content */}
+      <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-md p-8">
+        {/* Pain Points */}
+        {activeTab === "Pain Points We Solve" && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+            <li>• Project-based BOM and job tracking gaps</li>
+            <li>• Delayed procurement and MRP inaccuracies</li>
+            <li>• Untracked subcontractor and jobwork activities</li>
+            <li>• Production delays and material wastage</li>
+            <li>• Limited visibility into costing and delivery timelines</li>
+          </ul>
+        )}
+
+        {/* Modules */}
+        {activeTab === "Modules Included" && (
+          <ul className="space-y-3 text-slate-700">
+            <li>
+              <strong>Purchase Operations:</strong> Manage supplier agreements
+              and transactions efficiently.
+            </li>
+            <li>
+              <strong>Inventory Management:</strong> Automated ROL triggers and
+              just-in-time inventory.
+            </li>
+            <li>
+              <strong>Material Requirement Planning (MRP):</strong> Auto
+              calculation of purchase quantities and PO generation.
+            </li>
+            <li>
+              <strong>Production Planning:</strong> Optimal allocation of
+              machines, manpower, and materials.
+            </li>
+            <li>
+              <strong>Subcontract & Jobwork Management:</strong> End-to-end
+              visibility into outsourced work and logistics.
+            </li>
+            <li>
+              <strong>Production Traceability:</strong> Track material flow,
+              validate input vs output, and identify bottlenecks.
+            </li>
+            <li>
+              <strong>Quality Process:</strong> Automated quality checks and
+              compliance tracking.
+            </li>
+            <li>
+              <strong>Gate Entry & Logistics:</strong> Digital tracking of goods
+              movement and gate entries.
+            </li>
+            <li>
+              <strong>HR & Payroll:</strong> Integrated workforce management and
+              payroll automation.
+            </li>
+            <li>
+              <strong>MIS & Analytical Reports:</strong> Financial, operational,
+              and predictive analytics.
+            </li>
+            <li>
+              <strong>Plant Maintenance:</strong> Scheduled maintenance to
+              reduce downtime and extend machine life.
+            </li>
+          </ul>
+        )}
+
+        {/* Capabilities */}
+        {activeTab === "Capabilities" && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+            <li>
+              • <strong>Predictive Analytics:</strong> Identify upcoming
+              shortages and production bottlenecks
+            </li>
+            <li>
+              • <strong>Prescriptive Insights:</strong> System-driven
+              recommendations to improve efficiency
+            </li>
+            <li>
+              • <strong>WhatsApp & SMS Reports:</strong> Automated executive
+              updates for real-time decisions
+            </li>
+            <li>
+              • <strong>Capex–Opex Insights:</strong> Automatic calculation of
+              capital vs operational expenditure
+            </li>
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function ManufacturingERPPageClient(): JSX.Element {
   const router = useRouter();
   const [cases, setCases] = useState<CaseStudy[]>([]);
@@ -1072,6 +1185,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           </div>
         </section>
         <MarqueeLogos />
+        <ManufacturingTabs />
 
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">

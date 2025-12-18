@@ -198,7 +198,92 @@ function MarqueeLogos({
     </section>
   );
 }
+function RetailTabs() {
+  const tabs = ["Pain Points Solved", "Core Modules", "Key Integrations"];
+  const [activeTab, setActiveTab] = useState(tabs[0]);
 
+  return (
+    <div className="w-full mt-16">
+      {/* Tab Headers */}
+      <div className="flex flex-wrap justify-center gap-4 mb-10">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`px-6 py-3 rounded-full font-semibold transition-all
+              ${
+                activeTab === tab
+                  ? "bg-blue-600 text-white shadow-md"
+                  : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+              }`}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      {/* Tab Content */}
+      <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-md p-8">
+        {activeTab === "Pain Points Solved" && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+            <li>• Disconnected POS & Billing Systems</li>
+            <li>• Delayed Stock Replenishment</li>
+            <li>• Complex Promotional Schemes</li>
+            <li>• Vendor Rebate Mismanagement</li>
+            <li>• Complex Scheme Calculations</li>
+            <li>• Inefficient Inter-Store Transfers</li>
+          </ul>
+        )}
+
+        {activeTab === "Core Modules" && (
+          <ul className="space-y-3 text-slate-700">
+            <li>
+              <strong>Online POS Integration:</strong> 100% online POS directly
+              connected to SAP B1 (no syncing needed).
+            </li>
+            <li>
+              <strong>Hybrid POS Integration:</strong> Online & offline billing
+              with real-time SAP B1 sync.
+            </li>
+            <li>
+              <strong>Dynamic Promotional Setup:</strong> Launch targeted offers
+              across stores in minutes.
+            </li>
+            <li>
+              <strong>Vendor Rebate Automation:</strong> Error-free calculation
+              of complex brand schemes.
+            </li>
+            <li>
+              <strong>ROL & Inventory Management:</strong> Auto re-ordering
+              based on live stock levels.
+            </li>
+            <li>
+              <strong>Defective Management:</strong> Automated tracking and
+              processing of damaged goods.
+            </li>
+            <li>
+              <strong>Salesperson App:</strong> Faster billing, instant
+              inventory visibility, seamless customer handoff.
+            </li>
+          </ul>
+        )}
+
+        {activeTab === "Key Integrations" && (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+            <li>• E-commerce inventory & loyalty sync</li>
+            <li>• Finance & EMI partner automation</li>
+            <li>• Brand EDI real-time data exchange</li>
+            <li>• Unicommerce unified order management</li>
+            <li>• Bank & Pine Labs payment reconciliation</li>
+            <li>• E-Invoice & E-Way Bill automation</li>
+            <li>• GST auto-reconciliation</li>
+            <li>• Vendor statement reconciliation</li>
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
 function Contact() {
   const router = useRouter();
 
@@ -1076,77 +1161,9 @@ export default function RetailIndustryPageClient(): JSX.Element {
           </div>
         </section>
         <MarqueeLogos />
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
-              <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
-                <h4 className="font-semibold text-amber-800 mb-2">
-                  The problem (we know this feels stressful)
-                </h4>
-                <p className="text-slate-700">
-                  Retail leaders often struggle with scattered data,
-                  disconnected stores, and manual reconciliations that slow down
-                  operations — especially during peak seasons. That friction
-                  costs time, sales and customer trust.
-                </p>
-              </article>
 
-              <article className="bg-white rounded-lg shadow-md p-6 text-center">
-                <h4 className="font-semibold text-slate-900 mb-2">
-                  Our solution (straightforward)
-                </h4>
-                <p className="text-slate-600">
-                  The <strong>Techative Retail ERP Suite</strong>, powered by{" "}
-                  <strong>SAP Business One</strong>, connects every touchpoint —
-                  from POS to finance — so your business runs like one
-                  synchronized machine.
-                </p>
-              </article>
-            </div>
+        <RetailTabs />
 
-            <div className="w-full">
-              <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
-                Key Capabilities
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                {capabilities.map(({ icon, title, desc }) => (
-                  <div
-                    key={title}
-                    className="group bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center 
-                       transition-transform hover:scale-105 hover:bg-blue-600 hover:text-white cursor-default"
-                  >
-                    <div className="text-4xl mb-4 transition-colors group-hover:text-white">
-                      {icon}
-                    </div>
-                    <h5 className="font-semibold mb-2 text-lg">{title}</h5>
-                    <p className="text-sm text-slate-600 group-hover:text-white">
-                      {desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button
-                onClick={() => router.push("/insights/case-studies")}
-                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
-                   shadow-lg hover:scale-[1.02] transition-transform"
-              >
-                🛍️ See Retail ERP in Action <span>→</span>
-              </button>
-
-              <button
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-full border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm 
-                   hover:shadow-md"
-              >
-                💬 Get Custom Demo
-              </button>
-            </div>
-          </div>
-        </section>
         <section className="py-20 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
