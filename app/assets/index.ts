@@ -33,6 +33,10 @@ export const assets = {
     mistralAI: "/images/mistralAI.png",
     saplogo: "/images/saplogo.png",
     saphanalogo: "/images/saphanalogo.jpeg",
+    malabar: "/images/Malabar-Group-1.webp",
+    kothari: "/images/kothari.webp",
+    a1: "/images/A1-Steels-Logo.png",
+    digi1: "/images/digi1-logo.png",
   },
   icons: {
     insta: "/icons/insta.svg",

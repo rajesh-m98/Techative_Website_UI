@@ -16,6 +16,26 @@ import {
   Settings,
   Code,
   Calendar,
+  Search,
+  BarChart3,
+  Bell,
+  Boxes,
+  Factory,
+  Users,
+  ClipboardCheck,
+  Scissors,
+  Shirt,
+  ShoppingCart,
+  Puzzle,
+  ClipboardList,
+  DoorOpen,
+  BarChart4,
+  Package,
+  LayoutDashboard,
+  Store,
+  Wrench,
+  Warehouse,
+  MessageSquare,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
@@ -52,92 +72,83 @@ type CaseStudy = {
 const isExternalUrl = (url?: string) =>
   typeof url === "string" && /^https?:\/\//.test(url);
 
-function MarqueeLogos({
-  logos = [assets?.images?.naiduhall, assets?.images?.angel],
-}: {
-  logos?: string[];
-}) {
-  if (!logos || logos.length === 0) return null;
-
-  const logosDoubled = [...logos, ...logos];
-
+type LogoGroup = {
+  title: string;
+  logos: string[];
+};
+const logoGroups: LogoGroup[] = [
+  {
+    title: "Apparel Manufacturing",
+    logos: [
+      assets?.images?.naiduhall, // Naidu Hall Apparels
+      assets?.images?.angel, // Angelform
+    ],
+  },
+];
+function ClientLogosGrid() {
   return (
-    <section className="bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+    <section className="bg-slate-50 py-20">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="flex justify-center mb-16">
-          <div className="inline-block rounded-full border-2 border-blue-300 px-10 py-4">
-            <span className="text-blue-700 font-semibold text-lg md:text-xl">
-              Trusted by Retail and Manufacturing Business Leaders
+          <div className="rounded-full border border-blue-300 px-8 py-3">
+            <span className="text-blue-700 font-semibold text-base md:text-lg">
+              Trusted by Apparel <span className="line-through">Business</span>{" "}
+              Leaders
             </span>
           </div>
         </div>
 
-        {/* Marquee */}
-        <div
-          className="overflow-hidden"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
-          }}
-        >
-          <div className="marquee-strip flex items-center">
-            {logosDoubled.map((logoSrc, idx) => {
-              const external = isExternalUrl(logoSrc);
-              const key = `${logoSrc ?? "missing"}-${idx}`;
+        <div className="space-y-20">
+          {logoGroups.map((group, index) => (
+            <div key={index}>
+              {/* Category Title */}
+              <h3 className="text-center text-lg font-semibold text-slate-700 mb-12">
+                {group.title}
+              </h3>
 
-              return (
-                <div
-                  key={key}
-                  className="marquee-logo flex-shrink-0 flex items-center justify-center px-14"
-                  role="img"
-                  aria-label={`client-logo-${idx}`}
-                >
-                  {/* ~2× Bigger logos */}
-                  <div className="relative w-[460px] h-36 md:w-[520px] md:h-40 lg:w-[600px] lg:h-44">
-                    {logoSrc ? (
+              {/* Logos */}
+              <div
+                className="
+          grid
+          grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
+          gap-x-16
+          gap-y-14
+          max-w-6xl
+          mx-auto
+          place-items-center
+        "
+              >
+                {group.logos.map((logo, idx) => {
+                  const isExternal = /^https?:\/\//.test(logo);
+
+                  return (
+                    <div
+                      key={idx}
+                      className="
+                w-[180px]
+                h-[90px]
+                flex
+                items-center
+                justify-center
+              "
+                    >
                       <Image
-                        src={logoSrc}
-                        alt={`client-${idx}`}
-                        fill
-                        sizes="(min-width: 1024px) 600px, 460px"
-                        style={{ objectFit: "contain" }}
-                        priority={idx < 6}
-                        unoptimized={external}
+                        src={logo}
+                        alt={`${group.title}-logo-${idx}`}
+                        width={180}
+                        height={90}
+                        className="object-contain"
+                        unoptimized={isExternal}
                       />
-                    ) : (
-                      <div className="w-full h-full bg-slate-100" />
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-
-      <style jsx>{`
-        .marquee-strip {
-          width: 200%;
-          transform: translateX(-50%);
-          animation: marqueeRight 26s linear infinite;
-          align-items: center;
-        }
-
-        @keyframes marqueeRight {
-          0% {
-            transform: translateX(-50%);
-          }
-          100% {
-            transform: translateX(0%);
-          }
-        }
-
-        .marquee-logo img,
-        .marquee-logo :global(img) {
-          filter: grayscale(100%) contrast(115%) brightness(98%);
-        }
-      `}</style>
     </section>
   );
 }
@@ -244,19 +255,164 @@ function ApparelERPTabs() {
   const tabs = ["Pain Points We Solve", "Modules Included", "Capabilities"];
   const [activeTab, setActiveTab] = useState(tabs[0]);
 
+  const data: Record<
+    string,
+    { icon: any; title: string; description: string }[]
+  > = {
+    "Pain Points We Solve": [
+      {
+        icon: Shirt,
+        title: "Lack of synchronization between design, production & retail",
+        description:
+          "Bridges gaps between design, production, and retail operations.",
+      },
+      {
+        icon: Scissors,
+        title: "Manual job work tracking and subcontract delays ",
+        description:
+          "End-to-end visibility into stitching, dyeing, and finishing units.",
+      },
+      {
+        icon: Search,
+        title: "Difficulty tracing defects and returns",
+        description:
+          "Track defects, alterations, and returns with complete transparency.",
+      },
+      {
+        icon: BarChart3,
+        title: "Unclear costing due to fabric wastage and rework ",
+        description:
+          "Reduce fabric wastage and rework with precise cost tracking.",
+      },
+      {
+        icon: Users,
+        title: "Manual payroll, approvals, and gate management",
+        description: "Automate workforce, approval, and gate entry processes.",
+      },
+    ],
+
+    "Modules Included": [
+      {
+        icon: BarChart3,
+        title: "Sales Operations",
+        description:
+          "Visibility into distributor sales data and retail sell-through performance.",
+      },
+      {
+        icon: ShoppingCart,
+        title: "Purchase Operations",
+        description:
+          "Centralized procurement of fabrics, trims, and accessories with supplier contract management.",
+      },
+      {
+        icon: Boxes,
+        title: "Inventory Management",
+        description:
+          "Automated stock monitoring, reorder alerts, and inventory optimization to avoid production delays.",
+      },
+      {
+        icon: Puzzle,
+        title: "Material Requirement Planning (MRP)",
+        description:
+          "Accurate calculation of fabric and raw material needs with automatic purchase order generation.",
+      },
+      {
+        icon: Factory,
+        title: "Production Planning",
+        description:
+          "Design-driven allocation of machines, manpower, and capacity for efficient production.",
+      },
+      {
+        icon: Scissors,
+        title: "Job Work & Subcontracting",
+        description:
+          "Complete visibility into outsourced stitching, dyeing, and finishing operations.",
+      },
+      {
+        icon: ClipboardList,
+        title: "Production Traceability",
+        description:
+          "Track garments from fabric roll to finished piece, ensuring full accountability.",
+      },
+      {
+        icon: ClipboardCheck,
+        title: "Quality Control",
+        description:
+          "Automated quality inspections, rejection tracking, and inspection reporting.",
+      },
+      {
+        icon: DoorOpen,
+        title: "Gate Entry Management",
+        description:
+          "Real-time tracking of inward and outward goods and delivery movements.",
+      },
+      {
+        icon: Users,
+        title: "HR & Payroll",
+        description:
+          "Centralized employee records with attendance-linked payroll processing.",
+      },
+      {
+        icon: BarChart4,
+        title: "MIS & Analytical Reports",
+        description:
+          "Insights into fabric cost, order profitability, and delivery timelines.",
+      },
+    ],
+
+    Capabilities: [
+      {
+        icon: BarChart3,
+        title: "Production Delay Forecasting",
+        description:
+          "Predict potential production delays before they impact delivery timelines.",
+      },
+      {
+        icon: Package,
+        title: "Material Shortage Prediction",
+        description:
+          "Anticipate fabric and trim shortages early to avoid production stoppages.",
+      },
+      {
+        icon: Settings,
+        title: "Production Management System",
+        description:
+          "Increase machine and manpower productivity through structured production management.",
+      },
+      {
+        icon: Search,
+        title: "Cost per Garment Tracking",
+        description:
+          "Identify profit leaks with detailed cost tracking at the garment and order level.",
+      },
+      {
+        icon: Bell,
+        title: "Automated WhatsApp Updates",
+        description:
+          "Send real-time production and performance updates directly to management.",
+      },
+      {
+        icon: LayoutDashboard,
+        title: "Visual Performance Dashboards",
+        description:
+          "Interactive dashboards showing performance by SKU, order, and factory.",
+      },
+    ],
+  };
+
   return (
-    <div className="w-full">
-      {/* TAB HEADERS */}
-      <div className="flex flex-wrap justify-center gap-4 mb-10">
+    <section className="w-full py-20 bg-white">
+      {/* Tabs */}
+      <div className="flex justify-center gap-4 mb-14">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-6 py-3 rounded-full font-semibold transition-all
+            className={`px-6 py-3 rounded-full font-semibold transition
               ${
                 activeTab === tab
                   ? "bg-blue-600 text-white shadow-md"
-                  : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
           >
             {tab}
@@ -264,84 +420,33 @@ function ApparelERPTabs() {
         ))}
       </div>
 
-      {/* TAB CONTENT */}
-      <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-md p-8">
-        {/* PAIN POINTS */}
-        {activeTab === "Pain Points We Solve" && (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
-            <li>
-              • Disconnected workflows between design, production, and retail
-            </li>
-            <li>• Manual job work tracking causing subcontractor delays</li>
-            <li>• Limited visibility into defects, alterations, and returns</li>
-            <li>• Inaccurate costing due to fabric wastage and rework</li>
-            <li>• Manual payroll, approvals, and gate entry processes</li>
-          </ul>
-        )}
+      {/* Cards */}
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {data[activeTab].map((item, idx) => (
+          <div
+            key={idx}
+            className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center hover:shadow-md transition"
+          >
+            {/* Icon */}
+            <div className="flex justify-center mb-6">
+              <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                <item.icon className="w-6 h-6" />
+              </div>
+            </div>
 
-        {/* MODULES */}
-        {activeTab === "Modules Included" && (
-          <ul className="space-y-3 text-slate-700">
-            <li>
-              <strong>Sales Operations:</strong> Distributor sales tracking and
-              retail performance visibility.
-            </li>
-            <li>
-              <strong>Purchase Operations:</strong> Centralized procurement of
-              fabrics, trims, and accessories with supplier contracts.
-            </li>
-            <li>
-              <strong>Inventory Management:</strong> Automated stock monitoring
-              and reorder alerts.
-            </li>
-            <li>
-              <strong>Material Requirement Planning (MRP):</strong> Auto
-              calculation of material requirements and PO generation.
-            </li>
-            <li>
-              <strong>Production Planning:</strong> Capacity-based allocation of
-              machines, manpower, and materials.
-            </li>
-            <li>
-              <strong>Job Work & Subcontracting:</strong> Visibility into
-              stitching, dyeing, washing, and finishing units.
-            </li>
-            <li>
-              <strong>Production Traceability:</strong> Track garments from
-              fabric roll to finished product.
-            </li>
-            <li>
-              <strong>Quality Control:</strong> Automated inspections,
-              rejections, and compliance reports.
-            </li>
-            <li>
-              <strong>Gate Entry Management:</strong> Real-time inward and
-              outward goods tracking.
-            </li>
-            <li>
-              <strong>HR & Payroll:</strong> Attendance-linked payroll and
-              centralized employee records.
-            </li>
-            <li>
-              <strong>MIS & Analytical Reports:</strong> Insights into fabric
-              cost, order profitability, and delivery timelines.
-            </li>
-          </ul>
-        )}
+            {/* Title */}
+            <h4 className="text-lg font-semibold text-slate-900 mb-3">
+              {item.title}
+            </h4>
 
-        {/* CAPABILITIES */}
-        {activeTab === "Capabilities" && (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
-            <li>• Predict production delays before they occur</li>
-            <li>• Identify fabric and trim shortages proactively</li>
-            <li>• Improve resource productivity with PMS insights</li>
-            <li>• Detect profit leakage using cost-per-garment tracking</li>
-            <li>• Automated WhatsApp alerts for management</li>
-            <li>• Visual dashboards by SKU, order, or factory</li>
-          </ul>
-        )}
+            {/* Description */}
+            <p className="text-sm text-slate-600 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -444,51 +549,52 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
   const capabilities = [
     {
-      icon: "👕",
+      icon: <Factory className="text-blue-600 w-6 h-6" />,
       title: "Production Planning & Subcontracting",
       desc: "Track materials, vendors, and dispatch in real time.",
     },
     {
-      icon: "🧵",
+      icon: <Boxes className="text-blue-600 w-6 h-6" />,
       title: "Material Requirement & Inventory",
-      desc: "Plan purchases precisely, avoid overstock",
+      desc: "Plan purchases precisely and avoid overstock.",
     },
     {
-      icon: "🔍",
+      icon: <ClipboardCheck className="text-blue-600 w-6 h-6" />,
       title: "Quality Control & Traceability",
-      desc: "Validate every output, identify bottlenecks fast.",
+      desc: "Validate every output and identify bottlenecks quickly.",
     },
     {
-      icon: "💬",
+      icon: <MessageSquare className="text-blue-600 w-6 h-6" />,
       title: "Instant Updates",
-      desc: "WhatsApp/SMS integration for supervisors and leaders.",
+      desc: "WhatsApp/SMS integration for supervisors and leadership.",
     },
     {
-      icon: "📊",
+      icon: <BarChart3 className="text-blue-600 w-6 h-6" />,
       title: "MIS & Financial Reports",
       desc: "Keep profitability aligned with production data.",
     },
     {
-      icon: "🏷️",
+      icon: <Warehouse className="text-blue-600 w-6 h-6" />,
       title: "Warehouse Management System",
       desc: "Real-time stock visibility and faster dispatch.",
     },
     {
-      icon: "⚙️",
+      icon: <Settings className="text-blue-600 w-6 h-6" />,
       title: "Production Management System",
-      desc: " Allocate, track, and optimize resources effortlessly. ",
+      desc: "Allocate, track, and optimize resources effortlessly.",
     },
     {
-      icon: "🛠️",
+      icon: <Wrench className="text-blue-600 w-6 h-6" />,
       title: "Plant Maintenance",
-      desc: " Schedule maintenance, minimize downtime, extend machine life. ",
+      desc: "Schedule maintenance, reduce downtime, and extend machine life.",
     },
     {
-      icon: "🏬",
+      icon: <Store className="text-blue-600 w-6 h-6" />,
       title: "Dealer Management System",
-      desc: " Manage pricing, orders, and performance across channels. ",
+      desc: "Manage pricing, orders, and performance across channels.",
     },
   ];
+
   function FAQSection() {
     const [faqs, setFaqs] = useState<FaqItem[]>([]);
     const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -711,6 +817,32 @@ export default function RetailIndustryPageClient(): JSX.Element {
       </section>
     );
   }
+  function MenuCard({
+    href,
+    icon: Icon,
+    title,
+    desc,
+  }: {
+    href: string;
+    icon: any;
+    title: string;
+    desc: string;
+  }) {
+    return (
+      <Link
+        href={href}
+        className="flex items-start gap-4 p-4 rounded-lg border border-slate-200 hover:shadow-md transition"
+      >
+        <div className="w-12 h-12 rounded-md bg-blue-50 flex items-center justify-center">
+          <Icon className="w-6 h-6 text-blue-600" />
+        </div>
+        <div>
+          <h4 className="font-semibold text-slate-900">{title}</h4>
+          <p className="text-sm text-slate-600 mt-1">{desc}</p>
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <div className={`${font.className} min-h-screen bg-white`}>
@@ -724,381 +856,147 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 transition-all duration-200 ${
-          isScrolled ? "bg-black/90 shadow" : "bg-black/80"
+        className={`sticky top-0 z-50 transition ${
+          isScrolled ? "bg-[#26334e] shadow" : "bg-[#26334e]"
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between text-white">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center">
-              <Image
-                src="/images/TechativeLogo.png"
-                alt="Techative"
-                width={140}
-                height={120}
-                priority
-              />
+        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between text-white">
+          {/* Logo */}
+          <Link href="/">
+            <Image
+              src="/images/TechativeLogo.png"
+              alt="Techative"
+              width={140}
+              height={40}
+              priority
+            />
+          </Link>
+
+          {/* Menu */}
+          <div className="hidden md:flex items-center gap-8">
+            <Link href="/" className="hover:text-blue-300 text-sm">
+              Home
+            </Link>
+
+            <Link href="/about">
+              <button className="hover:text-blue-300 text-sm">
+                About Techative
+              </button>
+            </Link>
+
+            <button
+              onClick={() => toggle("industries")}
+              className="hover:text-blue-300 text-sm"
+            >
+              Industries ▾
+            </button>
+
+            <Link href="/insights/blog" className="hover:text-blue-300 text-sm">
+              Blogs{" "}
+            </Link>
+            <Link
+              href="/insights/case-studies"
+              className="hover:text-blue-300 text-sm"
+            >
+              CaseStudy{" "}
+            </Link>
+
+            <Link href="/careers" className="hover:text-blue-300 text-sm">
+              Careers
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center gap-8">
-            <button
-              onClick={() => router.push("/")}
-              className="text-sm font-medium hover:text-blue-300"
-            >
-              Home
-            </button>
-
-            <div className="relative">
-              <button
-                onClick={() => toggle("about")}
-                className="text-sm font-medium hover:text-blue-300"
-              >
-                About Techative ▾
-              </button>
-            </div>
-
-            <div className="relative">
-              <button
-                onClick={() => toggle("services")}
-                className="text-sm font-medium hover:text-blue-300"
-              >
-                Services ▾
-              </button>
-            </div>
-
-            <div className="relative">
-              <button
-                onClick={() => toggle("industries")}
-                className="text-sm font-medium hover:text-blue-300"
-              >
-                Industries ▾
-              </button>
-            </div>
-
-            <div className="relative">
-              <button
-                onClick={() => toggle("insights")}
-                className="text-sm font-medium hover:text-blue-300"
-              >
-                Insights ▾
-              </button>
-            </div>
-          </div>
-
+          {/* Actions */}
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
-              aria-label="Call"
+              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
             >
               <Phone className="w-4 h-4" />
             </a>
+
             <a
               href="mailto:info@techative.in"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
-              aria-label="Email"
+              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <Link
               href="/contact"
-              className="ml-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm"
+              className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-sm"
             >
               Contact us
             </Link>
-
-            <button
-              onClick={() => router.push("/contact")}
-              className="md:hidden ml-2 w-10 h-10 rounded bg-blue-600 flex items-center justify-center"
-            >
-              <Mail className="w-4 h-4 text-white" />
-            </button>
           </div>
         </nav>
 
-        <div className="relative">
-          {(openMenu === "services" ||
-            openMenu === "industries" ||
-            openMenu === "insights" ||
-            openMenu === "about") && (
-            <div
-              className="absolute left-0 top-full w-full bg-white border-t border-gray-200 shadow-xl z-40"
-              role="dialog"
-              aria-modal="false"
-            >
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-                {openMenu === "about" && (
-                  <div className="flex flex-col md:flex-row md:items-stretch">
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
-                      <div>
-                        <h3 className="text-xl font-semibold">
-                          About Techative
-                        </h3>
-                        <p className="text-sm opacity-90 mt-1">
-                          Who we are, culture & careers
-                        </p>
-                      </div>
-                    </div>
+        {/* DROPDOWNS */}
+        {openMenu && (
+          <div
+            className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="max-w-7xl mx-auto px-6 py-8">
+              {openMenu === "about" && (
+                <div className="grid md:grid-cols-3 gap-6">
+                  <MenuCard
+                    href="/about"
+                    icon={FileText}
+                    title="About Us"
+                    desc="Company overview & mission"
+                  />
+                  <MenuCard
+                    href="/contact"
+                    icon={Mail}
+                    title="Contact"
+                    desc="Get in touch with our team"
+                  />
+                </div>
+              )}
 
-                    <div className="md:flex-1 bg-white p-6">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <Link
-                          href="/about"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">About Us</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Company overview & mission
-                            </p>
-                          </div>
-                        </Link>
+              {openMenu === "industries" && (
+                <div className="grid md:grid-cols-3 gap-6">
+                  <MenuCard
+                    href="/industries/retail-erp"
+                    icon={FileText}
+                    title="Retail ERP"
+                    desc="POS & omnichannel systems"
+                  />
+                  <MenuCard
+                    href="/industries/manufacturing-erp"
+                    icon={Database}
+                    title="Manufacturing ERP"
+                    desc="Production & planning"
+                  />
+                  <MenuCard
+                    href="/industries/apparel-erp"
+                    icon={Smartphone}
+                    title="Apparel ERP"
+                    desc="PLM & garment lifecycle"
+                  />
+                </div>
+              )}
 
-                        <Link
-                          href="/contact"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Calendar className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Careers</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Open roles & recruitment
-                            </p>
-                          </div>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {openMenu === "services" && (
-                  <div className="flex flex-col md:flex-row md:items-stretch">
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
-                      <div>
-                        <h3 className="text-xl font-semibold">Our Services</h3>
-                        <p className="text-sm opacity-90 mt-1">
-                          End-to-end digital & cloud engineering
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="md:flex-1 bg-white p-6">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <Link
-                          href="/services/ai-development"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Database className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">AI & Data</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              AI development, ML pipelines & analytics
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/mobile-app"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Smartphone className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">
-                              Digital Engineering
-                            </h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Mobile, web & product engineering
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/sap-b1"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Code className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">CRM / ERP</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              SAP B1, SAP HANA & POS solutions
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/programme-mgmt"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Settings className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Technical Support</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Cloud transformation & managed services
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/chatbot-development"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Newspaper className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Chatbots</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Conversational AI & virtual assistants
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/services/cloud-platforms"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Cloud Platforms</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              AWS, Azure, GCP & cloud migrations
-                            </p>
-                          </div>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {openMenu === "industries" && (
-                  <div className="flex flex-col md:flex-row md:items-stretch">
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
-                      <div>
-                        <h3 className="text-xl font-semibold">Industries</h3>
-                        <p className="text-sm opacity-90 mt-1">
-                          Industry-specific solutions & ERP suites
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="md:flex-1 bg-white p-6">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <Link
-                          href="/industries/retail-erp"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Retail ERP </h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              POS, inventory & omnichannel retail systems
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/industries/manufacturing-erp"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Database className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Manufacturing ERP</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Production planning & process optimization
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/industries/apparel-erp"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Smartphone className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Apparel ERP</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              PLM, production & supply-chain solutions
-                            </p>
-                          </div>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {openMenu === "insights" && (
-                  <div className="flex flex-col md:flex-row md:items-stretch">
-                    <div className="md:w-1/4 bg-blue-600 text-white p-6 flex items-center">
-                      <div>
-                        <h3 className="text-xl font-semibold">Resources</h3>
-                        <p className="text-sm opacity-90 mt-1">
-                          Explore insights, trends, and stories
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="md:flex-1 bg-white p-6">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <Link
-                          href="/insights/blog"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <Newspaper className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Blogs</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Future-ready trends and insights
-                            </p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/insights/case-studies"
-                          className="flex items-start gap-4 p-4 rounded border hover:shadow-md"
-                        >
-                          <div className="w-12 h-12 rounded-md border flex items-center justify-center bg-blue-50">
-                            <FileText className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">Case studies</h4>
-                            <p className="text-sm text-slate-600 mt-1">
-                              Real success, tech-driven impact
-                            </p>
-                          </div>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+              {openMenu === "insights" && (
+                <div className="grid md:grid-cols-2 gap-6">
+                  <MenuCard
+                    href="/insights/blog"
+                    icon={Newspaper}
+                    title="Blogs"
+                    desc="ERP trends & insights"
+                  />
+                  <MenuCard
+                    href="/insights/case-studies"
+                    icon={FileText}
+                    title="Case Studies"
+                    desc="Real-world ERP impact"
+                  />
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </header>
 
       <main className="min-h-screen bg-white">
@@ -1172,10 +1070,80 @@ export default function RetailIndustryPageClient(): JSX.Element {
             </div>
           </div>
         </section>
-        <MarqueeLogos />
+        <ClientLogosGrid />
 
         <ApparelERPTabs />
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
+              <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
+                <h4 className="font-semibold text-amber-800 mb-2">
+                  The problem (we know this feels stressful)
+                </h4>
+                <p className="text-slate-700">
+                  Manufacturers face delays, production inefficiencies, and
+                  visibility gaps across procurement, inventory, and jobwork —
+                  leading to unnecessary costs and missed deadlines.
+                </p>
+              </article>
 
+              {/* Solution */}
+              <article className="bg-white rounded-lg shadow-md p-6 text-center">
+                <h4 className="font-semibold text-slate-900 mb-2">
+                  Our solution (straightforward)
+                </h4>
+                <p className="text-slate-600">
+                  The <strong>Techative Manufacturing ERP Suite</strong>,
+                  powered by <strong>SAP Business One</strong>, centralizes
+                  planning, maintenance, quality and shopfloor operations so
+                  your manufacturing runs with precision.
+                </p>
+              </article>
+            </div>
+
+            <div className="w-full">
+              <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
+                Key Capabilities
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                {capabilities.map(({ icon, title, desc }) => (
+                  <div
+                    key={title}
+                    className="group bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center 
+            transition-transform hover:scale-105 hover:bg-blue-600 hover:text-white cursor-default"
+                  >
+                    <div className="text-4xl mb-4 transition-colors group-hover:text-white">
+                      {icon}
+                    </div>
+                    <h5 className="font-semibold mb-2 text-lg">{title}</h5>
+                    <p className="text-sm text-slate-600 group-hover:text-white">
+                      {desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <button
+                onClick={() => router.push("/contact")}
+                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
+        shadow-lg hover:scale-[1.02] transition-transform"
+              >
+                🏭 Explore Manufacturing ERP Demo <span>→</span>
+              </button>
+
+              <button
+                onClick={() => router.push("/contact")}
+                className="px-6 py-3 rounded-full border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm 
+        hover:shadow-md"
+              >
+                💬 Talk to a Consultant
+              </button>
+            </div>
+          </div>
+        </section>
         <CaseStudiesSection />
         <FAQSection />
 
