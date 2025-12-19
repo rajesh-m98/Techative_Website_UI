@@ -10,7 +10,8 @@ import React, {
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+
 import {
   ArrowRight,
   Database,
@@ -57,26 +58,7 @@ const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
   display: "swap",
 });
-type IconProps = {
-  className?: string;
-};
 
-type CardProps = {
-  icon: ComponentType<IconProps>;
-  text: string;
-};
-
-const Card = ({ icon: Icon, text }: CardProps) => (
-  <div
-    className="group flex items-start gap-4 p-5 rounded-xl border border-slate-200 bg-white transition-all
-                  hover:bg-blue-600 hover:shadow-lg"
-  >
-    <Icon className="h-7 w-7 text-blue-600 transition-colors group-hover:text-white" />
-    <p className="text-slate-700 transition-colors group-hover:text-white">
-      {text}
-    </p>
-  </div>
-);
 type CaseStudy = {
   _id: string;
   title: string;
