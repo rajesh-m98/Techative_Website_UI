@@ -143,26 +143,26 @@ export default function CaseStudiesPageClient() {
               Home
             </Link>
 
-            <button
-              onClick={() => toggle("about")}
-              className="hover:text-blue-300 text-sm"
-            >
-              About Techative ▾
-            </button>
-
+            <Link href="/about">
+              <button className="hover:text-blue-300 text-sm">
+                About Techative
+              </button>
+            </Link>
             <button
               onClick={() => toggle("industries")}
               className="hover:text-blue-300 text-sm"
             >
               Industries ▾
             </button>
-
-            <button
-              onClick={() => toggle("insights")}
+            <Link href="/insights/blog" className="hover:text-blue-300 text-sm">
+              Blogs{" "}
+            </Link>
+            <Link
+              href="/insights/case-studies"
               className="hover:text-blue-300 text-sm"
             >
-              Insights ▾
-            </button>
+              CaseStudy{" "}
+            </Link>
 
             <Link href="/careers" className="hover:text-blue-300 text-sm">
               Careers
