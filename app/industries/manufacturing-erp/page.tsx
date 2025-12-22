@@ -151,7 +151,17 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
 
 function ManufacturingTabs() {
   const tabs = ["Pain Points We Solve", "Modules Included", "Capabilities"];
-  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeTab = tabs[activeIndex];
+
+  // ✅ AUTO TAB SCROLL
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % tabs.length);
+    }, 5000); // 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
 
   const data: Record<
     string,
@@ -160,19 +170,19 @@ function ManufacturingTabs() {
     "Pain Points We Solve": [
       {
         icon: Factory,
-        title: "Project Based BOM and job tracking ",
+        title: "Project Based BOM and job tracking",
         description:
           "Eliminate MRP inaccuracies and procurement delays with automated planning.",
       },
       {
         icon: Boxes,
-        title: "Delayed procurement and MRP errors ",
+        title: "Delayed procurement and MRP errors",
         description:
           "Gain complete visibility into subcontracting and jobwork activities.",
       },
       {
         icon: BarChart3,
-        title: "Untracked subcontractor work ",
+        title: "Untracked subcontractor work",
         description:
           "Reduce production delays and material wastage with real-time tracking.",
       },
@@ -286,13 +296,13 @@ function ManufacturingTabs() {
     <section className="w-full py-20 bg-white">
       {/* Tabs */}
       <div className="flex justify-center gap-4 mb-14">
-        {tabs.map((tab) => (
+        {tabs.map((tab, index) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => setActiveIndex(index)}
             className={`px-6 py-3 rounded-full font-semibold transition
               ${
-                activeTab === tab
+                activeIndex === index
                   ? "bg-blue-600 text-white shadow-md"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
@@ -307,7 +317,8 @@ function ManufacturingTabs() {
         {data[activeTab].map((item, idx) => (
           <div
             key={idx}
-            className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center hover:shadow-md transition"
+            className="bg-white rounded-2xl border border-slate-100 shadow-sm
+              p-8 text-center hover:shadow-md transition"
           >
             {/* Icon */}
             <div className="flex justify-center mb-6">
@@ -331,7 +342,6 @@ function ManufacturingTabs() {
     </section>
   );
 }
-
 export default function ManufacturingERPPageClient(): JSX.Element {
   const router = useRouter();
   const [cases, setCases] = useState<CaseStudy[]>([]);
@@ -439,6 +449,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
     title: string;
     logos: string[];
   };
+
   const logoGroups: LogoGroup[] = [
     {
       title: "Manufacturing",
@@ -450,6 +461,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       ],
     },
   ];
+
   function ClientLogosGrid() {
     return (
       <section className="bg-slate-50 py-20">
@@ -458,7 +470,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           <div className="flex justify-center mb-16">
             <div className="rounded-full border border-blue-300 px-8 py-3">
               <span className="text-blue-700 font-semibold text-base md:text-lg">
-                Trusted by Manufacturing{" "}
+                Trusted by Retail and Manufacturing{" "}
                 <span className="line-through">Business</span> Leaders
               </span>
             </div>
@@ -472,17 +484,17 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                   {group.title}
                 </h3>
 
-                {/* Logos */}
+                {/* Logos Grid */}
                 <div
                   className="
-          grid
-          grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
-          gap-x-16
-          gap-y-14
-          max-w-6xl
-          mx-auto
-          place-items-center
-        "
+                  grid
+                  grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
+                  gap-x-16
+                  gap-y-14
+                  max-w-6xl
+                  mx-auto
+                  place-items-center
+                "
                 >
                   {group.logos.map((logo, idx) => {
                     const isExternal = /^https?:\/\//.test(logo);
@@ -491,19 +503,26 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                       <div
                         key={idx}
                         className="
-                w-[180px]
-                h-[90px]
-                flex
-                items-center
-                justify-center
-              "
+                        w-[180px]
+                        h-[90px]
+                        flex
+                        items-center
+                        justify-center
+                        bg-white
+                        rounded-lg
+                        border
+                        border-slate-200
+                        shadow-sm
+                        hover:shadow-md
+                        transition
+                      "
                       >
                         <Image
                           src={logo}
                           alt={`${group.title}-logo-${idx}`}
                           width={180}
                           height={90}
-                          className="object-contain"
+                          className="object-contain max-h-[60px]"
                           unoptimized={isExternal}
                         />
                       </div>
@@ -517,7 +536,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       </section>
     );
   }
-
   function FAQSection() {
     const [faqs, setFaqs] = useState<FaqItem[]>([]);
     const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -552,7 +570,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       }
     };
 
-    /* ---------------- Pagination range ---------------- */
     let startPage = 1;
     let endPage = totalPage;
 
@@ -635,7 +652,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
     const [activeForm, setActiveForm] = useState<"project">("project");
 
     return (
-      <div className="min-h-screen bg-blue-500 font-geist">
+      <div id="talktoexpert" className="min-h-screen bg-blue-500 font-geist">
         <main>
           <PageTitleContent title="Contact Us" />
 
@@ -827,11 +844,9 @@ export default function ManufacturingERPPageClient(): JSX.Element {
 
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 transition ${
-          isScrolled ? "bg-[#26334e] shadow" : "bg-[#26334e]"
-        }`}
+        className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
-        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between text-white">
+        <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
           {/* Logo */}
           <Link href="/">
             <Image
@@ -843,36 +858,38 @@ export default function ManufacturingERPPageClient(): JSX.Element {
             />
           </Link>
 
-          {/* Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/" className="hover:text-blue-300 text-sm">
+          {/* Menu – pill style */}
+          <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
+            <Link href="/" className="hover:text-blue-400 transition">
               Home
             </Link>
 
-            <Link href="/about">
-              <button className="hover:text-blue-300 text-sm">
-                About Techative
-              </button>
+            <Link href="/about" className="hover:text-blue-400 transition">
+              About Techative
             </Link>
 
             <button
               onClick={() => toggle("industries")}
-              className="hover:text-blue-300 text-sm"
+              className="hover:text-blue-400 transition flex items-center gap-1"
             >
-              Industries ▾
+              Industries <span className="text-xs">▾</span>
             </button>
 
-            <Link href="/insights/blog" className="hover:text-blue-300 text-sm">
-              Blogs{" "}
-            </Link>
             <Link
-              href="/insights/case-studies"
-              className="hover:text-blue-300 text-sm"
+              href="/insights/blog"
+              className="hover:text-blue-400 transition"
             >
-              CaseStudy{" "}
+              Blogs
             </Link>
 
-            <Link href="/careers" className="hover:text-blue-300 text-sm">
+            <Link
+              href="/insights/case-studies"
+              className="hover:text-blue-400 transition"
+            >
+              CaseStudy
+            </Link>
+
+            <Link href="/careers" className="hover:text-blue-400 transition">
               Careers
             </Link>
           </div>
@@ -881,51 +898,34 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Phone className="w-4 h-4" />
             </a>
 
             <a
               href="mailto:info@techative.in"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <Link
               href="/contact"
-              className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-sm"
+              className="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
             >
               Contact us
             </Link>
           </div>
         </nav>
 
-        {/* DROPDOWNS */}
+        {/* DROPDOWNS – unchanged, only styled */}
         {openMenu && (
           <div
             className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="max-w-7xl mx-auto px-6 py-8">
-              {openMenu === "about" && (
-                <div className="grid md:grid-cols-3 gap-6">
-                  <MenuCard
-                    href="/about"
-                    icon={FileText}
-                    title="About Us"
-                    desc="Company overview & mission"
-                  />
-                  <MenuCard
-                    href="/contact"
-                    icon={Mail}
-                    title="Contact"
-                    desc="Get in touch with our team"
-                  />
-                </div>
-              )}
-
               {openMenu === "industries" && (
                 <div className="grid md:grid-cols-3 gap-6">
                   <MenuCard
@@ -971,7 +971,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       </header>
 
       <main className="min-h-screen bg-white">
-        <section className="pt-20 pb-12 bg-black text-white">
+        <section className="pt-20 pb-12  bg-gradient-to-r from-[#0f172a] to-[#1e293b] text-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
@@ -985,13 +985,11 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
-                  <button
-                    onClick={() => router.push("/contact")}
-                    className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold"
-                  >
-                    Talk to an expert
-                  </button>
-
+                  <Link href="#talktoexpert">
+                    <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold">
+                      Talk to an expert
+                    </button>
+                  </Link>
                   <Link
                     href="/insights/case-studies"
                     className="inline-flex items-center gap-2 text-white underline"
@@ -1049,78 +1047,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
 
         <ClientLogosGrid />
         <ManufacturingTabs />
-
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
-              <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
-                <h4 className="font-semibold text-amber-800 mb-2">
-                  The problem (we know this feels stressful)
-                </h4>
-                <p className="text-slate-700">
-                  Manufacturers face delays, production inefficiencies, and
-                  visibility gaps across procurement, inventory, and jobwork —
-                  leading to unnecessary costs and missed deadlines.
-                </p>
-              </article>
-
-              {/* Solution */}
-              <article className="bg-white rounded-lg shadow-md p-6 text-center">
-                <h4 className="font-semibold text-slate-900 mb-2">
-                  Our solution (straightforward)
-                </h4>
-                <p className="text-slate-600">
-                  The <strong>Techative Manufacturing ERP Suite</strong>,
-                  powered by <strong>SAP Business One</strong>, centralizes
-                  planning, maintenance, quality and shopfloor operations so
-                  your manufacturing runs with precision.
-                </p>
-              </article>
-            </div>
-
-            <div className="w-full">
-              <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
-                Key Capabilities
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                {capabilities.map(({ icon, title, desc }) => (
-                  <div
-                    key={title}
-                    className="group bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center 
-            transition-transform hover:scale-105 hover:bg-blue-600 hover:text-white cursor-default"
-                  >
-                    <div className="text-4xl mb-4 transition-colors group-hover:text-white">
-                      {icon}
-                    </div>
-                    <h5 className="font-semibold mb-2 text-lg">{title}</h5>
-                    <p className="text-sm text-slate-600 group-hover:text-white">
-                      {desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
-        shadow-lg hover:scale-[1.02] transition-transform"
-              >
-                🏭 Explore Manufacturing ERP Demo <span>→</span>
-              </button>
-
-              <button
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-full border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm 
-        hover:shadow-md"
-              >
-                💬 Talk to a Consultant
-              </button>
-            </div>
-          </div>
-        </section>
 
         <CaseStudiesSection />
 

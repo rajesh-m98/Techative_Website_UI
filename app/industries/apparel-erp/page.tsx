@@ -76,6 +76,7 @@ type LogoGroup = {
   title: string;
   logos: string[];
 };
+
 const logoGroups: LogoGroup[] = [
   {
     title: "Apparel Manufacturing",
@@ -85,6 +86,7 @@ const logoGroups: LogoGroup[] = [
     ],
   },
 ];
+
 function ClientLogosGrid() {
   return (
     <section className="bg-slate-50 py-20">
@@ -93,8 +95,8 @@ function ClientLogosGrid() {
         <div className="flex justify-center mb-16">
           <div className="rounded-full border border-blue-300 px-8 py-3">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
-              Trusted by Apparel <span className="line-through">Business</span>{" "}
-              Leaders
+              Trusted by Retail and Manufacturing{" "}
+              <span className="line-through">Business</span> Leaders
             </span>
           </div>
         </div>
@@ -107,17 +109,17 @@ function ClientLogosGrid() {
                 {group.title}
               </h3>
 
-              {/* Logos */}
+              {/* Logos Grid */}
               <div
                 className="
-          grid
-          grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
-          gap-x-16
-          gap-y-14
-          max-w-6xl
-          mx-auto
-          place-items-center
-        "
+                  grid
+                  grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
+                  gap-x-16
+                  gap-y-14
+                  max-w-6xl
+                  mx-auto
+                  place-items-center
+                "
               >
                 {group.logos.map((logo, idx) => {
                   const isExternal = /^https?:\/\//.test(logo);
@@ -126,19 +128,26 @@ function ClientLogosGrid() {
                     <div
                       key={idx}
                       className="
-                w-[180px]
-                h-[90px]
-                flex
-                items-center
-                justify-center
-              "
+                        w-[180px]
+                        h-[90px]
+                        flex
+                        items-center
+                        justify-center
+                        bg-white
+                        rounded-lg
+                        border
+                        border-slate-200
+                        shadow-sm
+                        hover:shadow-md
+                        transition
+                      "
                     >
                       <Image
                         src={logo}
                         alt={`${group.title}-logo-${idx}`}
                         width={180}
                         height={90}
-                        className="object-contain"
+                        className="object-contain max-h-[60px]"
                         unoptimized={isExternal}
                       />
                     </div>
@@ -159,7 +168,7 @@ function Contact() {
   const [activeForm, setActiveForm] = useState<"project">("project");
 
   return (
-    <div className="min-h-screen bg-blue-500 font-geist">
+    <div id="talktoexpert" className="min-h-screen bg-blue-500 font-geist">
       <main>
         <PageTitleContent title="Contact Us" />
 
@@ -253,7 +262,16 @@ const MOCK_CASES: CaseStudy[] = [
 
 function ApparelERPTabs() {
   const tabs = ["Pain Points We Solve", "Modules Included", "Capabilities"];
-  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeTab = tabs[activeIndex];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % tabs.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const data: Record<
     string,
@@ -268,7 +286,7 @@ function ApparelERPTabs() {
       },
       {
         icon: Scissors,
-        title: "Manual job work tracking and subcontract delays ",
+        title: "Manual job work tracking and subcontract delays",
         description:
           "End-to-end visibility into stitching, dyeing, and finishing units.",
       },
@@ -280,7 +298,7 @@ function ApparelERPTabs() {
       },
       {
         icon: BarChart3,
-        title: "Unclear costing due to fabric wastage and rework ",
+        title: "Unclear costing due to fabric wastage and rework",
         description:
           "Reduce fabric wastage and rework with precise cost tracking.",
       },
@@ -302,61 +320,53 @@ function ApparelERPTabs() {
         icon: ShoppingCart,
         title: "Purchase Operations",
         description:
-          "Centralized procurement of fabrics, trims, and accessories with supplier contract management.",
+          "Centralized procurement of fabrics, trims, and accessories.",
       },
       {
         icon: Boxes,
         title: "Inventory Management",
-        description:
-          "Automated stock monitoring, reorder alerts, and inventory optimization to avoid production delays.",
+        description: "Automated stock monitoring and reorder alerts.",
       },
       {
         icon: Puzzle,
         title: "Material Requirement Planning (MRP)",
         description:
-          "Accurate calculation of fabric and raw material needs with automatic purchase order generation.",
+          "Accurate material calculation with automatic PO generation.",
       },
       {
         icon: Factory,
         title: "Production Planning",
-        description:
-          "Design-driven allocation of machines, manpower, and capacity for efficient production.",
+        description: "Efficient allocation of machines and manpower.",
       },
       {
         icon: Scissors,
         title: "Job Work & Subcontracting",
-        description:
-          "Complete visibility into outsourced stitching, dyeing, and finishing operations.",
+        description: "Visibility into outsourced operations.",
       },
       {
         icon: ClipboardList,
         title: "Production Traceability",
-        description:
-          "Track garments from fabric roll to finished piece, ensuring full accountability.",
+        description: "Track garments from fabric roll to finished piece.",
       },
       {
         icon: ClipboardCheck,
         title: "Quality Control",
-        description:
-          "Automated quality inspections, rejection tracking, and inspection reporting.",
+        description: "Automated inspections and rejection tracking.",
       },
       {
         icon: DoorOpen,
         title: "Gate Entry Management",
-        description:
-          "Real-time tracking of inward and outward goods and delivery movements.",
+        description: "Real-time inward and outward goods tracking.",
       },
       {
         icon: Users,
         title: "HR & Payroll",
-        description:
-          "Centralized employee records with attendance-linked payroll processing.",
+        description: "Attendance-linked payroll processing.",
       },
       {
         icon: BarChart4,
-        title: "MIS & Analytical Reports",
-        description:
-          "Insights into fabric cost, order profitability, and delivery timelines.",
+        title: "MIS & Reports",
+        description: "Insights into cost, profitability, and timelines.",
       },
     ],
 
@@ -364,38 +374,32 @@ function ApparelERPTabs() {
       {
         icon: BarChart3,
         title: "Production Delay Forecasting",
-        description:
-          "Predict potential production delays before they impact delivery timelines.",
+        description: "Predict delays before they impact delivery.",
       },
       {
         icon: Package,
         title: "Material Shortage Prediction",
-        description:
-          "Anticipate fabric and trim shortages early to avoid production stoppages.",
+        description: "Anticipate shortages early.",
       },
       {
         icon: Settings,
         title: "Production Management System",
-        description:
-          "Increase machine and manpower productivity through structured production management.",
+        description: "Increase productivity through structured management.",
       },
       {
         icon: Search,
         title: "Cost per Garment Tracking",
-        description:
-          "Identify profit leaks with detailed cost tracking at the garment and order level.",
+        description: "Identify profit leaks with detailed costing.",
       },
       {
         icon: Bell,
         title: "Automated WhatsApp Updates",
-        description:
-          "Send real-time production and performance updates directly to management.",
+        description: "Send real-time updates to management.",
       },
       {
         icon: LayoutDashboard,
         title: "Visual Performance Dashboards",
-        description:
-          "Interactive dashboards showing performance by SKU, order, and factory.",
+        description: "Interactive dashboards by SKU and factory.",
       },
     ],
   };
@@ -404,13 +408,13 @@ function ApparelERPTabs() {
     <section className="w-full py-20 bg-white">
       {/* Tabs */}
       <div className="flex justify-center gap-4 mb-14">
-        {tabs.map((tab) => (
+        {tabs.map((tab, index) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => setActiveIndex(index)}
             className={`px-6 py-3 rounded-full font-semibold transition
               ${
-                activeTab === tab
+                activeIndex === index
                   ? "bg-blue-600 text-white shadow-md"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
@@ -427,19 +431,16 @@ function ApparelERPTabs() {
             key={idx}
             className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center hover:shadow-md transition"
           >
-            {/* Icon */}
             <div className="flex justify-center mb-6">
               <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
                 <item.icon className="w-6 h-6" />
               </div>
             </div>
 
-            {/* Title */}
             <h4 className="text-lg font-semibold text-slate-900 mb-3">
               {item.title}
             </h4>
 
-            {/* Description */}
             <p className="text-sm text-slate-600 leading-relaxed">
               {item.description}
             </p>
@@ -449,7 +450,6 @@ function ApparelERPTabs() {
     </section>
   );
 }
-
 async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   const projectId =
     process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID;
@@ -856,11 +856,9 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 transition ${
-          isScrolled ? "bg-[#26334e] shadow" : "bg-[#26334e]"
-        }`}
+        className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
-        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between text-white">
+        <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
           {/* Logo */}
           <Link href="/">
             <Image
@@ -872,36 +870,38 @@ export default function RetailIndustryPageClient(): JSX.Element {
             />
           </Link>
 
-          {/* Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/" className="hover:text-blue-300 text-sm">
+          {/* Menu – pill style */}
+          <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
+            <Link href="/" className="hover:text-blue-400 transition">
               Home
             </Link>
 
-            <Link href="/about">
-              <button className="hover:text-blue-300 text-sm">
-                About Techative
-              </button>
+            <Link href="/about" className="hover:text-blue-400 transition">
+              About Techative
             </Link>
 
             <button
               onClick={() => toggle("industries")}
-              className="hover:text-blue-300 text-sm"
+              className="hover:text-blue-400 transition flex items-center gap-1"
             >
-              Industries ▾
+              Industries <span className="text-xs">▾</span>
             </button>
 
-            <Link href="/insights/blog" className="hover:text-blue-300 text-sm">
-              Blogs{" "}
-            </Link>
             <Link
-              href="/insights/case-studies"
-              className="hover:text-blue-300 text-sm"
+              href="/insights/blog"
+              className="hover:text-blue-400 transition"
             >
-              CaseStudy{" "}
+              Blogs
             </Link>
 
-            <Link href="/careers" className="hover:text-blue-300 text-sm">
+            <Link
+              href="/insights/case-studies"
+              className="hover:text-blue-400 transition"
+            >
+              CaseStudy
+            </Link>
+
+            <Link href="/careers" className="hover:text-blue-400 transition">
               Careers
             </Link>
           </div>
@@ -910,51 +910,34 @@ export default function RetailIndustryPageClient(): JSX.Element {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Phone className="w-4 h-4" />
             </a>
 
             <a
               href="mailto:info@techative.in"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <Link
               href="/contact"
-              className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-sm"
+              className="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
             >
               Contact us
             </Link>
           </div>
         </nav>
 
-        {/* DROPDOWNS */}
+        {/* DROPDOWNS – unchanged, only styled */}
         {openMenu && (
           <div
             className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="max-w-7xl mx-auto px-6 py-8">
-              {openMenu === "about" && (
-                <div className="grid md:grid-cols-3 gap-6">
-                  <MenuCard
-                    href="/about"
-                    icon={FileText}
-                    title="About Us"
-                    desc="Company overview & mission"
-                  />
-                  <MenuCard
-                    href="/contact"
-                    icon={Mail}
-                    title="Contact"
-                    desc="Get in touch with our team"
-                  />
-                </div>
-              )}
-
               {openMenu === "industries" && (
                 <div className="grid md:grid-cols-3 gap-6">
                   <MenuCard
@@ -1001,7 +984,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
       <main className="min-h-screen bg-white">
         {/* Hero - Retail ERP */}
-        <section className="pt-20 pb-12 bg-black text-white">
+        <section className="pt-20 pb-12 bg-gradient-to-r from-[#0f172a] to-[#1e293b] text-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
@@ -1014,12 +997,11 @@ export default function RetailIndustryPageClient(): JSX.Element {
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
-                  <button
-                    onClick={() => router.push("/contact")}
-                    className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold"
-                  >
-                    Talk to an expert
-                  </button>
+                  <Link href="#talktoexpert">
+                    <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold">
+                      Talk to an expert
+                    </button>
+                  </Link>
 
                   <Link
                     href="/insights/case-studies"
@@ -1073,77 +1055,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
         <ClientLogosGrid />
 
         <ApparelERPTabs />
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col gap-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full">
-              <article className="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-lg shadow-sm text-center">
-                <h4 className="font-semibold text-amber-800 mb-2">
-                  The problem (we know this feels stressful)
-                </h4>
-                <p className="text-slate-700">
-                  Manufacturers face delays, production inefficiencies, and
-                  visibility gaps across procurement, inventory, and jobwork —
-                  leading to unnecessary costs and missed deadlines.
-                </p>
-              </article>
 
-              {/* Solution */}
-              <article className="bg-white rounded-lg shadow-md p-6 text-center">
-                <h4 className="font-semibold text-slate-900 mb-2">
-                  Our solution (straightforward)
-                </h4>
-                <p className="text-slate-600">
-                  The <strong>Techative Manufacturing ERP Suite</strong>,
-                  powered by <strong>SAP Business One</strong>, centralizes
-                  planning, maintenance, quality and shopfloor operations so
-                  your manufacturing runs with precision.
-                </p>
-              </article>
-            </div>
-
-            <div className="w-full">
-              <h4 className="font-semibold text-slate-900 text-center mb-8 text-2xl">
-                Key Capabilities
-              </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                {capabilities.map(({ icon, title, desc }) => (
-                  <div
-                    key={title}
-                    className="group bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center 
-            transition-transform hover:scale-105 hover:bg-blue-600 hover:text-white cursor-default"
-                  >
-                    <div className="text-4xl mb-4 transition-colors group-hover:text-white">
-                      {icon}
-                    </div>
-                    <h5 className="font-semibold mb-2 text-lg">{title}</h5>
-                    <p className="text-sm text-slate-600 group-hover:text-white">
-                      {desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold inline-flex items-center gap-2 
-        shadow-lg hover:scale-[1.02] transition-transform"
-              >
-                🏭 Explore Manufacturing ERP Demo <span>→</span>
-              </button>
-
-              <button
-                onClick={() => router.push("/contact")}
-                className="px-6 py-3 rounded-full border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm 
-        hover:shadow-md"
-              >
-                💬 Talk to a Consultant
-              </button>
-            </div>
-          </div>
-        </section>
         <CaseStudiesSection />
         <FAQSection />
 

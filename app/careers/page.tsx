@@ -74,11 +74,9 @@ export default function HiringPage() {
       {/* Header */}
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 transition ${
-          isScrolled ? "bg-[#26334e] shadow" : "bg-[#26334e]"
-        }`}
+        className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
-        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between text-white">
+        <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
           {/* Logo */}
           <Link href="/">
             <Image
@@ -90,36 +88,38 @@ export default function HiringPage() {
             />
           </Link>
 
-          {/* Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/" className="hover:text-blue-300 text-sm">
+          {/* Menu – pill style */}
+          <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
+            <Link href="/" className="hover:text-blue-400 transition">
               Home
             </Link>
 
-            <Link href="/about">
-              <button className="hover:text-blue-300 text-sm">
-                About Techative
-              </button>
+            <Link href="/about" className="hover:text-blue-400 transition">
+              About Techative
             </Link>
 
             <button
               onClick={() => toggle("industries")}
-              className="hover:text-blue-300 text-sm"
+              className="hover:text-blue-400 transition flex items-center gap-1"
             >
-              Industries ▾
+              Industries <span className="text-xs">▾</span>
             </button>
 
-            <Link href="/insights/blog" className="hover:text-blue-300 text-sm">
-              Blogs{" "}
-            </Link>
             <Link
-              href="/insights/case-studies"
-              className="hover:text-blue-300 text-sm"
+              href="/insights/blog"
+              className="hover:text-blue-400 transition"
             >
-              CaseStudy{" "}
+              Blogs
             </Link>
 
-            <Link href="/careers" className="hover:text-blue-300 text-sm">
+            <Link
+              href="/insights/case-studies"
+              className="hover:text-blue-400 transition"
+            >
+              CaseStudy
+            </Link>
+
+            <Link href="/careers" className="hover:text-blue-400 transition">
               Careers
             </Link>
           </div>
@@ -128,51 +128,34 @@ export default function HiringPage() {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Phone className="w-4 h-4" />
             </a>
 
             <a
               href="mailto:info@techative.in"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <Link
               href="/contact"
-              className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-sm"
+              className="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
             >
               Contact us
             </Link>
           </div>
         </nav>
 
-        {/* DROPDOWNS */}
+        {/* DROPDOWNS – unchanged, only styled */}
         {openMenu && (
           <div
             className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="max-w-7xl mx-auto px-6 py-8">
-              {openMenu === "about" && (
-                <div className="grid md:grid-cols-3 gap-6">
-                  <MenuCard
-                    href="/about"
-                    icon={FileText}
-                    title="About Us"
-                    desc="Company overview & mission"
-                  />
-                  <MenuCard
-                    href="/contact"
-                    icon={Mail}
-                    title="Contact"
-                    desc="Get in touch with our team"
-                  />
-                </div>
-              )}
-
               {openMenu === "industries" && (
                 <div className="grid md:grid-cols-3 gap-6">
                   <MenuCard

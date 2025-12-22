@@ -73,7 +73,6 @@ function BlogPageClient() {
   const [totalPage, setTotalPage] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
 
-  /* ================= FETCH BLOGS ================= */
   useEffect(() => {
     loadBlogs();
   }, [page, row]);
@@ -105,7 +104,6 @@ function BlogPageClient() {
     }
   };
 
-  /* ================= PAGINATION RANGE ================= */
   let startPage = 1;
   let endPage = totalPage;
 
@@ -122,19 +120,15 @@ function BlogPageClient() {
     }
   }
 
-  /* ================= FILTER ================= */
   const filteredBlogs = useMemo(() => blogs, [blogs]);
 
-  /* ================= RENDER ================= */
   return (
     <main className="bg-white">
-      {/* ===== HERO ===== */}
       <section className="bg-white text-black py-20 text-center">
         <h1 className="text-4xl lg:text-5xl font-bold">Insights & Stories</h1>
         <p className="text-slate-900 mt-3">Technology & ERP insights</p>
       </section>
 
-      {/* ===== BLOG GRID ===== */}
       <section className="max-w-7xl mx-auto bg-white px-6 pt-10 pb-20">
         {loading ? (
           <p className="text-center text-slate-500">Loading...</p>
@@ -203,6 +197,7 @@ type LogoGroup = {
   title: string;
   logos: string[];
 };
+
 const logoGroups: LogoGroup[] = [
   {
     title: "Retail",
@@ -232,6 +227,7 @@ const logoGroups: LogoGroup[] = [
     ],
   },
 ];
+
 function ClientLogosGrid() {
   return (
     <section className="bg-slate-50 py-20">
@@ -254,17 +250,17 @@ function ClientLogosGrid() {
                 {group.title}
               </h3>
 
-              {/* Logos */}
+              {/* Logos Grid */}
               <div
                 className="
-          grid
-          grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
-          gap-x-16
-          gap-y-14
-          max-w-6xl
-          mx-auto
-          place-items-center
-        "
+                  grid
+                  grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
+                  gap-x-16
+                  gap-y-14
+                  max-w-6xl
+                  mx-auto
+                  place-items-center
+                "
               >
                 {group.logos.map((logo, idx) => {
                   const isExternal = /^https?:\/\//.test(logo);
@@ -273,19 +269,26 @@ function ClientLogosGrid() {
                     <div
                       key={idx}
                       className="
-                w-[180px]
-                h-[90px]
-                flex
-                items-center
-                justify-center
-              "
+                        w-[180px]
+                        h-[90px]
+                        flex
+                        items-center
+                        justify-center
+                        bg-white
+                        rounded-lg
+                        border
+                        border-slate-200
+                        shadow-sm
+                        hover:shadow-md
+                        transition
+                      "
                     >
                       <Image
                         src={logo}
                         alt={`${group.title}-logo-${idx}`}
                         width={180}
                         height={90}
-                        className="object-contain"
+                        className="object-contain max-h-[60px]"
                         unoptimized={isExternal}
                       />
                     </div>
@@ -299,13 +302,14 @@ function ClientLogosGrid() {
     </section>
   );
 }
+
 function TechativeSuite() {
   const suites = [
     {
       title: "End-to-End Retail Automation",
       description:
         "Techative Retail ERP connects your entire retail ecosystem — real-time sales, inventory, finance, promotions, and vendor operations.",
-      icon: Store, // Lucide icon
+      icon: Store,
       tags: [
         "Online POS",
         "Hybrid POS",
@@ -315,13 +319,13 @@ function TechativeSuite() {
         "Defective Management",
         "Salesperson App",
       ],
-      cta: "/solutions/retail-erp",
+      cta: "/industries/retail-erp",
     },
     {
       title: "Core Manufacturing ERP",
       description:
         "A comprehensive ERP suite offering complete visibility from procurement to finished goods, ensuring optimized production & process flow.",
-      icon: Factory, // Lucide icon
+      icon: Factory,
       tags: [
         "Purchase Operations",
         "Inventory",
@@ -335,13 +339,13 @@ function TechativeSuite() {
         "MIS Reports",
         "Plant Maintenance",
       ],
-      cta: "/solutions/manufacturing-erp",
+      cta: "/industries/manufacturing-erp",
     },
     {
       title: "Core Apparel ERP Suite",
       description:
         "Built on SAP Business One, designed for apparel manufacturing — PLM, line balancing, subcontracting, quality control and real-time visibility.",
-      icon: Shirt, // Lucide icon
+      icon: Shirt,
       tags: [
         "Sales Operations",
         "Purchase Operations",
@@ -355,7 +359,7 @@ function TechativeSuite() {
         "HR & Payroll",
         "MIS Reports",
       ],
-      cta: "/solutions/apparel-erp",
+      cta: "/industries/apparel-erp",
     },
   ];
 
@@ -365,32 +369,35 @@ function TechativeSuite() {
         <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 mb-4 text-center">
           Techative Suite
         </h2>
+
+        {/* Quote band */}
         <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 my-12">
           <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
             <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
               “Our business and profitability have increased because of
               Techative”
             </p>
-
             <p className="mt-4 text-base md:text-lg text-blue-100 font-semibold">
               Digi1 – 40 Retail Stores in Maharashtra and Gujarat
             </p>
           </div>
         </div>
+
         <p className="text-slate-600 mb-10 text-center">
           Modern, industry-ready ERP & automation solutions that elevate how
           businesses operate.
         </p>
 
-        {/* —— Scrolling Cards —— */}
-        <div className="flex gap-6 pb-4 no-scrollbar">
+        {/* Cards */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {suites.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={index}
-                className="flex-grow w-full rounded-2xl p-8 text-center border bg-white shadow-md hover:border-blue-500 hover:shadow-blue-200 transition-all duration-300"
+                className="flex flex-col rounded-2xl p-8 text-center border bg-white shadow-md
+                  hover:border-blue-500 hover:shadow-blue-200 transition-all duration-300"
               >
                 {/* Icon */}
                 <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-6">
@@ -408,11 +415,12 @@ function TechativeSuite() {
                 </p>
 
                 {/* Tags */}
-                <div className="flex flex-wrap justify-center gap-2 mb-6">
+                <div className="flex flex-wrap justify-center gap-2 mb-8">
                   {item.tags.map((tag, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 text-xs rounded-full border bg-slate-50 text-slate-700 hover:bg-blue-100 hover:text-blue-600 transition"
+                      className="px-3 py-1 text-xs rounded-full border bg-slate-50 text-slate-700
+                        hover:bg-blue-100 hover:text-blue-600 transition"
                     >
                       {tag}
                     </span>
@@ -420,6 +428,17 @@ function TechativeSuite() {
                 </div>
 
                 {/* CTA */}
+                <div className="mt-auto">
+                  <Link
+                    href={item.cta}
+                    className="inline-flex items-center justify-center gap-2
+                      text-blue-600 font-semibold text-sm
+                      hover:text-blue-700 transition"
+                  >
+                    See more
+                    <span aria-hidden>→</span>
+                  </Link>
+                </div>
               </div>
             );
           })}
@@ -434,7 +453,7 @@ function Contact() {
   const [activeForm, setActiveForm] = useState<"project">("project");
 
   return (
-    <div className="min-h-screen bg-blue-500 font-geist">
+    <div id="contact" className="min-h-screen bg-blue-500 font-geist">
       <main>
         <PageTitleContent title="Contact Us" />
 
@@ -586,9 +605,11 @@ function FAQSection() {
     </section>
   );
 }
-
 function TestimonialCompact() {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const totalDots = 3;
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const cardWidth = 360 + 32; // width + gap
 
   const testimonials = [
     {
@@ -628,18 +649,10 @@ function TestimonialCompact() {
         "Stable systems, consistent data flow, and excellent reporting clarity across locations.",
     },
   ];
-  /* 🔹 MENU CARD COMPONENT */
-
-  const scroll = (dir: "left" | "right") => {
-    scrollRef.current?.scrollBy({
-      left: dir === "left" ? -400 : 400,
-      behavior: "smooth",
-    });
-  };
 
   return (
-    <section className="relative bg-gradient-to-b from-blue-50 to-white py-28 overflow-hidden">
-      <div className="relative max-w-7xl mx-auto px-6">
+    <section className="bg-gradient-to-b from-blue-50 to-white py-28">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-bold text-blue-900">
@@ -650,42 +663,21 @@ function TestimonialCompact() {
           </p>
         </div>
 
-        {/* Wrapper for arrows + scroll */}
-        <div className="relative">
-          {/* LEFT ARROW – before first card */}
-          <button
-            onClick={() => scroll("left")}
-            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2
-               h-12 w-12 items-center justify-center
-               rounded-full bg-blue-600 text-white shadow-lg
-               hover:bg-blue-700 z-10"
-          >
-            ←
-          </button>
-
-          {/* RIGHT ARROW – after last card */}
-          <button
-            onClick={() => scroll("right")}
-            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2
-               h-12 w-12 items-center justify-center
-               rounded-full bg-blue-600 text-white shadow-lg
-               hover:bg-blue-700 z-10"
-          >
-            →
-          </button>
-
-          {/* Scroll Row */}
+        {/* Carousel Viewport */}
+        <div className="overflow-hidden pt-12">
+          {/* Track */}
           <div
-            ref={scrollRef}
-            className="flex gap-8 overflow-x-auto scroll-smooth no-scrollbar
-               px-20 pt-16"
+            className="flex gap-8 transition-transform duration-500 ease-in-out"
+            style={{
+              transform: `translateX(-${activeIndex * cardWidth}px)`,
+            }}
           >
             {testimonials.map((t, idx) => (
               <div
                 key={idx}
                 className="relative flex-shrink-0 w-[360px]
-                   bg-white rounded-3xl border border-blue-100
-                   shadow-xl p-8 flex flex-col"
+                  bg-white rounded-3xl border border-blue-100
+                  shadow-xl p-8 flex flex-col"
               >
                 {/* Avatar */}
                 <div className="absolute -top-10 left-8">
@@ -709,7 +701,7 @@ function TestimonialCompact() {
                       className="w-5 h-5 text-blue-500"
                       fill="currentColor"
                     >
-                      <path d="M9.049 2.927c..." />
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.377 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.377-2.454a1 1 0 00-1.176 0l-3.377 2.454c-.784.57-1.838-.196-1.539-1.118l1.286-3.966a1 1 0 00-.363-1.118L2.098 9.394c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.286-3.967z" />
                     </svg>
                   ))}
                 </div>
@@ -732,11 +724,28 @@ function TestimonialCompact() {
             ))}
           </div>
         </div>
+
+        {/* Dots */}
+        {/* Dots */}
+        <div className="flex justify-center gap-3 mt-10">
+          {[...Array(totalDots)].map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveIndex(i)}
+              className={`h-3 w-3 rounded-full transition-all duration-300
+        ${
+          activeIndex === i
+            ? "bg-blue-600 scale-125"
+            : "bg-blue-200 hover:bg-blue-400"
+        }`}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
-
 function CaseStudiesSection() {
   const [items, setItems] = useState<CaseStudyItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -1051,11 +1060,9 @@ export default function Home(): JSX.Element {
       {/* ================= HEADER ================= */}
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 transition ${
-          isScrolled ? "bg-[#26334e] shadow" : "bg-[#26334e]"
-        }`}
+        className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
-        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between text-white">
+        <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
           {/* Logo */}
           <Link href="/">
             <Image
@@ -1067,32 +1074,38 @@ export default function Home(): JSX.Element {
             />
           </Link>
 
-          {/* Menu */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/" className="hover:text-blue-300 text-sm">
+          {/* Menu – pill style */}
+          <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
+            <Link href="/" className="hover:text-blue-400 transition">
               Home
             </Link>
 
-            <Link href="/about" className="hover:text-blue-300 text-sm">
+            <Link href="/about" className="hover:text-blue-400 transition">
               About Techative
             </Link>
 
             <button
               onClick={() => toggle("industries")}
-              className="hover:text-blue-300 text-sm"
+              className="hover:text-blue-400 transition flex items-center gap-1"
             >
-              Industries ▾
+              Industries <span className="text-xs">▾</span>
             </button>
-            <Link href="/insights/blog" className="hover:text-blue-300 text-sm">
-              Blogs{" "}
+
+            <Link
+              href="/insights/blog"
+              className="hover:text-blue-400 transition"
+            >
+              Blogs
             </Link>
+
             <Link
               href="/insights/case-studies"
-              className="hover:text-blue-300 text-sm"
+              className="hover:text-blue-400 transition"
             >
-              CaseStudy{" "}
+              CaseStudy
             </Link>
-            <Link href="/careers" className="hover:text-blue-300 text-sm">
+
+            <Link href="/careers" className="hover:text-blue-400 transition">
               Careers
             </Link>
           </div>
@@ -1101,28 +1114,28 @@ export default function Home(): JSX.Element {
           <div className="flex items-center gap-3">
             <a
               href="tel:+919788882076"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Phone className="w-4 h-4" />
             </a>
 
             <a
               href="mailto:info@techative.in"
-              className="hidden md:flex w-10 h-10 border border-white/10 rounded items-center justify-center"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <Link
               href="/contact"
-              className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-sm"
+              className="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
             >
               Contact us
             </Link>
           </div>
         </nav>
 
-        {/* DROPDOWNS */}
+        {/* DROPDOWNS – unchanged, only styled */}
         {openMenu && (
           <div
             className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
@@ -1185,13 +1198,6 @@ export default function Home(): JSX.Element {
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 items-center min-h-[90vh]">
             {/* LEFT CONTENT */}
             <div className="space-y-8">
-              <span className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-blue-400 font-semibold">
-                <span className="bg-blue-500 text-white px-2 py-0.5 rounded-full text-[10px]">
-                  NEW
-                </span>
-                Corporate Agency On Market
-              </span>
-
               <h1 className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight">
                 SAP B1 Solutions, the Way Your Business Thinks
               </h1>
@@ -1202,8 +1208,8 @@ export default function Home(): JSX.Element {
               </p>
 
               <Link href="#learnmore" className="mt-2">
-                <button className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-full text-white font-semibold shadow-lg">
-                  <span className="w-8 h-8 flex items-center justify-center bg-black/20 rounded-full">
+                <button className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition mt-4 px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+                  <span className="w-6 h-6 flex items-center justify-center bg-black/20 rounded-full">
                     ↗
                   </span>
                   Learn More
@@ -1289,13 +1295,13 @@ export default function Home(): JSX.Element {
               </div>
 
               <div
-                className="absolute z-20 bottom-24 right-0 flex items-center gap-4
+                className="absolute z-20 bottom-24 right-0 flex items-center gap-3
   bg-[#2b3a55]/90 backdrop-blur-md
-  px-6 py-4 rounded-xl
-  shadow-[0_20px_40px_rgba(0,0,0,0.35)]
+  px-4 py-3 rounded-lg
+  shadow-[0_12px_24px_rgba(0,0,0,0.35)]
   animate-float-x"
               >
-                <div className="relative w-24 h-24 flex items-center justify-center">
+                <div className="relative w-16 h-16 flex items-center justify-center">
                   <div
                     className="absolute inset-0 rounded-full"
                     style={{
@@ -1303,15 +1309,15 @@ export default function Home(): JSX.Element {
                         "conic-gradient(#3b82f6 0% 80%, rgba(255,255,255,0.25) 80% 100%)",
                     }}
                   />
-                  <div className="absolute inset-[10px] bg-[#2b3a55] rounded-full flex items-center justify-center">
-                    <span className="text-white text-lg font-semibold">
+                  <div className="absolute inset-[6px] bg-[#2b3a55] rounded-full flex items-center justify-center">
+                    <span className="text-white text-sm font-semibold">
                       80%
                     </span>
                   </div>
                 </div>
 
                 {/* Text */}
-                <p className="text-white text-lg leading-snug">
+                <p className="text-white text-sm leading-snug max-w-[180px]">
                   Retail, Manufacturing and Apparel Expertise
                 </p>
               </div>
@@ -1480,9 +1486,6 @@ export default function Home(): JSX.Element {
             </p>
           </div>
         </div>
-        <FAQSection />
-        <Contact />
-
         <section className="py-20 lg:py-28 bg-blue-200 text-white">
           <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
             <BlurText
@@ -1502,7 +1505,7 @@ export default function Home(): JSX.Element {
                 className="text-base md:text-xl text-center"
               />
 
-              <Link href="/contact">
+              <Link href="#contact" scroll>
                 <Button
                   variant="default"
                   className="text-sm md:text-xl font-extrabold w-fit flex flex-row gap-2 items-center p-8 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
@@ -1513,6 +1516,8 @@ export default function Home(): JSX.Element {
             </div>
           </div>
         </section>
+        <FAQSection />
+        <Contact />
       </main>
 
       <div className="relative z-30">
