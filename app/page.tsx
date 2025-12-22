@@ -24,6 +24,8 @@ import {
   Store,
   Factory,
   Shirt,
+  ChevronDown,
+  Menu,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
@@ -38,6 +40,7 @@ import { FaqItem } from "@/services/models/faq.models";
 import { cn } from "@/lib/utils";
 import PageTitleContent from "@/components/common/page-title-content";
 import ProjectForm from "@/components/contact/ProjectForm";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const font = localFont({
   src: "./fonts/PlusJakartaSans-Regular.ttf",
@@ -1020,6 +1023,36 @@ function MenuCard({
   );
 }
 
+function MobileAccordion({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between hover:text-blue-400 transition"
+      >
+        {title}
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div className="mt-3 ml-4 flex flex-col gap-3 text-white/80">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------------- HOME ---------------- */
 export default function Home(): JSX.Element {
   const router = useRouter();
@@ -1057,13 +1090,12 @@ export default function Home(): JSX.Element {
 
   return (
     <div className={`${font.className} min-h-screen bg-white`}>
-      {/* ================= HEADER ================= */}
       <header
         ref={headerRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
-          {/* Logo */}
+          {/* LOGO */}
           <Link href="/">
             <Image
               src="/images/TechativeLogo.png"
@@ -1074,7 +1106,7 @@ export default function Home(): JSX.Element {
             />
           </Link>
 
-          {/* Menu – pill style */}
+          {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
             <Link href="/" className="hover:text-blue-400 transition">
               Home
@@ -1110,8 +1142,9 @@ export default function Home(): JSX.Element {
             </Link>
           </div>
 
-          {/* Actions */}
+          {/* ACTIONS */}
           <div className="flex items-center gap-3">
+            {/* Desktop */}
             <a
               href="tel:+919788882076"
               className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
@@ -1128,14 +1161,32 @@ export default function Home(): JSX.Element {
 
             <Link
               href="/contact"
-              className="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
+              className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
             >
               Contact us
             </Link>
+
+            {/* MOBILE SLIDER */}
+            <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <button className="p-2 rounded-md hover:bg-blue-500/10 transition">
+                    <Menu className="w-6 h-6 text-white" />
+                  </button>
+                </SheetTrigger>
+
+                <SheetContent
+                  side="left"
+                  className="bg-[#0f172a] text-white w-[280px]"
+                >
+                  <MobileMenu />
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </nav>
 
-        {/* DROPDOWNS – unchanged, only styled */}
+        {/* DESKTOP DROPDOWNS */}
         {openMenu && (
           <div
             className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
@@ -1740,6 +1791,35 @@ export default function Home(): JSX.Element {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function MobileMenu() {
+  return (
+    <div className="mt-10 flex flex-col gap-6 text-sm">
+      <Link href="/">Home</Link>
+      <Link href="/about">About Techative</Link>
+
+      <MobileAccordion title="Industries">
+        <Link href="/industries/retail-erp">Retail ERP</Link>
+        <Link href="/industries/manufacturing-erp">Manufacturing ERP</Link>
+        <Link href="/industries/apparel-erp">Apparel ERP</Link>
+      </MobileAccordion>
+
+      <MobileAccordion title="Insights">
+        <Link href="/insights/blog">Blogs</Link>
+        <Link href="/insights/case-studies">Case Studies</Link>
+      </MobileAccordion>
+
+      <Link href="/careers">Careers</Link>
+
+      <Link
+        href="/contact"
+        className="mt-4 text-center px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition"
+      >
+        Contact Us
+      </Link>
     </div>
   );
 }

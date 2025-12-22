@@ -39,6 +39,8 @@ import {
   Globe,
   Package,
   Truck,
+  ChevronDown,
+  Menu,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
@@ -53,6 +55,7 @@ import { CaseStudyItem } from "@/services/models/casestudy.models";
 import { FaqItem } from "@/services/models/faq.models";
 import { getAllFaq } from "@/services/faq.service";
 import localFont from "next/font/local";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
@@ -810,7 +813,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
-          {/* Logo */}
+          {/* LOGO */}
           <Link href="/">
             <Image
               src="/images/TechativeLogo.png"
@@ -821,7 +824,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
             />
           </Link>
 
-          {/* Menu – pill style */}
+          {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
             <Link href="/" className="hover:text-blue-400 transition">
               Home
@@ -857,8 +860,9 @@ export default function RetailIndustryPageClient(): JSX.Element {
             </Link>
           </div>
 
-          {/* Actions */}
+          {/* ACTIONS */}
           <div className="flex items-center gap-3">
+            {/* Desktop */}
             <a
               href="tel:+919788882076"
               className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
@@ -875,14 +879,32 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
             <Link
               href="/contact"
-              className="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
+              className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
             >
               Contact us
             </Link>
+
+            {/* MOBILE SLIDER */}
+            <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <button className="p-2 rounded-md hover:bg-blue-500/10 transition">
+                    <Menu className="w-6 h-6 text-white" />
+                  </button>
+                </SheetTrigger>
+
+                <SheetContent
+                  side="left"
+                  className="bg-[#0f172a] text-white w-[280px]"
+                >
+                  <MobileMenu />
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </nav>
 
-        {/* DROPDOWNS – unchanged, only styled */}
+        {/* DESKTOP DROPDOWNS */}
         {openMenu && (
           <div
             className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
@@ -1005,112 +1027,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
         <ClientLogosGrid />
 
         <RetailTabs />
-
-        <section className="py-20 bg-slate-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div className="rounded-xl bg-white shadow-md border border-slate-100 overflow-hidden">
-                <div className="bg-blue-600 px-6 py-4">
-                  <h3 className="text-white font-semibold text-lg">Outcome</h3>
-                  <p className="text-blue-100 text-sm">
-                    Tangible, measurable wins we deliver.
-                  </p>
-                </div>
-
-                <div className="p-6">
-                  <div className="grid grid-cols-3 gap-6 text-center mb-6">
-                    <div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        +25%
-                      </div>
-                      <p className="text-sm text-slate-600 mt-1">
-                        Checkout speed
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        +27%
-                      </div>
-                      <p className="text-sm text-slate-600 mt-1">
-                        Inventory accuracy
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="text-2xl font-bold text-blue-600">
-                        -40%
-                      </div>
-                      <p className="text-sm text-slate-600 mt-1">Stockouts</p>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-3 text-sm text-slate-700">
-                    <li>• Faster billing and checkout.</li>
-                    <li>• Improved margins via better stock control.</li>
-                    <li>• Zero operational lag across channels.</li>
-                  </ul>
-                </div>
-              </div>
-
-              {/* ===== Proof Card ===== */}
-              <div className="rounded-xl bg-white shadow-md border border-slate-100 overflow-hidden">
-                <div className="px-6 py-4 border-b border-slate-100">
-                  <h3 className="font-semibold text-lg text-slate-900">
-                    Proof
-                  </h3>
-                  <p className="text-sm text-slate-500">
-                    Clients & outcomes that demonstrate impact.
-                  </p>
-                </div>
-
-                <div className="p-6 space-y-5">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <p className="font-semibold text-slate-900">
-                        Pai International
-                      </p>
-                      <p className="text-sm text-slate-500">
-                        Omnichannel rollout — reduced stockouts
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <p className="font-semibold text-slate-900">
-                        Sathya Agencies
-                      </p>
-                      <p className="text-sm text-slate-500">
-                        POS standardization & reporting
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <p className="font-semibold text-slate-900">
-                        Nandilath G Mart
-                      </p>
-                      <p className="text-sm text-slate-500">
-                        Central inventory & promotions
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100">
-                    <a
-                      href="/case-studies"
-                      className="text-sm font-semibold text-blue-600 hover:underline"
-                    >
-                      Read case studies →
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <CaseStudiesSection />
         <FAQSection />
@@ -1334,6 +1250,64 @@ export default function RetailIndustryPageClient(): JSX.Element {
           </div>
         </footer>
       </main>
+    </div>
+  );
+}
+
+function MobileAccordion({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between hover:text-blue-400 transition"
+      >
+        {title}
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div className="mt-3 ml-4 flex flex-col gap-3 text-white/80">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+function MobileMenu() {
+  return (
+    <div className="mt-10 flex flex-col gap-6 text-sm">
+      <Link href="/">Home</Link>
+      <Link href="/about">About Techative</Link>
+
+      <MobileAccordion title="Industries">
+        <Link href="/industries/retail-erp">Retail ERP</Link>
+        <Link href="/industries/manufacturing-erp">Manufacturing ERP</Link>
+        <Link href="/industries/apparel-erp">Apparel ERP</Link>
+      </MobileAccordion>
+
+      <MobileAccordion title="Insights">
+        <Link href="/insights/blog">Blogs</Link>
+        <Link href="/insights/case-studies">Case Studies</Link>
+      </MobileAccordion>
+
+      <Link href="/careers">Careers</Link>
+
+      <Link
+        href="/contact"
+        className="mt-4 text-center px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition"
+      >
+        Contact Us
+      </Link>
     </div>
   );
 }
