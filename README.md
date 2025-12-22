@@ -4,3 +4,4 @@ home page
 Ui corrections
 error correction s
 ui 
+mobile view
