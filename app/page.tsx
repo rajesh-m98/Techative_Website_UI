@@ -37,9 +37,6 @@ import { BlogItem } from "@/services/models/blog.models";
 import { getAllBlogs } from "@/services/blog.service";
 import { getAllFaq } from "@/services/faq.service";
 import { FaqItem } from "@/services/models/faq.models";
-import { cn } from "@/lib/utils";
-import PageTitleContent from "@/components/common/page-title-content";
-import ProjectForm from "@/components/contact/ProjectForm";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const font = localFont({
@@ -453,29 +450,171 @@ function TechativeSuite() {
 function Contact() {
   const router = useRouter();
 
-  const [activeForm, setActiveForm] = useState<"project">("project");
-
   return (
     <div id="contact" className="min-h-screen bg-blue-500 font-geist">
       <main>
-        <PageTitleContent title="Contact Us" />
-
-        <section className="bg-white py-10">
-          <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto">
-            {/* FORM TOGGLE */}
-
-            {/* FORM CARD */}
-            <div className="mb-6">
-              <h2 className="text-xl font-semibold text-slate-800">
-                Project Inquiry
-              </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Tell us briefly about your requirement and we’ll get back to
-                you.
+        <section id="call" className="py-20 bg-white">
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="mb-8">
+              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-blue-500">
+                Get answers to your questions
+              </h1>
+              <p className="text-slate-600 mt-4 max-w-2xl">
+                Our clients turn to us to help them reimagine ways of working
+                with technology.
               </p>
             </div>
 
-            {activeForm === "project" && <ProjectForm />}
+            {/* Form card */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+              <form className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Name */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Name*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Name*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Email */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Email*
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Organization */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Organization*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Organization*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Contact Number */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Contact Number*
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="+1 234 567 890"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Region (select) */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Region*
+                  </label>
+                  <div className="relative">
+                    <select
+                      required
+                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
+                    >
+                      <option>Americas</option>
+                      <option>EMEA</option>
+                      <option>APAC</option>
+                    </select>
+                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
+                      ▾
+                    </span>
+                  </div>
+                </div>
+
+                {/* Inquiry Type (select) */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Inquiry Type*
+                  </label>
+                  <div className="relative">
+                    <select
+                      required
+                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
+                    >
+                      <option>General</option>
+                      <option>Sales</option>
+                      <option>Partnership</option>
+                    </select>
+                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
+                      ▾
+                    </span>
+                  </div>
+                </div>
+
+                {/* Message spanning two columns */}
+                <div className="sm:col-span-2 flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Message
+                  </label>
+                  <textarea
+                    rows={8}
+                    placeholder="Write your message..."
+                    className="min-h-[160px] bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 py-4 text-sm focus:outline-none resize-y"
+                  />
+                </div>
+
+                {/* Checkbox + submit */}
+                <div className="sm:col-span-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-1">
+                  <label className="flex items-start gap-3 text-sm text-slate-600 md:max-w-3/4">
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-4 w-4 rounded border-slate-300"
+                    />
+                    <span>
+                      I would like Cognizant to contact me based on the
+                      information provided above. I agree to the processing of
+                      my personal data as described in the{" "}
+                      <a href="#" className="underline text-[#0B6ED1]">
+                        Privacy Notice
+                      </a>
+                      .
+                    </span>
+                  </label>
+
+                  <div className="flex-shrink-0">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-3 bg-blue-200 hover:bg-blue-500 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
+                    >
+                      <span>Submit</span>
+                      <span className="text-white/90">▸</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* reCAPTCHA note */}
+                <p className="sm:col-span-2 text-xs text-slate-500 mt-4">
+                  This site is protected by reCAPTCHA and the Google{" "}
+                  <a href="#" className="underline text-[#0B6ED1]">
+                    Privacy Policy
+                  </a>{" "}
+                  and{" "}
+                  <a href="#" className="underline text-[#0B6ED1]">
+                    Terms of Service
+                  </a>{" "}
+                  apply.
+                </p>
+              </form>
+            </div>
           </div>
         </section>
       </main>
@@ -1509,81 +1648,6 @@ export default function Home(): JSX.Element {
             </p>
           </div>
         </div>
-        <section className="py-20 lg:py-28 bg-slate-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              {/* LEFT IMAGE BLOCK */}
-              <div className="relative rounded-3xl overflow-hidden shadow-xl">
-                <div className="relative w-full h-[420px] md:h-[520px] lg:h-[640px] rounded-3xl overflow-hidden">
-                  <Image
-                    src="https://ex-coders.com/html/brevon/assets/img/home-1/faq-image.jpg"
-                    alt="Collaboration"
-                    fill
-                    priority
-                    className="object-cover"
-                  />
-                </div>
-
-                {/* Overlay Metric */}
-                <div className="absolute bottom-6 right-6 bg-slate-900 text-white rounded-2xl p-6 shadow-lg">
-                  <p className="text-sm text-slate-300 mb-2">
-                    Business Increase
-                  </p>
-
-                  <div className="flex items-end gap-4">
-                    <span className="text-4xl font-bold">3X</span>
-
-                    {/* Bars */}
-                    <div className="flex items-end gap-1 h-12">
-                      <span className="w-3 h-3 bg-blue-500 rounded-sm"></span>
-                      <span className="w-3 h-5 bg-blue-500 rounded-sm"></span>
-                      <span className="w-3 h-8 bg-blue-500 rounded-sm"></span>
-                      <span className="w-3 h-12 bg-blue-500 rounded-sm"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* RIGHT CONTENT (UNCHANGED TEXT) */}
-              <div>
-                <span className="inline-flex items-center gap-2 text-blue-600 font-semibold mb-4 uppercase">
-                  ★ Ready to Collaborate With Us?
-                </span>
-
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-6">
-                  Ready to Collaborate With Us?
-                </h2>
-
-                <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-xl mb-10">
-                  If you already have an awesome idea for your project and do
-                  not know how to make it real? Don&apos;t worry we are here to
-                  help you realize your idea.
-                </p>
-
-                <Link href="#contact" scroll>
-                  <Button
-                    variant="default"
-                    className="
-              text-base md:text-lg
-              font-bold
-              px-8 py-6
-              bg-blue-600
-              hover:bg-blue-700
-              text-white
-              rounded-xl
-              shadow-lg
-              inline-flex
-              items-center
-              gap-2
-            "
-                  >
-                    Let&apos;s Talk Now <ArrowRight className="w-5 h-5" />
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <FAQSection />
         <Contact />
@@ -1629,34 +1693,6 @@ export default function Home(): JSX.Element {
                 >
                   Manufacturing
                 </li>
-                <li
-                  onClick={() => router.push("/industries/automotive")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Automotive
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Solutions
-              </h3>
-              <ul className="flex flex-col gap-3 text-sm">
-                <li
-                  onClick={() => router.push("/solutions/sap-business-one")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  SAP Business One
-                </li>
-                <li
-                  onClick={() =>
-                    router.push("/solutions/sap-business-one-hana")
-                  }
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  SAP Business One HANA
-                </li>
               </ul>
             </div>
           </div>
@@ -1678,7 +1714,6 @@ export default function Home(): JSX.Element {
               >
                 Contact Us
               </li>
-              <li className="hover:text-gray-300 cursor-pointer">Review Us</li>
             </ul>
           </div>
 
@@ -1727,15 +1762,6 @@ export default function Home(): JSX.Element {
             <p className="text-sm">
               © Techative Solutions Private Limited 2025 All Rights Reserved
             </p>
-
-            <div className="flex flex-row gap-5 text-sm">
-              <span className="hover:text-gray-300 cursor-pointer">
-                Sitemap
-              </span>
-              <span className="hover:text-gray-300 cursor-pointer">
-                Privacy Policy
-              </span>
-            </div>
 
             <div className="flex flex-row gap-2">
               <a

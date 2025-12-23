@@ -23,6 +23,12 @@ import {
   Menu,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import localFont from "next/font/local";
+
+const font = localFont({
+  src: "../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
 
 type OpenMenu = "about" | "services" | "industries" | "insights" | null;
 function MenuCard({
@@ -73,7 +79,7 @@ export default function HiringPage() {
     setOpenMenu((prev) => (prev === menu ? null : menu));
 
   return (
-    <div className="min-h-screen bg-white font-geist">
+    <div className={`${font.className} min-h-screen bg-white`}>
       {/* Header */}
       <header
         ref={headerRef}
@@ -225,18 +231,170 @@ export default function HiringPage() {
       <PageTitleContent title="Careers at Techative" />
 
       <div className="max-w-5xl mx-auto px-6 py-16">
-        <div className="mb-8">
-          <h2 className="text-2xl font-semibold text-slate-900">
-            Apply for This Role
-          </h2>
-          <p className="text-sm md:text-base text-slate-600 mt-2 max-w-2xl">
-            Interested in joining our team? Submit your application below and
-            our recruitment team will review your profile and get back to you if
-            there’s a match.
-          </p>
-        </div>
+        <section id="call" className="py-20 bg-white">
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="mb-8">
+              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-blue-500">
+                Get answers to your questions
+              </h1>
+              <p className="text-slate-600 mt-4 max-w-2xl">
+                Our clients turn to us to help them reimagine ways of working
+                with technology.
+              </p>
+            </div>
 
-        <HiringForm />
+            {/* Form card */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+              <form className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Name */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Name*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Name*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Email */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Email*
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Organization */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Organization*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Organization*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Contact Number */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Contact Number*
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="+1 234 567 890"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Region (select) */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Region*
+                  </label>
+                  <div className="relative">
+                    <select
+                      required
+                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
+                    >
+                      <option>Americas</option>
+                      <option>EMEA</option>
+                      <option>APAC</option>
+                    </select>
+                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
+                      ▾
+                    </span>
+                  </div>
+                </div>
+
+                {/* Inquiry Type (select) */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Inquiry Type*
+                  </label>
+                  <div className="relative">
+                    <select
+                      required
+                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
+                    >
+                      <option>General</option>
+                      <option>Sales</option>
+                      <option>Partnership</option>
+                    </select>
+                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
+                      ▾
+                    </span>
+                  </div>
+                </div>
+
+                {/* Message spanning two columns */}
+                <div className="sm:col-span-2 flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Message
+                  </label>
+                  <textarea
+                    rows={8}
+                    placeholder="Write your message..."
+                    className="min-h-[160px] bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 py-4 text-sm focus:outline-none resize-y"
+                  />
+                </div>
+
+                {/* Checkbox + submit */}
+                <div className="sm:col-span-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-1">
+                  <label className="flex items-start gap-3 text-sm text-slate-600 md:max-w-3/4">
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-4 w-4 rounded border-slate-300"
+                    />
+                    <span>
+                      I would like Cognizant to contact me based on the
+                      information provided above. I agree to the processing of
+                      my personal data as described in the{" "}
+                      <a href="#" className="underline text-[#0B6ED1]">
+                        Privacy Notice
+                      </a>
+                      .
+                    </span>
+                  </label>
+
+                  <div className="flex-shrink-0">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-3 bg-blue-200 hover:bg-blue-500 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
+                    >
+                      <span>Submit</span>
+                      <span className="text-white/90">▸</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* reCAPTCHA note */}
+                <p className="sm:col-span-2 text-xs text-slate-500 mt-4">
+                  This site is protected by reCAPTCHA and the Google{" "}
+                  <a href="#" className="underline text-[#0B6ED1]">
+                    Privacy Policy
+                  </a>{" "}
+                  and{" "}
+                  <a href="#" className="underline text-[#0B6ED1]">
+                    Terms of Service
+                  </a>{" "}
+                  apply.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* ===== Footer (keeps same layout as original) ===== */}
@@ -280,34 +438,6 @@ export default function HiringPage() {
                 >
                   Manufacturing
                 </li>
-                <li
-                  onClick={() => router.push("/industries/automotive")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Automotive
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Solutions
-              </h3>
-              <ul className="flex flex-col gap-3 text-sm">
-                <li
-                  onClick={() => router.push("/solutions/sap-business-one")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  SAP Business One
-                </li>
-                <li
-                  onClick={() =>
-                    router.push("/solutions/sap-business-one-hana")
-                  }
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  SAP Business One HANA
-                </li>
               </ul>
             </div>
           </div>
@@ -329,7 +459,6 @@ export default function HiringPage() {
               >
                 Contact Us
               </li>
-              <li className="hover:text-gray-300 cursor-pointer">Review Us</li>
             </ul>
           </div>
 
@@ -378,15 +507,6 @@ export default function HiringPage() {
             <p className="text-sm">
               © Techative Solutions Private Limited 2025 All Rights Reserved
             </p>
-
-            <div className="flex flex-row gap-5 text-sm">
-              <span className="hover:text-gray-300 cursor-pointer">
-                Sitemap
-              </span>
-              <span className="hover:text-gray-300 cursor-pointer">
-                Privacy Policy
-              </span>
-            </div>
 
             <div className="flex flex-row gap-2">
               <a

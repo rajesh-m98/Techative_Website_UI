@@ -14,11 +14,8 @@ import ProjectForm from "@/components/contact/ProjectForm";
 
 import { cn } from "@/lib/utils";
 import {
-  Calendar,
-  Code,
   Database,
   Smartphone,
-  Settings,
   Phone,
   Mail,
   Newspaper,
@@ -27,6 +24,12 @@ import {
   Menu,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import localFont from "next/font/local";
+
+const font = localFont({
+  src: "../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
 
 function MenuCard({
   href,
@@ -81,7 +84,7 @@ export default function Contact() {
     setOpenMenu((prev) => (prev === menu ? null : menu));
 
   return (
-    <div className="min-h-screen bg-white font-geist">
+    <div className={`${font.className} min-h-screen bg-white`}>
       <header
         ref={headerRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
@@ -229,98 +232,169 @@ export default function Contact() {
         )}
       </header>
       <main>
-        <PageTitleContent
-          title="Contact Us"
-          subtitle={`Get in touch today if you're looking to launch a website, refine your existing site, or discuss a potential collaboration — let's find solutions together.`}
-        />
+        <PageTitleContent title="Contact Us" />
 
-        <section className="bg-white flex flex-col items-center py-8">
-          <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-            <div className="space-y-10 mt-6 md:mt-8 w-full md:w-[95%] lg:w-[90%]">
-              <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
-                <h3 className="text-xl font-semibold text-blue-600">Address</h3>
-                <p className="mt-3 text-slate-700 leading-relaxed text-base">
-                  No: 4/608, V.O.C Street, Kottivakkam, Chennai - 600041,
-                  Tamilnadu, India.
-                </p>
-              </div>
-
-              <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
-                <h3 className="text-xl font-semibold text-blue-600">Email</h3>
-                <p className="mt-3 text-slate-700 text-base">
-                  info@techative.in
-                </p>
-              </div>
-
-              <div className="p-8 rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition w-full">
-                <h3 className="text-xl font-semibold text-blue-600">
-                  Phone Number
-                </h3>
-                <p className="mt-3 text-slate-700 text-base">
-                  +91 – 9788882076
-                </p>
-              </div>
+        <section id="call" className="py-20 bg-white">
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="mb-8">
+              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-blue-500">
+                Get answers to your questions
+              </h1>
+              <p className="text-slate-600 mt-4 max-w-2xl">
+                Our clients turn to us to help them reimagine ways of working
+                with technology.
+              </p>
             </div>
 
-            <div className="flex flex-col">
-              <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-                <button
-                  onClick={() => setActiveForm("project")}
-                  className={cn(
-                    "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded shadow-sm transition-colors duration-200",
-                    activeForm === "project"
-                      ? "bg-blue-600 text-white"
-                      : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                  )}
-                >
-                  Project Inquiry
-                </button>
-
-                <button
-                  onClick={() => setActiveForm("donation")}
-                  className={cn(
-                    "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded shadow-sm transition-colors duration-200",
-                    activeForm === "donation"
-                      ? "bg-blue-600 text-white"
-                      : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                  )}
-                >
-                  Donation / Investment
-                </button>
-
-                <button
-                  onClick={() => setActiveForm("collaboration")}
-                  className={cn(
-                    "inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded shadow-sm transition-colors duration-200",
-                    activeForm === "collaboration"
-                      ? "bg-blue-600 text-white"
-                      : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                  )}
-                >
-                  Collaboration
-                </button>
-              </div>
-
-              {/* FORM WRAPPER */}
-              <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 w-full mx-auto md:max-w-[760px] lg:max-w-[880px]">
-                <div className="mb-4">
-                  <h2 className="text-lg font-semibold text-slate-800">
-                    {activeForm === "project" && "Project Inquiry"}
-                    {activeForm === "donation" && "Donation / Investment"}
-                    {activeForm === "collaboration" && "Collaboration"}
-                  </h2>
-                  <p className="text-sm text-slate-600 mt-1">
-                    Tell us briefly about your requirement and we’ll get back to
-                    you.
-                  </p>
+            {/* Form card */}
+            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+              <form className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Name */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Name*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Name*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
                 </div>
 
-                <div className="mt-4">
-                  {activeForm === "project" && <ProjectForm />}
-                  {activeForm === "donation" && <DonationForm />}
-                  {activeForm === "collaboration" && <CollaborationForm />}
+                {/* Email */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Email*
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
                 </div>
-              </div>
+
+                {/* Organization */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Organization*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Organization*"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Contact Number */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Contact Number*
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="+1 234 567 890"
+                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                  />
+                </div>
+
+                {/* Region (select) */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Region*
+                  </label>
+                  <div className="relative">
+                    <select
+                      required
+                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
+                    >
+                      <option>Americas</option>
+                      <option>EMEA</option>
+                      <option>APAC</option>
+                    </select>
+                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
+                      ▾
+                    </span>
+                  </div>
+                </div>
+
+                {/* Inquiry Type (select) */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Inquiry Type*
+                  </label>
+                  <div className="relative">
+                    <select
+                      required
+                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
+                    >
+                      <option>General</option>
+                      <option>Sales</option>
+                      <option>Partnership</option>
+                    </select>
+                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
+                      ▾
+                    </span>
+                  </div>
+                </div>
+
+                {/* Message spanning two columns */}
+                <div className="sm:col-span-2 flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Message
+                  </label>
+                  <textarea
+                    rows={8}
+                    placeholder="Write your message..."
+                    className="min-h-[160px] bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 py-4 text-sm focus:outline-none resize-y"
+                  />
+                </div>
+
+                {/* Checkbox + submit */}
+                <div className="sm:col-span-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-1">
+                  <label className="flex items-start gap-3 text-sm text-slate-600 md:max-w-3/4">
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-4 w-4 rounded border-slate-300"
+                    />
+                    <span>
+                      I would like Cognizant to contact me based on the
+                      information provided above. I agree to the processing of
+                      my personal data as described in the{" "}
+                      <a href="#" className="underline text-[#0B6ED1]">
+                        Privacy Notice
+                      </a>
+                      .
+                    </span>
+                  </label>
+
+                  <div className="flex-shrink-0">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-3 bg-blue-200 hover:bg-blue-500 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
+                    >
+                      <span>Submit</span>
+                      <span className="text-white/90">▸</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* reCAPTCHA note */}
+                <p className="sm:col-span-2 text-xs text-slate-500 mt-4">
+                  This site is protected by reCAPTCHA and the Google{" "}
+                  <a href="#" className="underline text-[#0B6ED1]">
+                    Privacy Policy
+                  </a>{" "}
+                  and{" "}
+                  <a href="#" className="underline text-[#0B6ED1]">
+                    Terms of Service
+                  </a>{" "}
+                  apply.
+                </p>
+              </form>
             </div>
           </div>
         </section>
@@ -366,34 +440,6 @@ export default function Contact() {
                 >
                   Manufacturing
                 </li>
-                <li
-                  onClick={() => router.push("/industries/automotive")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Automotive
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Solutions
-              </h3>
-              <ul className="flex flex-col gap-3 text-sm">
-                <li
-                  onClick={() => router.push("/solutions/sap-business-one")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  SAP Business One
-                </li>
-                <li
-                  onClick={() =>
-                    router.push("/solutions/sap-business-one-hana")
-                  }
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  SAP Business One HANA
-                </li>
               </ul>
             </div>
           </div>
@@ -415,7 +461,6 @@ export default function Contact() {
               >
                 Contact Us
               </li>
-              <li className="hover:text-gray-300 cursor-pointer">Review Us</li>
             </ul>
           </div>
 
@@ -464,15 +509,6 @@ export default function Contact() {
             <p className="text-sm">
               © Techative Solutions Private Limited 2025 All Rights Reserved
             </p>
-
-            <div className="flex flex-row gap-5 text-sm">
-              <span className="hover:text-gray-300 cursor-pointer">
-                Sitemap
-              </span>
-              <span className="hover:text-gray-300 cursor-pointer">
-                Privacy Policy
-              </span>
-            </div>
 
             <div className="flex flex-row gap-2">
               <a

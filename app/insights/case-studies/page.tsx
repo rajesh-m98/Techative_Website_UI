@@ -12,9 +12,6 @@ import {
   Newspaper,
   Smartphone,
   Database,
-  Settings,
-  Code,
-  Calendar,
   ChevronDown,
   Menu,
 } from "lucide-react";
@@ -24,10 +21,16 @@ import { getAllCasestudy } from "@/services/casestudy.service";
 import { CaseStudyItem } from "@/services/models/casestudy.models";
 import TablePaginations from "@/components/common/TablePagination";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import localFont from "next/font/local";
 
 /* ================= TYPES ================= */
 
 /* ================= COMPONENT ================= */
+const font = localFont({
+  src: "../../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
+
 function MenuCard({
   href,
   icon: Icon,
@@ -65,7 +68,6 @@ export default function CaseStudiesPageClient() {
   const [loading, setLoading] = useState(true);
   const toggle = (menu: "about" | "services" | "industries" | "insights") =>
     setOpenMenu((prev) => (prev === menu ? null : menu));
-  const [isScrolled, setIsScrolled] = useState(false);
 
   const [page, setPage] = useState(1);
   const [row, setRow] = useState(6);
@@ -117,7 +119,7 @@ export default function CaseStudiesPageClient() {
   /* ================= RENDER ================= */
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className={`${font.className} min-h-screen bg-white`}>
       <header
         ref={headerRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"

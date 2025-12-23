@@ -25,6 +25,12 @@ import { BlogItem } from "@/services/models/blog.models";
 import { useRouter } from "next/navigation";
 import TablePaginations from "@/components/common/TablePagination";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import localFont from "next/font/local";
+
+const font = localFont({
+  src: "../../fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
 function MenuCard({
   href,
   icon: Icon,
@@ -124,7 +130,7 @@ export default function BlogPageClient() {
 
   /* ================= RENDER ================= */
   return (
-    <main className="bg-white min-h-screen">
+    <main className={`${font.className} min-h-screen bg-white`}>
       <header
         ref={headerRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
