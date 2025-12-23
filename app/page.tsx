@@ -463,34 +463,19 @@ function Contact() {
         <section className="bg-white py-10">
           <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto">
             {/* FORM TOGGLE */}
-            <div className="flex justify-center mb-8">
-              <button
-                onClick={() => setActiveForm("project")}
-                className={cn(
-                  "inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold rounded-md shadow-sm transition-colors duration-200",
-                  activeForm === "project"
-                    ? "bg-blue-600 text-white"
-                    : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                )}
-              >
-                Project Inquiry
-              </button>
-            </div>
 
             {/* FORM CARD */}
-            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-10 w-full mx-auto max-w-6xl">
-              <div className="mb-6">
-                <h2 className="text-xl font-semibold text-slate-800">
-                  Project Inquiry
-                </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Tell us briefly about your requirement and we’ll get back to
-                  you.
-                </p>
-              </div>
-
-              {activeForm === "project" && <ProjectForm />}
+            <div className="mb-6">
+              <h2 className="text-xl font-semibold text-slate-800">
+                Project Inquiry
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">
+                Tell us briefly about your requirement and we’ll get back to
+                you.
+              </p>
             </div>
+
+            {activeForm === "project" && <ProjectForm />}
           </div>
         </section>
       </main>
@@ -653,6 +638,15 @@ function TestimonialCompact() {
     },
   ];
 
+  // ✅ AUTO SCROLL
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev === totalDots - 1 ? 0 : prev + 1));
+    }, 4000); // change speed here
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="bg-gradient-to-b from-blue-50 to-white py-28">
       <div className="max-w-7xl mx-auto px-6">
@@ -668,7 +662,6 @@ function TestimonialCompact() {
 
         {/* Carousel Viewport */}
         <div className="overflow-hidden pt-12">
-          {/* Track */}
           <div
             className="flex gap-8 transition-transform duration-500 ease-in-out"
             style={{
@@ -679,8 +672,8 @@ function TestimonialCompact() {
               <div
                 key={idx}
                 className="relative flex-shrink-0 w-[360px]
-                  bg-white rounded-3xl border border-blue-100
-                  shadow-xl p-8 flex flex-col"
+                bg-white rounded-3xl border border-blue-100
+                shadow-xl p-8 flex flex-col"
               >
                 {/* Avatar */}
                 <div className="absolute -top-10 left-8">
@@ -729,18 +722,16 @@ function TestimonialCompact() {
         </div>
 
         {/* Dots */}
-        {/* Dots */}
         <div className="flex justify-center gap-3 mt-10">
           {[...Array(totalDots)].map((_, i) => (
             <button
               key={i}
               onClick={() => setActiveIndex(i)}
-              className={`h-3 w-3 rounded-full transition-all duration-300
-        ${
-          activeIndex === i
-            ? "bg-blue-600 scale-125"
-            : "bg-blue-200 hover:bg-blue-400"
-        }`}
+              className={`h-3 w-3 rounded-full transition-all duration-300 ${
+                activeIndex === i
+                  ? "bg-blue-600 scale-125"
+                  : "bg-blue-200 hover:bg-blue-400"
+              }`}
               aria-label={`Go to slide ${i + 1}`}
             />
           ))}
@@ -1245,33 +1236,45 @@ export default function Home(): JSX.Element {
               "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
           }}
         >
-          {" "}
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 items-center min-h-[90vh]">
             {/* LEFT CONTENT */}
             <div className="space-y-8">
-              <h1 className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight">
+              <h1
+                className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight animate-slide-in-left"
+                style={{ animationDelay: "0s" }}
+              >
                 SAP B1 Solutions, the Way Your Business Thinks
               </h1>
 
-              <p className="text-gray-300 max-w-lg mb-4">
+              <p
+                className="text-gray-300 max-w-lg mb-4 animate-slide-in-left"
+                style={{ animationDelay: "0.2s" }}
+              >
                 15+ years specializing in SAP Business One for Retail,
                 Manufacturing, and Apparel industries
               </p>
 
-              <Link href="#learnmore" className="mt-2">
-                <button className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition mt-4 px-6 py-3 rounded-full text-white font-semibold shadow-lg">
+              <Link href="#learnmore">
+                <button
+                  className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition mt-4 px-6 py-3 rounded-full text-white font-semibold shadow-lg animate-slide-in-left"
+                  style={{ animationDelay: "0.4s" }}
+                >
                   <span className="w-6 h-6 flex items-center justify-center bg-black/20 rounded-full">
                     ↗
                   </span>
                   Learn More
                 </button>
               </Link>
-              <div className="flex items-center gap-4 pt-6">
-                <div className="flex -space-x-3 gap-4">
+
+              <div
+                className="flex items-center gap-4 pt-6 animate-slide-in-left"
+                style={{ animationDelay: "0.6s" }}
+              >
+                <div className="flex -space-x-3">
                   {clientLogos.slice(0, 4).map((logo, index) => (
                     <div
                       key={index}
-                      className="relative w-10 h-10 gap-4  border-[#0b1630] overflow-hidden bg-white"
+                      className="relative w-10 h-10 border border-[#0b1630] overflow-hidden bg-white rounded-full"
                     >
                       <Image
                         src={logo.src}
@@ -1286,26 +1289,25 @@ export default function Home(): JSX.Element {
 
                 <p className="text-white">
                   <span className="font-bold text-xl">
-                    {" "}
                     Trusted by leading brands
                   </span>
-                  <br />
                 </p>
               </div>
             </div>
 
-            <div className="relative hidden lg:block ">
+            {/* RIGHT CONTENT */}
+            <div className="relative hidden lg:block">
               <h2
                 className="
-    absolute right-[-290px] top-48 -translate-y-1/2
-    text-[100px] xl:text-[240px]
-    font-extrabold
-    text-white/10
-    leading-none
-    select-none
-    whitespace-nowrap
-    z-20
-  "
+              absolute right-[-290px] top-48 -translate-y-1/2
+              text-[100px] xl:text-[240px]
+              font-extrabold
+              text-white/10
+              leading-none
+              select-none
+              whitespace-nowrap
+              z-20
+            "
               >
                 Techati
               </h2>
@@ -1318,39 +1320,30 @@ export default function Home(): JSX.Element {
                 priority
                 className="relative z-10 ml-auto drop-shadow-2xl object-contain"
               />
+
+              {/* Floating Badge */}
               <div
                 className="absolute top-[390px] left-6 z-20 flex items-center gap-2
-  bg-[#2b3a55]/60 backdrop-blur-md
-  px-4 py-2 rounded-md
-  shadow-[0_10px_30px_rgba(0,0,0,0.25)]
-  animate-float"
+              bg-[#2b3a55]/60 backdrop-blur-md
+              px-4 py-2 rounded-md
+              shadow-[0_10px_30px_rgba(0,0,0,0.25)]
+              animate-float"
               >
                 <span className="flex items-center justify-center w-5 h-5 rounded-full bg-blue-500">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="white"
-                    className="w-3.5 h-3.5"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M9.53 16.47a.75.75 0 0 1-1.06 0l-3.22-3.22a.75.75 0 1 1 1.06-1.06l2.69 2.69 6.19-6.19a.75.75 0 1 1 1.06 1.06l-6.72 6.72z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                  ✓
                 </span>
-
                 <span className="text-sm font-medium text-white tracking-tight">
                   15+ Years Experience
                 </span>
               </div>
 
+              {/* Progress Card */}
               <div
                 className="absolute z-20 bottom-24 right-0 flex items-center gap-3
-  bg-[#2b3a55]/90 backdrop-blur-md
-  px-4 py-3 rounded-lg
-  shadow-[0_12px_24px_rgba(0,0,0,0.35)]
-  animate-float-x"
+              bg-[#2b3a55]/90 backdrop-blur-md
+              px-4 py-3 rounded-lg
+              shadow-[0_12px_24px_rgba(0,0,0,0.35)]
+              animate-float-x"
               >
                 <div className="relative w-16 h-16 flex items-center justify-center">
                   <div
@@ -1367,7 +1360,6 @@ export default function Home(): JSX.Element {
                   </div>
                 </div>
 
-                {/* Text */}
                 <p className="text-white text-sm leading-snug max-w-[180px]">
                   Retail, Manufacturing and Apparel Expertise
                 </p>
@@ -1391,6 +1383,7 @@ export default function Home(): JSX.Element {
         <ClientLogosGrid />
         <section className="py-20 lg:py-28 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Heading */}
             <div className="text-center mb-16">
               <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 mb-4">
                 Our Expertise
@@ -1402,7 +1395,6 @@ export default function Home(): JSX.Element {
                   <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
                     “The support of Techative has been a game-changer for us”
                   </p>
-
                   <p className="mt-4 text-base md:text-lg text-blue-100 font-semibold">
                     — Naidu Hall, Apparel Manufacturing & Retail
                   </p>
@@ -1414,106 +1406,86 @@ export default function Home(): JSX.Element {
               </p>
             </div>
 
+            {/* Cards */}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <Card
-                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundImage:
-                    "url('https://s7d1.scene7.com/is/image/dmqualcommprod/on-device-generative-ai-with-sub-10-billion-parameter-models')",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
-              >
-                <div className="absolute inset-0 bg-black/50"></div>
+              {[
+                {
+                  icon: <Database className="h-6 w-6" />,
+                  title: "ERP Consultation & Implementation",
+                  desc: "Strategic ERP solutions tailored to streamline your business operations.",
+                },
+                {
+                  icon: <Smartphone className="h-6 w-6" />,
+                  title: "Mobile & Web Application Development",
+                  desc: "Custom applications built using modern and scalable technologies.",
+                },
+                {
+                  icon: <Code className="h-6 w-6" />,
+                  title: "Standalone & Custom Product Development",
+                  desc: "Innovative product solutions tailored to your business needs.",
+                },
+                {
+                  icon: <Settings className="h-6 w-6" />,
+                  title: "Technical Support & Optimization",
+                  desc: "Continuous support to keep your systems running at peak performance.",
+                },
+              ].map((item, index) => (
+                <Card
+                  key={index}
+                  className="
+            group
+            rounded-2xl
+            border border-slate-200
+            bg-white
+            shadow-sm
+            transition-all duration-300
+            hover:-translate-y-1
+            hover:bg-blue-600
+            hover:border-blue-600
+            hover:shadow-xl
+          "
+                >
+                  <CardContent className="p-8 text-center">
+                    {/* Icon */}
+                    <div
+                      className="
+                w-14 h-14 mx-auto mb-6 rounded-full
+                bg-blue-50
+                flex items-center justify-center
+                transition-colors duration-300
+                group-hover:bg-white/20
+              "
+                    >
+                      <div className="text-blue-600 transition-colors duration-300 group-hover:text-white">
+                        {item.icon}
+                      </div>
+                    </div>
 
-                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
-                    <Database className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">
-                    ERP Consultation & Implementation
-                  </h3>
-                  <p className="opacity-90 leading-relaxed">
-                    Strategic ERP solutions tailored to streamline your business
-                    operations.
-                  </p>
-                </CardContent>
-              </Card>
+                    {/* Title */}
+                    <h3
+                      className="
+                text-xl font-semibold mb-3
+                text-slate-900
+                transition-colors duration-300
+                group-hover:text-white
+              "
+                    >
+                      {item.title}
+                    </h3>
 
-              <Card
-                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundImage:
-                    "url('https://tse4.mm.bing.net/th/id/OIP.W1-f7NC0pn1SiAZHBbMoMAHaEh?pid=ImgDet&w=203&h=124&c=7&o=7&rm=3')",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
-              >
-                <div className="absolute inset-0 bg-black/50"></div>
-
-                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
-                    <Smartphone className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">
-                    Mobile & Web Application Development
-                  </h3>
-                  <p className="opacity-90 leading-relaxed">
-                    Custom applications built using modern and scalable
-                    technologies.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card
-                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundImage:
-                    "url('https://tse1.mm.bing.net/th/id/OIP.ayIhUOf66mobsWFKH19u5gHaE7?w=1000&h=666&rs=1&pid=ImgDetMain&o=7&rm=3')",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
-              >
-                <div className="absolute inset-0 bg-black/50"></div>
-
-                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
-                    <Code className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">
-                    Standalone & Custom Product Development
-                  </h3>
-                  <p className="opacity-90 leading-relaxed">
-                    Innovative product solutions tailored to your business
-                    needs.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card
-                className="relative overflow-hidden rounded-xl border-none shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundImage:
-                    "url('https://cdn.analyticsvidhya.com/wp-content/uploads/2024/05/IBM-granite-Foundation-Models-scaled.jpg')",
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
-              >
-                <div className="absolute inset-0 bg-black/50"></div>
-
-                <CardContent className="relative z-10 pt-16 pb-16 text-center text-white">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4 mx-auto backdrop-blur-sm">
-                    <Settings className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">
-                    Technical Support & Optimization
-                  </h3>
-                  <p className="opacity-90 leading-relaxed">
-                    Continuous support to keep your systems running at peak
-                    performance.
-                  </p>
-                </CardContent>
-              </Card>
+                    {/* Description */}
+                    <p
+                      className="
+                text-slate-600 leading-relaxed
+                transition-colors duration-300
+                group-hover:text-blue-100
+              "
+                    >
+                      {item.desc}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>
@@ -1537,36 +1509,82 @@ export default function Home(): JSX.Element {
             </p>
           </div>
         </div>
-        <section className="py-20 lg:py-28 bg-blue-200 text-white">
-          <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
-            <BlurText
-              text="Ready to Collaborate With Us?"
-              delay={150}
-              animateBy="words"
-              direction="top"
-              className="font-bold whitespace-nowrap text-3xl md:text-6xl lg:text-7xl xl:text-8xl leading-tight uppercase"
-            />
+        <section className="py-20 lg:py-28 bg-slate-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* LEFT IMAGE BLOCK */}
+              <div className="relative rounded-3xl overflow-hidden shadow-xl">
+                <div className="relative w-full h-[420px] md:h-[520px] lg:h-[640px] rounded-3xl overflow-hidden">
+                  <Image
+                    src="https://ex-coders.com/html/brevon/assets/img/home-1/faq-image.jpg"
+                    alt="Collaboration"
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                </div>
 
-            <div className="flex flex-col gap-4 text-gray-800 items-center justify-center w-full max-w-3xl text-center">
-              <BlurText
-                text={`If you already have an awesome idea for your project and do not know how to make it real? Don't worry we are here to help you realize your idea.`}
-                delay={40}
-                animateBy="words"
-                direction="top"
-                className="text-base md:text-xl text-center"
-              />
+                {/* Overlay Metric */}
+                <div className="absolute bottom-6 right-6 bg-slate-900 text-white rounded-2xl p-6 shadow-lg">
+                  <p className="text-sm text-slate-300 mb-2">
+                    Business Increase
+                  </p>
 
-              <Link href="#contact" scroll>
-                <Button
-                  variant="default"
-                  className="text-sm md:text-xl font-extrabold w-fit flex flex-row gap-2 items-center p-8 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
-                >
-                  Let&apos;s Talk Now <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
+                  <div className="flex items-end gap-4">
+                    <span className="text-4xl font-bold">3X</span>
+
+                    {/* Bars */}
+                    <div className="flex items-end gap-1 h-12">
+                      <span className="w-3 h-3 bg-blue-500 rounded-sm"></span>
+                      <span className="w-3 h-5 bg-blue-500 rounded-sm"></span>
+                      <span className="w-3 h-8 bg-blue-500 rounded-sm"></span>
+                      <span className="w-3 h-12 bg-blue-500 rounded-sm"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT CONTENT (UNCHANGED TEXT) */}
+              <div>
+                <span className="inline-flex items-center gap-2 text-blue-600 font-semibold mb-4 uppercase">
+                  ★ Ready to Collaborate With Us?
+                </span>
+
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-6">
+                  Ready to Collaborate With Us?
+                </h2>
+
+                <p className="text-slate-600 text-base md:text-lg leading-relaxed max-w-xl mb-10">
+                  If you already have an awesome idea for your project and do
+                  not know how to make it real? Don&apos;t worry we are here to
+                  help you realize your idea.
+                </p>
+
+                <Link href="#contact" scroll>
+                  <Button
+                    variant="default"
+                    className="
+              text-base md:text-lg
+              font-bold
+              px-8 py-6
+              bg-blue-600
+              hover:bg-blue-700
+              text-white
+              rounded-xl
+              shadow-lg
+              inline-flex
+              items-center
+              gap-2
+            "
+                  >
+                    Let&apos;s Talk Now <ArrowRight className="w-5 h-5" />
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </section>
+
         <FAQSection />
         <Contact />
       </main>
@@ -1779,7 +1797,8 @@ export default function Home(): JSX.Element {
         <div className="sticky bottom-0  bg-white -z-10">
           <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
             <h1
-              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+              className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
+  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
               aria-hidden
             >
               Techative

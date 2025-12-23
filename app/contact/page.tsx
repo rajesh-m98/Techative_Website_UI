@@ -534,7 +534,8 @@ export default function Contact() {
         <div className="sticky bottom-0 bg-white -z-10">
           <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
             <h1
-              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2 text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+              className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
+  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
               aria-hidden
             >
               Techative

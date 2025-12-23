@@ -225,20 +225,18 @@ export default function HiringPage() {
       <PageTitleContent title="Careers at Techative" />
 
       <div className="max-w-5xl mx-auto px-6 py-16">
-        <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-10">
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-slate-900">
-              Apply for This Role
-            </h2>
-            <p className="text-sm md:text-base text-slate-600 mt-2 max-w-2xl">
-              Interested in joining our team? Submit your application below and
-              our recruitment team will review your profile and get back to you
-              if there’s a match.
-            </p>
-          </div>
-
-          <HiringForm />
+        <div className="mb-8">
+          <h2 className="text-2xl font-semibold text-slate-900">
+            Apply for This Role
+          </h2>
+          <p className="text-sm md:text-base text-slate-600 mt-2 max-w-2xl">
+            Interested in joining our team? Submit your application below and
+            our recruitment team will review your profile and get back to you if
+            there’s a match.
+          </p>
         </div>
+
+        <HiringForm />
       </div>
 
       {/* ===== Footer (keeps same layout as original) ===== */}
@@ -450,7 +448,8 @@ export default function HiringPage() {
         <div className="sticky bottom-0 bg-white -z-10">
           <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
             <h1
-              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2 text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+              className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
+  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
               aria-hidden
             >
               Techative

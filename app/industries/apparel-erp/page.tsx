@@ -178,34 +178,19 @@ function Contact() {
         <section className="bg-white py-10">
           <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto">
             {/* FORM TOGGLE */}
-            <div className="flex justify-center mb-8">
-              <button
-                onClick={() => setActiveForm("project")}
-                className={cn(
-                  "inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold rounded-md shadow-sm transition-colors duration-200",
-                  activeForm === "project"
-                    ? "bg-blue-600 text-white"
-                    : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                )}
-              >
-                Project Inquiry
-              </button>
-            </div>
 
             {/* FORM CARD */}
-            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-10 w-full mx-auto max-w-6xl">
-              <div className="mb-6">
-                <h2 className="text-xl font-semibold text-slate-800">
-                  Project Inquiry
-                </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Tell us briefly about your requirement and we’ll get back to
-                  you.
-                </p>
-              </div>
-
-              {activeForm === "project" && <ProjectForm />}
+            <div className="mb-6">
+              <h2 className="text-xl font-semibold text-slate-800">
+                Project Inquiry
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">
+                Tell us briefly about your requirement and we’ll get back to
+                you.
+              </p>
             </div>
+
+            {activeForm === "project" && <ProjectForm />}
           </div>
         </section>
       </main>
@@ -264,17 +249,7 @@ const MOCK_CASES: CaseStudy[] = [
 ];
 
 function ApparelERPTabs() {
-  const tabs = ["Pain Points We Solve", "Modules Included", "Capabilities"];
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeTab = tabs[activeIndex];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % tabs.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
+  const sections = ["Pain Points We Solve", "Modules Included", "Capabilities"];
 
   const data: Record<
     string,
@@ -408,48 +383,39 @@ function ApparelERPTabs() {
   };
 
   return (
-    <section className="w-full py-20 bg-white">
-      {/* Tabs */}
-      <div className="flex justify-center gap-4 mb-14">
-        {tabs.map((tab, index) => (
-          <button
-            key={tab}
-            onClick={() => setActiveIndex(index)}
-            className={`px-6 py-3 rounded-full font-semibold transition
-              ${
-                activeIndex === index
-                  ? "bg-blue-600 text-white shadow-md"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
+    <section className="w-full bg-white">
+      {sections.map((section) => (
+        <div key={section} className="py-20">
+          {/* Section Heading */}
+          <h2 className="text-3xl font-bold text-center mb-14 text-slate-900">
+            {section}
+          </h2>
 
-      {/* Cards */}
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {data[activeTab].map((item, idx) => (
-          <div
-            key={idx}
-            className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center hover:shadow-md transition"
-          >
-            <div className="flex justify-center mb-6">
-              <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                <item.icon className="w-6 h-6" />
+          {/* Cards Grid */}
+          <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {data[section].map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 text-center hover:shadow-md transition"
+              >
+                <div className="flex justify-center mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                    <item.icon className="w-6 h-6" />
+                  </div>
+                </div>
+
+                <h4 className="text-lg font-semibold text-slate-900 mb-3">
+                  {item.title}
+                </h4>
+
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-            </div>
-
-            <h4 className="text-lg font-semibold text-slate-900 mb-3">
-              {item.title}
-            </h4>
-
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {item.description}
-            </p>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -1287,12 +1253,12 @@ export default function RetailIndustryPageClient(): JSX.Element {
           <div className="sticky bottom-0 bg-white -z-10">
             <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
               <h1
-                className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+                className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
+  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
                 aria-hidden
               >
                 Techative
               </h1>
-
               <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
                 © 2025 Techative.INC.
               </p>

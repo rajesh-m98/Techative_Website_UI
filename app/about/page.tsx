@@ -23,6 +23,7 @@ import {
   Smartphone,
   Settings,
   Code,
+  ChevronDown,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
@@ -525,34 +526,19 @@ function Contact() {
         <section className="bg-white py-10">
           <div className="px-6 sm:px-10 w-full max-w-7xl mx-auto">
             {/* FORM TOGGLE */}
-            <div className="flex justify-center mb-8">
-              <button
-                onClick={() => setActiveForm("project")}
-                className={cn(
-                  "inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold rounded-md shadow-sm transition-colors duration-200",
-                  activeForm === "project"
-                    ? "bg-blue-600 text-white"
-                    : "bg-blue-200 text-slate-800 hover:bg-blue-300"
-                )}
-              >
-                Project Inquiry
-              </button>
-            </div>
 
             {/* FORM CARD */}
-            <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-10 w-full mx-auto max-w-6xl">
-              <div className="mb-6">
-                <h2 className="text-xl font-semibold text-slate-800">
-                  Project Inquiry
-                </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Tell us briefly about your requirement and we’ll get back to
-                  you.
-                </p>
-              </div>
-
-              {activeForm === "project" && <ProjectForm />}
+            <div className="mb-6">
+              <h2 className="text-xl font-semibold text-slate-800">
+                Project Inquiry
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">
+                Tell us briefly about your requirement and we’ll get back to
+                you.
+              </p>
             </div>
+
+            {activeForm === "project" && <ProjectForm />}
           </div>
         </section>
       </main>
@@ -1240,7 +1226,8 @@ export default function AboutPage(): JSX.Element {
         <div className="sticky bottom-0 bg-white -z-10">
           <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
             <h1
-              className="pointer-events-none select-none absolute left-1/2 transform -translate-x-1/2  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+              className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
+  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
               aria-hidden
             >
               Techative
@@ -1252,6 +1239,64 @@ export default function AboutPage(): JSX.Element {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function MobileAccordion({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between hover:text-blue-400 transition"
+      >
+        {title}
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div className="mt-3 ml-4 flex flex-col gap-3 text-white/80">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+function MobileMenu() {
+  return (
+    <div className="mt-10 flex flex-col gap-6 text-sm">
+      <Link href="/">Home</Link>
+      <Link href="/about">About Techative</Link>
+
+      <MobileAccordion title="Industries">
+        <Link href="/industries/retail-erp">Retail ERP</Link>
+        <Link href="/industries/manufacturing-erp">Manufacturing ERP</Link>
+        <Link href="/industries/apparel-erp">Apparel ERP</Link>
+      </MobileAccordion>
+
+      <MobileAccordion title="Insights">
+        <Link href="/insights/blog">Blogs</Link>
+        <Link href="/insights/case-studies">Case Studies</Link>
+      </MobileAccordion>
+
+      <Link href="/careers">Careers</Link>
+
+      <Link
+        href="/contact"
+        className="mt-4 text-center px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition"
+      >
+        Contact Us
+      </Link>
     </div>
   );
 }
