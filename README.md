@@ -7,3 +7,4 @@ ui 1
 mobile view
 font change
 animation
+new
