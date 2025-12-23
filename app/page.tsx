@@ -4,9 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import localFont from "next/font/local";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { format } from "date-fns";
 import "swiper/css";
@@ -26,6 +24,8 @@ import {
   Shirt,
   ChevronDown,
   Menu,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
@@ -39,28 +39,138 @@ import { getAllFaq } from "@/services/faq.service";
 import { FaqItem } from "@/services/models/faq.models";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import BlurText from "@/components/animation/blurtext";
+import ScrollColorText from "@/components/animation/ScrollColorText";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const font = localFont({
   src: "./fonts/PlusJakartaSans-Regular.ttf",
   display: "swap",
 });
 
-type EasingFunction = (t: number) => number;
+function ExpertiseSection() {
+  const cardsRef = useRef<HTMLDivElement[]>([]);
 
-type BlurTextProps = {
-  text?: string;
-  delay?: number;
-  className?: string;
-  animateBy?: "words" | "letters";
-  direction?: "top" | "bottom";
-  threshold?: number;
-  rootMargin?: string;
-  animationFrom?: Record<string, string | number>;
-  animationTo?: Array<Record<string, string | number>>;
-  easing?: EasingFunction;
-  onAnimationComplete?: () => void;
-  stepDuration?: number;
-};
+  const items = [
+    {
+      icon: <Database className="h-6 w-6" />,
+      title: "ERP Consultation & Implementation",
+      desc: "Strategic ERP solutions tailored to streamline your business operations.",
+    },
+    {
+      icon: <Smartphone className="h-6 w-6" />,
+      title: "Mobile & Web Application Development",
+      desc: "Custom applications built using modern and scalable technologies.",
+    },
+    {
+      icon: <Code className="h-6 w-6" />,
+      title: "Standalone & Custom Product Development",
+      desc: "Innovative product solutions tailored to your business needs.",
+    },
+    {
+      icon: <Settings className="h-6 w-6" />,
+      title: "Technical Support & Optimization",
+      desc: "Continuous support to keep your systems running at peak performance.",
+    },
+  ];
+
+  useEffect(() => {
+    cardsRef.current.forEach((card, index) => {
+      if (!card) return;
+
+      // Initial tilted state
+      gsap.set(card, {
+        y: 120,
+        rotate: index < 1 ? -10 : index > 1 ? 10 : 0,
+      });
+
+      // Scroll straighten
+      gsap.to(card, {
+        y: 0,
+        rotate: 0,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 80%",
+          end: "top 50%",
+          scrub: true,
+        },
+      });
+    });
+
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }, []);
+
+  return (
+    <section className="py-28 bg-white overflow-hidden">
+      {/* Heading */}
+      <div className="max-w-7xl mx-auto px-6 text-center mb-20">
+        <ScrollColorText
+          text="Building smarter solutions each business."
+          className="text-3xl lg:text-5xl font-bold mb-4"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+        <p className="text-lg text-slate-600">
+          We provide innovative and reliable solutions designed help modern.
+        </p>
+      </div>
+
+      {/* Cards */}
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+        {items.map((item, index) => (
+          <div
+            key={index}
+            ref={(el) => el && (cardsRef.current[index] = el)}
+            className="h-full"
+          >
+            <Card className="group relative h-full overflow-hidden rounded-2xl bg-slate-50 shadow-md transition-colors duration-300">
+              {/* Hover BG (CENTER → OUT) */}
+              <span
+                className="
+                  absolute inset-0 bg-blue-600
+                  scale-y-0 origin-center
+                  transition-transform duration-500 ease-out
+                  group-hover:scale-y-100
+                "
+              />
+
+              <CardContent className="relative z-10 flex h-full flex-col p-8 text-center">
+                {/* Icon */}
+                <div
+                  className="
+                    w-14 h-14 mx-auto mb-6 rounded-md
+                    bg-white flex items-center justify-center
+                    transition-all duration-500
+                    group-hover:bg-white/20
+                    group-hover:rotate-6
+                    group-hover:scale-110
+                  "
+                >
+                  <div className="text-blue-600 transition-colors duration-300 group-hover:text-white">
+                    {item.icon}
+                  </div>
+                </div>
+
+                {/* Title */}
+                <h3 className="text-lg font-semibold mb-3 text-slate-900 transition-colors duration-300 group-hover:text-white">
+                  {item.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-sm text-slate-600 transition-colors duration-300 group-hover:text-blue-100">
+                  {item.desc}
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function BlogPageClient() {
   const { toast } = useToast();
@@ -126,7 +236,12 @@ function BlogPageClient() {
   return (
     <main className="bg-white">
       <section className="bg-white text-black py-20 text-center">
-        <h1 className="text-4xl lg:text-5xl font-bold">Insights & Stories</h1>
+        <ScrollColorText
+          text="Insights & Stories"
+          className="text-3xl lg:text-5xl font-bold mb-2"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />{" "}
         <p className="text-slate-900 mt-3">Technology & ERP insights</p>
       </section>
 
@@ -230,11 +345,61 @@ const logoGroups: LogoGroup[] = [
 ];
 
 function ClientLogosGrid() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const logosRef = useRef<HTMLDivElement[]>([]);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    // HEADER ANIMATION
+    gsap.fromTo(
+      sectionRef.current.querySelector(".logos-header"),
+      {
+        y: 40,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        },
+      }
+    );
+
+    // LOGOS ANIMATION
+    gsap.fromTo(
+      logosRef.current,
+      {
+        opacity: 0,
+        scale: 0.9,
+        y: 20,
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        stagger: 0.08,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 70%",
+        },
+      }
+    );
+
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }, []);
+
   return (
-    <section className="bg-slate-50 py-20">
+    <section ref={sectionRef} className="bg-slate-50 py-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex justify-center mb-16">
+        <div className="flex justify-center mb-16 logos-header">
           <div className="rounded-full border border-blue-300 px-8 py-3">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
               Trusted by Retail and Manufacturing{" "}
@@ -269,6 +434,9 @@ function ClientLogosGrid() {
                   return (
                     <div
                       key={idx}
+                      ref={(el) => {
+                        if (el) logosRef.current.push(el);
+                      }}
                       className="
                         w-[180px]
                         h-[90px]
@@ -305,6 +473,8 @@ function ClientLogosGrid() {
 }
 
 function TechativeSuite() {
+  const cardsRef = useRef<HTMLDivElement[]>([]);
+
   const suites = [
     {
       title: "End-to-End Retail Automation",
@@ -364,32 +534,52 @@ function TechativeSuite() {
     },
   ];
 
-  return (
-    <section id="learnmore" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 mb-4 text-center">
-          Techative Suite
-        </h2>
+  /* 🔥 SCROLL ANIMATION */
+  useEffect(() => {
+    cardsRef.current.forEach((card, index) => {
+      if (!card) return;
 
-        {/* Quote band */}
-        <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 my-12">
-          <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
-            <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
-              “Our business and profitability have increased because of
-              Techative”
-            </p>
-            <p className="mt-4 text-base md:text-lg text-blue-100 font-semibold">
-              Digi1 – 40 Retail Stores in Maharashtra and Gujarat
-            </p>
-          </div>
+      // Initial tilted look
+      gsap.set(card, {
+        y: 120,
+        rotate: index === 1 ? 0 : index < 1 ? -10 : 10,
+      });
+
+      // Scroll → straighten
+      gsap.to(card, {
+        y: 0,
+        rotate: 0,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 80%",
+          end: "top 50%",
+          scrub: true,
+        },
+      });
+    });
+
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }, []);
+
+  return (
+    <section id="learnmore" className="py-28 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* HEADING */}
+        <div className="text-center mb-16">
+          <ScrollColorText
+            text="Techative Suite"
+            className="text-3xl lg:text-5xl font-bold mb-4"
+            fromColor="#00000055"
+            toColor="#2563eb"
+          />
+          <p className="text-slate-600">
+            Modern, industry-ready ERP & automation solutions that elevate how
+            businesses operate.
+          </p>
         </div>
 
-        <p className="text-slate-600 mb-10 text-center">
-          Modern, industry-ready ERP & automation solutions that elevate how
-          businesses operate.
-        </p>
-
-        {/* Cards */}
+        {/* CARDS */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {suites.map((item, index) => {
             const Icon = item.icon;
@@ -397,48 +587,93 @@ function TechativeSuite() {
             return (
               <div
                 key={index}
-                className="flex flex-col rounded-2xl p-8 text-center border bg-white shadow-md
-                  hover:border-blue-500 hover:shadow-blue-200 transition-all duration-300"
+                ref={(el) => el && (cardsRef.current[index] = el)}
+                className="h-full"
               >
-                {/* Icon */}
-                <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-6">
-                  <Icon className="w-8 h-8 text-blue-600" />
-                </div>
+                <div
+                  className="
+                    group relative overflow-hidden
+                    flex flex-col h-full
+                    rounded-2xl p-8 text-center
+                    border bg-white shadow-md
+                  "
+                >
+                  {/* 🔵 HOVER BG (CENTER → OUT) */}
+                  <span
+                    className="
+                      absolute inset-0
+                      bg-blue-600
+                      scale-y-0 origin-center
+                      transition-transform duration-500 ease-out
+                      group-hover:scale-y-100
+                    "
+                  />
 
-                {/* Title */}
-                <h3 className="text-xl font-bold text-slate-900 mb-3">
-                  {item.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-slate-600 mb-6 text-sm">
-                  {item.description}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap justify-center gap-2 mb-8">
-                  {item.tags.map((tag, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 text-xs rounded-full border bg-slate-50 text-slate-700
-                        hover:bg-blue-100 hover:text-blue-600 transition"
+                  {/* CONTENT */}
+                  <div className="relative z-10 flex flex-col h-full">
+                    {/* ICON */}
+                    <div
+                      className="
+                        w-16 h-16 rounded-full
+                        bg-blue-50
+                        flex items-center justify-center
+                        mx-auto mb-6
+                        transition-all duration-500
+                        group-hover:bg-white/20
+                        group-hover:scale-110
+                        group-hover:rotate-6
+                      "
                     >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                      <Icon className="w-8 h-8 text-blue-600 transition-colors duration-300 group-hover:text-white" />
+                    </div>
 
-                {/* CTA */}
-                <div className="mt-auto">
-                  <Link
-                    href={item.cta}
-                    className="inline-flex items-center justify-center gap-2
-                      text-blue-600 font-semibold text-sm
-                      hover:text-blue-700 transition"
-                  >
-                    See more
-                    <span aria-hidden>→</span>
-                  </Link>
+                    {/* TITLE */}
+                    <h3 className="text-xl font-bold text-slate-900 mb-3 transition-colors duration-300 group-hover:text-white">
+                      {item.title}
+                    </h3>
+
+                    {/* DESCRIPTION */}
+                    <p className="text-slate-600 mb-6 text-sm transition-colors duration-300 group-hover:text-blue-100">
+                      {item.description}
+                    </p>
+
+                    {/* TAGS */}
+                    <div className="flex flex-wrap justify-center gap-2 mb-8">
+                      {item.tags.map((tag, i) => (
+                        <span
+                          key={i}
+                          className="
+                            px-3 py-1 text-xs rounded-full border
+                            bg-slate-50 text-slate-700
+                            transition-colors duration-300
+                            group-hover:bg-white/20
+                            group-hover:text-white
+                            group-hover:border-white/30
+                          "
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* CTA */}
+                    <div className="mt-auto">
+                      <Link
+                        href={item.cta}
+                        className="
+                          inline-flex items-center gap-2
+                          text-blue-600 font-semibold text-sm
+                          transition-colors duration-300
+                          group-hover:text-white
+                        "
+                      >
+                        See more
+                        <span className="transition-transform duration-300 group-hover:translate-x-1">
+                          →
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -457,9 +692,12 @@ function Contact() {
         <section id="call" className="py-20 bg-white">
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-8">
-              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-blue-500">
-                Get answers to your questions
-              </h1>
+              <ScrollColorText
+                text="Get answers to your questions"
+                className="text-3xl lg:text-5xl font-bold mb-2"
+                fromColor="#00000055"
+                toColor="#2563eb"
+              />
               <p className="text-slate-600 mt-4 max-w-2xl">
                 Our clients turn to us to help them reimagine ways of working
                 with technology.
@@ -657,7 +895,6 @@ function FAQSection() {
     }
   };
 
-  /* ---------------- Pagination range ---------------- */
   let startPage = 1;
   let endPage = totalPage;
 
@@ -676,10 +913,13 @@ function FAQSection() {
 
   return (
     <section className="py-20 bg-white border-t border-slate-200">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-          Frequently Asked Questions
-        </h2>
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+        <ScrollColorText
+          text="Frequently Asked Questions"
+          className="text-3xl lg:text-4xl font-bold mb-12"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
 
         {/* FAQ LIST */}
         <div className="space-y-4">
@@ -714,7 +954,6 @@ function FAQSection() {
           )}
         </div>
 
-        {/* PAGINATION */}
         {totalPage > 1 && (
           <div className="mt-10">
             <TablePaginations
@@ -734,25 +973,20 @@ function FAQSection() {
   );
 }
 function TestimonialCompact() {
-  const totalDots = 3;
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const cardWidth = 360 + 32; // width + gap
 
   const testimonials = [
     {
       name: "Nandilath G Mart",
       role: "Retail Giant in Kerala",
-      title: "A Structured & Dependable Technology Partner",
       image:
         "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
       quote:
-        "Techative stood out for us because of their strong command over SAP Business One and their experience handling multi-store retail environments. Their structured approach ensured smooth adoption across 60+ outlets.",
+        "Provide data-driven strategie to help companies identify opportunities, reduce risks, and achieve. Provide data-driven strategie to help companies identify opportunities, reduce risks, and achieve long-term of our growth.",
     },
     {
       name: "CTO",
       role: "Healthtech Company",
-      title: "Quality You Can Count On",
       image:
         "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
       quote:
@@ -761,118 +995,139 @@ function TestimonialCompact() {
     {
       name: "VP, Product",
       role: "SaaS Company",
-      title: "Built for Performance",
       image:
         "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
       quote:
         "From deployment to daily use, the experience has been smooth and efficient.",
     },
-    {
-      name: "Head of IT",
-      role: "Retail Enterprise",
-      title: "Reliable at Scale",
-      image:
-        "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
-      quote:
-        "Stable systems, consistent data flow, and excellent reporting clarity across locations.",
-    },
   ];
 
-  // ✅ AUTO SCROLL
+  // AUTO SLIDE
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev === totalDots - 1 ? 0 : prev + 1));
-    }, 4000); // change speed here
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
 
-    return () => clearInterval(interval);
+    return () => clearInterval(timer);
   }, []);
 
+  const active = testimonials[activeIndex];
+
   return (
-    <section className="bg-gradient-to-b from-blue-50 to-white py-28">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Heading */}
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold text-blue-900">
-            Trusted by Industry Leaders
-          </h2>
-          <p className="mt-4 text-blue-700 max-w-2xl mx-auto">
-            Hear from teams who rely on our solutions at scale
-          </p>
+    <section className="bg-blue-100 py-28">
+      <div className="max-w-6xl mx-auto px-6 text-center">
+        {/* TOP LABEL */}
+        <div className="flex justify-center items-center gap-2 text-blue-600 text-sm font-semibold mb-4">
+          ★ CLIENT TESTIMONIALS
         </div>
+        <ScrollColorText
+          text=" Client Experiences Inspire"
+          className="text-3xl lg:text-5xl font-bold mb-2"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+        {/* HEADING */}
+        <ScrollColorText
+          text=" Business trust"
+          className="text-3xl lg:text-5xl font-bold mb-20"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
 
-        {/* Carousel Viewport */}
-        <div className="overflow-hidden pt-12">
-          <div
-            className="flex gap-8 transition-transform duration-500 ease-in-out"
-            style={{
-              transform: `translateX(-${activeIndex * cardWidth}px)`,
-            }}
+        {/* CARD WRAPPER */}
+        <div className="relative">
+          {/* LEFT ARROW */}
+          <button
+            onClick={() =>
+              setActiveIndex(
+                (activeIndex - 1 + testimonials.length) % testimonials.length
+              )
+            }
+            className="
+              absolute left-0 top-1/2 -translate-y-1/2
+              w-12 h-12 rounded-full border bg-white shadow
+              flex items-center justify-center
+              hover:bg-blue-400 transition
+            "
           >
-            {testimonials.map((t, idx) => (
-              <div
-                key={idx}
-                className="relative flex-shrink-0 w-[360px]
-                bg-white rounded-3xl border border-blue-100
-                shadow-xl p-8 flex flex-col"
-              >
-                {/* Avatar */}
-                <div className="absolute -top-10 left-8">
-                  <div className="w-16 h-16 rounded-full border-4 border-blue-600 bg-white overflow-hidden shadow-md">
-                    <Image
-                      src={t.image}
-                      alt={t.name}
-                      width={64}
-                      height={64}
-                      className="object-cover"
-                    />
-                  </div>
+            <ChevronLeft />
+          </button>
+
+          {/* RIGHT ARROW */}
+          <button
+            onClick={() =>
+              setActiveIndex((activeIndex + 1) % testimonials.length)
+            }
+            className="
+              absolute right-0 top-1/2 -translate-y-1/2
+              w-12 h-12 rounded-full border bg-white shadow
+              flex items-center justify-center
+              hover:bg-blue-400 transition
+            "
+          >
+            <ChevronRight />
+          </button>
+
+          {/* OUTER CARD */}
+          <div
+            className="
+              relative mx-auto max-w-4xl
+              bg-white rounded-3xl
+              border border-slate-200
+              shadow-[0_20px_60px_rgba(0,0,0,0.08)]
+              px-6 py-6
+            "
+          >
+            {/* AVATARS */}
+            <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center">
+              {testimonials.map((t, i) => (
+                <div
+                  key={i}
+                  className={`
+                    w-14 h-14 rounded-full overflow-hidden
+                    border-4 bg-white shadow
+                    transition-all
+                    ${
+                      i === activeIndex
+                        ? "border-blue-600 scale-110 z-20"
+                        : "border-white -ml-4 opacity-70"
+                    }
+                  `}
+                >
+                  <Image
+                    src={t.image}
+                    alt={t.name}
+                    width={56}
+                    height={56}
+                    className="object-cover"
+                  />
                 </div>
+              ))}
+            </div>
 
-                {/* Stars */}
-                <div className="flex gap-1 mt-8 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <svg
-                      key={i}
-                      viewBox="0 0 20 20"
-                      className="w-5 h-5 text-blue-500"
-                      fill="currentColor"
-                    >
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.174c.969 0 1.371 1.24.588 1.81l-3.377 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.377-2.454a1 1 0 00-1.176 0l-3.377 2.454c-.784.57-1.838-.196-1.539-1.118l1.286-3.966a1 1 0 00-.363-1.118L2.098 9.394c-.783-.57-.38-1.81.588-1.81h4.174a1 1 0 00.95-.69l1.286-3.967z" />
-                    </svg>
-                  ))}
-                </div>
+            {/* INNER PANEL */}
+            <div className="bg-slate-50 rounded-2xl px-16 py-20 text-center">
+              <p className="text-lg text-slate-800 leading-relaxed mb-10">
+                {active.quote}
+              </p>
 
-                <h4 className="text-lg font-semibold text-blue-900 mb-4">
-                  {t.title}
-                </h4>
-
-                <p className="text-slate-700 leading-relaxed flex-grow mb-6">
-                  {t.quote}
-                </p>
-
-                <div className="pt-4 border-t border-blue-100">
-                  <p className="text-sm font-semibold text-blue-900">
-                    {t.name}
-                  </p>
-                  <p className="text-xs text-slate-500">{t.role}</p>
-                </div>
-              </div>
-            ))}
+              <p className="font-semibold text-slate-900">{active.name}</p>
+              <p className="text-sm text-slate-500">{active.role}</p>
+            </div>
           </div>
         </div>
 
-        {/* Dots */}
+        {/* DOTS */}
         <div className="flex justify-center gap-3 mt-10">
-          {[...Array(totalDots)].map((_, i) => (
+          {testimonials.map((_, i) => (
             <button
               key={i}
               onClick={() => setActiveIndex(i)}
-              className={`h-3 w-3 rounded-full transition-all duration-300 ${
+              className={`w-3 h-3 rounded-full transition ${
                 activeIndex === i
                   ? "bg-blue-600 scale-125"
-                  : "bg-blue-200 hover:bg-blue-400"
+                  : "bg-slate-300 hover:bg-blue-400"
               }`}
-              aria-label={`Go to slide ${i + 1}`}
             />
           ))}
         </div>
@@ -931,9 +1186,12 @@ function CaseStudiesSection() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-10">
-          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
-            Where intelligence meets real-world impact
-          </h2>
+          <ScrollColorText
+            text=" Where intelligence meets real-world impact"
+            className="text-3xl lg:text-5xl font-bold mb-2"
+            fromColor="#00000055"
+            toColor="#2563eb"
+          />
           <p className="text-sm text-blue-600 font-medium">Case studies</p>
         </div>
 
@@ -1422,114 +1680,7 @@ export default function Home(): JSX.Element {
         </div>
 
         <ClientLogosGrid />
-        <section className="py-20 lg:py-28 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Heading */}
-            <div className="text-center mb-16">
-              <h2 className="text-3xl lg:text-5xl font-bold text-slate-900 mb-4">
-                Our Expertise
-              </h2>
-
-              {/* Full-width testimonial band */}
-              <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 my-12">
-                <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
-                  <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
-                    “The support of Techative has been a game-changer for us”
-                  </p>
-                  <p className="mt-4 text-base md:text-lg text-blue-100 font-semibold">
-                    — Naidu Hall, Apparel Manufacturing & Retail
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-                Your ERP. Streamlined, Smart, and Built Around You
-              </p>
-            </div>
-
-            {/* Cards */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                {
-                  icon: <Database className="h-6 w-6" />,
-                  title: "ERP Consultation & Implementation",
-                  desc: "Strategic ERP solutions tailored to streamline your business operations.",
-                },
-                {
-                  icon: <Smartphone className="h-6 w-6" />,
-                  title: "Mobile & Web Application Development",
-                  desc: "Custom applications built using modern and scalable technologies.",
-                },
-                {
-                  icon: <Code className="h-6 w-6" />,
-                  title: "Standalone & Custom Product Development",
-                  desc: "Innovative product solutions tailored to your business needs.",
-                },
-                {
-                  icon: <Settings className="h-6 w-6" />,
-                  title: "Technical Support & Optimization",
-                  desc: "Continuous support to keep your systems running at peak performance.",
-                },
-              ].map((item, index) => (
-                <Card
-                  key={index}
-                  className="
-            group
-            rounded-2xl
-            border border-slate-200
-            bg-white
-            shadow-sm
-            transition-all duration-300
-            hover:-translate-y-1
-            hover:bg-blue-600
-            hover:border-blue-600
-            hover:shadow-xl
-          "
-                >
-                  <CardContent className="p-8 text-center">
-                    {/* Icon */}
-                    <div
-                      className="
-                w-14 h-14 mx-auto mb-6 rounded-full
-                bg-blue-50
-                flex items-center justify-center
-                transition-colors duration-300
-                group-hover:bg-white/20
-              "
-                    >
-                      <div className="text-blue-600 transition-colors duration-300 group-hover:text-white">
-                        {item.icon}
-                      </div>
-                    </div>
-
-                    {/* Title */}
-                    <h3
-                      className="
-                text-xl font-semibold mb-3
-                text-slate-900
-                transition-colors duration-300
-                group-hover:text-white
-              "
-                    >
-                      {item.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p
-                      className="
-                text-slate-600 leading-relaxed
-                transition-colors duration-300
-                group-hover:text-blue-100
-              "
-                    >
-                      {item.desc}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ExpertiseSection />
 
         <TechativeSuite />
 
