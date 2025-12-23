@@ -936,10 +936,26 @@ export default function AboutPage(): JSX.Element {
     setOpenMenu((prev) => (prev === menu ? null : menu));
   };
 
+  const headerWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        headerWrapperRef.current &&
+        !headerWrapperRef.current.contains(e.target as Node)
+      ) {
+        setOpenMenu(null); // 🔥 CLOSE DROPDOWN
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <div className={`${font.className} min-h-screen `}>
       <header
-        ref={headerRef}
+        ref={headerWrapperRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
@@ -1104,9 +1120,7 @@ export default function AboutPage(): JSX.Element {
           <div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-12">
             <div className="w-full text-center text-white">
               {/* TITLE */}
-              <h1 className="text-4xl lg:text-5xl font-bold mb-4">
-                Our Stoury
-              </h1>
+              <h1 className="text-4xl lg:text-5xl font-bold mb-4">Our Story</h1>
 
               {/* BREADCRUMB */}
               <div className="flex items-center justify-center gap-2 text-sm text-white/80">
@@ -1175,55 +1189,85 @@ export default function AboutPage(): JSX.Element {
         {/* Section: Mission & Philosophy */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Heading */}
             <div className="text-center mb-8">
               <ScrollColorText
-                text="Every business has its own DNA — and so should its ERP.
-"
+                text="Every business has its own DNA — and so should its ERP."
                 className="text-xl lg:text-4xl font-bold mb-2"
                 fromColor="#00000055"
                 toColor="#2563eb"
               />
+
               <p className="text-slate-600 max-w-3xl mt-6 mx-auto">
                 We Don’t Just Implement ERP — We Enable Transformation. Our
                 mission is to help leadership teams translate their business
                 vision into technology systems that actually deliver measurable
-                ROI. We combine the agility of a tech startup with the
-                discipline of enterprise consulting.
+                ROI.
               </p>
             </div>
 
+            {/* Cards */}
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="p-6 bg-white rounded-lg shadow">
-                <h3 className="font-semibold mb-2">Tailored, not templated</h3>
-                <p className="text-sm text-slate-600">
-                  We design workflows and configurations that map to your unique
-                  processes — not the other way around.
-                </p>
-              </div>
+              {[
+                {
+                  title: "Tailored, not templated",
+                  desc: "We design workflows and configurations that map to your unique processes — not the other way around.",
+                },
+                {
+                  title: "Scalable, not static",
+                  desc: "Solutions that grow with your business — from single store setups to multi-location enterprise landscapes.",
+                },
+                {
+                  title: "Collaborative, not transactional",
+                  desc: "We partner with your leadership and operations teams to ensure adoption and outcomes, not just deployments.",
+                },
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="
+            group relative overflow-hidden
+            p-6 rounded-lg
+            bg-white shadow
+            transition-all duration-300
+            hover:bg-blue-600
+            hover:shadow-xl
+          "
+                >
+                  <h3
+                    className="
+              font-semibold mb-2
+              text-slate-900
+              transition-colors duration-300
+              group-hover:text-white
+            "
+                  >
+                    {item.title}
+                  </h3>
 
-              <div className="p-6 bg-white rounded-lg shadow">
-                <h3 className="font-semibold mb-2">Scalable, not static</h3>
-                <p className="text-sm text-slate-600">
-                  Solutions that grow with your business — from single store
-                  setups to multi-location enterprise landscapes.
-                </p>
-              </div>
-
-              <div className="p-6 bg-white rounded-lg shadow">
-                <h3 className="font-semibold mb-2">
-                  Collaborative, not transactional
-                </h3>
-                <p className="text-sm text-slate-600">
-                  We partner with your leadership and operations teams to ensure
-                  adoption and outcomes, not just deployments.
-                </p>
-              </div>
+                  <p
+                    className="
+              text-sm text-slate-600
+              transition-colors duration-300
+              group-hover:text-blue-100
+            "
+                  >
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
             </div>
 
+            {/* CTA */}
             <div className="mt-8 text-center">
               <Link
                 href="#call"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-900 text-white font-semibold rounded-lg"
+                className="
+          inline-flex items-center gap-2
+          px-6 py-3
+          bg-blue-600 hover:bg-blue-700
+          text-white font-semibold rounded-lg
+          transition
+        "
               >
                 Schedule a Strategy Session
               </Link>

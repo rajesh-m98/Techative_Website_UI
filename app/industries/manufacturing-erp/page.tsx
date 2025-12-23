@@ -992,6 +992,21 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       </Link>
     );
   }
+  const headerWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        headerWrapperRef.current &&
+        !headerWrapperRef.current.contains(e.target as Node)
+      ) {
+        setOpenMenu(null); // 🔥 CLOSE DROPDOWN
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className={`${font.className} min-h-screen bg-white`}>
@@ -1004,7 +1019,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       </Head>
 
       <header
-        ref={headerRef}
+        ref={headerWrapperRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">

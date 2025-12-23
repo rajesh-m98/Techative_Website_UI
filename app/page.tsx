@@ -1349,6 +1349,21 @@ export default function Home(): JSX.Element {
   const toggle = (menu: "about" | "industries" | "insights") => {
     setOpenMenu((prev) => (prev === menu ? null : menu));
   };
+  const headerWrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        headerWrapperRef.current &&
+        !headerWrapperRef.current.contains(e.target as Node)
+      ) {
+        setOpenMenu(null); // 🔥 CLOSE DROPDOWN
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className={`${font.className} min-h-screen bg-white`}>

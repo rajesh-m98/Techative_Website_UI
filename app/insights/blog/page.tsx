@@ -128,12 +128,26 @@ export default function BlogPageClient() {
 
   /* ================= FILTER (NO INDUSTRY SUPPORT) ================= */
   const filteredBlogs = useMemo(() => blogs, [blogs]);
+  const headerWrapperRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        headerWrapperRef.current &&
+        !headerWrapperRef.current.contains(e.target as Node)
+      ) {
+        setOpenMenu(null); // 🔥 CLOSE DROPDOWN
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
   /* ================= RENDER ================= */
   return (
     <main className={`${font.className} min-h-screen bg-white`}>
       <header
-        ref={headerRef}
+        ref={headerWrapperRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
