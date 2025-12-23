@@ -1249,28 +1249,6 @@ function CaseStudiesSection() {
     </section>
   );
 }
-function snapshotsToTarget(
-  fromSnapshot: Record<string, string | number>,
-  toSnapshots: Array<Record<string, string | number>>
-): Record<string, Array<number | string>> {
-  const all = [fromSnapshot, ...toSnapshots];
-  const props = new Set<string>();
-  all.forEach((s) => Object.keys(s).forEach((k) => props.add(k)));
-
-  const target: Record<string, Array<number | string>> = {};
-  props.forEach((p) => {
-    target[p] = all.map((snap) => {
-      if (snap[p] !== undefined && snap[p] !== null)
-        return snap[p] as number | string;
-      const firstVal = all[0][p];
-      if (firstVal !== undefined && firstVal !== null)
-        return firstVal as number | string;
-      return 0;
-    });
-  });
-
-  return target;
-}
 
 const clientLogos = [
   { label: "Sathya Agencies", src: assets?.images?.sathya },

@@ -48,9 +48,6 @@ import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 
 import { assets } from "@/app/assets";
-import { cn } from "@/lib/utils";
-import PageTitleContent from "@/components/common/page-title-content";
-import ProjectForm from "@/components/contact/ProjectForm";
 import TablePaginations from "@/components/common/TablePagination";
 import { getAllCasestudy } from "@/services/casestudy.service";
 import { CaseStudyItem } from "@/services/models/casestudy.models";
@@ -59,6 +56,8 @@ import { getAllFaq } from "@/services/faq.service";
 import localFont from "next/font/local";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import ScrollColorText from "@/components/animation/ScrollColorText";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
@@ -148,11 +147,61 @@ const logoGroups: LogoGroup[] = [
 ];
 
 function ClientLogosGrid() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const logosRef = useRef<HTMLDivElement[]>([]);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    // HEADER ANIMATION
+    gsap.fromTo(
+      sectionRef.current.querySelector(".logos-header"),
+      {
+        y: 40,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        },
+      }
+    );
+
+    // LOGOS ANIMATION
+    gsap.fromTo(
+      logosRef.current,
+      {
+        opacity: 0,
+        scale: 0.9,
+        y: 20,
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        stagger: 0.08,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 70%",
+        },
+      }
+    );
+
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }, []);
+
   return (
-    <section className="bg-slate-50 py-20">
+    <section ref={sectionRef} className="bg-slate-50 py-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex justify-center mb-16">
+        <div className="flex justify-center mb-16 logos-header">
           <div className="rounded-full border border-blue-300 px-8 py-3">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
               Trusted by Retail and Manufacturing{" "}
@@ -187,6 +236,9 @@ function ClientLogosGrid() {
                   return (
                     <div
                       key={idx}
+                      ref={(el) => {
+                        if (el) logosRef.current.push(el);
+                      }}
                       className="
                         w-[180px]
                         h-[90px]
@@ -221,6 +273,7 @@ function ClientLogosGrid() {
     </section>
   );
 }
+
 function MobileSlider({ items }: { items: any[] }) {
   const [index, setIndex] = useState(0);
   const total = items.length;
@@ -429,22 +482,57 @@ function RetailTabs() {
             {data[section].map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-slate-100 shadow-sm
-                p-8 text-center hover:shadow-md transition"
+                className="
+                  group relative overflow-hidden
+                  rounded-2xl border border-slate-200
+                  bg-white shadow-sm
+                  p-8 text-center
+                  transition-all duration-300
+                  hover:shadow-xl
+                "
               >
-                <div className="flex justify-center mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                    <item.icon className="w-6 h-6" />
+                {/* 🔵 BLUE HOVER BG (CENTER → TOP & BOTTOM) */}
+                <span
+                  className="
+                    absolute inset-0
+                    bg-blue-600
+                    scale-y-0
+                    origin-center
+                    transition-transform duration-500 ease-out
+                    group-hover:scale-y-100
+                    z-0
+                  "
+                />
+
+                {/* CONTENT */}
+                <div className="relative z-10 flex flex-col h-full">
+                  {/* ICON */}
+                  <div className="flex justify-center mb-6">
+                    <div
+                      className="
+                        w-14 h-14 rounded-xl
+                        bg-blue-100 text-blue-600
+                        flex items-center justify-center
+                        transition-all duration-500
+                        group-hover:bg-white/20
+                        group-hover:scale-110
+                        group-hover:rotate-6
+                      "
+                    >
+                      <item.icon className="w-6 h-6 group-hover:text-white transition-colors" />
+                    </div>
                   </div>
+
+                  {/* TITLE */}
+                  <h4 className="text-lg font-semibold mb-3 text-slate-900 transition-colors group-hover:text-white">
+                    {item.title}
+                  </h4>
+
+                  {/* DESCRIPTION */}
+                  <p className="text-sm text-slate-600 leading-relaxed transition-colors group-hover:text-blue-100">
+                    {item.description}
+                  </p>
                 </div>
-
-                <h4 className="text-lg font-semibold text-slate-900 mb-3">
-                  {item.title}
-                </h4>
-
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {item.description}
-                </p>
               </div>
             ))}
           </div>
@@ -455,10 +543,6 @@ function RetailTabs() {
 }
 
 function Contact() {
-  const router = useRouter();
-
-  const [activeForm, setActiveForm] = useState<"project">("project");
-
   return (
     <div id="talktoexpert" className="min-h-screen bg-blue-500 font-geist">
       <main>
@@ -477,10 +561,8 @@ function Contact() {
               </p>
             </div>
 
-            {/* Form card */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Name */}
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
                     Name*
@@ -493,7 +575,6 @@ function Contact() {
                   />
                 </div>
 
-                {/* Email */}
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
                     Email*
@@ -506,7 +587,6 @@ function Contact() {
                   />
                 </div>
 
-                {/* Organization */}
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
                     Organization*
@@ -1144,13 +1224,27 @@ export default function RetailIndustryPageClient(): JSX.Element {
       </header>
 
       <main className="min-h-screen bg-white">
-        <section className="pt-20 pb-12 bg-gradient-to-r from-[#0f172a] to-[#1e293b] text-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <section
+          className="relative pt-20 pb-12 text-white overflow-hidden"
+          style={{
+            backgroundImage:
+              "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          {/* DARK OVERLAY */}
+
+          {/* CONTENT */}
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              {/* LEFT CONTENT */}
               <div>
-                <h1 className="text-4xl lg:text-5xl font-bold">
+                <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
                   Retail ERP — SAP Business One for Retailers
                 </h1>
+
                 <p className="mt-4 text-lg text-blue-100 max-w-2xl">
                   Modernize POS, inventory and omnichannel operations with SAP
                   Business One and Techative&apos;s retail accelerators.
@@ -1158,60 +1252,54 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
                   <Link href="#talktoexpert">
-                    <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold">
+                    <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold hover:bg-blue-50 transition">
                       Talk to an expert
                     </button>
                   </Link>
 
                   <Link
                     href="/insights/case-studies"
-                    className="inline-flex items-center gap-2 text-white underline"
+                    className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
                   >
                     See retail case studies <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
 
+                {/* STATS */}
                 <div className="mt-8 grid grid-cols-3 gap-4">
-                  {heroStats.length > 0 ? (
-                    heroStats.map((s, i) => (
-                      <div key={i} className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">{s.value}</div>
-                        <div className="text-sm opacity-90">{s.label}</div>
-                      </div>
-                    ))
-                  ) : (
-                    <>
-                      <div className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">+20%</div>
-                        <div className="text-sm opacity-90">
-                          Inventory accuracy
-                        </div>
-                      </div>
-                      <div className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">-40%</div>
-                        <div className="text-sm opacity-90">Stockouts</div>
-                      </div>
-                      <div className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">+25%</div>
-                        <div className="text-sm opacity-90">Checkout speed</div>
-                      </div>
-                    </>
-                  )}
+                  {(heroStats?.length
+                    ? heroStats
+                    : [
+                        { value: "+20%", label: "Inventory accuracy" },
+                        { value: "-40%", label: "Stockouts" },
+                        { value: "+25%", label: "Checkout speed" },
+                      ]
+                  ).map((s, i) => (
+                    <div
+                      key={i}
+                      className="bg-white/10 backdrop-blur p-4 rounded-lg"
+                    >
+                      <div className="text-2xl font-bold">{s.value}</div>
+                      <div className="text-sm opacity-90">{s.label}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
+              {/* RIGHT IMAGE */}
+              <div className="relative h-64 md:h-80 w-full rounded-xl overflow-hidden shadow-2xl">
                 <Image
                   src="https://tse3.mm.bing.net/th/id/OIP.eTwb6HorztKifCmEcqrUOAHaE7?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
                   alt="Retail ERP"
                   fill
-                  style={{ objectFit: "cover" }}
+                  className="object-cover"
                   unoptimized
                 />
               </div>
             </div>
           </div>
         </section>
+
         <ClientLogosGrid />
 
         <RetailTabs />
