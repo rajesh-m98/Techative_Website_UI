@@ -11,19 +11,14 @@ import localFont from "next/font/local";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   ArrowRight,
-  Calendar,
-  Users,
-  Briefcase,
-  Layers,
   Phone,
   Mail,
   FileText,
   Newspaper,
   Database,
   Smartphone,
-  Settings,
-  Code,
   ChevronDown,
+  Menu,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
@@ -32,12 +27,13 @@ import { getAllCasestudy } from "@/services/casestudy.service";
 import TablePaginations from "@/components/common/TablePagination";
 import { FaqItem } from "@/services/models/faq.models";
 import { getAllFaq } from "@/services/faq.service";
-import ProjectForm from "@/components/contact/ProjectForm";
-import { cn } from "@/lib/utils";
-import PageTitleContent from "@/components/common/page-title-content";
 import { getAllBlogs } from "@/services/blog.service";
 import { useToast } from "@/hooks/use-toast";
 import { BlogItem } from "@/services/models/blog.models";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+import ScrollColorText from "@/components/animation/ScrollColorText";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const font = localFont({
   src: "../fonts/PlusJakartaSans-Regular.ttf",
@@ -80,11 +76,61 @@ const logoGroups: LogoGroup[] = [
 ];
 
 function ClientLogosGrid() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const logosRef = useRef<HTMLDivElement[]>([]);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    // HEADER ANIMATION
+    gsap.fromTo(
+      sectionRef.current.querySelector(".logos-header"),
+      {
+        y: 40,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+        },
+      }
+    );
+
+    // LOGOS ANIMATION
+    gsap.fromTo(
+      logosRef.current,
+      {
+        opacity: 0,
+        scale: 0.9,
+        y: 20,
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        stagger: 0.08,
+        duration: 0.6,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 70%",
+        },
+      }
+    );
+
+    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }, []);
+
   return (
-    <section className="bg-slate-50 py-20">
+    <section ref={sectionRef} className="bg-slate-50 py-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex justify-center mb-16">
+        <div className="flex justify-center mb-16 logos-header">
           <div className="rounded-full border border-blue-300 px-8 py-3">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
               Trusted by Retail and Manufacturing{" "}
@@ -119,6 +165,9 @@ function ClientLogosGrid() {
                   return (
                     <div
                       key={idx}
+                      ref={(el) => {
+                        if (el) logosRef.current.push(el);
+                      }}
                       className="
                         w-[180px]
                         h-[90px]
@@ -222,7 +271,12 @@ function BlogPageClient() {
     <main className="bg-white">
       {/* ===== HERO ===== */}
       <section className="bg-white text-black py-20 text-center">
-        <h1 className="text-4xl lg:text-5xl font-bold">Insights & Stories</h1>
+        <ScrollColorText
+          text="Insights & Stories"
+          className="text-3xl lg:text-5xl font-bold mb-2"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />{" "}
         <p className="text-slate-900 mt-3">Technology & ERP insights</p>
       </section>
 
@@ -344,10 +398,13 @@ function FAQSection() {
 
   return (
     <section className="py-20 bg-white border-t border-slate-200">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-          Frequently Asked Questions
-        </h2>
+      <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+        <ScrollColorText
+          text="Frequently Asked Questions"
+          className="text-3xl lg:text-4xl font-bold mb-12"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
 
         {/* FAQ LIST */}
         <div className="space-y-4">
@@ -453,9 +510,12 @@ function CaseStudiesSection() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-10">
-          <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
-            Where intelligence meets real-world impact
-          </h2>
+          <ScrollColorText
+            text=" Where intelligence meets real-world impact"
+            className="text-3xl lg:text-5xl font-bold mb-2"
+            fromColor="#00000055"
+            toColor="#2563eb"
+          />
           <p className="text-sm text-blue-600 font-medium">Case studies</p>
         </div>
 
@@ -522,9 +582,12 @@ function Contact() {
         <section id="call" className="py-20 bg-white">
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-8">
-              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-blue-500">
-                Get answers to your questions
-              </h1>
+              <ScrollColorText
+                text="Get answers to your questions"
+                className="text-3xl lg:text-5xl font-bold mb-2"
+                fromColor="#00000055"
+                toColor="#2563eb"
+              />
               <p className="text-slate-600 mt-4 max-w-2xl">
                 Our clients turn to us to help them reimagine ways of working
                 with technology.
@@ -874,13 +937,13 @@ export default function AboutPage(): JSX.Element {
   };
 
   return (
-    <div className={`${font.className} min-h-screen bg-white`}>
+    <div className={`${font.className} min-h-screen `}>
       <header
         ref={headerRef}
         className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
-          {/* Logo */}
+          {/* LOGO */}
           <Link href="/">
             <Image
               src="/images/TechativeLogo.png"
@@ -891,7 +954,7 @@ export default function AboutPage(): JSX.Element {
             />
           </Link>
 
-          {/* Menu – pill style */}
+          {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
             <Link href="/" className="hover:text-blue-400 transition">
               Home
@@ -927,8 +990,9 @@ export default function AboutPage(): JSX.Element {
             </Link>
           </div>
 
-          {/* Actions */}
+          {/* ACTIONS */}
           <div className="flex items-center gap-3">
+            {/* Desktop */}
             <a
               href="tel:+919788882076"
               className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
@@ -945,14 +1009,32 @@ export default function AboutPage(): JSX.Element {
 
             <Link
               href="/contact"
-              className="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
+              className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
             >
               Contact us
             </Link>
+
+            {/* MOBILE SLIDER */}
+            <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <button className="p-2 rounded-md hover:bg-blue-500/10 transition">
+                    <Menu className="w-6 h-6 text-white" />
+                  </button>
+                </SheetTrigger>
+
+                <SheetContent
+                  side="left"
+                  className="bg-[#0f172a] text-white w-[280px]"
+                >
+                  <MobileMenu />
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </nav>
 
-        {/* DROPDOWNS – unchanged, only styled */}
+        {/* DESKTOP DROPDOWNS */}
         {openMenu && (
           <div
             className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
@@ -1005,26 +1087,50 @@ export default function AboutPage(): JSX.Element {
 
       <main>
         {/* Hero */}
-        <section className="relative h-[20vh] w-full overflow-hidden flex items-center bg-gradient-to-br from-black to-slate-900">
-          <div className="absolute inset-0 opacity-20 bg-cover bg-center" />
-          <div className="absolute inset-0 bg-white"></div>
+        <section
+          className="relative h-[40vh] w-full overflow-hidden flex items-center"
+          style={{
+            backgroundImage:
+              "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          {/* DARK OVERLAY */}
+          <div className="absolute inset-0 " />
 
-          <div className="relative z-10 max-w-7xl w-full  mx-auto px-6 lg:px-12">
-            <div className="w-full space-y-6 mx-auto text-left text-black">
-              {/* <h1 className="text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
-                Their understanding of the domain and industry makes them stand
-                out.
+          {/* CONTENT */}
+          <div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-12">
+            <div className="w-full text-center text-white">
+              {/* TITLE */}
+              <h1 className="text-4xl lg:text-5xl font-bold mb-4">
+                Our Stoury
               </h1>
 
-              <h2 className="mt-4 text-xl lg:text-2xl font-semibold text-white">
-                -Digi1 Electronics — 40+ outlets in Maharashtra and Gujarat
-              </h2> */}
-              <h1 className="text-4xl lg:text-5xl text-center pt-24 py-12 font-bold ">
-                Our Story
-              </h1>
+              {/* BREADCRUMB */}
+              <div className="flex items-center justify-center gap-2 text-sm text-white/80">
+                {/* Home Icon */}
+                <svg
+                  className="w-4 h-4 text-blue-400"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M10.707 1.707a1 1 0 00-1.414 0l-7 7A1 1 0 003 10h1v7a1 1 0 001 1h4a1 1 0 001-1v-4h2v4a1 1 0 001 1h4a1 1 0 001-1v-7h1a1 1 0 00.707-1.707l-7-7z" />
+                </svg>
+
+                <span className="hover:text-white transition cursor-pointer">
+                  Home
+                </span>
+
+                <span className="opacity-60">/</span>
+
+                <span className="text-white font-medium">About Us</span>
+              </div>
             </div>
           </div>
         </section>
+
         <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 ">
           <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
             <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
@@ -1070,10 +1176,14 @@ export default function AboutPage(): JSX.Element {
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-slate-900 mb-2">
-                Every business has its own DNA — and so should its ERP.
-              </h2>
-              <p className="text-slate-600 max-w-3xl mx-auto">
+              <ScrollColorText
+                text="Every business has its own DNA — and so should its ERP.
+"
+                className="text-xl lg:text-4xl font-bold mb-2"
+                fromColor="#00000055"
+                toColor="#2563eb"
+              />
+              <p className="text-slate-600 max-w-3xl mt-6 mx-auto">
                 We Don’t Just Implement ERP — We Enable Transformation. Our
                 mission is to help leadership teams translate their business
                 vision into technology systems that actually deliver measurable
@@ -1112,10 +1222,10 @@ export default function AboutPage(): JSX.Element {
 
             <div className="mt-8 text-center">
               <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg"
+                href="#call"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-900 text-white font-semibold rounded-lg"
               >
-                👉 Schedule a Strategy Session →
+                Schedule a Strategy Session
               </Link>
             </div>
           </div>

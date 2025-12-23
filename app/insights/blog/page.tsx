@@ -26,6 +26,7 @@ import { useRouter } from "next/navigation";
 import TablePaginations from "@/components/common/TablePagination";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import localFont from "next/font/local";
+import ScrollColorText from "@/components/animation/ScrollColorText";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
@@ -280,7 +281,12 @@ export default function BlogPageClient() {
 
       {/* ===== HERO ===== */}
       <section className="bg-white text-black py-20 text-center">
-        <h1 className="text-4xl lg:text-5xl font-bold">Insights & Stories</h1>
+        <ScrollColorText
+          text="Insights & Stories"
+          className="text-3xl lg:text-5xl font-bold mb-2"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />{" "}
         <p className="text-slate-900 mt-3">Technology & ERP insights</p>
       </section>
 

@@ -58,6 +58,7 @@ import { FaqItem } from "@/services/models/faq.models";
 import { getAllFaq } from "@/services/faq.service";
 import localFont from "next/font/local";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import ScrollColorText from "@/components/animation/ScrollColorText";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
@@ -464,9 +465,12 @@ function Contact() {
         <section id="call" className="py-20 bg-white">
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-8">
-              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-blue-500">
-                Get answers to your questions
-              </h1>
+              <ScrollColorText
+                text="Get answers to your questions"
+                className="text-3xl lg:text-5xl font-bold mb-2"
+                fromColor="#00000055"
+                toColor="#2563eb"
+              />
               <p className="text-slate-600 mt-4 max-w-2xl">
                 Our clients turn to us to help them reimagine ways of working
                 with technology.
@@ -807,10 +811,13 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
     return (
       <section className="py-20 bg-white border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-            Frequently Asked Questions
-          </h2>
+        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+          <ScrollColorText
+            text="Frequently Asked Questions"
+            className="text-3xl lg:text-4xl  font-bold mb-12"
+            fromColor="#00000055"
+            toColor="#2563eb"
+          />
 
           {/* FAQ LIST */}
           <div className="space-y-4">
@@ -916,9 +923,12 @@ export default function RetailIndustryPageClient(): JSX.Element {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-10">
-            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
-              Where intelligence meets real-world impact
-            </h2>
+            <ScrollColorText
+              text=" Where intelligence meets real-world impact"
+              className="text-3xl lg:text-5xl font-bold mb-2"
+              fromColor="#00000055"
+              toColor="#2563eb"
+            />
             <p className="text-sm text-blue-600 font-medium">Case studies</p>
           </div>
 

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import localFont from "next/font/local";
+import ScrollColorText from "@/components/animation/ScrollColorText";
 
 const font = localFont({
   src: "../fonts/PlusJakartaSans-Regular.ttf",
@@ -234,9 +235,12 @@ export default function HiringPage() {
         <section id="call" className="py-20 bg-white">
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-8">
-              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight text-blue-500">
-                Get answers to your questions
-              </h1>
+              <ScrollColorText
+                text="Get answers to your questions"
+                className="text-3xl lg:text-5xl font-bold mb-2"
+                fromColor="#00000055"
+                toColor="#2563eb"
+              />
               <p className="text-slate-600 mt-4 max-w-2xl">
                 Our clients turn to us to help them reimagine ways of working
                 with technology.

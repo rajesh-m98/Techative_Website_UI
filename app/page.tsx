@@ -38,10 +38,10 @@ import { getAllBlogs } from "@/services/blog.service";
 import { getAllFaq } from "@/services/faq.service";
 import { FaqItem } from "@/services/models/faq.models";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import BlurText from "@/components/animation/blurtext";
 import ScrollColorText from "@/components/animation/ScrollColorText";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import BlurText from "@/components/animation/BlurText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -916,7 +916,7 @@ function FAQSection() {
       <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
         <ScrollColorText
           text="Frequently Asked Questions"
-          className="text-3xl lg:text-4xl font-bold mb-12"
+          className="text-3xl lg:text-4xl  font-bold mb-12"
           fromColor="#00000055"
           toColor="#2563eb"
         />
