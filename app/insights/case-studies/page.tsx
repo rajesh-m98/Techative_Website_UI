@@ -23,9 +23,6 @@ import TablePaginations from "@/components/common/TablePagination";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import localFont from "next/font/local";
 
-/* ================= TYPES ================= */
-
-/* ================= COMPONENT ================= */
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
   display: "swap",
@@ -115,8 +112,6 @@ export default function CaseStudiesPageClient() {
       endPage = page + 2;
     }
   }
-
-  /* ================= RENDER ================= */
 
   return (
     <main className={`${font.className} min-h-screen bg-white`}>

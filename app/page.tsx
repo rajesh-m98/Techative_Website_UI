@@ -38,6 +38,7 @@ import { getAllBlogs } from "@/services/blog.service";
 import { getAllFaq } from "@/services/faq.service";
 import { FaqItem } from "@/services/models/faq.models";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import BlurText from "@/components/animation/blurtext";
 
 const font = localFont({
   src: "./fonts/PlusJakartaSans-Regular.ttf",
@@ -1013,111 +1014,6 @@ function snapshotsToTarget(
   return target;
 }
 
-const BlurText: React.FC<BlurTextProps> = ({
-  text = "",
-  delay = 200,
-  className = "",
-  animateBy = "words",
-  direction = "top",
-  threshold = 0.1,
-  rootMargin = "0px",
-  animationFrom,
-  animationTo,
-  easing = (t) => t,
-  onAnimationComplete,
-  stepDuration = 0.35,
-}) => {
-  const elements = animateBy === "words" ? text.split(" ") : Array.from(text);
-
-  const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLParagraphElement | null>(null);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    const current = ref.current;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          if (current) observer.unobserve(current);
-        }
-      },
-      { threshold, rootMargin }
-    );
-    observer.observe(current);
-    return () => observer.disconnect();
-  }, [threshold, rootMargin]);
-
-  const defaultFrom = useMemo(
-    () =>
-      direction === "top"
-        ? { filter: "blur(10px)", opacity: 0, y: -50 }
-        : { filter: "blur(10px)", opacity: 0, y: 50 },
-    [direction]
-  );
-
-  const defaultTo = useMemo(
-    () => [
-      { filter: "blur(5px)", opacity: 0.5, y: direction === "top" ? 5 : -5 },
-      { filter: "blur(0px)", opacity: 1, y: 0 },
-    ],
-    [direction]
-  );
-
-  const fromSnapshot = animationFrom ?? defaultFrom;
-  const toSnapshots = animationTo ?? defaultTo;
-
-  const stepCount = toSnapshots.length + 1;
-  const totalDuration = stepDuration * (stepCount - 1);
-  const times = Array.from({ length: stepCount }, (_, i) =>
-    stepCount === 1 ? 0 : i / (stepCount - 1)
-  );
-
-  return (
-    <p
-      ref={ref}
-      className={`blur-text ${className} flex flex-wrap items-center justify-center`}
-    >
-      {elements.map((segment, index) => {
-        const isLast = index === elements.length - 1;
-        const display =
-          segment === "" || segment === " " ? "\u00A0" : String(segment);
-
-        const animateKeyframesObject = snapshotsToTarget(
-          fromSnapshot,
-          toSnapshots
-        );
-
-        const animateTarget = animateKeyframesObject as any;
-
-        const spanTransition = {
-          duration: totalDuration,
-          times,
-          delay: (index * delay) / 1000,
-          ease: easing as any,
-        };
-
-        return (
-          <motion.span
-            key={index}
-            initial={fromSnapshot}
-            animate={inView ? animateTarget : (fromSnapshot as any)}
-            transition={spanTransition}
-            onAnimationComplete={isLast ? onAnimationComplete : undefined}
-            style={{
-              display: "inline-block",
-              willChange: "transform, filter, opacity",
-              textAlign: "center",
-            }}
-          >
-            {display}
-            {animateBy === "words" && index < elements.length - 1 && "\u00A0"}
-          </motion.span>
-        );
-      })}
-    </p>
-  );
-};
 const clientLogos = [
   { label: "Sathya Agencies", src: assets?.images?.sathya },
   { label: "Pai International", src: assets?.images?.pai },
@@ -1369,7 +1265,7 @@ export default function Home(): JSX.Element {
 
       <main>
         <section
-          className="relative min-h-[90vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
+          className="relative  min-h-[90vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
               "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
@@ -1378,16 +1274,22 @@ export default function Home(): JSX.Element {
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 items-center min-h-[90vh]">
             {/* LEFT CONTENT */}
             <div className="space-y-8">
-              <h1
-                className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight animate-slide-in-left"
+              {/* <h1
+                className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight "
                 style={{ animationDelay: "0s" }}
               >
-                SAP B1 Solutions, the Way Your Business Thinks
-              </h1>
+                </h1> */}
+              <BlurText
+                text="SAP B1 Solutions, the Way Your Business Thinks"
+                delay={150}
+                animateBy="words"
+                direction="top"
+                className="text-white text-4xl !text-left md:!text-5xl xl:!text-6xl !font-bold !leading-tight "
+              />
 
               <p
                 className="text-gray-300 max-w-lg mb-4 animate-slide-in-left"
-                style={{ animationDelay: "0.2s" }}
+                style={{ animationDelay: "2.2s" }}
               >
                 15+ years specializing in SAP Business One for Retail,
                 Manufacturing, and Apparel industries
@@ -1396,7 +1298,7 @@ export default function Home(): JSX.Element {
               <Link href="#learnmore">
                 <button
                   className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition mt-4 px-6 py-3 rounded-full text-white font-semibold shadow-lg animate-slide-in-left"
-                  style={{ animationDelay: "0.4s" }}
+                  style={{ animationDelay: "2.8s" }}
                 >
                   <span className="w-6 h-6 flex items-center justify-center bg-black/20 rounded-full">
                     ↗
@@ -1407,7 +1309,7 @@ export default function Home(): JSX.Element {
 
               <div
                 className="flex items-center gap-4 pt-6 animate-slide-in-left"
-                style={{ animationDelay: "0.6s" }}
+                style={{ animationDelay: "3.4s" }}
               >
                 <div className="flex -space-x-3">
                   {clientLogos.slice(0, 4).map((logo, index) => (
