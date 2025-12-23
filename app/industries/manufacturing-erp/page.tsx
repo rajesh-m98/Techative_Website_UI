@@ -36,11 +36,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-
 import { assets } from "@/app/assets";
-import ProjectForm from "@/components/contact/ProjectForm";
-import { cn } from "@/lib/utils";
-import PageTitleContent from "@/components/common/page-title-content";
 import TablePaginations from "@/components/common/TablePagination";
 import { getAllCasestudy } from "@/services/casestudy.service";
 import { CaseStudyItem } from "@/services/models/casestudy.models";
@@ -49,6 +45,8 @@ import { getAllFaq } from "@/services/faq.service";
 import localFont from "next/font/local";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import ScrollColorText from "@/components/animation/ScrollColorText";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
@@ -287,35 +285,65 @@ function ManufacturingTabs() {
     <section className="w-full bg-white">
       {sections.map((section) => (
         <div key={section} className="py-20">
-          {/* Section Heading */}
-          <h2 className="text-3xl font-bold text-center mb-14 text-slate-900">
+          <h2 className="text-3xl font-bold text-center mb-12 text-slate-900">
             {section}
           </h2>
 
-          {/* Cards Grid */}
           <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {data[section].map((item, idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-slate-100 shadow-sm
-                p-8 text-center hover:shadow-md transition"
+                className="
+                  group relative overflow-hidden
+                  rounded-2xl border border-slate-200
+                  bg-white shadow-sm
+                  p-8 text-center
+                  transition-all duration-300
+                  hover:shadow-xl
+                "
               >
-                {/* Icon */}
-                <div className="flex justify-center mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                    <item.icon className="w-6 h-6" />
+                {/* 🔵 BLUE HOVER BG (CENTER → TOP & BOTTOM) */}
+                <span
+                  className="
+                    absolute inset-0
+                    bg-blue-600
+                    scale-y-0
+                    origin-center
+                    transition-transform duration-500 ease-out
+                    group-hover:scale-y-100
+                    z-0
+                  "
+                />
+
+                {/* CONTENT */}
+                <div className="relative z-10 flex flex-col h-full">
+                  {/* ICON */}
+                  <div className="flex justify-center mb-6">
+                    <div
+                      className="
+                        w-14 h-14 rounded-xl
+                        bg-blue-100 text-blue-600
+                        flex items-center justify-center
+                        transition-all duration-500
+                        group-hover:bg-white/20
+                        group-hover:scale-110
+                        group-hover:rotate-6
+                      "
+                    >
+                      <item.icon className="w-6 h-6 group-hover:text-white transition-colors" />
+                    </div>
                   </div>
+
+                  {/* TITLE */}
+                  <h4 className="text-lg font-semibold mb-3 text-slate-900 transition-colors group-hover:text-white">
+                    {item.title}
+                  </h4>
+
+                  {/* DESCRIPTION */}
+                  <p className="text-sm text-slate-600 leading-relaxed transition-colors group-hover:text-blue-100">
+                    {item.description}
+                  </p>
                 </div>
-
-                {/* Title */}
-                <h4 className="text-lg font-semibold text-slate-900 mb-3">
-                  {item.title}
-                </h4>
-
-                {/* Description */}
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {item.description}
-                </p>
               </div>
             ))}
           </div>
@@ -333,7 +361,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
   >(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
-  const [activeForm, setActiveForm] = useState("project");
 
   useEffect(() => {
     const query = `*[_type == "caseStudy" && defined(publishedAt) && "Manufacturing" in industries[]->title] | order(publishedAt desc){
@@ -389,44 +416,6 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       .map(([label, value]) => ({ label, value }));
   }, [cases]);
 
-  const capabilities = [
-    {
-      icon: <Settings className="text-blue-600 w-6 h-6" />,
-      title: "Material Requirement Planning",
-      desc: "Efficient production planning and inventory control system.",
-    },
-    {
-      icon: <Puzzle className="text-blue-600 w-6 h-6" />,
-      title: "Production Planning & Subcontracting",
-      desc: "Streamlined scheduling and vendor coordination.",
-    },
-    {
-      icon: <TrendingUp className="text-blue-600 w-6 h-6" />,
-      title: "Production Management System",
-      desc: "Allocate, track, and optimize resources effortlessly.",
-    },
-    {
-      icon: <SearchCheck className="text-blue-600 w-6 h-6" />,
-      title: "Cost Traceability & Quality",
-      desc: "Monitor every step and validate every outcome.",
-    },
-    {
-      icon: <DoorOpen className="text-blue-600 w-6 h-6" />,
-      title: "Gate Entry & Inventory Control",
-      desc: "360° control over goods movement.",
-    },
-    {
-      icon: <BarChart3 className="text-blue-600 w-6 h-6" />,
-      title: "MIS & Analytics",
-      desc: "Real-time operational and financial intelligence.",
-    },
-    {
-      icon: <MessageSquare className="text-blue-600 w-6 h-6" />,
-      title: "WhatsApp & SMS Alerts",
-      desc: "Quick executive updates without report lag.",
-    },
-  ];
-
   type LogoGroup = {
     title: string;
     logos: string[];
@@ -445,11 +434,61 @@ export default function ManufacturingERPPageClient(): JSX.Element {
   ];
 
   function ClientLogosGrid() {
+    const sectionRef = useRef<HTMLDivElement>(null);
+    const logosRef = useRef<HTMLDivElement[]>([]);
+
+    useEffect(() => {
+      if (!sectionRef.current) return;
+
+      // HEADER ANIMATION
+      gsap.fromTo(
+        sectionRef.current.querySelector(".logos-header"),
+        {
+          y: 40,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+          },
+        }
+      );
+
+      // LOGOS ANIMATION
+      gsap.fromTo(
+        logosRef.current,
+        {
+          opacity: 0,
+          scale: 0.9,
+          y: 20,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          stagger: 0.08,
+          duration: 0.6,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 70%",
+          },
+        }
+      );
+
+      return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+    }, []);
+
     return (
-      <section className="bg-slate-50 py-20">
+      <section ref={sectionRef} className="bg-slate-50 py-20">
         <div className="max-w-7xl mx-auto px-6">
           {/* Header */}
-          <div className="flex justify-center mb-16">
+          <div className="flex justify-center mb-16 logos-header">
             <div className="rounded-full border border-blue-300 px-8 py-3">
               <span className="text-blue-700 font-semibold text-base md:text-lg">
                 Trusted by Retail and Manufacturing{" "}
@@ -484,6 +523,9 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                     return (
                       <div
                         key={idx}
+                        ref={(el) => {
+                          if (el) logosRef.current.push(el);
+                        }}
                         className="
                         w-[180px]
                         h-[90px]
@@ -518,6 +560,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       </section>
     );
   }
+
   function FAQSection() {
     const [faqs, setFaqs] = useState<FaqItem[]>([]);
     const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -1108,14 +1151,28 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       </header>
 
       <main className="min-h-screen bg-white">
-        <section className="pt-20 pb-12  bg-gradient-to-r from-[#0f172a] to-[#1e293b] text-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <section
+          className="relative pt-20 pb-12 text-white overflow-hidden"
+          style={{
+            backgroundImage:
+              "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          {/* DARK OVERLAY */}
+
+          {/* CONTENT */}
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+              {/* LEFT CONTENT */}
               <div>
-                <h1 className="text-xl lg:text-2xl font-bold">
+                <h1 className="text-xl lg:text-2xl font-bold leading-snug">
                   Precision-Driven Manufacturing ERP — SAP Business One for
                   Manufacturers
                 </h1>
+
                 <p className="mt-4 text-lg text-blue-100 max-w-2xl">
                   Centralize production planning, MRP, maintenance and shopfloor
                   intelligence to reduce costs and hit delivery timelines.
@@ -1123,58 +1180,57 @@ export default function ManufacturingERPPageClient(): JSX.Element {
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
                   <Link href="#talktoexpert">
-                    <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold">
+                    <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold hover:bg-blue-50 transition">
                       Talk to an expert
                     </button>
                   </Link>
+
                   <Link
                     href="/insights/case-studies"
-                    className="inline-flex items-center gap-2 text-white underline"
+                    className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
                   >
                     See manufacturing case studies{" "}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
 
+                {/* STATS */}
                 <div className="mt-8 grid grid-cols-3 gap-4">
-                  {heroStats.length > 0 ? (
-                    heroStats.map((s, i) => (
-                      <div key={i} className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">{s.value}</div>
-                        <div className="text-sm opacity-90">{s.label}</div>
-                      </div>
-                    ))
-                  ) : (
-                    <>
-                      <div className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">+18%</div>
-                        <div className="text-sm opacity-90">
-                          Overall equipment effectiveness
-                        </div>
-                      </div>
-                      <div className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">-34%</div>
-                        <div className="text-sm opacity-90">
-                          Unplanned downtime
-                        </div>
-                      </div>
-                      <div className="bg-white/10 p-4 rounded">
-                        <div className="text-2xl font-bold">+22%</div>
-                        <div className="text-sm opacity-90">
-                          On-time delivery
-                        </div>
-                      </div>
-                    </>
-                  )}
+                  {(heroStats?.length
+                    ? heroStats
+                    : [
+                        {
+                          value: "+18%",
+                          label: "Overall equipment effectiveness",
+                        },
+                        {
+                          value: "-34%",
+                          label: "Unplanned downtime",
+                        },
+                        {
+                          value: "+22%",
+                          label: "On-time delivery",
+                        },
+                      ]
+                  ).map((s, i) => (
+                    <div
+                      key={i}
+                      className="bg-white/10 backdrop-blur p-4 rounded-lg"
+                    >
+                      <div className="text-2xl font-bold">{s.value}</div>
+                      <div className="text-sm opacity-90">{s.label}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div className="relative h-64 md:h-80 w-full rounded overflow-hidden shadow-lg">
+              {/* RIGHT IMAGE */}
+              <div className="relative h-64 md:h-80 w-full rounded-xl overflow-hidden shadow-2xl">
                 <Image
                   src="https://img.freepik.com/premium-photo/engineer-workers-factory-working-steel-heavy-machine-people-standing-industrial-factory_28976-2000.jpg?w=2000"
                   alt="Manufacturing ERP"
                   fill
-                  style={{ objectFit: "cover" }}
+                  className="object-cover"
                   unoptimized
                 />
               </div>
