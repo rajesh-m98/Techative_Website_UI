@@ -151,6 +151,11 @@
 }
 
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden; /* REQUIRED for Lenis */
 }

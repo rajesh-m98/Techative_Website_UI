@@ -34,45 +34,30 @@ import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import ScrollColorText from "@/components/animation/ScrollColorText";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
 
 const font = localFont({
   src: "../fonts/PlusJakartaSans-Regular.ttf",
   display: "swap",
 });
 
-type LogoGroup = {
-  title: string;
-  logos: string[];
+type ClientLogo = {
+  label: string;
+  src: string;
 };
 
-const logoGroups: LogoGroup[] = [
-  {
-    title: "Retail",
-    logos: [
-      assets?.images?.pai, // Pai International
-      assets?.images?.sathya, // Sathya Agencies
-      assets?.images?.nandilath, // Nandilath G-Mart
-      assets?.images?.digi1, // Digi1 Electronics
-      assets?.images?.naiduhall, // Naidu Hall Family Store
-      assets?.images?.kitser, // Kitser Modular Kitchen
-    ],
-  },
-  {
-    title: "Manufacturing",
-    logos: [
-      assets?.images?.malabar, // Malabar Group
-      assets?.images?.kothari, // Kothari Group
-      assets?.images?.valli, // Valli Steels
-      assets?.images?.a1, // A1 Steels
-    ],
-  },
-  {
-    title: "Apparel Manufacturing",
-    logos: [
-      assets?.images?.naiduhall, // Naidu Hall Apparels
-      assets?.images?.angel, // Angelform
-    ],
-  },
+const clientLogos: ClientLogo[] = [
+  { label: "Sathya Agencies", src: assets?.images?.sathya },
+  { label: "Pai International", src: assets?.images?.pai },
+  { label: "Nandilath G Mart", src: assets?.images?.nandilath },
+  { label: "Digi1", src: assets?.images?.digi1 },
+  { label: "Naidu Hall", src: assets?.images?.naiduhall },
+  { label: "Kitser", src: assets?.images?.kitser },
+  { label: "Malabar Group", src: assets?.images?.malabar },
+  { label: "Kothari Group", src: assets?.images?.kothari },
+  { label: "Valli Steels", src: assets?.images?.valli },
+  { label: "A1 Steels", src: assets?.images?.a1 },
+  { label: "Angelform", src: assets?.images?.angel },
 ];
 
 function ClientLogosGrid() {
@@ -85,10 +70,7 @@ function ClientLogosGrid() {
     // HEADER ANIMATION
     gsap.fromTo(
       sectionRef.current.querySelector(".logos-header"),
-      {
-        y: 40,
-        opacity: 0,
-      },
+      { y: 40, opacity: 0 },
       {
         y: 0,
         opacity: 1,
@@ -104,11 +86,7 @@ function ClientLogosGrid() {
     // LOGOS ANIMATION
     gsap.fromTo(
       logosRef.current,
-      {
-        opacity: 0,
-        scale: 0.9,
-        y: 20,
-      },
+      { opacity: 0, scale: 0.9, y: 20 },
       {
         opacity: 1,
         scale: 1,
@@ -133,70 +111,59 @@ function ClientLogosGrid() {
         <div className="flex justify-center mb-16 logos-header">
           <div className="rounded-full border border-blue-300 px-8 py-3">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
-              Trusted by Retail and Manufacturing{" "}
-              <span className="line-through">Business</span> Leaders
+              Trusted by Industry Leaders
             </span>
           </div>
         </div>
 
-        <div className="space-y-20">
-          {logoGroups.map((group, index) => (
-            <div key={index}>
-              {/* Category Title */}
-              <h3 className="text-center text-lg font-semibold text-slate-700 mb-12">
-                {group.title}
-              </h3>
+        {/* Logos Grid */}
+        <div
+          className="
+            grid
+            grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
+            gap-x-16
+            gap-y-14
+            max-w-6xl
+            mx-auto
+            place-items-center
+          "
+        >
+          {clientLogos.map((logo, idx) => {
+            const isExternal = /^https?:\/\//.test(logo.src);
 
-              {/* Logos Grid */}
+            return (
               <div
+                key={idx}
+                ref={(el) => {
+                  if (el) logosRef.current[idx] = el;
+                }}
                 className="
-                  grid
-                  grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
-                  gap-x-16
-                  gap-y-14
-                  max-w-6xl
-                  mx-auto
-                  place-items-center
+                  w-[180px]
+                  h-[90px]
+                  flex
+                  items-center
+                  justify-center
+                  bg-white
+                  rounded-lg
+                  border
+                  border-slate-200
+                  shadow-sm
+                  hover:shadow-md
+                  transition
                 "
+                aria-label={logo.label}
               >
-                {group.logos.map((logo, idx) => {
-                  const isExternal = /^https?:\/\//.test(logo);
-
-                  return (
-                    <div
-                      key={idx}
-                      ref={(el) => {
-                        if (el) logosRef.current.push(el);
-                      }}
-                      className="
-                        w-[180px]
-                        h-[90px]
-                        flex
-                        items-center
-                        justify-center
-                        bg-white
-                        rounded-lg
-                        border
-                        border-slate-200
-                        shadow-sm
-                        hover:shadow-md
-                        transition
-                      "
-                    >
-                      <Image
-                        src={logo}
-                        alt={`${group.title}-logo-${idx}`}
-                        width={180}
-                        height={90}
-                        className="object-contain max-h-[60px]"
-                        unoptimized={isExternal}
-                      />
-                    </div>
-                  );
-                })}
+                <Image
+                  src={logo.src}
+                  alt={logo.label}
+                  width={180}
+                  height={90}
+                  className="object-contain max-h-[60px]"
+                  unoptimized={isExternal}
+                />
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -1145,19 +1112,6 @@ export default function AboutPage(): JSX.Element {
           </div>
         </section>
 
-        <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 ">
-          <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
-            <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
-              “From process mapping to deployment—was clear, well-planned and
-              structures”
-            </p>
-
-            <p className="mt-4 text-base md:text-lg text-blue-100 font-semibold">
-              Nandilath G mart – Retail Giant in Kerala | 60+ Outlets.
-            </p>
-          </div>
-        </div>
-
         {/* Section: Our Story */}
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1185,7 +1139,7 @@ export default function AboutPage(): JSX.Element {
           </div>
         </section>
 
-        <ClientLogosGrid />
+        {/* <ClientLogosGrid /> */}
         {/* Section: Mission & Philosophy */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1277,29 +1231,16 @@ export default function AboutPage(): JSX.Element {
 
         <CaseStudiesSection />
         <BlogPageClient />
-        <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 ">
-          <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
-            <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
-              “They understood our unique business needs, ensured smooth
-              implementation, and continue to provide reliable support.”
-            </p>
 
-            <p className="mt-4 text-base md:text-lg text-blue-100 font-semibold">
-              Naidu Hall – Apparel Retail and Manufacturing Leader in South
-              India
-            </p>
-          </div>
-        </div>
         <FAQSection />
-        <Contact />
-        {/* <section className="py-20 lg:py-28 bg-blue-200 text-white">
+        <section className="py-20 lg:py-28 bg-blue-200 text-white">
           <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
             <BlurText
-              text="Ready to collaborate?"
+              text="Ready to Collaborate With Us?"
               delay={150}
               animateBy="words"
               direction="top"
-              className="font-bold whitespace-nowrap text-3xl md:text-5xl lg:text-6xl leading-tight uppercase"
+              className="font-bold whitespace-nowrap text-7xl md:text-5xl lg:text-6xl leading-tight uppercase"
             />
 
             <div className="flex flex-col gap-4 text-gray-800 items-center justify-center w-full max-w-3xl text-center">
@@ -1309,19 +1250,24 @@ export default function AboutPage(): JSX.Element {
               </p>
 
               <Button
+                asChild
                 variant="default"
+                id="contact-button"
                 className="text-sm md:text-lg font-extrabold w-fit flex flex-row gap-2 items-center p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
-                onClick={() => router.push("/contact")}
               >
-                Get in touch <ArrowRight className="w-5 h-5" />
+                <a href="#c">
+                  Get in touch <ArrowRight className="w-5 h-5" />
+                </a>
               </Button>
             </div>
           </div>
-        </section> */}
+        </section>
+        <Contact />
       </main>
 
-      <footer className="relative z-30">
+      <div className="relative z-30">
         <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+          {/* BRAND */}
           <div className="flex flex-col gap-6 col-span-2">
             <Image
               src="/images/TechativeLogo.png"
@@ -1330,40 +1276,38 @@ export default function AboutPage(): JSX.Element {
               height={48}
             />
             <p className="text-sm text-white">
-              Techative Solutions delivers end-to-end ERP consulting,
-              implementation and support for Retail, Manufacturing and Apparel
-              businesses — with a focus on measurable outcomes.
+              We specialize in delivering comprehensive, customized SAP B1
+              services that streamline operations, enhance efficiency, and drive
+              growth.
             </p>
           </div>
 
+          {/* INDUSTRY */}
           <div className="flex flex-col gap-8">
-            <div>
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Industry
-              </h3>
-              <ul className="flex flex-col gap-3 text-sm">
-                <li
-                  onClick={() => router.push("/industries/retail-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Retail
-                </li>
-                <li
-                  onClick={() => router.push("/industries/apparel-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Apparel
-                </li>
-                <li
-                  onClick={() => router.push("/industries/manufacturing-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Manufacturing
-                </li>
-              </ul>
-            </div>
+            <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
+            <ul className="flex flex-col gap-3 text-sm">
+              <li
+                onClick={() => router.push("/industries/retail-erp")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                Retail
+              </li>
+              <li
+                onClick={() => router.push("/industries/apparel-erp")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                Apparel
+              </li>
+              <li
+                onClick={() => router.push("/industries/manufacturing-erp")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                Manufacturing
+              </li>
+            </ul>
           </div>
 
+          {/* QUICK LINKS */}
           <div className="flex flex-col">
             <h3 className="font-semibold text-lg mb-4 text-white">
               Quick Links
@@ -1384,6 +1328,7 @@ export default function AboutPage(): JSX.Element {
             </ul>
           </div>
 
+          {/* CONTACT */}
           <div className="flex flex-col col-span-2 lg:col-span-1">
             <h3 className="font-semibold text-lg mb-4 text-white">
               Contact Us
@@ -1397,7 +1342,8 @@ export default function AboutPage(): JSX.Element {
                   height={20}
                 />
                 <span>
-                  No: 4/608, V.O.C Street, Kottivakkam, Chennai-600041.
+                  11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
+                  Chennai, Tamil Nadu 600016
                 </span>
               </div>
 
@@ -1424,28 +1370,17 @@ export default function AboutPage(): JSX.Element {
           </div>
         </div>
 
+        {/* BOTTOM BAR */}
         <div className="w-full z-50 bg-blue-700 text-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
             <p className="text-sm">
               © Techative Solutions Private Limited 2025 All Rights Reserved
             </p>
 
-            <div className="flex flex-row gap-2">
+            {/* SOCIAL LINKS */}
+            <div className="flex flex-row gap-4">
               <a
-                href="https://www.facebook.com/techativesolutionspvtltd/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="Facebook"
-                  src="/icons/fb.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-              <a
-                href="https://www.instagram.com/TechativeSolutionsPvtLtd/#"
+                href="https://www.instagram.com/techativesolutions/"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -1457,6 +1392,7 @@ export default function AboutPage(): JSX.Element {
                   className="cursor-pointer"
                 />
               </a>
+
               <a
                 href="https://www.linkedin.com/company/techativesolutionspvtltd/"
                 target="_blank"
@@ -1470,28 +1406,16 @@ export default function AboutPage(): JSX.Element {
                   className="cursor-pointer"
                 />
               </a>
-              <a
-                href="https://www.youtube.com/@TechativeSolutionsPvtLtd"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="YouTube"
-                  src="/icons/yt.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
             </div>
           </div>
         </div>
 
+        {/* STICKY BRAND WATERMARK */}
         <div className="sticky bottom-0 bg-white -z-10">
-          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
+          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
             <h1
               className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
-  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+            text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
               aria-hidden
             >
               Techative
@@ -1502,7 +1426,7 @@ export default function AboutPage(): JSX.Element {
             </p>
           </div>
         </div>
-      </footer>
+      </div>
     </div>
   );
 }

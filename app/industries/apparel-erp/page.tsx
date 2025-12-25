@@ -956,7 +956,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
     }
 
     return (
-      <section className="py-20 bg-white">
+      <section id="casestudy" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-10">
             <ScrollColorText
@@ -1255,7 +1255,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
                   </Link>
 
                   <Link
-                    href="/insights/case-studies"
+                    href="#casestudy"
                     className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
                   >
                     See retail case studies <ArrowRight className="w-4 h-4" />
@@ -1297,7 +1297,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
           </div>
         </section>
 
-        <ClientLogosGrid />
+        {/* <ClientLogosGrid /> */}
 
         <ApparelERPTabs />
 
@@ -1306,8 +1306,9 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
         <Contact />
 
-        <footer className="relative z-30">
+        <div className="relative z-30">
           <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+            {/* BRAND */}
             <div className="flex flex-col gap-6 col-span-2">
               <Image
                 src="/images/TechativeLogo.png"
@@ -1316,40 +1317,40 @@ export default function RetailIndustryPageClient(): JSX.Element {
                 height={48}
               />
               <p className="text-sm text-white">
-                Techative Solutions delivers end-to-end ERP consulting,
-                implementation and support for Retail, Manufacturing and Apparel
-                businesses — with a focus on measurable outcomes.
+                We specialize in delivering comprehensive, customized SAP B1
+                services that streamline operations, enhance efficiency, and
+                drive growth.
               </p>
             </div>
 
+            {/* INDUSTRY */}
             <div className="flex flex-col gap-8">
-              <div>
-                <h3 className="font-semibold text-lg mb-4 text-white">
-                  Industry
-                </h3>
-                <ul className="flex flex-col gap-3 text-sm">
-                  <li
-                    onClick={() => router.push("/industries/retail-erp")}
-                    className="hover:text-gray-300 cursor-pointer"
-                  >
-                    Retail
-                  </li>
-                  <li
-                    onClick={() => router.push("/industries/apparel-erp")}
-                    className="hover:text-gray-300 cursor-pointer"
-                  >
-                    Apparel
-                  </li>
-                  <li
-                    onClick={() => router.push("/industries/manufacturing-erp")}
-                    className="hover:text-gray-300 cursor-pointer"
-                  >
-                    Manufacturing
-                  </li>
-                </ul>
-              </div>
+              <h3 className="font-semibold text-lg mb-4 text-white">
+                Industry
+              </h3>
+              <ul className="flex flex-col gap-3 text-sm">
+                <li
+                  onClick={() => router.push("/industries/retail-erp")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Retail
+                </li>
+                <li
+                  onClick={() => router.push("/industries/apparel-erp")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Apparel
+                </li>
+                <li
+                  onClick={() => router.push("/industries/manufacturing-erp")}
+                  className="hover:text-gray-300 cursor-pointer"
+                >
+                  Manufacturing
+                </li>
+              </ul>
             </div>
 
+            {/* QUICK LINKS */}
             <div className="flex flex-col">
               <h3 className="font-semibold text-lg mb-4 text-white">
                 Quick Links
@@ -1370,6 +1371,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
               </ul>
             </div>
 
+            {/* CONTACT */}
             <div className="flex flex-col col-span-2 lg:col-span-1">
               <h3 className="font-semibold text-lg mb-4 text-white">
                 Contact Us
@@ -1383,7 +1385,8 @@ export default function RetailIndustryPageClient(): JSX.Element {
                     height={20}
                   />
                   <span>
-                    No: 4/608, V.O.C Street, Kottivakkam, Chennai-600041.
+                    11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
+                    Chennai, Tamil Nadu 600016
                   </span>
                 </div>
 
@@ -1410,28 +1413,17 @@ export default function RetailIndustryPageClient(): JSX.Element {
             </div>
           </div>
 
+          {/* BOTTOM BAR */}
           <div className="w-full z-50 bg-blue-700 text-white">
             <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
               <p className="text-sm">
                 © Techative Solutions Private Limited 2025 All Rights Reserved
               </p>
 
-              <div className="flex flex-row gap-2">
+              {/* SOCIAL LINKS */}
+              <div className="flex flex-row gap-4">
                 <a
-                  href="https://www.facebook.com/techativesolutionspvtltd/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Image
-                    alt="Facebook"
-                    src="/icons/fb.svg"
-                    height={24}
-                    width={24}
-                    className="cursor-pointer"
-                  />
-                </a>
-                <a
-                  href="https://www.instagram.com/TechativeSolutionsPvtLtd/#"
+                  href="https://www.instagram.com/techativesolutions/"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -1443,6 +1435,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
                     className="cursor-pointer"
                   />
                 </a>
+
                 <a
                   href="https://www.linkedin.com/company/techativesolutionspvtltd/"
                   target="_blank"
@@ -1456,38 +1449,27 @@ export default function RetailIndustryPageClient(): JSX.Element {
                     className="cursor-pointer"
                   />
                 </a>
-                <a
-                  href="https://www.youtube.com/@TechativeSolutionsPvtLtd"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Image
-                    alt="YouTube"
-                    src="/icons/yt.svg"
-                    height={24}
-                    width={24}
-                    className="cursor-pointer"
-                  />
-                </a>
               </div>
             </div>
           </div>
 
+          {/* STICKY BRAND WATERMARK */}
           <div className="sticky bottom-0 bg-white -z-10">
-            <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
+            <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
               <h1
                 className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
-  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+           text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
                 aria-hidden
               >
                 Techative
               </h1>
+
               <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
                 © 2025 Techative.INC.
               </p>
             </div>
           </div>
-        </footer>
+        </div>
       </main>
     </div>
   );

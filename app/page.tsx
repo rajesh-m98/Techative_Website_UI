@@ -26,6 +26,13 @@ import {
   Menu,
   ChevronLeft,
   ChevronRight,
+  Rocket,
+  Layers,
+  CheckCircle,
+  Search,
+  LayoutTemplate,
+  Headphones,
+  RefreshCcw,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
@@ -42,6 +49,7 @@ import ScrollColorText from "@/components/animation/ScrollColorText";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import BlurText from "@/components/animation/BlurText";
+import { Button } from "@/components/ui/button";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -309,39 +317,23 @@ function BlogPageClient() {
     </main>
   );
 }
-type LogoGroup = {
-  title: string;
-  logos: string[];
+type ClientLogo = {
+  label: string;
+  src: string;
 };
 
-const logoGroups: LogoGroup[] = [
-  {
-    title: "Retail",
-    logos: [
-      assets?.images?.pai, // Pai International
-      assets?.images?.sathya, // Sathya Agencies
-      assets?.images?.nandilath, // Nandilath G-Mart
-      assets?.images?.digi1, // Digi1 Electronics
-      assets?.images?.naiduhall, // Naidu Hall Family Store
-      assets?.images?.kitser, // Kitser Modular Kitchen
-    ],
-  },
-  {
-    title: "Manufacturing",
-    logos: [
-      assets?.images?.malabar, // Malabar Group
-      assets?.images?.kothari, // Kothari Group
-      assets?.images?.valli, // Valli Steels
-      assets?.images?.a1, // A1 Steels
-    ],
-  },
-  {
-    title: "Apparel Manufacturing",
-    logos: [
-      assets?.images?.naiduhall, // Naidu Hall Apparels
-      assets?.images?.angel, // Angelform
-    ],
-  },
+const clientLogos: ClientLogo[] = [
+  { label: "Sathya Agencies", src: assets?.images?.sathya },
+  { label: "Pai International", src: assets?.images?.pai },
+  { label: "Nandilath G Mart", src: assets?.images?.nandilath },
+  { label: "Digi1", src: assets?.images?.digi1 },
+  { label: "Naidu Hall", src: assets?.images?.naiduhall },
+  { label: "Kitser", src: assets?.images?.kitser },
+  { label: "Malabar Group", src: assets?.images?.malabar },
+  { label: "Kothari Group", src: assets?.images?.kothari },
+  { label: "Valli Steels", src: assets?.images?.valli },
+  { label: "A1 Steels", src: assets?.images?.a1 },
+  { label: "Angelform", src: assets?.images?.angel },
 ];
 
 function ClientLogosGrid() {
@@ -354,10 +346,7 @@ function ClientLogosGrid() {
     // HEADER ANIMATION
     gsap.fromTo(
       sectionRef.current.querySelector(".logos-header"),
-      {
-        y: 40,
-        opacity: 0,
-      },
+      { y: 40, opacity: 0 },
       {
         y: 0,
         opacity: 1,
@@ -373,17 +362,13 @@ function ClientLogosGrid() {
     // LOGOS ANIMATION
     gsap.fromTo(
       logosRef.current,
-      {
-        opacity: 0,
-        scale: 0.9,
-        y: 20,
-      },
+      { opacity: 0, scale: 0.92, y: 20 },
       {
         opacity: 1,
         scale: 1,
         y: 0,
-        stagger: 0.08,
-        duration: 0.6,
+        stagger: 0.06,
+        duration: 0.5,
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -396,76 +381,75 @@ function ClientLogosGrid() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-slate-50 py-20">
+    <section ref={sectionRef} className="bg-slate-50 py-16">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex justify-center mb-16 logos-header">
-          <div className="rounded-full border border-blue-300 px-8 py-3">
-            <span className="text-blue-700 font-semibold text-base md:text-lg">
-              Trusted by Retail and Manufacturing{" "}
-              <span className="line-through">Business</span> Leaders
+        <div className="flex justify-center mb-10 logos-header">
+          <div className="rounded-full border border-blue-300 px-6 py-2">
+            <span className="text-blue-700 font-semibold text-sm md:text-base">
+              Trusted by Industry Leaders
             </span>
           </div>
         </div>
 
-        <div className="space-y-20">
-          {logoGroups.map((group, index) => (
-            <div key={index}>
-              {/* Category Title */}
-              <h3 className="text-center text-lg font-semibold text-slate-700 mb-12">
-                {group.title}
-              </h3>
+        {/* Logos Grid (scroll-limited) */}
+        <div
+          className="
+            max-w-6xl mx-auto
+            max-h-[520px] md:max-h-[640px]
+            overflow-y-auto
+            pr-2
+          "
+        >
+          <div
+            className="
+              grid
+              grid-cols-2
+              sm:grid-cols-3
+              md:grid-cols-4
+              lg:grid-cols-5
+              gap-x-10
+              gap-y-10
+              place-items-center
+            "
+          >
+            {clientLogos.map((logo, idx) => {
+              const isExternal = /^https?:\/\//.test(logo.src);
 
-              {/* Logos Grid */}
-              <div
-                className="
-                  grid
-                  grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
-                  gap-x-16
-                  gap-y-14
-                  max-w-6xl
-                  mx-auto
-                  place-items-center
-                "
-              >
-                {group.logos.map((logo, idx) => {
-                  const isExternal = /^https?:\/\//.test(logo);
-
-                  return (
-                    <div
-                      key={idx}
-                      ref={(el) => {
-                        if (el) logosRef.current.push(el);
-                      }}
-                      className="
-                        w-[180px]
-                        h-[90px]
-                        flex
-                        items-center
-                        justify-center
-                        bg-white
-                        rounded-lg
-                        border
-                        border-slate-200
-                        shadow-sm
-                        hover:shadow-md
-                        transition
-                      "
-                    >
-                      <Image
-                        src={logo}
-                        alt={`${group.title}-logo-${idx}`}
-                        width={180}
-                        height={90}
-                        className="object-contain max-h-[60px]"
-                        unoptimized={isExternal}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+              return (
+                <div
+                  key={idx}
+                  ref={(el) => {
+                    if (el) logosRef.current[idx] = el;
+                  }}
+                  className="
+                    w-[160px]
+                    h-[80px]
+                    flex
+                    items-center
+                    justify-center
+                    bg-white
+                    rounded-lg
+                    border
+                    border-slate-200
+                    shadow-sm
+                    hover:shadow-md
+                    transition
+                  "
+                  aria-label={logo.label}
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.label}
+                    width={160}
+                    height={80}
+                    className="object-contain max-h-[52px]"
+                    unoptimized={isExternal}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -683,6 +667,325 @@ function TechativeSuite() {
     </section>
   );
 }
+// components/WhyChooseTechative.tsx
+function WhyChooseTechative() {
+  const strengths = [
+    {
+      title: "Speed of Implementation",
+      description: "9/10 of our clients go live faster than industry averages.",
+      icon: Rocket,
+    },
+    {
+      title: "End-to-End Expertise",
+      description:
+        "From consulting to implementation to support, we handle everything.",
+      icon: Layers,
+    },
+    {
+      title: "100% Implementation",
+      description:
+        "We never let any bottlenecks stand in the way of implementation.",
+      icon: CheckCircle,
+    },
+    {
+      title: "Pain Point Audit",
+      description:
+        "We connect at the end-user level to identify gaps and improvements.",
+      icon: Search,
+    },
+    {
+      title: "Proven Industry Templates",
+      description: "15+ years of iterative R&D for faster deployments.",
+      icon: LayoutTemplate,
+    },
+    {
+      title: "Dedicated Support",
+      description: "Support team that resolves queries in record time.",
+      icon: Headphones,
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-6 text-center">
+        <ScrollColorText
+          text="Why Choose Techative."
+          className="
+    font-bold
+    text-2xl
+    sm:text-3xl
+    md:text-4xl
+    lg:text-5xl
+    mb-8
+    sm:mb-10
+    lg:mb-12
+    text-center
+    leading-tight
+  "
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {strengths.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={index}
+                className="card relative rounded-2xl p-8 shadow-sm"
+              >
+                {/* ICON */}
+                <div className="mb-6 flex justify-center">
+                  <div className="icon-box">
+                    <Icon className="icon" />
+                  </div>
+                </div>
+
+                <h3 className="card-title text-lg font-semibold mb-3">
+                  {item.title}
+                </h3>
+
+                <p className="card-desc text-sm leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* CSS */}
+      <style jsx>{`
+        /* CARD */
+        .card {
+          position: relative;
+          background: #ffffff;
+          overflow: hidden;
+          transition: box-shadow 0.3s ease;
+        }
+
+        .card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: #2563eb;
+          transform: scaleY(0);
+          transform-origin: center;
+          transition: transform 0.5s ease;
+          z-index: 0;
+        }
+
+        .card:hover::before {
+          transform: scaleY(1);
+        }
+
+        .card > * {
+          position: relative;
+          z-index: 1;
+        }
+
+        .card:hover {
+          box-shadow: 0 20px 40px rgba(37, 99, 235, 0.25);
+        }
+
+        /* ICON */
+        .icon-box {
+          width: 56px;
+          height: 56px;
+          border-radius: 14px;
+          background: #eff6ff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.4s ease, background 0.4s ease;
+        }
+
+        .card:hover .icon-box {
+          background: rgba(255, 255, 255, 0.15);
+          transform: scale(1.15) rotate(6deg);
+        }
+
+        .icon {
+          width: 22px;
+          height: 22px;
+          color: #2563eb;
+          transition: color 0.3s ease;
+        }
+
+        .card:hover .icon {
+          color: #ffffff;
+        }
+
+        /* TEXT COLORS */
+        .card-title {
+          color: #111827;
+          transition: color 0.3s ease;
+        }
+
+        .card-desc {
+          color: #4b5563;
+          transition: color 0.3s ease;
+        }
+
+        .card:hover .card-title,
+        .card:hover .card-desc {
+          color: #e0e7ff;
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// components/HowWeWork.tsx
+function HowWeWork() {
+  const steps = [
+    {
+      title: "Discovery",
+      description: "Understanding your challenges and goals.",
+      icon: Search,
+    },
+    {
+      title: "Blueprinting",
+      description: "Aligning ERP modules with your unique processes.",
+      icon: Layers,
+    },
+    {
+      title: "Implementation",
+      description: "Fast, structured rollouts — cloud or on-premise.",
+      icon: Rocket,
+    },
+    {
+      title: "Support & Evolution",
+      description: "Continuous optimization as your business grows.",
+      icon: RefreshCcw,
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6 text-center">
+        <ScrollColorText
+          text="How We Work"
+          className="text-3xl lg:text-5xl font-bold mb-12"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+        <p className="text-gray-600 mb-12">
+          From Consultation to Transformation — A Proven Process
+        </p>
+
+        {/* SINGLE LINE GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+
+            return (
+              <div key={index} className="work-card relative rounded-2xl p-8">
+                {/* ICON */}
+                <div className="mb-5 flex justify-center">
+                  <div className="icon-box">
+                    <Icon className="icon" />
+                  </div>
+                </div>
+
+                <h3 className="work-title text-xl font-semibold mb-2">
+                  {step.title}
+                </h3>
+                <p className="work-desc text-sm">{step.description}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* CSS */}
+      <style jsx>{`
+        /* CARD */
+        .work-card {
+          background: #ffffff;
+          border: 1px solid #e5e7eb;
+          overflow: hidden;
+          transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .work-card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: #2563eb;
+          transform: scaleY(0);
+          transform-origin: center;
+          transition: transform 0.5s ease;
+          z-index: 0;
+        }
+
+        .work-card:hover::before {
+          transform: scaleY(1);
+        }
+
+        .work-card > * {
+          position: relative;
+          z-index: 1;
+        }
+
+        .work-card:hover {
+          box-shadow: 0 20px 40px rgba(37, 99, 235, 0.25);
+          border-color: #2563eb;
+        }
+
+        /* ICON */
+        .icon-box {
+          width: 56px;
+          height: 56px;
+          border-radius: 14px;
+          background: #eff6ff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.4s ease, background 0.4s ease;
+        }
+
+        .work-card:hover .icon-box {
+          background: rgba(255, 255, 255, 0.18);
+          transform: scale(1.15) rotate(6deg);
+        }
+
+        .icon {
+          width: 22px;
+          height: 22px;
+          color: #2563eb;
+          transition: color 0.3s ease;
+        }
+
+        .work-card:hover .icon {
+          color: #ffffff;
+        }
+
+        /* TEXT */
+        .work-title {
+          color: #111827;
+          transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .work-desc {
+          color: #4b5563;
+          transition: color 0.3s ease;
+        }
+
+        .work-card:hover .work-title {
+          color: #ffffff;
+          transform: translateY(-2px);
+        }
+
+        .work-card:hover .work-desc {
+          color: #e0e7ff;
+        }
+      `}</style>
+    </section>
+  );
+}
+
 function Contact() {
   const router = useRouter();
 
@@ -916,7 +1219,12 @@ function FAQSection() {
       <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
         <ScrollColorText
           text="Frequently Asked Questions"
-          className="text-3xl lg:text-4xl  font-bold mb-12"
+          className="
+    font-bold
+    text-2xl sm:text-3xl md:text-4xl lg:text-4xl
+    mb-8 sm:mb-10 lg:mb-12
+    text-center
+  "
           fromColor="#00000055"
           toColor="#2563eb"
         />
@@ -974,6 +1282,7 @@ function FAQSection() {
 }
 function TestimonialCompact() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [touched, setTouched] = useState(false);
 
   const testimonials = [
     {
@@ -982,7 +1291,7 @@ function TestimonialCompact() {
       image:
         "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
       quote:
-        "Provide data-driven strategie to help companies identify opportunities, reduce risks, and achieve. Provide data-driven strategie to help companies identify opportunities, reduce risks, and achieve long-term of our growth.",
+        "Provide data-driven strategie to help companies identify opportunities, reduce risks, and achieve long-term growth.",
     },
     {
       name: "CTO",
@@ -1002,7 +1311,7 @@ function TestimonialCompact() {
     },
   ];
 
-  // AUTO SLIDE
+  /* AUTO SLIDE */
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
@@ -1014,83 +1323,101 @@ function TestimonialCompact() {
   const active = testimonials[activeIndex];
 
   return (
-    <section className="bg-blue-100 py-28">
+    <section className="bg-blue-100 py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-6 text-center">
-        {/* TOP LABEL */}
-        <div className="flex justify-center items-center gap-2 text-blue-600 text-sm font-semibold mb-4">
+        {/* LABEL */}
+        <div className="flex justify-center mb-4 text-blue-600 text-sm font-semibold">
           ★ CLIENT TESTIMONIALS
         </div>
+
         <ScrollColorText
-          text=" Client Experiences Inspire"
-          className="text-3xl lg:text-5xl font-bold mb-2"
-          fromColor="#00000055"
-          toColor="#2563eb"
-        />
-        {/* HEADING */}
-        <ScrollColorText
-          text=" Business trust"
-          className="text-3xl lg:text-5xl font-bold mb-20"
+          text="Client Experiences Inspire"
+          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-2"
           fromColor="#00000055"
           toColor="#2563eb"
         />
 
-        {/* CARD WRAPPER */}
+        <ScrollColorText
+          text="Business Trust"
+          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-14 sm:mb-20"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+
+        {/* SLIDER */}
         <div className="relative">
           {/* LEFT ARROW */}
           <button
-            onClick={() =>
+            aria-label="Previous testimonial"
+            onClick={() => {
+              setTouched(true);
               setActiveIndex(
                 (activeIndex - 1 + testimonials.length) % testimonials.length
-              )
-            }
-            className="
-              absolute left-0 top-1/2 -translate-y-1/2
-              w-12 h-12 rounded-full border bg-white shadow
+              );
+            }}
+            className={`
+              absolute left-2 sm:left-[-32px]
+              top-1/2 -translate-y-1/2
+              w-10 h-10 sm:w-14 sm:h-14
+              rounded-full
+              bg-white/90 backdrop-blur
+              border border-slate-200
+              shadow-lg
               flex items-center justify-center
-              hover:bg-blue-400 transition
-            "
+              hover:bg-blue-600 hover:text-white
+              transition-all duration-300
+              z-20
+              ${!touched ? "animate-pulse" : ""}
+            `}
           >
-            <ChevronLeft />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           {/* RIGHT ARROW */}
           <button
-            onClick={() =>
-              setActiveIndex((activeIndex + 1) % testimonials.length)
-            }
-            className="
-              absolute right-0 top-1/2 -translate-y-1/2
-              w-12 h-12 rounded-full border bg-white shadow
+            aria-label="Next testimonial"
+            onClick={() => {
+              setTouched(true);
+              setActiveIndex((activeIndex + 1) % testimonials.length);
+            }}
+            className={`
+              absolute right-2 sm:right-[-32px]
+              top-1/2 -translate-y-1/2
+              w-10 h-10 sm:w-14 sm:h-14
+              rounded-full
+              bg-white/90 backdrop-blur
+              border border-slate-200
+              shadow-lg
               flex items-center justify-center
-              hover:bg-blue-400 transition
-            "
+              hover:bg-blue-600 hover:text-white
+              transition-all duration-300
+              z-20
+              ${!touched ? "animate-pulse" : ""}
+            `}
           >
-            <ChevronRight />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
-          {/* OUTER CARD */}
-          <div
-            className="
-              relative mx-auto max-w-4xl
-              bg-white rounded-3xl
-              border border-slate-200
-              shadow-[0_20px_60px_rgba(0,0,0,0.08)]
-              px-6 py-6
-            "
-          >
+          {/* EDGE FADE (DESKTOP ONLY) */}
+          <div className="hidden sm:block pointer-events-none absolute left-0 top-0 h-full w-20 bg-gradient-to-r from-blue-100 to-transparent rounded-l-3xl" />
+          <div className="hidden sm:block pointer-events-none absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-blue-100 to-transparent rounded-r-3xl" />
+
+          {/* CARD */}
+          <div className="relative mx-auto max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.08)] px-4 sm:px-6 py-6">
             {/* AVATARS */}
-            <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center">
+            <div className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 flex items-center">
               {testimonials.map((t, i) => (
                 <div
                   key={i}
                   className={`
-                    w-14 h-14 rounded-full overflow-hidden
+                    w-12 h-12 sm:w-14 sm:h-14
+                    rounded-full overflow-hidden
                     border-4 bg-white shadow
                     transition-all
                     ${
                       i === activeIndex
                         ? "border-blue-600 scale-110 z-20"
-                        : "border-white -ml-4 opacity-70"
+                        : "border-white -ml-3 opacity-70"
                     }
                   `}
                 >
@@ -1105,9 +1432,9 @@ function TestimonialCompact() {
               ))}
             </div>
 
-            {/* INNER PANEL */}
-            <div className="bg-slate-50 rounded-2xl px-16 py-20 text-center">
-              <p className="text-lg text-slate-800 leading-relaxed mb-10">
+            {/* CONTENT */}
+            <div className="bg-slate-50 rounded-2xl px-6 sm:px-16 py-12 sm:py-20 text-center">
+              <p className="text-base sm:text-lg text-slate-800 leading-relaxed mb-8 sm:mb-10">
                 {active.quote}
               </p>
 
@@ -1117,8 +1444,7 @@ function TestimonialCompact() {
           </div>
         </div>
 
-        {/* DOTS */}
-        <div className="flex justify-center gap-3 mt-10">
+        <div className="flex justify-center gap-3 mt-8 sm:mt-10">
           {testimonials.map((_, i) => (
             <button
               key={i}
@@ -1250,14 +1576,6 @@ function CaseStudiesSection() {
   );
 }
 
-const clientLogos = [
-  { label: "Sathya Agencies", src: assets?.images?.sathya },
-  { label: "Pai International", src: assets?.images?.pai },
-  { label: "Nandilath G Mart", src: assets?.images?.nandilath },
-  { label: "Digi1", src: assets?.images?.malabar }, // replace if available
-  { label: "Naidu Hall", src: assets?.images?.naiduhall },
-  { label: "Malabar Group", src: assets?.images?.maharastra }, // replace if available
-];
 function MenuCard({
   href,
   icon: Icon,
@@ -1516,41 +1834,30 @@ export default function Home(): JSX.Element {
 
       <main>
         <section
-          className="relative  min-h-[90vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
+          className="relative min-h-[90vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
               "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
           }}
         >
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 items-center min-h-[90vh]">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 items-center min-h-[90vh]">
             {/* LEFT CONTENT */}
             <div className="space-y-8">
-              {/* <h1
-                className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight "
-                style={{ animationDelay: "0s" }}
-              >
-                </h1> */}
               <BlurText
                 text="SAP B1 Solutions, the Way Your Business Thinks"
                 delay={150}
                 animateBy="words"
                 direction="top"
-                className="text-white text-4xl !text-left md:!text-5xl xl:!text-6xl !font-bold !leading-tight "
+                className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight"
               />
 
-              <p
-                className="text-gray-300 max-w-lg mb-4 animate-slide-in-left"
-                style={{ animationDelay: "2.2s" }}
-              >
+              <p className="text-gray-300 max-w-lg">
                 15+ years specializing in SAP Business One for Retail,
                 Manufacturing, and Apparel industries
               </p>
 
               <Link href="#learnmore">
-                <button
-                  className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition mt-4 px-6 py-3 rounded-full text-white font-semibold shadow-lg animate-slide-in-left"
-                  style={{ animationDelay: "2.8s" }}
-                >
+                <button className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition mt-4 px-6 py-3 rounded-full text-white font-semibold shadow-lg">
                   <span className="w-6 h-6 flex items-center justify-center bg-black/20 rounded-full">
                     ↗
                   </span>
@@ -1558,15 +1865,12 @@ export default function Home(): JSX.Element {
                 </button>
               </Link>
 
-              <div
-                className="flex items-center gap-4 pt-6 animate-slide-in-left"
-                style={{ animationDelay: "3.4s" }}
-              >
+              <div className="flex items-center gap-4 pt-6">
                 <div className="flex -space-x-3">
                   {clientLogos.slice(0, 4).map((logo, index) => (
                     <div
                       key={index}
-                      className="relative w-10 h-10 border border-[#0b1630] overflow-hidden bg-white rounded-full"
+                      className="relative w-10 h-10 border border-[#0b1630] bg-white rounded-full overflow-hidden"
                     >
                       <Image
                         src={logo.src}
@@ -1579,47 +1883,60 @@ export default function Home(): JSX.Element {
                   ))}
                 </div>
 
-                <p className="text-white">
-                  <span className="font-bold text-xl">
-                    Trusted by leading brands
-                  </span>
+                <p className="text-white font-semibold">
+                  Trusted by leading brands
                 </p>
               </div>
             </div>
 
             {/* RIGHT CONTENT */}
-            <div className="relative hidden lg:block">
+            <div className="relative mt-16 lg:mt-0 flex flex-col items-center lg:block">
+              {/* WATERMARK — DESKTOP ONLY */}
               <h2
                 className="
-              absolute right-[-290px] top-48 -translate-y-1/2
-              text-[100px] xl:text-[240px]
-              font-extrabold
-              text-white/10
-              leading-none
-              select-none
-              whitespace-nowrap
-              z-20
-            "
+          hidden lg:block
+          absolute right-[-290px] top-48 -translate-y-1/2
+          text-[100px] xl:text-[240px]
+          font-extrabold text-white/10
+          leading-none select-none whitespace-nowrap
+          z-20
+        "
               >
                 Techati
               </h2>
 
+              {/* HERO IMAGE */}
               <Image
                 src="https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-1.png"
                 alt="Corporate business executive"
                 width={680}
                 height={980}
                 priority
-                className="relative z-10 ml-auto drop-shadow-2xl object-contain"
+                className="
+          relative z-10
+          w-full
+          max-w-[260px] sm:max-w-[320px] lg:max-w-[520px]
+          object-contain
+          drop-shadow-2xl
+          mx-auto lg:ml-auto
+        "
               />
 
-              {/* Floating Badge */}
+              {/* FLOATING BADGE (STACKED ON MOBILE) */}
               <div
-                className="absolute top-[390px] left-6 z-20 flex items-center gap-2
-              bg-[#2b3a55]/60 backdrop-blur-md
-              px-4 py-2 rounded-md
-              shadow-[0_10px_30px_rgba(0,0,0,0.25)]
-              animate-float"
+                className="
+          relative lg:absolute
+          mt-4 lg:mt-0
+          lg:top-[390px] lg:left-6
+          z-20
+          flex items-center gap-2
+          bg-[#2b3a55]/60 backdrop-blur-md
+          px-4 py-2 rounded-md
+          shadow-[0_10px_30px_rgba(0,0,0,0.25)]
+          animate-float
+          mx-auto lg:mx-0
+          w-fit
+        "
               >
                 <span className="flex items-center justify-center w-5 h-5 rounded-full bg-blue-500">
                   ✓
@@ -1629,36 +1946,47 @@ export default function Home(): JSX.Element {
                 </span>
               </div>
 
-              {/* Progress Card */}
+              {/* PROGRESS CARD — FULLY ROUNDED, STACKED ON MOBILE */}
               <div
-                className="absolute z-20 bottom-24 right-0 flex items-center gap-3
-              bg-[#2b3a55]/90 backdrop-blur-md
-              px-4 py-3 rounded-lg
-              shadow-[0_12px_24px_rgba(0,0,0,0.35)]
-              animate-float-x"
+                className="
+          relative lg:absolute
+          mt-3 lg:mt-0
+          lg:bottom-24 lg:right-0
+          z-20
+          flex items-center gap-3
+          bg-[#2b3a55]/90 backdrop-blur-md
+          px-5 py-4
+        
+          shadow-[0_12px_24px_rgba(0,0,0,0.35)]
+          animate-float-x
+          mx-auto lg:mx-0
+          max-w-[320px]
+        "
               >
+                {/* 80% CIRCLE — UNCHANGED */}
                 <div className="relative w-16 h-16 flex items-center justify-center">
                   <div
-                    className="absolute inset-0 rounded-full"
+                    className="absolute inset-0 rounded-3xl"
                     style={{
                       background:
                         "conic-gradient(#3b82f6 0% 80%, rgba(255,255,255,0.25) 80% 100%)",
                     }}
                   />
-                  <div className="absolute inset-[6px] bg-[#2b3a55] rounded-full flex items-center justify-center">
+                  <div className="absolute inset-[6px] bg-[#2b3a55] rounded-3xl flex items-center justify-center">
                     <span className="text-white text-sm font-semibold">
                       80%
                     </span>
                   </div>
                 </div>
 
-                <p className="text-white text-sm leading-snug max-w-[180px]">
+                <p className="text-white text-sm leading-snug">
                   Retail, Manufacturing and Apparel Expertise
                 </p>
               </div>
             </div>
           </div>
         </section>
+
         <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 ">
           <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
             <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
@@ -1673,6 +2001,8 @@ export default function Home(): JSX.Element {
         </div>
 
         <ClientLogosGrid />
+        <WhyChooseTechative />
+        <HowWeWork />
         <ExpertiseSection />
 
         <TechativeSuite />
@@ -1694,13 +2024,60 @@ export default function Home(): JSX.Element {
             </p>
           </div>
         </div>
+        <section className="py-16 sm:py-20 lg:py-28 bg-blue-600 text-white">
+          <div className="max-w-6xl mx-auto px-6 md:px-10">
+            <div className="bg-white/10 backdrop-blur rounded-3xl px-6 py-10 sm:px-10 sm:py-14 md:px-16 md:py-20 flex flex-col gap-8 items-center text-center">
+              {/* HEADING */}
+              <BlurText
+                text="Ready to Collaborate With Us?"
+                delay={120}
+                animateBy="words"
+                direction="top"
+                className="
+          font-extrabold uppercase tracking-tight
+          text-3xl sm:text-4xl md:text-5xl lg:text-6xl
+          leading-tight
+        "
+              />
+
+              {/* DESCRIPTION */}
+              <p className="text-white/90 max-w-3xl text-sm sm:text-base md:text-lg leading-relaxed">
+                If you have a project or need help with ERP, cloud migration or
+                product engineering, let’s talk. We love solving messy problems.
+              </p>
+
+              {/* CTA BUTTON */}
+              <Button
+                asChild
+                variant="default"
+                id="contact-button"
+                className="
+          mt-2
+          text-sm sm:text-base md:text-lg
+          font-bold
+          px-6 py-3 sm:px-8 sm:py-4
+          bg-white text-blue-700
+          hover:bg-blue-100
+          rounded-xl
+          shadow-xl
+          flex items-center gap-2
+        "
+              >
+                <a href="#c">
+                  Get in touch <ArrowRight className="w-5 h-5" />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
 
         <FAQSection />
         <Contact />
       </main>
 
       <div className="relative z-30">
-        <div className="bg-blue-700 z-50  text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+        <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
+          {/* BRAND */}
           <div className="flex flex-col gap-6 col-span-2">
             <Image
               src="/images/TechativeLogo.png"
@@ -1715,34 +2092,32 @@ export default function Home(): JSX.Element {
             </p>
           </div>
 
+          {/* INDUSTRY */}
           <div className="flex flex-col gap-8">
-            <div>
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Industry
-              </h3>
-              <ul className="flex flex-col gap-3 text-sm">
-                <li
-                  onClick={() => router.push("/industries/retail-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Retail
-                </li>
-                <li
-                  onClick={() => router.push("/industries/apparel-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Apparel
-                </li>
-                <li
-                  onClick={() => router.push("/industries/manufacturing-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Manufacturing
-                </li>
-              </ul>
-            </div>
+            <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
+            <ul className="flex flex-col gap-3 text-sm">
+              <li
+                onClick={() => router.push("/industries/retail-erp")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                Retail
+              </li>
+              <li
+                onClick={() => router.push("/industries/apparel-erp")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                Apparel
+              </li>
+              <li
+                onClick={() => router.push("/industries/manufacturing-erp")}
+                className="hover:text-gray-300 cursor-pointer"
+              >
+                Manufacturing
+              </li>
+            </ul>
           </div>
 
+          {/* QUICK LINKS */}
           <div className="flex flex-col">
             <h3 className="font-semibold text-lg mb-4 text-white">
               Quick Links
@@ -1763,6 +2138,7 @@ export default function Home(): JSX.Element {
             </ul>
           </div>
 
+          {/* CONTACT */}
           <div className="flex flex-col col-span-2 lg:col-span-1">
             <h3 className="font-semibold text-lg mb-4 text-white">
               Contact Us
@@ -1776,7 +2152,8 @@ export default function Home(): JSX.Element {
                   height={20}
                 />
                 <span>
-                  No: 4/608, V.O.C Street, Kottivakkam, Chennai-600041.
+                  11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
+                  Chennai, Tamil Nadu 600016
                 </span>
               </div>
 
@@ -1803,28 +2180,17 @@ export default function Home(): JSX.Element {
           </div>
         </div>
 
+        {/* BOTTOM BAR */}
         <div className="w-full z-50 bg-blue-700 text-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
             <p className="text-sm">
               © Techative Solutions Private Limited 2025 All Rights Reserved
             </p>
 
-            <div className="flex flex-row gap-2">
+            {/* SOCIAL LINKS */}
+            <div className="flex flex-row gap-4">
               <a
-                href="https://www.facebook.com/techativesolutionspvtltd/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="Facebook"
-                  src="/icons/fb.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-              <a
-                href="https://www.instagram.com/TechativeSolutionsPvtLtd/#"
+                href="https://www.instagram.com/techativesolutions/"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -1836,6 +2202,7 @@ export default function Home(): JSX.Element {
                   className="cursor-pointer"
                 />
               </a>
+
               <a
                 href="https://www.linkedin.com/company/techativesolutionspvtltd/"
                 target="_blank"
@@ -1849,34 +2216,22 @@ export default function Home(): JSX.Element {
                   className="cursor-pointer"
                 />
               </a>
-              <a
-                href="https://www.youtube.com/@TechativeSolutionsPvtLtd"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="YouTube"
-                  src="/icons/yt.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
             </div>
           </div>
         </div>
 
-        <div className="sticky bottom-0  bg-white -z-10">
-          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden ">
+        {/* STICKY BRAND WATERMARK */}
+        <div className="sticky bottom-0 bg-white -z-10">
+          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
             <h1
               className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
-  text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
+        text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
               aria-hidden
             >
               Techative
             </h1>
 
-            <p className="z-10  text-sm text-blue-600/60 mb-4 text-center w-full">
+            <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
               © 2025 Techative.INC.
             </p>
           </div>
