@@ -1286,7 +1286,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
               {/* RIGHT IMAGE */}
               <div className="relative h-64 md:h-80 w-full rounded-xl overflow-hidden shadow-2xl">
                 <Image
-                  src="https://img.freepik.com/premium-photo/factory-worker-man-working-production-line_255667-36461.jpg"
+                  src="https://img.freepik.com/free-vector/people-analyzing-growth-charts_23-2148866843.jpg"
                   alt="Apparel ERP"
                   fill
                   className="object-cover"

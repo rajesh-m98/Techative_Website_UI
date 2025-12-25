@@ -1242,7 +1242,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
               {/* RIGHT IMAGE */}
               <div className="relative h-64 md:h-80 w-full rounded-xl overflow-hidden shadow-2xl">
                 <Image
-                  src="https://img.freepik.com/premium-photo/engineer-workers-factory-working-steel-heavy-machine-people-standing-industrial-factory_28976-2000.jpg?w=2000"
+                  src="https://static.vecteezy.com/system/resources/previews/000/663/855/original/vector-business-meeting-in-company-office.jpg"
                   alt="Manufacturing ERP"
                   fill
                   className="object-cover"
