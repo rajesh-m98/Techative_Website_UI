@@ -1206,32 +1206,48 @@ export default function AboutPage(): JSX.Element {
         <BlogPageClient />
 
         <FAQSection />
-        <section className="py-20 lg:py-28 bg-blue-200 text-white">
-          <div className="bg-blue-200/20 text-blue-700 px-6 py-8 md:px-20 md:py-16 flex flex-col gap-10 items-center justify-center">
-            <BlurText
-              text="Ready to Collaborate With Us?"
-              delay={150}
-              animateBy="words"
-              direction="top"
-              className="font-bold whitespace-nowrap text-7xl md:text-5xl lg:text-6xl leading-tight uppercase"
-            />
+        <section className="py-20 lg:py-28 bg-blue-200">
+          <div className="bg-blue-200/20 px-6 py-8 md:px-20 md:py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+              {/* Left Image */}
+              <div className="flex justify-center lg:justify-start">
+                <Image
+                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+                  alt="Team collaboration"
+                  width={500}
+                  height={400}
+                  className="rounded-2xl shadow-xl object-cover"
+                  priority
+                />
+              </div>
 
-            <div className="flex flex-col gap-4 text-gray-800 items-center justify-center w-full max-w-3xl text-center">
-              <p className="text-base md:text-lg text-center">
-                If you have a project or need help with ERP, cloud migration or
-                product engineering, let’s talk. We love solving messy problems.
-              </p>
+              {/* Right Content */}
+              <div className="flex flex-col gap-8 items-center lg:items-start text-center lg:text-left">
+                <BlurText
+                  text="Ready to Collaborate With Us?"
+                  delay={150}
+                  animateBy="words"
+                  direction="top"
+                  className="font-bold whitespace-nowrap text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight uppercase text-blue-700"
+                />
 
-              <Button
-                asChild
-                variant="default"
-                id="contact-button"
-                className="text-sm md:text-lg font-extrabold w-fit flex flex-row gap-2 items-center p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
-              >
-                <a href="#c">
-                  Get in touch <ArrowRight className="w-5 h-5" />
-                </a>
-              </Button>
+                <p className="text-base md:text-lg text-gray-800 max-w-xl">
+                  If you have a project or need help with ERP, cloud migration
+                  or product engineering, let’s talk. We love solving messy
+                  problems.
+                </p>
+
+                <Button
+                  asChild
+                  variant="default"
+                  id="contact-button"
+                  className="text-sm md:text-lg font-extrabold flex gap-2 items-center px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
+                >
+                  <a href="#contact">
+                    Get in touch <ArrowRight className="w-5 h-5" />
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </section>

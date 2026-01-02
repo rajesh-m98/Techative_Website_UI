@@ -159,3 +159,19 @@ body {
 body {
   overflow: hidden; /* REQUIRED for Lenis */
 }
+
+
+html,
+body {
+  width: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+/* Prevent accidental scroll locks */
+body {
+  position: relative;
+}
