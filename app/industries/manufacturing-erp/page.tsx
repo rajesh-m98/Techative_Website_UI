@@ -707,7 +707,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                       type="text"
                       required
                       placeholder="Name*"
-                      className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                      className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                     />
                   </div>
 
@@ -720,7 +720,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                       type="email"
                       required
                       placeholder="Email*"
-                      className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                      className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                     />
                   </div>
 
@@ -733,7 +733,20 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                       type="text"
                       required
                       placeholder="Organization*"
-                      className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                      className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                    />
+                  </div>
+
+                  {/* Industry (NEW) */}
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-[#0B1140]">
+                      Industry*
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Industry*"
+                      className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                     />
                   </div>
 
@@ -746,51 +759,42 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                       type="tel"
                       required
                       placeholder="+1 234 567 890"
-                      className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                      className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                     />
                   </div>
 
-                  {/* Region (select) */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-sm font-medium text-[#0B1140]">
-                      Region*
-                    </label>
-                    <div className="relative">
-                      <select
-                        required
-                        className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
-                      >
-                        <option>Americas</option>
-                        <option>EMEA</option>
-                        <option>APAC</option>
-                      </select>
-                      <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
-                        ▾
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Inquiry Type (select) */}
+                  {/* Inquiry Type */}
                   <div className="flex flex-col gap-2">
                     <label className="text-sm font-medium text-[#0B1140]">
                       Inquiry Type*
                     </label>
-                    <div className="relative">
-                      <select
-                        required
-                        className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
-                      >
-                        <option>General</option>
-                        <option>Sales</option>
-                        <option>Partnership</option>
-                      </select>
-                      <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
-                        ▾
-                      </span>
-                    </div>
+                    <select
+                      required
+                      className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                    >
+                      <option>General</option>
+                      <option>Sales</option>
+                      <option>Partnership</option>
+                    </select>
                   </div>
 
-                  {/* Message spanning two columns */}
+                  {/* Company Turnover (NEW) */}
+                  <div className="flex flex-col gap-2 sm:col-span-2">
+                    <label className="text-sm font-medium text-[#0B1140]">
+                      Company Turnover*
+                    </label>
+                    <select
+                      required
+                      className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                    >
+                      <option value="">Select turnover range</option>
+                      <option>15Cr – 25Cr</option>
+                      <option>25Cr – 50Cr</option>
+                      <option>50Cr+</option>
+                    </select>
+                  </div>
+
+                  {/* Message */}
                   <div className="sm:col-span-2 flex flex-col gap-2">
                     <label className="text-sm font-medium text-[#0B1140]">
                       Message
@@ -798,51 +802,20 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                     <textarea
                       rows={8}
                       placeholder="Write your message..."
-                      className="min-h-[160px] bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 py-4 text-sm focus:outline-none resize-y"
+                      className="bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 py-4 text-sm resize-y"
                     />
                   </div>
 
-                  {/* Checkbox + submit */}
-                  <div className="sm:col-span-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-1">
-                    <label className="flex items-start gap-3 text-sm text-slate-600 md:max-w-3/4">
-                      <input
-                        type="checkbox"
-                        className="mt-1 h-4 w-4 rounded border-slate-300"
-                      />
-                      <span>
-                        I would like Cognizant to contact me based on the
-                        information provided above. I agree to the processing of
-                        my personal data as described in the{" "}
-                        <a href="#" className="underline text-[#0B6ED1]">
-                          Privacy Notice
-                        </a>
-                        .
-                      </span>
-                    </label>
-
-                    <div className="flex-shrink-0">
-                      <button
-                        type="submit"
-                        className="inline-flex items-center gap-3 bg-blue-200 hover:bg-blue-500 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
-                      >
-                        <span>Submit</span>
-                        <span className="text-white/90">▸</span>
-                      </button>
-                    </div>
+                  {/* Submit */}
+                  <div className="sm:col-span-2 flex justify-end mt-4">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
+                    >
+                      <span>Submit</span>
+                      <span>▸</span>
+                    </button>
                   </div>
-
-                  {/* reCAPTCHA note */}
-                  <p className="sm:col-span-2 text-xs text-slate-500 mt-4">
-                    This site is protected by reCAPTCHA and the Google{" "}
-                    <a href="#" className="underline text-[#0B6ED1]">
-                      Privacy Policy
-                    </a>{" "}
-                    and{" "}
-                    <a href="#" className="underline text-[#0B6ED1]">
-                      Terms of Service
-                    </a>{" "}
-                    apply.
-                  </p>
                 </form>
               </div>
             </div>

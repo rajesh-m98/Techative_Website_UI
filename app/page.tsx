@@ -334,6 +334,8 @@ const clientLogos: ClientLogo[] = [
   { label: "Valli Steels", src: assets?.images?.valli },
   { label: "A1 Steels", src: assets?.images?.a1 },
   { label: "Angelform", src: assets?.images?.angel },
+  { label: "KREA", src: assets?.images?.krea },
+  { label: "IMRF", src: assets?.images?.imrf },
 ];
 
 function ClientLogosGrid() {
@@ -1019,7 +1021,7 @@ function Contact() {
                     type="text"
                     required
                     placeholder="Name*"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
@@ -1032,7 +1034,7 @@ function Contact() {
                     type="email"
                     required
                     placeholder="Email*"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
@@ -1045,7 +1047,20 @@ function Contact() {
                     type="text"
                     required
                     placeholder="Organization*"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                  />
+                </div>
+
+                {/* Industry (NEW) */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Industry*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Industry*"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
@@ -1058,51 +1073,42 @@ function Contact() {
                     type="tel"
                     required
                     placeholder="+1 234 567 890"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
-                {/* Region (select) */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Region*
-                  </label>
-                  <div className="relative">
-                    <select
-                      required
-                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
-                    >
-                      <option>Americas</option>
-                      <option>EMEA</option>
-                      <option>APAC</option>
-                    </select>
-                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
-                      ▾
-                    </span>
-                  </div>
-                </div>
-
-                {/* Inquiry Type (select) */}
+                {/* Inquiry Type */}
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
                     Inquiry Type*
                   </label>
-                  <div className="relative">
-                    <select
-                      required
-                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
-                    >
-                      <option>General</option>
-                      <option>Sales</option>
-                      <option>Partnership</option>
-                    </select>
-                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
-                      ▾
-                    </span>
-                  </div>
+                  <select
+                    required
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                  >
+                    <option>General</option>
+                    <option>Sales</option>
+                    <option>Partnership</option>
+                  </select>
                 </div>
 
-                {/* Message spanning two columns */}
+                {/* Company Turnover (NEW) */}
+                <div className="flex flex-col gap-2 sm:col-span-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Company Turnover*
+                  </label>
+                  <select
+                    required
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                  >
+                    <option value="">Select turnover range</option>
+                    <option>15Cr – 25Cr</option>
+                    <option>25Cr – 50Cr</option>
+                    <option>50Cr+</option>
+                  </select>
+                </div>
+
+                {/* Message */}
                 <div className="sm:col-span-2 flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
                     Message
@@ -1110,51 +1116,20 @@ function Contact() {
                   <textarea
                     rows={8}
                     placeholder="Write your message..."
-                    className="min-h-[160px] bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 py-4 text-sm focus:outline-none resize-y"
+                    className="bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 py-4 text-sm resize-y"
                   />
                 </div>
 
-                {/* Checkbox + submit */}
-                <div className="sm:col-span-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-1">
-                  <label className="flex items-start gap-3 text-sm text-slate-600 md:max-w-3/4">
-                    <input
-                      type="checkbox"
-                      className="mt-1 h-4 w-4 rounded border-slate-300"
-                    />
-                    <span>
-                      I would like Cognizant to contact me based on the
-                      information provided above. I agree to the processing of
-                      my personal data as described in the{" "}
-                      <a href="#" className="underline text-[#0B6ED1]">
-                        Privacy Notice
-                      </a>
-                      .
-                    </span>
-                  </label>
-
-                  <div className="flex-shrink-0">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-3 bg-blue-200 hover:bg-blue-500 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
-                    >
-                      <span>Submit</span>
-                      <span className="text-white/90">▸</span>
-                    </button>
-                  </div>
+                {/* Submit */}
+                <div className="sm:col-span-2 flex justify-end mt-4">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
+                  >
+                    <span>Submit</span>
+                    <span>▸</span>
+                  </button>
                 </div>
-
-                {/* reCAPTCHA note */}
-                <p className="sm:col-span-2 text-xs text-slate-500 mt-4">
-                  This site is protected by reCAPTCHA and the Google{" "}
-                  <a href="#" className="underline text-[#0B6ED1]">
-                    Privacy Policy
-                  </a>{" "}
-                  and{" "}
-                  <a href="#" className="underline text-[#0B6ED1]">
-                    Terms of Service
-                  </a>{" "}
-                  apply.
-                </p>
               </form>
             </div>
           </div>
@@ -2012,65 +1987,51 @@ export default function Home(): JSX.Element {
         <CaseStudiesSection />
 
         <BlogPageClient />
-        <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 my-12">
-          <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
-            <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
-              “From process mapping to deployment—was clear, well-planned and
-              structures”
-            </p>
+        <section className="py-20 lg:py-28 bg-blue-200">
+          <div className="bg-blue-200/20 px-6 py-8 md:px-20 md:py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+              {/* Left Image */}
+              <div className="flex justify-center lg:justify-start">
+                <Image
+                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+                  alt="Team collaboration"
+                  width={500}
+                  height={400}
+                  className="rounded-2xl shadow-xl object-cover"
+                  priority
+                />
+              </div>
 
-            <p className="mt-4 text-base md:text-lg text-blue-100 font-semibold">
-              Nandilath G mart – Retail Giant in Kerala | 60+ Outlets.
-            </p>
-          </div>
-        </div>
-        <section className="py-16 sm:py-20 lg:py-28 bg-blue-600 text-white">
-          <div className="max-w-6xl mx-auto px-6 md:px-10">
-            <div className="bg-white/10 backdrop-blur rounded-3xl px-6 py-10 sm:px-10 sm:py-14 md:px-16 md:py-20 flex flex-col gap-8 items-center text-center">
-              {/* HEADING */}
-              <BlurText
-                text="Ready to Collaborate With Us?"
-                delay={120}
-                animateBy="words"
-                direction="top"
-                className="
-          font-extrabold uppercase tracking-tight
-          text-3xl sm:text-4xl md:text-5xl lg:text-6xl
-          leading-tight
-        "
-              />
+              {/* Right Content */}
+              <div className="flex flex-col gap-8 items-center lg:items-start text-center lg:text-left">
+                <BlurText
+                  text="Ready to Collaborate With Us?"
+                  delay={150}
+                  animateBy="words"
+                  direction="top"
+                  className="font-bold whitespace-nowrap text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight uppercase text-blue-700"
+                />
 
-              {/* DESCRIPTION */}
-              <p className="text-white/90 max-w-3xl text-sm sm:text-base md:text-lg leading-relaxed">
-                If you have a project or need help with ERP, cloud migration or
-                product engineering, let’s talk. We love solving messy problems.
-              </p>
+                <p className="text-base md:text-lg text-gray-800 max-w-xl">
+                  If you have a project or need help with ERP, cloud migration
+                  or product engineering, let’s talk. We love solving messy
+                  problems.
+                </p>
 
-              {/* CTA BUTTON */}
-              <Button
-                asChild
-                variant="default"
-                id="contact-button"
-                className="
-          mt-2
-          text-sm sm:text-base md:text-lg
-          font-bold
-          px-6 py-3 sm:px-8 sm:py-4
-          bg-white text-blue-700
-          hover:bg-blue-100
-          rounded-xl
-          shadow-xl
-          flex items-center gap-2
-        "
-              >
-                <a href="#c">
-                  Get in touch <ArrowRight className="w-5 h-5" />
-                </a>
-              </Button>
+                <Button
+                  asChild
+                  variant="default"
+                  id="contact-button"
+                  className="text-sm md:text-lg font-extrabold flex gap-2 items-center px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
+                >
+                  <a href="#contact">
+                    Get in touch <ArrowRight className="w-5 h-5" />
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </section>
-
         <FAQSection />
         <Contact />
       </main>

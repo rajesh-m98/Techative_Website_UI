@@ -37,6 +37,7 @@ export const assets = {
     kothari: "/images/kothari.webp",
     a1: "/images/A1-Steels-Logo.png",
     digi1: "/images/digi1-logo.png",
+    imrf: "/images/IMRF.jpeg",
   },
   icons: {
     insta: "/icons/insta.svg",

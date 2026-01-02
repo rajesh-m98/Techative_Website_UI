@@ -236,30 +236,29 @@ export default function HiringPage() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="mb-8">
               <ScrollColorText
-                text="Get answers to your questions"
+                text="Apply for a Career With Us"
                 className="text-3xl lg:text-5xl font-bold mb-2"
                 fromColor="#00000055"
                 toColor="#2563eb"
               />
               <p className="text-slate-600 mt-4 max-w-2xl">
-                Our clients turn to us to help them reimagine ways of working
-                with technology.
+                Explore technical and non-technical opportunities and grow your
+                career with us.
               </p>
             </div>
 
-            {/* Form card */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Name */}
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
-                    Name*
+                    Full Name*
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="Name*"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                    placeholder="Full Name"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
@@ -271,21 +270,8 @@ export default function HiringPage() {
                   <input
                     type="email"
                     required
-                    placeholder="Email*"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
-                  />
-                </div>
-
-                {/* Organization */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Organization*
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Organization*"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                    placeholder="Email"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
@@ -298,103 +284,85 @@ export default function HiringPage() {
                     type="tel"
                     required
                     placeholder="+1 234 567 890"
-                    className="h-14 bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 text-sm focus:outline-none focus:ring-0"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
-                {/* Region (select) */}
+                {/* Current Role */}
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
-                    Region*
+                    Current Role*
                   </label>
-                  <div className="relative">
-                    <select
-                      required
-                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
-                    >
-                      <option>Americas</option>
-                      <option>EMEA</option>
-                      <option>APAC</option>
-                    </select>
-                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
-                      ▾
-                    </span>
-                  </div>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Software Engineer / HR Executive"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                  />
                 </div>
 
-                {/* Inquiry Type (select) */}
+                {/* Career Type */}
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
-                    Inquiry Type*
+                    Career Type*
                   </label>
-                  <div className="relative">
-                    <select
-                      required
-                      className="appearance-none h-14 w-full bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 pr-12 text-sm focus:outline-none"
-                    >
-                      <option>General</option>
-                      <option>Sales</option>
-                      <option>Partnership</option>
-                    </select>
-                    <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#0B1140]">
-                      ▾
-                    </span>
-                  </div>
+                  <select
+                    required
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                  >
+                    <option value="">Select career type</option>
+                    <option>Technical</option>
+                    <option>Non-Technical</option>
+                  </select>
                 </div>
 
-                {/* Message spanning two columns */}
+                {/* Position Applying For */}
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Position Applying For*
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Frontend Developer / HR Manager"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                  />
+                </div>
+
+                {/* Primary Skills */}
                 <div className="sm:col-span-2 flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
-                    Message
+                    Primary Skills
                   </label>
-                  <textarea
-                    rows={8}
-                    placeholder="Write your message..."
-                    className="min-h-[160px] bg-[#F5F6F4] placeholder:text-slate-500 rounded-xl border border-slate-300 px-6 py-4 text-sm focus:outline-none resize-y"
+                  <input
+                    type="text"
+                    placeholder="e.g. React, Node.js, Communication, Recruitment"
+                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
                   />
                 </div>
 
-                {/* Checkbox + submit */}
-                <div className="sm:col-span-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-1">
-                  <label className="flex items-start gap-3 text-sm text-slate-600 md:max-w-3/4">
-                    <input
-                      type="checkbox"
-                      className="mt-1 h-4 w-4 rounded border-slate-300"
-                    />
-                    <span>
-                      I would like Cognizant to contact me based on the
-                      information provided above. I agree to the processing of
-                      my personal data as described in the{" "}
-                      <a href="#" className="underline text-[#0B6ED1]">
-                        Privacy Notice
-                      </a>
-                      .
-                    </span>
+                {/* Cover Note */}
+                <div className="sm:col-span-2 flex flex-col gap-2">
+                  <label className="text-sm font-medium text-[#0B1140]">
+                    Cover Note
                   </label>
-
-                  <div className="flex-shrink-0">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-3 bg-blue-200 hover:bg-blue-500 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
-                    >
-                      <span>Submit</span>
-                      <span className="text-white/90">▸</span>
-                    </button>
-                  </div>
+                  <textarea
+                    rows={6}
+                    placeholder="Briefly tell us why you'd like to join..."
+                    className="bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 py-4 text-sm resize-y"
+                  />
                 </div>
 
-                {/* reCAPTCHA note */}
-                <p className="sm:col-span-2 text-xs text-slate-500 mt-4">
-                  This site is protected by reCAPTCHA and the Google{" "}
-                  <a href="#" className="underline text-[#0B6ED1]">
-                    Privacy Policy
-                  </a>{" "}
-                  and{" "}
-                  <a href="#" className="underline text-[#0B6ED1]">
-                    Terms of Service
-                  </a>{" "}
-                  apply.
-                </p>
+                {/* Submit */}
+                <div className="sm:col-span-2 flex justify-end mt-4">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
+                  >
+                    <span>Apply Now</span>
+                    <span>▸</span>
+                  </button>
+                </div>
               </form>
             </div>
           </div>
