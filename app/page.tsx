@@ -1946,7 +1946,7 @@ export default function Home(): JSX.Element {
           </div>
         </section>
 
-        <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 ">
+        {/* <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-blue-600 ">
           <div className="max-w-7xl mx-auto px-6 py-16 lg:py-20 text-center">
             <p className="text-xl md:text-2xl lg:text-3xl font-medium italic text-white leading-relaxed">
               “They helped us better our business processes through their
@@ -1957,7 +1957,7 @@ export default function Home(): JSX.Element {
               — Pai International – 200+ Retail Stores
             </p>
           </div>
-        </div>
+        </div> */}
 
         <ClientLogosGrid />
         <WhyChooseTechative />

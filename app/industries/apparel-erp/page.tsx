@@ -38,14 +38,11 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { format } from "date-fns";
 
 import { assets } from "@/app/assets";
 import TablePaginations from "@/components/common/TablePagination";
 import { FaqItem } from "@/services/models/faq.models";
 import { getAllFaq } from "@/services/faq.service";
-import { getAllCasestudy } from "@/services/casestudy.service";
-import { CaseStudyItem } from "@/services/models/casestudy.models";
 import localFont from "next/font/local";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import ScrollColorText from "@/components/animation/ScrollColorText";
@@ -861,7 +858,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
             )}
           </div>
 
-          {/* PAGINATION */}
           {totalPage > 1 && (
             <div className="mt-10">
               <TablePaginations
@@ -881,120 +877,120 @@ export default function RetailIndustryPageClient(): JSX.Element {
     );
   }
 
-  function CaseStudiesSection() {
-    const [items, setItems] = useState<CaseStudyItem[]>([]);
-    const [loading, setLoading] = useState(true);
+  // function CaseStudiesSection() {
+  //   const [items, setItems] = useState<CaseStudyItem[]>([]);
+  //   const [loading, setLoading] = useState(true);
 
-    const [page, setPage] = useState(1);
-    const [row, setRow] = useState(6);
-    const [totalPage, setTotalPage] = useState(0);
-    const [totalCount, setTotalCount] = useState(0);
-    useEffect(() => {
-      loadCaseStudies();
-    }, [page, row]);
+  //   const [page, setPage] = useState(1);
+  //   const [row, setRow] = useState(6);
+  //   const [totalPage, setTotalPage] = useState(0);
+  //   const [totalCount, setTotalCount] = useState(0);
+  //   useEffect(() => {
+  //     loadCaseStudies();
+  //   }, [page, row]);
 
-    const loadCaseStudies = async () => {
-      try {
-        setLoading(true);
-        const res = await getAllCasestudy({
-          page: String(page),
-          size: String(row),
-        });
+  //   const loadCaseStudies = async () => {
+  //     try {
+  //       setLoading(true);
+  //       const res = await getAllCasestudy({
+  //         page: String(page),
+  //         size: String(row),
+  //       });
 
-        if (res?.data?.status) {
-          setItems(res.data.data.items ?? []);
-          setTotalPage(res.data.data.pages);
-          setTotalCount(res.data.data.total);
-        } else {
-          setItems([]);
-        }
-      } catch (error) {
-        console.error("Failed to load case studies", error);
-        setItems([]);
-      } finally {
-        setLoading(false);
-      }
-    };
+  //       if (res?.data?.status) {
+  //         setItems(res.data.data.items ?? []);
+  //         setTotalPage(res.data.data.pages);
+  //         setTotalCount(res.data.data.total);
+  //       } else {
+  //         setItems([]);
+  //       }
+  //     } catch (error) {
+  //       console.error("Failed to load case studies", error);
+  //       setItems([]);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    let startPage = 1;
-    let endPage = totalPage;
+  //   let startPage = 1;
+  //   let endPage = totalPage;
 
-    if (totalPage > 5) {
-      if (page <= 3) endPage = 5;
-      else if (page >= totalPage - 2) startPage = totalPage - 4;
-      else {
-        startPage = page - 2;
-        endPage = page + 2;
-      }
-    }
+  //   if (totalPage > 5) {
+  //     if (page <= 3) endPage = 5;
+  //     else if (page >= totalPage - 2) startPage = totalPage - 4;
+  //     else {
+  //       startPage = page - 2;
+  //       endPage = page + 2;
+  //     }
+  //   }
 
-    return (
-      <section id="casestudy" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-10">
-            <ScrollColorText
-              text=" Where intelligence meets real-world impact"
-              className="text-3xl lg:text-5xl font-bold mb-2"
-              fromColor="#00000055"
-              toColor="#2563eb"
-            />
-            <p className="text-sm text-blue-600 font-medium">Case studies</p>
-          </div>
+  //   return (
+  //     <section id="casestudy" className="py-20 bg-white">
+  //       <div className="max-w-7xl mx-auto px-6">
+  //         <div className="mb-10">
+  //           <ScrollColorText
+  //             text=" Where intelligence meets real-world impact"
+  //             className="text-3xl lg:text-5xl font-bold mb-2"
+  //             fromColor="#00000055"
+  //             toColor="#2563eb"
+  //           />
+  //           <p className="text-sm text-blue-600 font-medium">Case studies</p>
+  //         </div>
 
-          {loading ? (
-            <p className="text-center text-slate-500">Loading...</p>
-          ) : items.length === 0 ? (
-            <p className="text-center text-slate-500">No case studies found.</p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {items.map((c) => (
-                <Card
-                  key={c.id}
-                  className="overflow-hidden hover:shadow-xl transition"
-                >
-                  <div className="relative h-56 w-full">
-                    <Image
-                      src={String(c.images)}
-                      alt={c.heading}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
+  //         {loading ? (
+  //           <p className="text-center text-slate-500">Loading...</p>
+  //         ) : items.length === 0 ? (
+  //           <p className="text-center text-slate-500">No case studies found.</p>
+  //         ) : (
+  //           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+  //             {items.map((c) => (
+  //               <Card
+  //                 key={c.id}
+  //                 className="overflow-hidden hover:shadow-xl transition"
+  //               >
+  //                 <div className="relative h-56 w-full">
+  //                   <Image
+  //                     src={String(c.images)}
+  //                     alt={c.heading}
+  //                     fill
+  //                     className="object-cover"
+  //                   />
+  //                 </div>
 
-                  <CardContent className="p-6">
-                    <div className="text-sm text-blue-600 font-semibold mb-2">
-                      {c.created_at
-                        ? format(new Date(c.created_at), "MMM d, yyyy")
-                        : ""}
-                    </div>
+  //                 <CardContent className="p-6">
+  //                   <div className="text-sm text-blue-600 font-semibold mb-2">
+  //                     {c.created_at
+  //                       ? format(new Date(c.created_at), "MMM d, yyyy")
+  //                       : ""}
+  //                   </div>
 
-                    <h3 className="text-xl font-semibold mb-2">{c.heading}</h3>
+  //                   <h3 className="text-xl font-semibold mb-2">{c.heading}</h3>
 
-                    <p className="text-sm text-slate-600 line-clamp-3 mb-4">
-                      {c.subheading}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
+  //                   <p className="text-sm text-slate-600 line-clamp-3 mb-4">
+  //                     {c.subheading}
+  //                   </p>
+  //                 </CardContent>
+  //               </Card>
+  //             ))}
+  //           </div>
+  //         )}
 
-          <div className="mt-10">
-            <TablePaginations
-              startPage={startPage}
-              endPage={endPage}
-              page={page}
-              row={row}
-              setPage={setPage}
-              setRow={setRow}
-              totalPage={totalPage}
-              totalCount={totalCount}
-            />
-          </div>
-        </div>
-      </section>
-    );
-  }
+  //         <div className="mt-10">
+  //           <TablePaginations
+  //             startPage={startPage}
+  //             endPage={endPage}
+  //             page={page}
+  //             row={row}
+  //             setPage={setPage}
+  //             setRow={setRow}
+  //             totalPage={totalPage}
+  //             totalCount={totalCount}
+  //           />
+  //         </div>
+  //       </div>
+  //     </section>
+  //   );
+  // }
   function MenuCard({
     href,
     icon: Icon,
@@ -1276,8 +1272,8 @@ export default function RetailIndustryPageClient(): JSX.Element {
 
         <ApparelERPTabs />
 
-        <CaseStudiesSection />
-        <FAQSection />
+        {/* <CaseStudiesSection />
+        <FAQSection /> */}
 
         <Contact />
 

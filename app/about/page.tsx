@@ -312,234 +312,234 @@ function BlogPageClient() {
     </main>
   );
 }
-function FAQSection() {
-  const [faqs, setFaqs] = useState<FaqItem[]>([]);
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+// function FAQSection() {
+//   const [faqs, setFaqs] = useState<FaqItem[]>([]);
+//   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const [page, setPage] = useState(1);
-  const [row, setRow] = useState(5);
-  const [totalPage, setTotalPage] = useState(0);
-  const [totalCount, setTotalCount] = useState(0);
+//   const [page, setPage] = useState(1);
+//   const [row, setRow] = useState(5);
+//   const [totalPage, setTotalPage] = useState(0);
+//   const [totalCount, setTotalCount] = useState(0);
 
-  /* ---------------- Fetch FAQs ---------------- */
-  useEffect(() => {
-    loadFaqs();
-  }, [page, row]);
+//   /* ---------------- Fetch FAQs ---------------- */
+//   useEffect(() => {
+//     loadFaqs();
+//   }, [page, row]);
 
-  const loadFaqs = async () => {
-    try {
-      const res = await getAllFaq({
-        page: page.toString(),
-        size: row.toString(),
-      });
+//   const loadFaqs = async () => {
+//     try {
+//       const res = await getAllFaq({
+//         page: page.toString(),
+//         size: row.toString(),
+//       });
 
-      if (res?.data?.status) {
-        setFaqs(res.data.data.items ?? []);
-        setTotalPage(res.data.data.pages);
-        setTotalCount(res.data.data.total);
-      } else {
-        setFaqs([]);
-      }
-    } catch (error) {
-      console.error("Failed to load FAQs", error);
-      setFaqs([]);
-    }
-  };
+//       if (res?.data?.status) {
+//         setFaqs(res.data.data.items ?? []);
+//         setTotalPage(res.data.data.pages);
+//         setTotalCount(res.data.data.total);
+//       } else {
+//         setFaqs([]);
+//       }
+//     } catch (error) {
+//       console.error("Failed to load FAQs", error);
+//       setFaqs([]);
+//     }
+//   };
 
-  /* ---------------- Pagination range ---------------- */
-  let startPage = 1;
-  let endPage = totalPage;
+//   /* ---------------- Pagination range ---------------- */
+//   let startPage = 1;
+//   let endPage = totalPage;
 
-  if (totalPage > 5) {
-    if (page <= 3) {
-      startPage = 1;
-      endPage = 5;
-    } else if (page + 2 >= totalPage) {
-      startPage = totalPage - 4;
-      endPage = totalPage;
-    } else {
-      startPage = page - 2;
-      endPage = page + 2;
-    }
-  }
+//   if (totalPage > 5) {
+//     if (page <= 3) {
+//       startPage = 1;
+//       endPage = 5;
+//     } else if (page + 2 >= totalPage) {
+//       startPage = totalPage - 4;
+//       endPage = totalPage;
+//     } else {
+//       startPage = page - 2;
+//       endPage = page + 2;
+//     }
+//   }
 
-  return (
-    <section className="py-20 bg-white border-t border-slate-200">
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-        <ScrollColorText
-          text="Frequently Asked Questions"
-          className="text-3xl lg:text-4xl font-bold mb-12"
-          fromColor="#00000055"
-          toColor="#2563eb"
-        />
+//   return (
+//     <section className="py-20 bg-white border-t border-slate-200">
+//       <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+//         <ScrollColorText
+//           text="Frequently Asked Questions"
+//           className="text-3xl lg:text-4xl font-bold mb-12"
+//           fromColor="#00000055"
+//           toColor="#2563eb"
+//         />
 
-        {/* FAQ LIST */}
-        <div className="space-y-4">
-          {faqs.length === 0 ? (
-            <p className="text-center text-slate-500">No FAQs available.</p>
-          ) : (
-            faqs.map((faq, index) => (
-              <div
-                key={faq.id ?? index}
-                className="border border-slate-200 rounded-lg overflow-hidden"
-              >
-                <button
-                  onClick={() =>
-                    setOpenIndex(openIndex === index ? null : index)
-                  }
-                  className="w-full flex justify-between items-center p-5 text-left font-semibold text-slate-900 hover:bg-slate-50"
-                  aria-expanded={openIndex === index}
-                >
-                  <span>{faq.question}</span>
-                  <span className="text-xl">
-                    {openIndex === index ? "−" : "+"}
-                  </span>
-                </button>
+//         {/* FAQ LIST */}
+//         <div className="space-y-4">
+//           {faqs.length === 0 ? (
+//             <p className="text-center text-slate-500">No FAQs available.</p>
+//           ) : (
+//             faqs.map((faq, index) => (
+//               <div
+//                 key={faq.id ?? index}
+//                 className="border border-slate-200 rounded-lg overflow-hidden"
+//               >
+//                 <button
+//                   onClick={() =>
+//                     setOpenIndex(openIndex === index ? null : index)
+//                   }
+//                   className="w-full flex justify-between items-center p-5 text-left font-semibold text-slate-900 hover:bg-slate-50"
+//                   aria-expanded={openIndex === index}
+//                 >
+//                   <span>{faq.question}</span>
+//                   <span className="text-xl">
+//                     {openIndex === index ? "−" : "+"}
+//                   </span>
+//                 </button>
 
-                {openIndex === index && (
-                  <div className="p-5 pt-0 text-slate-600 leading-relaxed">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            ))
-          )}
-        </div>
+//                 {openIndex === index && (
+//                   <div className="p-5 pt-0 text-slate-600 leading-relaxed">
+//                     {faq.answer}
+//                   </div>
+//                 )}
+//               </div>
+//             ))
+//           )}
+//         </div>
 
-        {/* PAGINATION */}
-        {totalPage > 1 && (
-          <div className="mt-10">
-            <TablePaginations
-              startPage={startPage}
-              endPage={endPage}
-              page={page}
-              row={row}
-              setPage={setPage}
-              setRow={setRow}
-              totalPage={totalPage}
-              totalCount={totalCount}
-            />
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
+//         {/* PAGINATION */}
+//         {totalPage > 1 && (
+//           <div className="mt-10">
+//             <TablePaginations
+//               startPage={startPage}
+//               endPage={endPage}
+//               page={page}
+//               row={row}
+//               setPage={setPage}
+//               setRow={setRow}
+//               totalPage={totalPage}
+//               totalCount={totalCount}
+//             />
+//           </div>
+//         )}
+//       </div>
+//     </section>
+//   );
+// }
 
-function CaseStudiesSection() {
-  const [items, setItems] = useState<CaseStudyItem[]>([]);
-  const [loading, setLoading] = useState(true);
+// function CaseStudiesSection() {
+//   const [items, setItems] = useState<CaseStudyItem[]>([]);
+//   const [loading, setLoading] = useState(true);
 
-  const [page, setPage] = useState(1);
-  const [row, setRow] = useState(6);
-  const [totalPage, setTotalPage] = useState(0);
-  const [totalCount, setTotalCount] = useState(0);
-  useEffect(() => {
-    loadCaseStudies();
-  }, [page, row]);
+//   const [page, setPage] = useState(1);
+//   const [row, setRow] = useState(6);
+//   const [totalPage, setTotalPage] = useState(0);
+//   const [totalCount, setTotalCount] = useState(0);
+//   useEffect(() => {
+//     loadCaseStudies();
+//   }, [page, row]);
 
-  const loadCaseStudies = async () => {
-    try {
-      setLoading(true);
-      const res = await getAllCasestudy({
-        page: String(page),
-        size: String(row),
-      });
+//   const loadCaseStudies = async () => {
+//     try {
+//       setLoading(true);
+//       const res = await getAllCasestudy({
+//         page: String(page),
+//         size: String(row),
+//       });
 
-      if (res?.data?.status) {
-        setItems(res.data.data.items ?? []);
-        setTotalPage(res.data.data.pages);
-        setTotalCount(res.data.data.total);
-      } else {
-        setItems([]);
-      }
-    } catch (error) {
-      console.error("Failed to load case studies", error);
-      setItems([]);
-    } finally {
-      setLoading(false);
-    }
-  };
+//       if (res?.data?.status) {
+//         setItems(res.data.data.items ?? []);
+//         setTotalPage(res.data.data.pages);
+//         setTotalCount(res.data.data.total);
+//       } else {
+//         setItems([]);
+//       }
+//     } catch (error) {
+//       console.error("Failed to load case studies", error);
+//       setItems([]);
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
 
-  let startPage = 1;
-  let endPage = totalPage;
+//   let startPage = 1;
+//   let endPage = totalPage;
 
-  if (totalPage > 5) {
-    if (page <= 3) endPage = 5;
-    else if (page >= totalPage - 2) startPage = totalPage - 4;
-    else {
-      startPage = page - 2;
-      endPage = page + 2;
-    }
-  }
+//   if (totalPage > 5) {
+//     if (page <= 3) endPage = 5;
+//     else if (page >= totalPage - 2) startPage = totalPage - 4;
+//     else {
+//       startPage = page - 2;
+//       endPage = page + 2;
+//     }
+//   }
 
-  return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-10">
-          <ScrollColorText
-            text=" Where intelligence meets real-world impact"
-            className="text-3xl lg:text-5xl font-bold mb-2"
-            fromColor="#00000055"
-            toColor="#2563eb"
-          />
-          <p className="text-sm text-blue-600 font-medium">Case studies</p>
-        </div>
+//   return (
+//     <section className="py-20 bg-white">
+//       <div className="max-w-7xl mx-auto px-6">
+//         <div className="mb-10">
+//           <ScrollColorText
+//             text=" Where intelligence meets real-world impact"
+//             className="text-3xl lg:text-5xl font-bold mb-2"
+//             fromColor="#00000055"
+//             toColor="#2563eb"
+//           />
+//           <p className="text-sm text-blue-600 font-medium">Case studies</p>
+//         </div>
 
-        {loading ? (
-          <p className="text-center text-slate-500">Loading...</p>
-        ) : items.length === 0 ? (
-          <p className="text-center text-slate-500">No case studies found.</p>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {items.map((c) => (
-              <Card
-                key={c.id}
-                className="overflow-hidden hover:shadow-xl transition"
-              >
-                <div className="relative h-56 w-full">
-                  <Image
-                    src={String(c.images)}
-                    alt={c.heading}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+//         {loading ? (
+//           <p className="text-center text-slate-500">Loading...</p>
+//         ) : items.length === 0 ? (
+//           <p className="text-center text-slate-500">No case studies found.</p>
+//         ) : (
+//           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+//             {items.map((c) => (
+//               <Card
+//                 key={c.id}
+//                 className="overflow-hidden hover:shadow-xl transition"
+//               >
+//                 <div className="relative h-56 w-full">
+//                   <Image
+//                     src={String(c.images)}
+//                     alt={c.heading}
+//                     fill
+//                     className="object-cover"
+//                   />
+//                 </div>
 
-                <CardContent className="p-6">
-                  <div className="text-sm text-blue-600 font-semibold mb-2">
-                    {c.created_at
-                      ? format(new Date(c.created_at), "MMM d, yyyy")
-                      : ""}
-                  </div>
+//                 <CardContent className="p-6">
+//                   <div className="text-sm text-blue-600 font-semibold mb-2">
+//                     {c.created_at
+//                       ? format(new Date(c.created_at), "MMM d, yyyy")
+//                       : ""}
+//                   </div>
 
-                  <h3 className="text-xl font-semibold mb-2">{c.heading}</h3>
+//                   <h3 className="text-xl font-semibold mb-2">{c.heading}</h3>
 
-                  <p className="text-sm text-slate-600 line-clamp-3 mb-4">
-                    {c.subheading}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
+//                   <p className="text-sm text-slate-600 line-clamp-3 mb-4">
+//                     {c.subheading}
+//                   </p>
+//                 </CardContent>
+//               </Card>
+//             ))}
+//           </div>
+//         )}
 
-        <div className="mt-10">
-          <TablePaginations
-            startPage={startPage}
-            endPage={endPage}
-            page={page}
-            row={row}
-            setPage={setPage}
-            setRow={setRow}
-            totalPage={totalPage}
-            totalCount={totalCount}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
+//         <div className="mt-10">
+//           <TablePaginations
+//             startPage={startPage}
+//             endPage={endPage}
+//             page={page}
+//             row={row}
+//             setPage={setPage}
+//             setRow={setRow}
+//             totalPage={totalPage}
+//             totalCount={totalCount}
+//           />
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 function Contact() {
   const router = useRouter();
 
@@ -1202,10 +1202,10 @@ export default function AboutPage(): JSX.Element {
           </div>
         </section>
 
-        <CaseStudiesSection />
+        {/* <CaseStudiesSection /> */}
         <BlogPageClient />
 
-        <FAQSection />
+        {/* <FAQSection /> */}
         <section className="py-20 lg:py-28 bg-blue-200">
           <div className="bg-blue-200/20 px-6 py-8 md:px-20 md:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
