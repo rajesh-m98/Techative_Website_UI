@@ -1212,13 +1212,17 @@ export default function RetailIndustryPageClient(): JSX.Element {
               {/* LEFT CONTENT */}
               <div>
                 <h1 className="text-xl lg:text-2xl font-bold leading-snug">
-                  Apparel ERP — SAP Business One for Retailers
+                  You Create Beautiful Products. We Create the System That
+                  Delivers Them Seamlessly
                 </h1>
 
                 <p className="mt-4 text-lg text-blue-100 max-w-2xl">
-                  Streamline POS, inventory, merchandising, and omnichannel
-                  retail operations with SAP Business One and Techative&apos;s
-                  apparel-focused accelerators.
+                  Every apparel business runs on a delicate rhythm — from
+                  sourcing fabric and managing labour and job work to tracking
+                  production timelines and deliveries. But when data lives in
+                  silos, creativity is slowed down by chaos. At Techative, we
+                  bring 15+ years of ERP expertise to help apparel manufacturers
+                  connect design, production, and retail in one ecosystem.
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
