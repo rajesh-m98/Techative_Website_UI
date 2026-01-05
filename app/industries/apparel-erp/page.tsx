@@ -1212,17 +1212,14 @@ export default function RetailIndustryPageClient(): JSX.Element {
               {/* LEFT CONTENT */}
               <div>
                 <h1 className="text-xl lg:text-2xl font-bold leading-snug">
-                  You Create Beautiful Products. We Create the System That
-                  Delivers Them Seamlessly
+                  Apparel Manufacturing Accuracy - SAP Business One for Apparel
+                  Manufacturing
                 </h1>
 
                 <p className="mt-4 text-lg text-blue-100 max-w-2xl">
-                  Every apparel business runs on a delicate rhythm — from
-                  sourcing fabric and managing labour and job work to tracking
-                  production timelines and deliveries. But when data lives in
-                  silos, creativity is slowed down by chaos. At Techative, we
-                  bring 15+ years of ERP expertise to help apparel manufacturers
-                  connect design, production, and retail in one ecosystem.
+                  Centralized PMS, MRP, maintenance and shopfloor intelligence,
+                  from sourcing fabric and managing labour and job work to
+                  tracking production timelines and deliveries.
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
@@ -1241,7 +1238,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
                 </div>
 
                 {/* STATS */}
-                <div className="mt-8 grid grid-cols-3 gap-4">
+                {/* <div className="mt-8 grid grid-cols-3 gap-4">
                   {(heroStats?.length
                     ? heroStats
                     : [
@@ -1258,7 +1255,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
                       <div className="text-sm opacity-90">{s.label}</div>
                     </div>
                   ))}
-                </div>
+                </div> */}
               </div>
 
               {/* RIGHT IMAGE */}
