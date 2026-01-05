@@ -386,7 +386,7 @@ function ClientLogosGrid() {
     <section ref={sectionRef} className="bg-slate-50 py-16">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex justify-center mb-12 logos-header">
+        <div className="flex justify-center mb-14 logos-header">
           <div className="rounded-full border border-blue-300 px-6 py-2">
             <span className="text-blue-700 font-semibold text-sm md:text-base">
               Trusted by Industry Leaders
@@ -395,13 +395,7 @@ function ClientLogosGrid() {
         </div>
 
         {/* Logos Grid */}
-        <div
-          className="
-            max-w-6xl mx-auto
-            max-h-[520px] md:max-h-[640px]
-            overflow-y-auto
-          "
-        >
+        <div className="max-w-6xl mx-auto">
           <div
             className="
               grid
@@ -409,8 +403,8 @@ function ClientLogosGrid() {
               sm:grid-cols-3
               md:grid-cols-4
               lg:grid-cols-5
-              gap-x-14
-              gap-y-14
+              gap-x-16
+              gap-y-16
               place-items-center
             "
           >
@@ -423,9 +417,9 @@ function ClientLogosGrid() {
                   ref={(el) => {
                     if (el) logosRef.current[idx] = el;
                   }}
-                  className="flex items-center justify-center"
-                  aria-label={logo.label}
+                  className="flex flex-col items-center text-center"
                 >
+                  {/* Logo */}
                   <Image
                     src={logo.src}
                     alt={logo.label}
@@ -434,6 +428,11 @@ function ClientLogosGrid() {
                     className="object-contain max-h-[72px]"
                     unoptimized={isExternal}
                   />
+
+                  {/* Company Name */}
+                  <span className="mt-3 text-sm font-medium text-slate-700">
+                    {logo.label}
+                  </span>
                 </div>
               );
             })}
