@@ -345,7 +345,7 @@ function ClientLogosGrid() {
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    // HEADER ANIMATION
+    // Header animation
     gsap.fromTo(
       sectionRef.current.querySelector(".logos-header"),
       { y: 40, opacity: 0 },
@@ -361,10 +361,10 @@ function ClientLogosGrid() {
       }
     );
 
-    // LOGOS ANIMATION
+    // Logos animation
     gsap.fromTo(
       logosRef.current,
-      { opacity: 0, scale: 0.92, y: 20 },
+      { opacity: 0, scale: 0.95, y: 20 },
       {
         opacity: 1,
         scale: 1,
@@ -386,7 +386,7 @@ function ClientLogosGrid() {
     <section ref={sectionRef} className="bg-slate-50 py-16">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex justify-center mb-10 logos-header">
+        <div className="flex justify-center mb-12 logos-header">
           <div className="rounded-full border border-blue-300 px-6 py-2">
             <span className="text-blue-700 font-semibold text-sm md:text-base">
               Trusted by Industry Leaders
@@ -394,13 +394,12 @@ function ClientLogosGrid() {
           </div>
         </div>
 
-        {/* Logos Grid (scroll-limited) */}
+        {/* Logos Grid */}
         <div
           className="
             max-w-6xl mx-auto
             max-h-[520px] md:max-h-[640px]
             overflow-y-auto
-            pr-2
           "
         >
           <div
@@ -410,8 +409,8 @@ function ClientLogosGrid() {
               sm:grid-cols-3
               md:grid-cols-4
               lg:grid-cols-5
-              gap-x-10
-              gap-y-10
+              gap-x-14
+              gap-y-14
               place-items-center
             "
           >
@@ -424,28 +423,15 @@ function ClientLogosGrid() {
                   ref={(el) => {
                     if (el) logosRef.current[idx] = el;
                   }}
-                  className="
-                    w-[160px]
-                    h-[80px]
-                    flex
-                    items-center
-                    justify-center
-                    bg-white
-                    rounded-lg
-                    border
-                    border-slate-200
-                    shadow-sm
-                    hover:shadow-md
-                    transition
-                  "
+                  className="flex items-center justify-center"
                   aria-label={logo.label}
                 >
                   <Image
                     src={logo.src}
                     alt={logo.label}
-                    width={160}
-                    height={80}
-                    className="object-contain max-h-[52px]"
+                    width={200}
+                    height={90}
+                    className="object-contain max-h-[72px]"
                     unoptimized={isExternal}
                   />
                 </div>
@@ -1897,7 +1883,6 @@ export default function Home(): JSX.Element {
         "
               />
 
-              {/* FLOATING BADGE (STACKED ON MOBILE) */}
               <div
                 className="
           relative lg:absolute

@@ -1212,12 +1212,13 @@ export default function RetailIndustryPageClient(): JSX.Element {
               {/* LEFT CONTENT */}
               <div>
                 <h1 className="text-xl lg:text-2xl font-bold leading-snug">
-                  Apparel Manufacturing ERP — SAP Business One for Retailers
+                  Apparel ERP — SAP Business One for Retailers
                 </h1>
 
                 <p className="mt-4 text-lg text-blue-100 max-w-2xl">
-                  Modernize POS, inventory and omnichannel operations with SAP
-                  Business One and Techative&apos;s retail accelerators.
+                  Streamline POS, inventory, merchandising, and omnichannel
+                  retail operations with SAP Business One and Techative&apos;s
+                  apparel-focused accelerators.
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
@@ -1231,7 +1232,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
                     href="#casestudy"
                     className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
                   >
-                    See retail case studies <ArrowRight className="w-4 h-4" />
+                    See apparel case studies <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
 
