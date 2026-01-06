@@ -1246,28 +1246,34 @@ function TestimonialCompact() {
 
   const testimonials = [
     {
-      name: "Nandilath G Mart",
-      role: "Retail Giant in Kerala",
-      image:
-        "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
+      name: "Digi1 Electronics",
+      role: "Leading Electronics Retailer in Maharashtra & Gujarat",
+      image: "https://www.digi1.in/static/assets/img/digi1-logo.png",
       quote:
-        "Provide data-driven strategie to help companies identify opportunities, reduce risks, and achieve long-term growth.",
+        "We are extremely pleased with the way Techative has implemented SAP in our organization. Their understanding of the domain and industry truly makes them stand out. The real-time reports and seamless third-party integrations have made the solution extremely useful. Our business and profitability have increased, and our pilferage is now zero. We strongly recommend Techative.",
     },
     {
-      name: "CTO",
-      role: "Healthtech Company",
+      name: "Naidu Hall Family Store",
+      role: "Legacy Apparel Retailer & Manufacturer in South India",
       image:
-        "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
+        "https://www.bing.com/th/id/OIP.qD9vKh89gDiDYHe9zyhDjgHaCP?w=263&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2",
       quote:
-        "Robust, reliable, and performance-driven. The support team is responsive and knowledgeable.",
+        "As an 86-year-old fashion retail brand, we were looking for a robust ERP solution to seamlessly integrate our stores, warehouse, and back-office operations. Implementing SAP Business One HANA with Techative has been a game-changer. Inventory visibility, financial processes, and decision-making have improved significantly through real-time insights. The Techative team understood our unique needs and ensured a smooth implementation with reliable ongoing support.",
     },
     {
-      name: "VP, Product",
-      role: "SaaS Company",
+      name: "Nandilath G-Mart",
+      role: "Leading Retail Electronics Giant in Kerala",
       image:
-        "https://th.bing.com/th/id/OIP.i4YH9hPP_yM3nXMIQDDkQwHaLL?w=115&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1",
+        "https://www.bing.com/th/id/OIP.XF0R8RZsQoevLpPN2MV9lgHaHa?w=194&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2",
       quote:
-        "From deployment to daily use, the experience has been smooth and efficient.",
+        "Techative stood out for us because of their strong command over SAP Business One and their experience with multi-store retail environments. Their structured approach—from process mapping to deployment—was clear and well planned. Post go-live, their support has been prompt and dependable. Data flow across outlets, warehouse, and head office is now consistent and reliable.",
+    },
+    {
+      name: "Pai International",
+      role: "Retail Electronics Giant in Karnataka",
+      image: "https://image3.mouthshut.com/images/imagesp/925105776s.jpg",
+      quote:
+        "We have been working with Techative for over two years to implement SAP Business One across 200+ stores. They have been extremely professional, prompt, and cooperative, especially with third-party API integrations. Their industry knowledge and close collaboration have helped us continuously improve our business processes.",
     },
   ];
 
