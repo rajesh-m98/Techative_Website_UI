@@ -1,7 +1,10 @@
 import { NextRequest } from "next/server";
 import nodemailer from "nodemailer";
 
-// IMPORTANT: Nodemailer requires Node runtime
+// 👇 REQUIRED: force dynamic rendering
+export const dynamic = "force-dynamic";
+
+// 👇 REQUIRED: Nodemailer needs Node runtime
 export const runtime = "nodejs";
 
 export async function POST(req: NextRequest) {
@@ -15,7 +18,6 @@ export async function POST(req: NextRequest) {
       contentType: string;
     }[] = [];
 
-    // ✅ ES2015-safe iteration
     for (const [key, value] of Array.from(formDetails.entries())) {
       if (typeof value === "string") {
         fields.push(`<p><strong>${key}:</strong> ${value}</p>`);
@@ -49,15 +51,9 @@ export async function POST(req: NextRequest) {
       attachments,
     });
 
-    return new Response(
-      JSON.stringify({ message: "Email sent successfully" }),
-      { status: 200 }
-    );
+    return Response.json({ message: "Email sent successfully" });
   } catch (error) {
     console.error("Error sending email:", error);
-
-    return new Response(JSON.stringify({ error: "Failed to send email" }), {
-      status: 500,
-    });
+    return Response.json({ error: "Failed to send email" }, { status: 500 });
   }
 }
