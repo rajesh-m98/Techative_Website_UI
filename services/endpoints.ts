@@ -2,7 +2,7 @@ const endpoints = {
   getAllCasestudy: "casestudy/get_all_casestudy/",
   login: "users/login/",
   getAllBlogs: "blog/get_all_blog/",
-  getAllFaq: "fqa/get_all_faq",
+  getAllFaq: "fqa/get_all_faq/",
   addBlogs: "blog/add_blog/",
   deleteBlog: "blog/delete_blog/",
   deleteCasestudy: "casestudy/delete_casestudy/",
