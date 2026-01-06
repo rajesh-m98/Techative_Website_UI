@@ -1271,7 +1271,8 @@ function TestimonialCompact() {
     {
       name: "Pai International",
       role: "Retail Electronics Giant in Karnataka",
-      image: "https://image3.mouthshut.com/images/imagesp/925105776s.jpg",
+      image:
+        "https://play-lh.googleusercontent.com/69XxPkyEtA02uBBWJ6Y69k8s0-_ulj8SxJ1pdEXnRM9PZiDuaG5XPQYXtVQnXW6GOvWr",
       quote:
         "We have been working with Techative for over two years to implement SAP Business One across 200+ stores. They have been extremely professional, prompt, and cooperative, especially with third-party API integrations. Their industry knowledge and close collaboration have helped us continuously improve our business processes.",
     },
@@ -1284,12 +1285,12 @@ function TestimonialCompact() {
     }, 5000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [testimonials.length]);
 
   const active = testimonials[activeIndex];
 
   return (
-    <section className="bg-blue-100 py-20 sm:py-28">
+    <section id="test" className="bg-blue-100 py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-6 text-center">
         {/* LABEL */}
         <div className="flex justify-center mb-4 text-blue-600 text-sm font-semibold">
@@ -1364,35 +1365,36 @@ function TestimonialCompact() {
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
-          {/* EDGE FADE (DESKTOP ONLY) */}
-          <div className="hidden sm:block pointer-events-none absolute left-0 top-0 h-full w-20 bg-gradient-to-r from-blue-100 to-transparent rounded-l-3xl" />
-          <div className="hidden sm:block pointer-events-none absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-blue-100 to-transparent rounded-r-3xl" />
-
           {/* CARD */}
           <div className="relative mx-auto max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.08)] px-4 sm:px-6 py-6">
-            {/* AVATARS */}
-            <div className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 flex items-center">
+            {/* LOGOS */}
+            <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center">
               {testimonials.map((t, i) => (
                 <div
                   key={i}
                   className={`
-                    w-12 h-12 sm:w-14 sm:h-14
-                    rounded-full overflow-hidden
-                    border-4 bg-white shadow
+                    w-14 h-14 sm:w-16 sm:h-16
+                    rounded-full
+                    bg-white
+                    border-2
+                    flex items-center justify-center
+                    shadow-md
                     transition-all
                     ${
                       i === activeIndex
                         ? "border-blue-600 scale-110 z-20"
-                        : "border-white -ml-3 opacity-70"
+                        : "border-slate-200 -ml-4 opacity-60"
                     }
                   `}
                 >
                   <Image
                     src={t.image}
                     alt={t.name}
-                    width={56}
-                    height={56}
-                    className="object-cover"
+                    width={64}
+                    height={64}
+                    className={`object-contain p-2 transition-all ${
+                      i === activeIndex ? "grayscale-0" : "grayscale"
+                    }`}
                   />
                 </div>
               ))}
@@ -1410,6 +1412,7 @@ function TestimonialCompact() {
           </div>
         </div>
 
+        {/* DOTS */}
         <div className="flex justify-center gap-3 mt-8 sm:mt-10">
           {testimonials.map((_, i) => (
             <button
@@ -1675,6 +1678,9 @@ export default function Home(): JSX.Element {
 
             <Link href="/about" className="hover:text-blue-400 transition">
               About Techative
+            </Link>
+            <Link href="#test" className="hover:text-blue-400 transition">
+              Testmonials
             </Link>
 
             <button
