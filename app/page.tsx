@@ -972,7 +972,7 @@ function HowWeWork() {
   );
 }
 
-function Contact() {
+export function Contact() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);

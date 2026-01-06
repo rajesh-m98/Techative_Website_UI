@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,6 +48,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import ScrollColorText from "@/components/animation/ScrollColorText";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { Contact } from "@/app/page";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
@@ -210,157 +211,6 @@ function ClientLogosGrid() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Contact() {
-  const router = useRouter();
-
-  return (
-    <div id="talktoexpert" className="min-h-screen bg-blue-500 font-geist">
-      <main>
-        <section id="call" className="py-20 bg-white">
-          <div className="max-w-5xl mx-auto px-6">
-            <div className="mb-8">
-              <ScrollColorText
-                text="Get answers to your questions"
-                className="text-3xl lg:text-5xl font-bold mb-2"
-                fromColor="#00000055"
-                toColor="#2563eb"
-              />
-              <p className="text-slate-600 mt-4 max-w-2xl">
-                Our clients turn to us to help them reimagine ways of working
-                with technology.
-              </p>
-            </div>
-
-            {/* Form card */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-              <form className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Name */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Name*
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Name*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Email */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Email*
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Email*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Organization */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Organization*
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Organization*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Industry (NEW) */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Industry*
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Industry*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Contact Number */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Contact Number*
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+1 234 567 890"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Inquiry Type */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Inquiry Type*
-                  </label>
-                  <select
-                    required
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  >
-                    <option>General</option>
-                    <option>Sales</option>
-                    <option>Partnership</option>
-                  </select>
-                </div>
-
-                {/* Company Turnover (NEW) */}
-                <div className="flex flex-col gap-2 sm:col-span-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Company Turnover*
-                  </label>
-                  <select
-                    required
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  >
-                    <option value="">Select turnover range</option>
-                    <option>15Cr – 25Cr</option>
-                    <option>25Cr – 50Cr</option>
-                    <option>50Cr+</option>
-                  </select>
-                </div>
-
-                {/* Message */}
-                <div className="sm:col-span-2 flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Message
-                  </label>
-                  <textarea
-                    rows={8}
-                    placeholder="Write your message..."
-                    className="bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 py-4 text-sm resize-y"
-                  />
-                </div>
-
-                {/* Submit */}
-                <div className="sm:col-span-2 flex justify-end mt-4">
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
-                  >
-                    <span>Submit</span>
-                    <span>▸</span>
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
   );
 }
 
