@@ -426,30 +426,31 @@ function ApparelERPTabs() {
         icon: Shirt,
         title: "Lack of synchronization between design, production & retail",
         description:
-          "Bridges gaps between design, production, and retail operations.",
+          "Siloed teams cause delays, rework, and missed market demand.",
       },
       {
         icon: Scissors,
         title: "Manual job work tracking and subcontract delays",
         description:
-          "End-to-end visibility into stitching, dyeing, and finishing units.",
+          "Manual tracking leads to missed follow-ups, delays, and cost overruns.",
       },
       {
         icon: Search,
         title: "Difficulty tracing defects and returns",
         description:
-          "Track defects, alterations, and returns with complete transparency.",
+          "No end-to-end traceability makes root cause analysis slow and costly.",
       },
       {
         icon: BarChart3,
         title: "Unclear costing due to fabric wastage and rework",
         description:
-          "Reduce fabric wastage and rework with precise cost tracking.",
+          "Fabric losses and rework inflate costs without clear visibility.",
       },
       {
         icon: Users,
         title: "Manual payroll, approvals, and gate management",
-        description: "Automate workforce, approval, and gate entry processes.",
+        description:
+          "Paper-based processes cause errors, delays, and compliance risks.",
       },
     ],
 
@@ -1226,7 +1227,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
                   </Link>
 
                   <Link
-                    href="#casestudy"
+                    href="/insights/case-studies"
                     className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
                   >
                     See apparel case studies <ArrowRight className="w-4 h-4" />

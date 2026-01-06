@@ -161,32 +161,32 @@ function ManufacturingTabs() {
         icon: Factory,
         title: "Project Based BOM and job tracking",
         description:
-          "Eliminate MRP inaccuracies and procurement delays with automated planning.",
+          "BOMs and jobs aren’t linked, causing cost overruns and tracking gaps.",
       },
       {
         icon: Boxes,
         title: "Delayed procurement and MRP errors",
         description:
-          "Gain complete visibility into subcontracting and jobwork activities.",
+          "Inaccurate MRP leads to late purchases, shortages, and production delays.",
       },
       {
         icon: BarChart3,
         title: "Untracked subcontractor work",
         description:
-          "Reduce production delays and material wastage with real-time tracking.",
+          "Outsourced jobs lack visibility, causing delays, rework, and billing issues.",
       },
       {
         icon: Search,
         title: "Production delays and material wastages",
         description:
-          "Track costs accurately across projects, jobs, and production stages.",
+          "Poor planning and control increase downtime, scrap, and excess usage.",
       },
       {
         icon: Search,
         title:
           "Lack of visibility in production costing and delivery timelines",
         description:
-          "Track costs accurately across projects, jobs, and production stages.",
+          "Unclear production costs and timelines impact margins and customer trust.",
       },
     ],
 
@@ -1174,7 +1174,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                   </Link>
 
                   <Link
-                    href="#casestudy"
+                    href="/insights/case-studies"
                     className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
                   >
                     See manufacturing case studies{" "}

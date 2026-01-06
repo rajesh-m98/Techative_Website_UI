@@ -355,32 +355,37 @@ function RetailTabs() {
         icon: Settings,
         title: "Disconnected POS & Billing Systems",
         description:
-          "Efficient production planning and inventory control system.",
+          "Sales data is fragmented, causing billing errors and delayed reporting.",
       },
       {
         icon: Puzzle,
         title: "Delayed Stock Replenishment",
-        description: "Streamlined scheduling and vendor coordination.",
+        description:
+          "Lack of real-time stock visibility leads to stockouts or overstocking.",
       },
       {
         icon: BarChart3,
         title: "Complex Promotional Schemes",
-        description: "Allocate, track, and optimize resources effortlessly.",
+        description:
+          "Manual handling of offers causes confusion, errors, and revenue leakage.",
       },
       {
         icon: Search,
         title: "Vendor Rebate Mismanagement",
-        description: "Monitor every step and validate every outcome.",
+        description:
+          "Poor tracking results in missed claims and disputes with vendors.",
       },
       {
         icon: BarChart3,
         title: "Complex Scheme Calculations",
-        description: "Allocate, track, and optimize resources effortlessly.",
+        description:
+          "Complicated calculations slow billing and increase pricing mistakes.",
       },
       {
         icon: Puzzle,
         title: "Inefficient Inter-Store Transfers",
-        description: "Streamlined scheduling and vendor coordination.",
+        description:
+          "Manual transfers delay stock movement and disrupt store availability.",
       },
     ],
 
@@ -1246,7 +1251,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
                   </Link>
 
                   <Link
-                    href="#casestudy"
+                    href="/insights/case-studies"
                     className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
                   >
                     See retail case studies <ArrowRight className="w-4 h-4" />
