@@ -1256,7 +1256,7 @@ function TestimonialCompact() {
       name: "Naidu Hall Family Store",
       role: "Legacy Apparel Retailer & Manufacturer in South India",
       image:
-        "https://www.bing.com/th/id/OIP.qD9vKh89gDiDYHe9zyhDjgHaCP?w=263&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2",
+        "https://vnhnaiduhall.com/cdn/shop/files/Naiduhall.jpg?v=1667564629",
       quote:
         "As an 86-year-old fashion retail brand, we were looking for a robust ERP solution to seamlessly integrate our stores, warehouse, and back-office operations. Implementing SAP Business One HANA with Techative has been a game-changer. Inventory visibility, financial processes, and decision-making have improved significantly through real-time insights. The Techative team understood our unique needs and ensured a smooth implementation with reliable ongoing support.",
     },
