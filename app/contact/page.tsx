@@ -88,7 +88,7 @@ export default function Contact() {
     <div className={`${font.className} min-h-screen bg-white`}>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
+        className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
           {/* LOGO */}

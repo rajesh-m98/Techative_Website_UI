@@ -1656,7 +1656,7 @@ export default function Home(): JSX.Element {
     <div className={`${font.className} min-h-screen bg-white`}>
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
+        className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
           {/* LOGO */}
@@ -1806,13 +1806,13 @@ export default function Home(): JSX.Element {
 
       <main>
         <section
-          className="relative min-h-[90vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
+          className="relative min-h-[100vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
               "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
           }}
         >
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 items-center min-h-[90vh]">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 items-center min-h-[100vh]">
             {/* LEFT CONTENT */}
             <div className="space-y-8">
               <BlurText

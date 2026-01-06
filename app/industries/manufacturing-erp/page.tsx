@@ -993,7 +993,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
 
       <header
         ref={headerWrapperRef}
-        className="sticky top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b]"
+        className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
           {/* LOGO */}
@@ -1140,7 +1140,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
 
       <main className="min-h-screen bg-white">
         <section
-          className="relative pt-20 pb-12 text-white overflow-hidden"
+          className="relative pt-20 pb-12 text-white overflow-hidden min-h-[70svh] flex items-center justify-center"
           style={{
             backgroundImage:
               "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
