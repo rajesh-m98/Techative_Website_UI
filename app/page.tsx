@@ -1652,13 +1652,13 @@ export default function Home(): JSX.Element {
 
       <main>
         <section
-          className="relative min-h-[100vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
+          className="relative lg:min-h-[100vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
               "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
           }}
         >
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 items-center min-h-[100vh]">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 items-center min-h-[130svh] lg:min-h-[100svh]">
             {/* LEFT CONTENT */}
             <div className="space-y-8">
               <BlurText
@@ -1666,7 +1666,7 @@ export default function Home(): JSX.Element {
                 delay={150}
                 animateBy="words"
                 direction="top"
-                className="text-white text-4xl md:text-5xl xl:text-6xl font-bold leading-tight"
+                className="text-white mt-4 lg:mt-0 text-4xl md:text-5xl xl:text-6xl font-bold leading-tight"
               />
 
               <p className="text-gray-300 max-w-lg">
@@ -1708,7 +1708,7 @@ export default function Home(): JSX.Element {
             </div>
 
             {/* RIGHT CONTENT */}
-            <div className="relative mt-16 lg:mt-0 flex flex-col items-center lg:block">
+            <div className="relative mt-16 lg:mt-0 flex flex-col items-center lg:block h-full w-full">
               {/* WATERMARK — DESKTOP ONLY */}
               <h2
                 className="
@@ -1731,32 +1731,17 @@ export default function Home(): JSX.Element {
                 height={980}
                 priority
                 className="
-                mt-10
-          relative z-30
-          h-[75svh]
-          w-full
-          max-w-[260px] sm:max-w-[320px] lg:max-w-[520px]
-          object-contain
-          drop-shadow-2xl
-          mx-auto lg:ml-auto
-        "
+                  absolute bottom-0 z-30
+                  lg:h-[85svh]
+                  w-full
+                  max-w-[260px] sm:max-w-[320px] lg:max-w-full
+                  object-contain
+                  drop-shadow-2xl
+                  mx-auto lg:ml-auto 
+                "
               />
 
-              <div
-                className="
-          relative lg:absolute
-          mt-4 lg:mt-0
-          lg:top-[390px] lg:left-6
-          z-40
-          flex items-center gap-2
-          bg-[#2b3a55]/60 backdrop-blur-md
-          px-4 py-2 rounded-md
-          shadow-[0_10px_30px_rgba(0,0,0,0.25)]
-          animate-float
-          mx-auto lg:mx-0
-          w-fit
-        "
-              >
+              <div className="relative lg:absolute mt-4 lg:mt-0 top-10 -left-24 lg:top-[390px] lg:left-6 z-40 flex items-center gap-2 bg-[#2b3a55]/60 backdrop-blur-md px-4 py-2 rounded-md shadow-[0_10px_30px_rgba(0,0,0,0.25)] animate-float mx-auto lg:mx-0 w-fit">
                 <span className="flex items-center justify-center w-5 h-5 rounded-full bg-blue-500">
                   ✓
                 </span>
@@ -1767,19 +1752,8 @@ export default function Home(): JSX.Element {
 
               {/* PROGRESS CARD — FULLY ROUNDED, STACKED ON MOBILE */}
               <div
-                className="
-          relative lg:absolute
-          mt-3 lg:mt-0
-          lg:bottom-24 lg:right-0
-          z-40
-          flex items-center gap-3
-          bg-[#2b3a55]/90 backdrop-blur-md
-          px-5 py-4
-        
-          shadow-[0_12px_24px_rgba(0,0,0,0.35)]
-          animate-float-x
-          mx-auto lg:mx-0
-          max-w-[320px]
+                className=" relative lg:absolute mt-3 -bottom-40 lg:mt-0 lg:bottom-24 lg:right-0 z-40 flex items-center gap-3 bg-[#2b3a55]/90 backdrop-blur-md px-5 py-4
+         shadow-[0_12px_24px_rgba(0,0,0,0.35)] animate-float-x mx-auto lg:mx-0 max-w-[320px]
         "
               >
                 {/* 80% CIRCLE — UNCHANGED */}
