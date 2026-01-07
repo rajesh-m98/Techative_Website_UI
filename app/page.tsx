@@ -1724,22 +1724,19 @@ export default function Home(): JSX.Element {
               </h2>
 
               {/* HERO IMAGE */}
-              <Image
-                src="https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-1.png"
-                alt="Corporate business executive"
-                width={680}
-                height={980}
-                priority
-                className="
-          relative z-10
-          h-[90svh]
-          w-full
-          max-w-[260px] sm:max-w-[320px] lg:max-w-[520px]
-          object-contain
-          drop-shadow-2xl
-          mx-auto lg:ml-auto
-        "
-              />
+              <div className="relative h-[90svh] w-full max-w-[520px] ml-auto">
+                <Image
+                  src="https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-1.png"
+                  alt="Corporate business executive"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 320px, (max-width: 1024px) 420px, 520px"
+                  className="
+      object-contain
+      drop-shadow-2xl
+    "
+                />
+              </div>
 
               <div
                 className="
