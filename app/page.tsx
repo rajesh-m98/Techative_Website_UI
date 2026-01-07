@@ -1724,26 +1724,30 @@ export default function Home(): JSX.Element {
               </h2>
 
               {/* HERO IMAGE */}
-              <div className="relative h-[90svh] w-full max-w-[520px] ml-auto">
-                <Image
-                  src="https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-1.png"
-                  alt="Corporate business executive"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 320px, (max-width: 1024px) 420px, 520px"
-                  className="
-      object-contain
-      drop-shadow-2xl
-    "
-                />
-              </div>
+              <Image
+                src="https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-1.png"
+                alt="Corporate business executive"
+                width={680}
+                height={980}
+                priority
+                className="
+                mt-10
+          relative z-30
+          h-[90svh]
+          w-full
+          max-w-[260px] sm:max-w-[320px] lg:max-w-[520px]
+          object-contain
+          drop-shadow-2xl
+          mx-auto lg:ml-auto
+        "
+              />
 
               <div
                 className="
           relative lg:absolute
           mt-4 lg:mt-0
           lg:top-[390px] lg:left-6
-          z-20
+          z-40
           flex items-center gap-2
           bg-[#2b3a55]/60 backdrop-blur-md
           px-4 py-2 rounded-md
@@ -1767,7 +1771,7 @@ export default function Home(): JSX.Element {
           relative lg:absolute
           mt-3 lg:mt-0
           lg:bottom-24 lg:right-0
-          z-20
+          z-40
           flex items-center gap-3
           bg-[#2b3a55]/90 backdrop-blur-md
           px-5 py-4
