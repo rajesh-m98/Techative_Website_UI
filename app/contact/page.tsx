@@ -8,11 +8,6 @@ import { useRouter } from "next/navigation";
 
 import PageTitleContent from "@/components/common/page-title-content";
 
-import CollaborationForm from "@/components/contact/CollabForm";
-import DonationForm from "@/components/contact/DonationForm";
-import ProjectForm from "@/components/contact/ProjectForm";
-
-import { cn } from "@/lib/utils";
 import {
   Database,
   Smartphone,

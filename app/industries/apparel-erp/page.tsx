@@ -48,7 +48,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import ScrollColorText from "@/components/animation/ScrollColorText";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { Contact } from "@/app/page";
+import Contact from "@/app/contact/page";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
@@ -1122,9 +1122,6 @@ export default function RetailIndustryPageClient(): JSX.Element {
         {/* <ClientLogosGrid /> */}
 
         <ApparelERPTabs />
-
-        {/* <CaseStudiesSection />
-        <FAQSection /> */}
 
         <Contact />
 

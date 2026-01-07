@@ -59,7 +59,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import ScrollColorText from "@/components/animation/ScrollColorText";
-import { Contact } from "@/app/page";
+import Contact from "@/app/contact/page";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
