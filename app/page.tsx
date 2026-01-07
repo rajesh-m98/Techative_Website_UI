@@ -1714,13 +1714,13 @@ export default function Home(): JSX.Element {
                 className="
           hidden lg:block
           absolute right-[-290px] top-48 -translate-y-1/2
-          text-[100px] xl:text-[240px]
+          text-[160px] xl:text-[240px]
           font-extrabold text-white/10
           leading-none select-none whitespace-nowrap
           z-20
         "
               >
-                Techati
+                Techative
               </h2>
 
               {/* HERO IMAGE */}
@@ -1733,7 +1733,7 @@ export default function Home(): JSX.Element {
                 className="
                 mt-10
           relative z-30
-          h-[90svh]
+          h-[75svh]
           w-full
           max-w-[260px] sm:max-w-[320px] lg:max-w-[520px]
           object-contain
@@ -1783,7 +1783,7 @@ export default function Home(): JSX.Element {
         "
               >
                 {/* 80% CIRCLE — UNCHANGED */}
-                <div className="relative w-16 h-16 flex items-center justify-center">
+                <div className="relative min-w-12 min-h-12 max-w-12 max-h-12  h-12 w-16 flex items-center justify-center">
                   <div
                     className="absolute inset-0 rounded-3xl"
                     style={{
@@ -1792,7 +1792,7 @@ export default function Home(): JSX.Element {
                     }}
                   />
                   <div className="absolute inset-[6px] bg-[#2b3a55] rounded-3xl flex items-center justify-center">
-                    <span className="text-white text-sm font-semibold">
+                    <span className="text-white text-xs font-semibold">
                       80%
                     </span>
                   </div>
