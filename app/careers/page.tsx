@@ -369,10 +369,8 @@ export default function HiringPage() {
         </section>
       </div>
 
-      {/* ===== Footer (keeps same layout as original) ===== */}
       <div className="relative z-30">
         <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
-          {/* BRAND */}
           <div className="flex flex-col gap-6 col-span-2">
             <Image
               src="/images/TechativeLogo.png"

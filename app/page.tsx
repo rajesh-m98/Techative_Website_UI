@@ -385,11 +385,10 @@ function ClientLogosGrid() {
   return (
     <section ref={sectionRef} className="bg-slate-50 py-16">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
         <div className="flex justify-center mb-14 logos-header">
           <div className="rounded-full border border-blue-300 px-6 py-2">
             <span className="text-blue-700 font-semibold text-sm md:text-base">
-              Trusted by Industry Leaders
+              Trusted by leaders for SAP B1
             </span>
           </div>
         </div>
@@ -1923,6 +1922,7 @@ export default function Home(): JSX.Element {
                 priority
                 className="
           relative z-10
+          h-[90svh]
           w-full
           max-w-[260px] sm:max-w-[320px] lg:max-w-[520px]
           object-contain
