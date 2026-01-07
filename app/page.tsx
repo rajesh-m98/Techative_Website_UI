@@ -1720,7 +1720,7 @@ export default function Home(): JSX.Element {
           z-20
         "
               >
-                Techative
+                Techa
               </h2>
 
               {/* HERO IMAGE */}
