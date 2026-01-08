@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
 
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
-      to: process.env.GMAIL_USER,
+      to: process.env.GMAIL_TO,
       subject: "New Contact Form Submission",
       html: `
         <h2>Contact Form Submission</h2>
