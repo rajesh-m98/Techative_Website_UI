@@ -57,6 +57,8 @@ function MenuCard({
 export default function Contact() {
   const router = useRouter();
 
+  const [showSuccess, setShowSuccess] = useState(false);
+
   const [activeForm, setActiveForm] = useState<
     "project" | "donation" | "collaboration"
   >("project");
@@ -65,6 +67,7 @@ export default function Contact() {
   const [openMenu, setOpenMenu] = useState<
     "about" | "services" | "industries" | "insights" | null
   >(null);
+
   const headerRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
 
@@ -79,14 +82,26 @@ export default function Contact() {
   const toggle = (menu: "about" | "services" | "industries" | "insights") =>
     setOpenMenu((prev) => (prev === menu ? null : menu));
 
+  /* ---------- FORM SUBMIT ---------- */
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // 👉 API call can be added here
+
+    setShowSuccess(true);
+
+    // Auto-close popup
+    setTimeout(() => setShowSuccess(false), 3000);
+  };
+
   return (
     <div className={`${font.className} min-h-screen bg-white`}>
+      {/* ================= HEADER ================= */}
       <header
         ref={headerRef}
         className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
       >
         <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
-          {/* LOGO */}
           <Link href="/">
             <Image
               src="/images/TechativeLogo.png"
@@ -97,230 +112,94 @@ export default function Contact() {
             />
           </Link>
 
-          {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
-            <Link href="/" className="hover:text-blue-400 transition">
-              Home
-            </Link>
-
-            <Link href="/about" className="hover:text-blue-400 transition">
-              About Techative
-            </Link>
-
-            <button
-              onClick={() => toggle("industries")}
-              className="hover:text-blue-400 transition flex items-center gap-1"
-            >
-              Industries <span className="text-xs">▾</span>
-            </button>
-
-            <Link
-              href="/insights/blog"
-              className="hover:text-blue-400 transition"
-            >
-              Blogs
-            </Link>
-
-            <Link
-              href="/insights/case-studies"
-              className="hover:text-blue-400 transition"
-            >
-              CaseStudy
-            </Link>
-
-            <Link href="/careers" className="hover:text-blue-400 transition">
-              Careers
-            </Link>
+            <Link href="/">Home</Link>
+            <Link href="/about">About Techative</Link>
+            <button onClick={() => toggle("industries")}>Industries ▾</button>
+            <Link href="/insights/blog">Blogs</Link>
+            <Link href="/insights/case-studies">CaseStudy</Link>
+            <Link href="/careers">Careers</Link>
           </div>
 
-          {/* ACTIONS */}
           <div className="flex items-center gap-3">
-            {/* Desktop */}
             <a
               href="tel:+919788882076"
-              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center"
             >
               <Phone className="w-4 h-4" />
             </a>
 
             <a
               href="mailto:info@techative.in"
-              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
+              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <Link
               href="/contact"
-              className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
+              className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600"
             >
               Contact us
             </Link>
 
-            {/* MOBILE SLIDER */}
             <div className="md:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <button className="p-2 rounded-md hover:bg-blue-500/10 transition">
+                  <button>
                     <Menu className="w-6 h-6 text-white" />
                   </button>
                 </SheetTrigger>
-
-                <SheetContent
-                  side="left"
-                  className="bg-[#0f172a] text-white w-[280px]"
-                >
+                <SheetContent side="left" className="bg-[#0f172a] text-white">
                   <MobileMenu />
                 </SheetContent>
               </Sheet>
             </div>
           </div>
         </nav>
-
-        {/* DESKTOP DROPDOWNS */}
-        {openMenu && (
-          <div
-            className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="max-w-7xl mx-auto px-6 py-8">
-              {openMenu === "industries" && (
-                <div className="grid md:grid-cols-3 gap-6">
-                  <MenuCard
-                    href="/industries/retail-erp"
-                    icon={FileText}
-                    title="Retail ERP"
-                    desc="POS & omnichannel systems"
-                  />
-                  <MenuCard
-                    href="/industries/manufacturing-erp"
-                    icon={Database}
-                    title="Manufacturing ERP"
-                    desc="Production & planning"
-                  />
-                  <MenuCard
-                    href="/industries/apparel-erp"
-                    icon={Smartphone}
-                    title="Apparel ERP"
-                    desc="PLM & garment lifecycle"
-                  />
-                </div>
-              )}
-
-              {openMenu === "insights" && (
-                <div className="grid md:grid-cols-2 gap-6">
-                  <MenuCard
-                    href="/insights/blog"
-                    icon={Newspaper}
-                    title="Blogs"
-                    desc="ERP trends & insights"
-                  />
-                  <MenuCard
-                    href="/insights/case-studies"
-                    icon={FileText}
-                    title="Case Studies"
-                    desc="Real-world ERP impact"
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </header>
+
+      {/* ================= MAIN ================= */}
       <main>
         <PageTitleContent title="Contact Us" />
 
-        <section id="call" className="py-20 bg-white">
+        <section className="py-20 bg-white">
           <div className="max-w-5xl mx-auto px-6">
-            <div className="mb-8">
-              <ScrollColorText
-                text="Get answers to your questions"
-                className="text-3xl lg:text-5xl font-bold mb-2"
-                fromColor="#00000055"
-                toColor="#2563eb"
-              />
-              <p className="text-slate-600 mt-4 max-w-2xl">
-                Our clients turn to us to help them reimagine ways of working
-                with technology.
-              </p>
-            </div>
+            <ScrollColorText
+              text="Get answers to your questions"
+              className="text-3xl lg:text-5xl font-bold"
+              fromColor="#00000055"
+              toColor="#2563eb"
+            />
 
-            {/* Form card */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-              <form className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Name */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Name*
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Name*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
+            <div className="bg-white rounded-2xl p-8 border shadow-sm mt-8">
+              <form
+                onSubmit={handleSubmit}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-5"
+              >
+                {[
+                  "Name",
+                  "Email",
+                  "Organization",
+                  "Industry",
+                  "Contact Number",
+                ].map((label) => (
+                  <div key={label} className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-[#0B1140]">
+                      {label}*
+                    </label>
+                    <input
+                      required
+                      className="h-14 bg-[#F5F6F4] rounded-xl border px-6 text-sm"
+                    />
+                  </div>
+                ))}
 
-                {/* Email */}
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Email*
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="Email*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Organization */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Organization*
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Organization*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Industry (NEW) */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Industry*
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Industry*"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Contact Number */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Contact Number*
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+1 234 567 890"
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
-                  />
-                </div>
-
-                {/* Inquiry Type */}
-                <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Inquiry Type*
-                  </label>
+                  <label>Inquiry Type*</label>
                   <select
                     required
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                    className="h-14 bg-[#F5F6F4] rounded-xl px-6"
                   >
                     <option>General</option>
                     <option>Sales</option>
@@ -328,42 +207,32 @@ export default function Contact() {
                   </select>
                 </div>
 
-                {/* Company Turnover (NEW) */}
-                <div className="flex flex-col gap-2 sm:col-span-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Company Turnover*
-                  </label>
+                <div className="sm:col-span-2 flex flex-col gap-2">
+                  <label>Company Turnover*</label>
                   <select
                     required
-                    className="h-14 bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 text-sm"
+                    className="h-14 bg-[#F5F6F4] rounded-xl px-6"
                   >
-                    <option value="">Select turnover range</option>
                     <option>15Cr – 25Cr</option>
                     <option>25Cr – 50Cr</option>
                     <option>50Cr+</option>
                   </select>
                 </div>
 
-                {/* Message */}
-                <div className="sm:col-span-2 flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    Message
-                  </label>
+                <div className="sm:col-span-2">
                   <textarea
-                    rows={8}
+                    rows={6}
                     placeholder="Write your message..."
-                    className="bg-[#F5F6F4] rounded-xl border border-slate-300 px-6 py-4 text-sm resize-y"
+                    className="w-full bg-[#F5F6F4] rounded-xl border px-6 py-4"
                   />
                 </div>
 
-                {/* Submit */}
-                <div className="sm:col-span-2 flex justify-end mt-4">
+                <div className="sm:col-span-2 flex justify-end">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full px-6 py-3 text-sm shadow"
+                    className="bg-blue-600 text-white px-8 py-3 rounded-full"
                   >
-                    <span>Submit</span>
-                    <span>▸</span>
+                    Submit ▸
                   </button>
                 </div>
               </form>
@@ -372,168 +241,28 @@ export default function Contact() {
         </section>
       </main>
 
-      <div className="relative z-30">
-        <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
-          {/* BRAND */}
-          <div className="flex flex-col gap-6 col-span-2">
-            <Image
-              src="/images/TechativeLogo.png"
-              alt="logo"
-              width={270}
-              height={48}
-            />
-            <p className="text-sm text-white">
-              We specialize in delivering comprehensive, customized SAP B1
-              services that streamline operations, enhance efficiency, and drive
-              growth.
-            </p>
-          </div>
-
-          {/* INDUSTRY */}
-          <div className="flex flex-col gap-8">
-            <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
-            <ul className="flex flex-col gap-3 text-sm">
-              <li
-                onClick={() => router.push("/industries/retail-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Retail
-              </li>
-              <li
-                onClick={() => router.push("/industries/apparel-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Apparel
-              </li>
-              <li
-                onClick={() => router.push("/industries/manufacturing-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Manufacturing
-              </li>
-            </ul>
-          </div>
-
-          {/* QUICK LINKS */}
-          <div className="flex flex-col">
-            <h3 className="font-semibold text-lg mb-4 text-white">
-              Quick Links
-            </h3>
-            <ul className="flex flex-col gap-3 text-sm">
-              <li
-                onClick={() => router.push("/about")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                About Us
-              </li>
-              <li
-                onClick={() => router.push("/contact")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Contact Us
-              </li>
-            </ul>
-          </div>
-
-          {/* CONTACT */}
-          <div className="flex flex-col col-span-2 lg:col-span-1">
-            <h3 className="font-semibold text-lg mb-4 text-white">
-              Contact Us
-            </h3>
-            <div className="flex flex-col gap-4 text-sm">
-              <div className="flex items-start gap-3">
-                <Image
-                  src="/icons/location.svg"
-                  alt="location"
-                  width={20}
-                  height={20}
-                />
-                <span>
-                  11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
-                  Chennai, Tamil Nadu 600016
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/icons/phone.svg"
-                  alt="phone"
-                  width={20}
-                  height={20}
-                />
-                <span>+91 - 9788882076</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/icons/mail.svg"
-                  alt="mail"
-                  width={20}
-                  height={20}
-                />
-                <span>info@techative.in</span>
-              </div>
+      {/* ================= SUCCESS POPUP ================= */}
+      {showSuccess && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40">
+          <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-xl animate-scaleIn">
+            <div className="h-14 w-14 mx-auto flex items-center justify-center rounded-full bg-green-100 text-green-600 text-2xl">
+              ✓
             </div>
-          </div>
-        </div>
-
-        {/* BOTTOM BAR */}
-        <div className="w-full z-50 bg-blue-700 text-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
-            <p className="text-sm">
-              © Techative Solutions Private Limited 2025 All Rights Reserved
+            <h3 className="text-xl font-semibold mt-4">
+              Successfully Submitted
+            </h3>
+            <p className="text-slate-600 mt-2">
+              Our team will contact you shortly.
             </p>
-
-            {/* SOCIAL LINKS */}
-            <div className="flex flex-row gap-4">
-              <a
-                href="https://www.instagram.com/techativesolutions/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="Instagram"
-                  src="/icons/insta.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/company/techativesolutionspvtltd/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="LinkedIn"
-                  src="/icons/linkedin.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* STICKY BRAND WATERMARK */}
-        <div className="sticky bottom-0 bg-white -z-10">
-          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
-            <h1
-              className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
-          text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
-              aria-hidden
+            <button
+              onClick={() => setShowSuccess(false)}
+              className="mt-6 bg-blue-600 text-white px-6 py-2 rounded-full"
             >
-              Techative
-            </h1>
-
-            <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
-              © 2025 Techative.INC.
-            </p>
+              Close
+            </button>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
