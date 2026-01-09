@@ -34,7 +34,7 @@ export const assets = {
     saplogo: "/images/saplogo.png",
     saphanalogo: "/images/saphanalogo.jpeg",
     malabar: "/images/Malabar-Group-1.webp",
-    kothari: "/images/kothari.webp",
+    kothari: "/images/KICLLogo.png",
     a1: "/images/A1-Steels-Logo.png",
     digi1: "/images/digi1-logo.png",
     imrf: "/images/IMRF.jpeg",
