@@ -96,7 +96,6 @@ export default function Contact() {
 
   return (
     <div className={`${font.className} min-h-screen bg-white`}>
-      {/* ================= HEADER ================= */}
       <header
         ref={headerRef}
         className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
@@ -160,7 +159,7 @@ export default function Contact() {
       </header>
 
       {/* ================= MAIN ================= */}
-      <main>
+      <main id="contact">
         <PageTitleContent title="Contact Us" />
 
         <section className="py-20 bg-white">

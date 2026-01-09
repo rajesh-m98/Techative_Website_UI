@@ -1225,7 +1225,7 @@ export default function AboutPage(): JSX.Element {
             {/* CTA */}
             <div className="mt-8 text-center">
               <Link
-                href="#call"
+                href="#contact"
                 className="
           inline-flex items-center gap-2
           px-6 py-3
@@ -1289,7 +1289,9 @@ export default function AboutPage(): JSX.Element {
             </div>
           </div>
         </section>
-        <Contact />
+        <div id="contact">
+          <Contact />
+        </div>
       </main>
 
       <div className="relative z-30">
