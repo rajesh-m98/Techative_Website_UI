@@ -46,10 +46,8 @@ export default function MobileMenu() {
         <Link href="/industries/apparel-erp">Apparel ERP</Link>
       </MobileAccordion>
 
-      <MobileAccordion title="Insights">
-        <Link href="/insights/blog">Blogs</Link>
-        <Link href="/insights/case-studies">Case Studies</Link>
-      </MobileAccordion>
+      <Link href="/insights/blog">Blogs</Link>
+      <Link href="/insights/case-studies">Case Studies</Link>
 
       <Link href="/careers">Careers</Link>
 
