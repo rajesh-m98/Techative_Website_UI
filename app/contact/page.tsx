@@ -21,6 +21,7 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import localFont from "next/font/local";
 import ScrollColorText from "@/components/animation/ScrollColorText";
+import Header from "@/components/common/header";
 
 const font = localFont({
   src: "../fonts/PlusJakartaSans-Regular.ttf",
@@ -59,28 +60,7 @@ export default function Contact() {
 
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const [activeForm, setActiveForm] = useState<
-    "project" | "donation" | "collaboration"
-  >("project");
-
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [openMenu, setOpenMenu] = useState<
-    "about" | "services" | "industries" | "insights" | null
-  >(null);
-
-  const headerRef = useRef<HTMLElement | null>(null);
-  const navRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const threshold = 20;
-    const onScroll = () => setIsScrolled(window.scrollY > threshold);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const toggle = (menu: "about" | "services" | "industries" | "insights") =>
-    setOpenMenu((prev) => (prev === menu ? null : menu));
+  const headerWrapperRef = useRef<HTMLDivElement>(null);
 
   /* ---------- FORM SUBMIT ---------- */
   const handleSubmit = (e: React.FormEvent) => {
@@ -96,67 +76,7 @@ export default function Contact() {
 
   return (
     <div className={`${font.className} min-h-screen bg-white`}>
-      <header
-        ref={headerRef}
-        className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
-      >
-        <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
-          <Link href="/">
-            <Image
-              src="/images/TechativeLogo.png"
-              alt="Techative"
-              width={140}
-              height={40}
-              priority
-            />
-          </Link>
-
-          <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
-            <Link href="/">Home</Link>
-            <Link href="/about">About Techative</Link>
-            <button onClick={() => toggle("industries")}>Industries ▾</button>
-            <Link href="/insights/blog">Blogs</Link>
-            <Link href="/insights/case-studies">CaseStudy</Link>
-            <Link href="/careers">Careers</Link>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <a
-              href="tel:+919788882076"
-              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center"
-            >
-              <Phone className="w-4 h-4" />
-            </a>
-
-            <a
-              href="mailto:info@techative.in"
-              className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-
-            <Link
-              href="/contact"
-              className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600"
-            >
-              Contact us
-            </Link>
-
-            <div className="md:hidden">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <button>
-                    <Menu className="w-6 h-6 text-white" />
-                  </button>
-                </SheetTrigger>
-                <SheetContent side="left" className="bg-[#0f172a] text-white">
-                  <MobileMenu />
-                </SheetContent>
-              </Sheet>
-            </div>
-          </div>
-        </nav>
-      </header>
+      <Header headerWrapperRef={headerWrapperRef} />
 
       {/* ================= MAIN ================= */}
       <main id="contact">
