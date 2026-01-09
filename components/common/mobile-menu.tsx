@@ -41,9 +41,9 @@ export default function MobileMenu() {
       <Link href="/about">About Techative</Link>
 
       <MobileAccordion title="Industries">
-        <Link href="/industries/retail-erp">Retail ERP</Link>
-        <Link href="/industries/manufacturing-erp">Manufacturing ERP</Link>
-        <Link href="/industries/apparel-erp">Apparel ERP</Link>
+        <Link href="/industries/retail-erp">Retail Solution</Link>
+        <Link href="/industries/manufacturing-erp">Manufacturing Solution</Link>
+        <Link href="/industries/apparel-erp">Apparel Solution</Link>
       </MobileAccordion>
 
       <Link href="/insights/blog">Blogs</Link>

@@ -190,19 +190,19 @@ export default function Header(props: HeaderProps) {
                 <MenuCard
                   href="/industries/retail-erp"
                   icon={FileText}
-                  title="Retail ERP"
+                  title="Retail Solution"
                   desc="POS & omnichannel systems"
                 />
                 <MenuCard
                   href="/industries/manufacturing-erp"
                   icon={Database}
-                  title="Manufacturing ERP"
+                  title="Manufacturing Solution"
                   desc="Production & planning"
                 />
                 <MenuCard
                   href="/industries/apparel-erp"
                   icon={Smartphone}
-                  title="Apparel ERP"
+                  title="Apparel Solution"
                   desc="PLM & garment lifecycle"
                 />
               </div>
