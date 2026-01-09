@@ -1488,6 +1488,12 @@ function CaseStudiesSection() {
                   <p className="text-sm text-slate-600 line-clamp-3 mb-4">
                     {c.subheading}
                   </p>
+                  <Link
+                    href={`/insights/case-studies/${c.id}`}
+                    className="text-blue-600 font-semibold inline-flex items-center gap-2"
+                  >
+                    Read case study <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -1703,21 +1709,21 @@ export default function Home(): JSX.Element {
                 height={980}
                 priority
                 className="
-                  absolute bottom-0 z-30
-                  lg:h-[85svh]
-                  w-full
-                  max-w-[260px] sm:max-w-[320px] lg:max-w-full
-                  object-contain
-                  drop-shadow-2xl
-                  mx-auto lg:ml-auto 
-                "
+    absolute bottom-0 z-30
+    lg:h-[85svh]
+    w-full
+    max-w-[300px] sm:max-w-[340px] lg:max-w-full
+    object-contain
+    drop-shadow-2xl
+    mx-auto lg:ml-auto
+  "
               />
 
               <div
                 className="
     relative
     mt-6
-    -top-10  
+    -top-16  
     right-2
     mx-auto
     flex
