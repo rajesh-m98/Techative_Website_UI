@@ -47,8 +47,8 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import ScrollColorText from "@/components/animation/ScrollColorText";
-import Contact from "@/app/contact/page";
 import Header from "@/components/common/header";
+import Contact from "@/components/common/contact";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",

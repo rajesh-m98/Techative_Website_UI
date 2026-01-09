@@ -8,9 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import Head from "next/head";
 import Image from "next/image";
-import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 
 import {
@@ -59,8 +57,9 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import ScrollColorText from "@/components/animation/ScrollColorText";
-import Contact from "@/app/contact/page";
 import Header from "@/components/common/header";
+import Contact from "@/components/common/contact";
+import Link from "next/link";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",

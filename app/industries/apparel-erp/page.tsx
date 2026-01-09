@@ -44,12 +44,11 @@ import TablePaginations from "@/components/common/TablePagination";
 import { FaqItem } from "@/services/models/faq.models";
 import { getAllFaq } from "@/services/faq.service";
 import localFont from "next/font/local";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import ScrollColorText from "@/components/animation/ScrollColorText";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import Contact from "@/app/contact/page";
 import Header from "@/components/common/header";
+import Contact from "@/components/common/contact";
 
 const font = localFont({
   src: "../../fonts/PlusJakartaSans-Regular.ttf",
