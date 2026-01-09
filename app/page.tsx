@@ -333,35 +333,6 @@ const clientLogos: ClientLogo[] = [
   { label: "KREA", src: assets?.images?.krea },
   { label: "IMRF", src: assets?.images?.imrf },
 ];
-type InfoCardProps = {
-  title: string;
-  description: string;
-  icon: string;
-  href: string;
-};
-
-export function InfoCard({ title, description, icon, href }: InfoCardProps) {
-  return (
-    <div className="flex justify-between items-start bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
-      <div className="flex flex-col gap-3 max-w-[75%]">
-        <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-
-        <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
-
-        <Link
-          href={href}
-          className="inline-flex items-center gap-2 text-blue-600 font-semibold text-sm mt-2"
-        >
-          READ MORE <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
-
-      <div className="w-14 h-14 rounded-full bg-blue-500 flex items-center justify-center">
-        <Image src={icon} alt={title} width={28} height={28} />
-      </div>
-    </div>
-  );
-}
 
 function SAPSolutions() {
   const solutions = [
