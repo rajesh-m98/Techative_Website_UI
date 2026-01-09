@@ -106,9 +106,12 @@ export default function BlogDetailPage() {
       </section>
       <div className="flex justify-center">
         <button
-          onClick={() => router.push("/contact")}
+          onClick={() => {
+            router.push("/contact");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="inline-flex mt-8 items-center justify-center rounded-lg bg-blue-600 px-8 py-4 text-white font-semibold
-               hover:bg-blue-700 mb-8 transition-colors duration-200"
+       hover:bg-blue-700 mb-8 transition-colors duration-200"
         >
           Get a Free Demo
         </button>
@@ -126,9 +129,9 @@ export default function BlogDetailPage() {
                 height={48}
               />
               <p className="text-sm text-white">
-                We specialize in delivering comprehensive, customized SAP B1
-                services that streamline operations, enhance efficiency, and
-                drive growth.
+                We specialize in delivering end-to-end, customized SAP Business
+                One solutions that streamline operations, improve efficiency,
+                and enable sustainable business growth.
               </p>
             </div>
 

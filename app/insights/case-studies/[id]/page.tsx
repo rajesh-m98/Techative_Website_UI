@@ -97,19 +97,59 @@ export default function CaseStudyDetailPage() {
             <h1 className="text-3xl font-bold mb-6">{caseStudy.heading}</h1>
 
             {/* SUBHEADINGS */}
-            <div className="prose max-w-none text-slate-700 whitespace-pre-line">
-              {caseStudy.subheading?.map((text, index) => (
-                <p key={index}>{text}</p>
-              ))}
+            <div className="prose max-w-none text-slate-700">
+              <div className="flex flex-col gap-8">
+                {caseStudy.subheading?.map((block, index) => (
+                  <div key={index} className="flex flex-col gap-4">
+                    {block.split("\n").map((line, i) => {
+                      if (!line.trim()) return null;
+
+                      // SECTION HEADINGS
+                      if (line === line.toUpperCase() || line.endsWith(":")) {
+                        return (
+                          <h3
+                            key={i}
+                            className="text-lg font-semibold text-slate-900 mt-4"
+                          >
+                            {line.replace(":", "")}
+                          </h3>
+                        );
+                      }
+
+                      // BULLET-LIKE LINES
+                      if (line.startsWith("-") || line.includes(": ")) {
+                        return (
+                          <p
+                            key={i}
+                            className="pl-4 border-l-2 border-blue-600"
+                          >
+                            {line}
+                          </p>
+                        );
+                      }
+
+                      // NORMAL PARAGRAPH
+                      return (
+                        <p key={i} className="leading-relaxed">
+                          {line}
+                        </p>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
             </div>
           </CardContent>
         </Card>
       </section>
       <div className="flex justify-center">
         <button
-          onClick={() => router.push("/contact")}
+          onClick={() => {
+            router.push("/contact");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           className="inline-flex mt-8 items-center justify-center rounded-lg bg-blue-600 px-8 py-4 text-white font-semibold
-               hover:bg-blue-700 mb-8 transition-colors duration-200"
+       hover:bg-blue-700 mb-8 transition-colors duration-200"
         >
           Get a Free Demo
         </button>
@@ -126,9 +166,9 @@ export default function CaseStudyDetailPage() {
                 height={48}
               />
               <p className="text-sm text-white">
-                We specialize in delivering comprehensive, customized SAP B1
-                services that streamline operations, enhance efficiency, and
-                drive growth.
+                We specialize in delivering end-to-end, customized SAP Business
+                One solutions that streamline operations, improve efficiency,
+                and enable sustainable business growth.
               </p>
             </div>
 

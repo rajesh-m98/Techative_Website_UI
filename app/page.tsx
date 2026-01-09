@@ -331,7 +331,7 @@ const clientLogos: ClientLogo[] = [
   { label: "A1 Steels", src: assets?.images?.a1 },
   { label: "Angelform", src: assets?.images?.angel },
   { label: "KREA", src: assets?.images?.krea },
-  { label: "IFRM", src: assets?.images?.imrf },
+  { label: "IFMR", src: assets?.images?.imrf },
 ];
 
 function SAPSolutions() {
@@ -1873,9 +1873,9 @@ export default function Home(): JSX.Element {
               height={48}
             />
             <p className="text-sm text-white">
-              We specialize in delivering comprehensive, customized SAP B1
-              services that streamline operations, enhance efficiency, and drive
-              growth.
+              We specialize in delivering end-to-end, customized SAP Business
+              One solutions that streamline operations, improve efficiency, and
+              enable sustainable business growth.
             </p>
           </div>
 

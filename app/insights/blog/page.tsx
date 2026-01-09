@@ -211,9 +211,9 @@ export default function BlogPageClient() {
                 height={48}
               />
               <p className="text-sm text-white">
-                We specialize in delivering comprehensive, customized SAP B1
-                services that streamline operations, enhance efficiency, and
-                drive growth.
+                We specialize in delivering end-to-end, customized SAP Business
+                One solutions that streamline operations, improve efficiency,
+                and enable sustainable business growth.
               </p>
             </div>
 
