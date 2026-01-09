@@ -156,12 +156,12 @@ export default function CaseStudiesPageClient() {
                     {c.subheading}
                   </p>
 
-                  {/* <Link
-                    href={`/case-studies/${c.slug ?? c.id}`}
+                  <Link
+                    href={`/insights/case-studies/${c.id}`}
                     className="text-blue-600 font-semibold inline-flex items-center gap-2"
                   >
                     Read case study <ArrowRight className="w-4 h-4" />
-                  </Link> */}
+                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -169,7 +169,6 @@ export default function CaseStudiesPageClient() {
         )}
       </section>
 
-      {/* ===== PAGINATION ===== */}
       <div className="mt-4">
         <TablePaginations
           startPage={startPage}

@@ -1,6 +1,9 @@
 import api from "./api";
 import endpoints from "./endpoints";
-import { GetAllCasestudyRes } from "./models/casestudy.models";
+import {
+  CasestudySingleRes,
+  GetAllCasestudyRes,
+} from "./models/casestudy.models";
 
 export async function getAllCasestudy(data: { page: string; size: string }) {
   return api.get<GetAllCasestudyRes>(
@@ -9,5 +12,11 @@ export async function getAllCasestudy(data: { page: string; size: string }) {
       data.page +
       "&size=" +
       data.size
+  );
+}
+
+export async function getCasestudyById(caseStudyId: string | number) {
+  return api.get<CasestudySingleRes>(
+    `${endpoints.getCasestudyById}?casestudy_id=${caseStudyId}`
   );
 }

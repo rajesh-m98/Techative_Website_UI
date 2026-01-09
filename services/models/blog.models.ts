@@ -35,3 +35,9 @@ export type DeleteBlogRes = {
   data: string;
   message: string;
 };
+
+export interface BlogSingleRes {
+  status: boolean;
+  data: BlogItem;
+  message: string;
+}

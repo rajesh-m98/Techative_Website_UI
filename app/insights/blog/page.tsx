@@ -174,7 +174,7 @@ export default function BlogPageClient() {
 
                   {/* LINK */}
                   <Link
-                    href={`/blog/${blog.id}`}
+                    href={`/insights/blog/${blog.id}`}
                     className="text-blue-600 font-semibold inline-flex items-center gap-2"
                   >
                     Read article

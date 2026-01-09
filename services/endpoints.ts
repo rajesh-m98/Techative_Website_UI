@@ -8,5 +8,7 @@ const endpoints = {
   deleteCasestudy: "casestudy/delete_casestudy/",
   addCasestudy: "casestudy/add_casestudy/",
   addFaq: "fqa/add_faq/",
+  getBlogById: "blog/get_blog/",
+  getCasestudyById: "casestudy/get_casestudy/",
 };
 export default endpoints;

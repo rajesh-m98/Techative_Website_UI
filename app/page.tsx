@@ -284,7 +284,7 @@ function BlogPageClient() {
 
                   {/* LINK */}
                   <Link
-                    href={`/blog/${blog.id}`}
+                    href={`/insights/blog/${blog.id}`}
                     className="text-blue-600 font-semibold inline-flex items-center gap-2"
                   >
                     Read article
@@ -1588,11 +1588,41 @@ export default function Home(): JSX.Element {
                 "
               />
 
-              <div className="relative lg:absolute mt-4 lg:mt-0 top-10 -left-24 lg:top-[390px] lg:left-6 z-40 flex items-center gap-2 bg-[#2b3a55]/60 backdrop-blur-md px-4 py-2 rounded-md shadow-[0_10px_30px_rgba(0,0,0,0.25)] animate-float mx-auto lg:mx-0 w-fit">
-                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-blue-500">
+              <div
+                className="
+    relative
+    mt-6
+    -top-10  
+    right-2
+    mx-auto
+    flex
+    items-center
+    gap-3
+    bg-[#2b3a55]/70
+    backdrop-blur-md
+    px-6
+    py-3
+    rounded-lg
+    shadow-[0_10px_30px_rgba(0,0,0,0.25)]
+    animate-float
+    w-fit
+    text-base
+
+    lg:absolute
+    lg:mt-0
+    lg:top-[450px]
+   lg:left-[-400px]
+    lg:px-4
+    lg:py-2
+    lg:gap-2
+    lg:text-sm
+  "
+              >
+                <span className="flex items-center justify-center w-6 h-6 lg:w-5 lg:h-5 rounded-full bg-blue-500 text-white">
                   ✓
                 </span>
-                <span className="text-sm font-medium text-white tracking-tight">
+
+                <span className="font-semibold text-white tracking-tight">
                   15+ Years Experience
                 </span>
               </div>

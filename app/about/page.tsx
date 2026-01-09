@@ -22,18 +22,13 @@ import {
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
-import { CaseStudyItem } from "@/services/models/casestudy.models";
-import { getAllCasestudy } from "@/services/casestudy.service";
 import TablePaginations from "@/components/common/TablePagination";
-import { FaqItem } from "@/services/models/faq.models";
-import { getAllFaq } from "@/services/faq.service";
 import { getAllBlogs } from "@/services/blog.service";
 import { useToast } from "@/hooks/use-toast";
 import { BlogItem } from "@/services/models/blog.models";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import ScrollColorText from "@/components/animation/ScrollColorText";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/common/header";
 import Contact from "@/components/common/contact";
@@ -285,7 +280,7 @@ function BlogPageClient() {
 
                   {/* LINK */}
                   <Link
-                    href={`/blog/${blog.id}`}
+                    href={`/insights/blog/${blog.id}`}
                     className="text-blue-600 font-semibold inline-flex items-center gap-2"
                   >
                     Read article
