@@ -333,7 +333,161 @@ const clientLogos: ClientLogo[] = [
   { label: "KREA", src: assets?.images?.krea },
   { label: "IMRF", src: assets?.images?.imrf },
 ];
+type InfoCardProps = {
+  title: string;
+  description: string;
+  icon: string;
+  href: string;
+};
 
+export function InfoCard({ title, description, icon, href }: InfoCardProps) {
+  return (
+    <div className="flex justify-between items-start bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition">
+      <div className="flex flex-col gap-3 max-w-[75%]">
+        <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+
+        <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
+
+        <Link
+          href={href}
+          className="inline-flex items-center gap-2 text-blue-600 font-semibold text-sm mt-2"
+        >
+          READ MORE <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
+
+      <div className="w-14 h-14 rounded-full bg-blue-500 flex items-center justify-center">
+        <Image src={icon} alt={title} width={28} height={28} />
+      </div>
+    </div>
+  );
+}
+
+function SAPSolutions() {
+  const solutions = [
+    {
+      title: "SAP Business One",
+      description:
+        "Welcome to Techative Solutions Private Limited, your trusted partner for SAP Business One solutions. We specialize in delivering comprehensive, customized SAP B1 services that streamline operations, enhance efficiency, and drive growth.",
+      icon: "https://png.pngitem.com/pimgs/s/197-1977851_sap-business-one-logo-png-transparent-png.png",
+    },
+    {
+      title: "SAP Business One HANA",
+      description:
+        "SAP Business One HANA is a powerful business management solution specifically designed for SMEs that leverages the in-memory computing capabilities of the SAP HANA platform.",
+      icon: "https://tse4.mm.bing.net/th/id/OIP.UOaf9M5r4EA7lJcJFdx5QwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-[#f4fbfb]">
+      <div className="max-w-7xl mx-auto px-6">
+        <ScrollColorText
+          text="Sap Business."
+          className="
+    font-bold
+    text-2xl
+    sm:text-3xl
+    md:text-4xl
+    lg:text-5xl
+    mb-8
+    sm:mb-10
+    lg:mb-12
+    text-center
+    leading-tight
+  "
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+        <div className="grid gap-8 md:grid-cols-2">
+          {solutions.map((item, index) => (
+            <div
+              key={index}
+              className="solution-card relative rounded-2xl p-8 bg-white shadow-sm overflow-hidden"
+            >
+              {/* CONTENT */}
+              <div className="max-w-[75%] relative z-10">
+                <h3 className="text-lg font-semibold mb-3">{item.title}</h3>
+
+                <p className="text-sm leading-relaxed mb-6">
+                  {item.description}
+                </p>
+              </div>
+
+              {/* ICON */}
+              <div className="absolute right-8 top-1/2 -translate-y-1/2 z-10">
+                <div className="icon-circle">
+                  <Image
+                    src={item.icon}
+                    alt={item.title}
+                    width={26}
+                    height={26}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* CSS */}
+      <style jsx>{`
+        .solution-card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: #2563eb;
+          transform: scaleY(0);
+          transform-origin: center;
+          transition: transform 0.45s ease;
+          z-index: 0;
+        }
+
+        .solution-card:hover::before {
+          transform: scaleY(1);
+        }
+
+        .solution-card h3,
+        .solution-card p {
+          color: #111827;
+          transition: color 0.3s ease;
+        }
+
+        /* READ MORE DEFAULT */
+        .read-more {
+          color: #2563eb;
+          transition: color 0.3s ease;
+        }
+
+        /* READ MORE ON HOVER */
+        .solution-card:hover .read-more {
+          color: #ffffff;
+        }
+
+        .solution-card:hover h3,
+        .solution-card:hover p {
+          color: #e0e7ff;
+        }
+
+        .icon-circle {
+          width: 56px;
+          height: 56px;
+          border-radius: 9999px;
+          background: #2563eb;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.4s ease, background 0.4s ease;
+        }
+
+        .solution-card:hover .icon-circle {
+          background: rgba(255, 255, 255, 0.15);
+          transform: scale(1.15);
+        }
+      `}</style>
+    </section>
+  );
+}
 function ClientLogosGrid() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const logosRef = useRef<HTMLDivElement[]>([]);
@@ -1669,6 +1823,7 @@ export default function Home(): JSX.Element {
             </p>
           </div>
         </div> */}
+        <SAPSolutions />
 
         <ClientLogosGrid />
         <WhyChooseTechative />

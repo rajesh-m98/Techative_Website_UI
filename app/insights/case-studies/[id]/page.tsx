@@ -97,7 +97,7 @@ export default function CaseStudyDetailPage() {
             <h1 className="text-3xl font-bold mb-6">{caseStudy.heading}</h1>
 
             {/* SUBHEADINGS */}
-            <div className="prose max-w-none text-slate-700">
+            <div className="prose max-w-none text-slate-700 whitespace-pre-line">
               {caseStudy.subheading?.map((text, index) => (
                 <p key={index}>{text}</p>
               ))}
