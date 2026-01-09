@@ -41,3 +41,9 @@ export interface BlogSingleRes {
   data: BlogItem;
   message: string;
 }
+
+export interface BlogDataNoPagenate {
+  status: boolean;
+  data: BlogItem[];
+  message: string;
+}
