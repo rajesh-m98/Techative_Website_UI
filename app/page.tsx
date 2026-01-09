@@ -331,7 +331,7 @@ const clientLogos: ClientLogo[] = [
   { label: "A1 Steels", src: assets?.images?.a1 },
   { label: "Angelform", src: assets?.images?.angel },
   { label: "KREA", src: assets?.images?.krea },
-  { label: "IMRF", src: assets?.images?.imrf },
+  { label: "IFRM", src: assets?.images?.imrf },
 ];
 
 function SAPSolutions() {
