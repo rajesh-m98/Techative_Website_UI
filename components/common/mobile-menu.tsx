@@ -39,6 +39,9 @@ export default function MobileMenu() {
     <div className="mt-10 flex flex-col gap-6 text-sm">
       <Link href="/">Home</Link>
       <Link href="/about">About Techative</Link>
+      <Link href="/#clients" className="hover:text-blue-400 transition">
+        Clients
+      </Link>
 
       <MobileAccordion title="Industries">
         <Link href="/industries/retail-erp">Retail Solution</Link>
