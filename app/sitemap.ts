@@ -10,7 +10,6 @@ const SITE_URL = "https://www.techative.in";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls: MetadataRoute.Sitemap = [];
 
-  /* ================= STATIC PAGES ================= */
   urls.push(
     {
       url: `${SITE_URL}/`,

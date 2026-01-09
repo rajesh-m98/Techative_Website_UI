@@ -42,7 +42,6 @@ export default function CaseStudyDetailPage() {
     }
   };
 
-  /* ================= STATES ================= */
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -59,13 +58,11 @@ export default function CaseStudyDetailPage() {
     );
   }
 
-  /* ================= RENDER ================= */
   return (
     <main className="min-h-screen bg-white">
       <Header headerWrapperRef={headerWrapperRef} />
 
       <section className="max-w-4xl mx-auto px-6 py-12">
-        {/* BACK */}
         <button
           onClick={() => router.back()}
           className="inline-flex items-center gap-2 text-blue-600 mb-6"
@@ -75,7 +72,6 @@ export default function CaseStudyDetailPage() {
         </button>
 
         <Card className="overflow-hidden">
-          {/* IMAGE */}
           <div className="relative w-full h-[420px]">
             <Image
               src={caseStudy.images?.[0] || "/images/blog-placeholder.jpg"}
@@ -87,7 +83,6 @@ export default function CaseStudyDetailPage() {
           </div>
 
           <CardContent className="p-8">
-            {/* DATE */}
             <div className="flex items-center gap-2 text-sm text-blue-600 font-semibold mb-4">
               <Calendar className="w-4 h-4" />
               {format(new Date(caseStudy.created_at), "MMMM d, yyyy")}
@@ -114,7 +109,6 @@ export default function CaseStudyDetailPage() {
                         );
                       }
 
-                      // BULLET-LIKE LINES
                       if (line.startsWith("-") || line.includes(": ")) {
                         return (
                           <p

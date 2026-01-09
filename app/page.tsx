@@ -504,7 +504,7 @@ function ClientLogosGrid() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-slate-50 py-16">
+    <section id="clients" ref={sectionRef} className="bg-slate-50 py-16">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex justify-center mb-14 logos-header">
           <div className="rounded-full border border-blue-300 px-6 py-2">

@@ -87,7 +87,6 @@ export default function Header(props: HeaderProps) {
       className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
     >
       <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
-        {/* LOGO */}
         <Link href="/">
           <Image
             src="/images/TechativeLogo.png"
@@ -98,7 +97,6 @@ export default function Header(props: HeaderProps) {
           />
         </Link>
 
-        {/* DESKTOP MENU */}
         <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
           <Link href="/" className="hover:text-blue-400 transition">
             Home
@@ -106,6 +104,10 @@ export default function Header(props: HeaderProps) {
 
           <Link href="/about" className="hover:text-blue-400 transition">
             About Techative
+          </Link>
+
+          <Link href="/#clients" className="hover:text-blue-400 transition">
+            Clients
           </Link>
 
           <button
@@ -134,9 +136,7 @@ export default function Header(props: HeaderProps) {
           </Link>
         </div>
 
-        {/* ACTIONS */}
         <div className="flex items-center gap-3">
-          {/* Desktop */}
           <a
             href="tel:+919788882076"
             className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
@@ -178,7 +178,6 @@ export default function Header(props: HeaderProps) {
         </div>
       </nav>
 
-      {/* DESKTOP DROPDOWNS */}
       {openMenu && (
         <div
           className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
