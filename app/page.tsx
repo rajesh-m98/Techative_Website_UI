@@ -354,7 +354,7 @@ function SAPSolutions() {
     <section className="py-20 bg-[#f4fbfb]">
       <div className="max-w-7xl mx-auto px-6">
         <ScrollColorText
-          text="Sap Business."
+          text="Our Expertise"
           className="
     font-bold
     text-2xl
@@ -1794,9 +1794,9 @@ export default function Home(): JSX.Element {
             </p>
           </div>
         </div> */}
-        <SAPSolutions />
 
         <ClientLogosGrid />
+        <SAPSolutions />
         <WhyChooseTechative />
         <HowWeWork />
         <ExpertiseSection />

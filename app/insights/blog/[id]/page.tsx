@@ -104,6 +104,16 @@ export default function BlogDetailPage() {
           </CardContent>
         </Card>
       </section>
+      <div className="flex justify-center">
+        <button
+          onClick={() => router.push("/contact")}
+          className="inline-flex mt-8 items-center justify-center rounded-lg bg-blue-600 px-8 py-4 text-white font-semibold
+               hover:bg-blue-700 mb-8 transition-colors duration-200"
+        >
+          Get a Free Demo
+        </button>
+      </div>
+
       <footer>
         <div className="relative z-30">
           <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
