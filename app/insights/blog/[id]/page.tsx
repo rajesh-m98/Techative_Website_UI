@@ -96,10 +96,47 @@ export default function BlogDetailPage() {
 
             <h1 className="text-3xl font-bold mb-6">{blog.heading}</h1>
 
-            <div className="prose max-w-none text-slate-700 whitespace-pre-line">
-              {blog.description?.map((para, index) => (
-                <p key={index}>{para}</p>
-              ))}
+            <div className="prose max-w-none text-slate-700">
+              <div className="flex flex-col gap-8">
+                {blog.description?.map((block, index) => (
+                  <div key={index} className="flex flex-col gap-4">
+                    {block.split("\n").map((line, i) => {
+                      if (!line.trim()) return null;
+
+                      // SECTION HEADINGS
+                      if (line === line.toUpperCase() || line.endsWith(":")) {
+                        return (
+                          <h3
+                            key={i}
+                            className="text-lg font-semibold text-slate-900 mt-4"
+                          >
+                            {line.replace(":", "")}
+                          </h3>
+                        );
+                      }
+
+                      // LIST / HIGHLIGHT LINES
+                      if (line.includes(": ")) {
+                        return (
+                          <p
+                            key={i}
+                            className="pl-4 border-l-2 border-blue-600"
+                          >
+                            {line}
+                          </p>
+                        );
+                      }
+
+                      // NORMAL PARAGRAPH
+                      return (
+                        <p key={i} className="leading-relaxed">
+                          {line}
+                        </p>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
             </div>
           </CardContent>
         </Card>

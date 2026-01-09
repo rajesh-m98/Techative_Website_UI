@@ -96,7 +96,6 @@ export default function CaseStudyDetailPage() {
             {/* TITLE */}
             <h1 className="text-3xl font-bold mb-6">{caseStudy.heading}</h1>
 
-            {/* SUBHEADINGS */}
             <div className="prose max-w-none text-slate-700">
               <div className="flex flex-col gap-8">
                 {caseStudy.subheading?.map((block, index) => (
@@ -104,7 +103,6 @@ export default function CaseStudyDetailPage() {
                     {block.split("\n").map((line, i) => {
                       if (!line.trim()) return null;
 
-                      // SECTION HEADINGS
                       if (line === line.toUpperCase() || line.endsWith(":")) {
                         return (
                           <h3
