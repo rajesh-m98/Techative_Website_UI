@@ -1616,7 +1616,7 @@ export default function Home(): JSX.Element {
         headerWrapperRef.current &&
         !headerWrapperRef.current.contains(e.target as Node)
       ) {
-        setOpenMenu(null); // 🔥 CLOSE DROPDOWN
+        setOpenMenu(null);
       }
     };
 

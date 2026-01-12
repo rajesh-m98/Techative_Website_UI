@@ -1,14 +1,15 @@
 import MouseFollower from "@/components/animation/MouseFollower";
+import SmoothScroll from "@/components/animation/SmoothScroll";
 import "./globals.css";
+
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
-import SmoothScroll from "@/components/animation/SmoothScroll";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.techative.in"), // ✅ FIX
+  metadataBase: new URL("https://www.techative.in"),
 
   title: "Techative Solutions | SAP Business One Partner in Chennai",
   description:
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     siteName: "www.techative.in",
     images: [
       {
-        url: "/assets/image/Authorized-SAP-Partner-in-Chennai.jpg", // ✅ relative OK now
+        url: "/assets/image/Authorized-SAP-Partner-in-Chennai.jpg",
         width: 1200,
         height: 630,
         alt: "Authorized SAP Partner in Chennai",
@@ -60,17 +61,29 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google Analytics */}
+        {/* ================= Google Analytics ================= */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-SZP0E16HXE"
           strategy="afterInteractive"
         />
+
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-SZP0E16HXE');
+          `}
+        </Script>
+
+        {/* ================= Microsoft Clarity ================= */}
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "v09az0yu36");
           `}
         </Script>
       </head>
