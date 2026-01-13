@@ -95,7 +95,7 @@ export default function Contact() {
                   </select>
                 </div>
 
-                <div className="sm:col-span-2 flex flex-col gap-2">
+                {/* <div className="sm:col-span-2 flex flex-col gap-2">
                   <label>Company Turnover*</label>
                   <select
                     name="companyTurnover"
@@ -106,7 +106,7 @@ export default function Contact() {
                     <option>25Cr – 50Cr</option>
                     <option>50Cr+</option>
                   </select>
-                </div>
+                </div> */}
 
                 <div className="sm:col-span-2">
                   <textarea
