@@ -133,7 +133,7 @@ export default function Contact() {
             </div>
 
             {/* Company Turnover */}
-            <div className="md:col-span-2">
+            {/* <div className="md:col-span-2">
               <label className="text-sm font-medium text-slate-900">
                 Company Turnover*
               </label>
@@ -147,7 +147,7 @@ export default function Contact() {
                 <option>25Cr – 50Cr</option>
                 <option>50Cr+</option>
               </select>
-            </div>
+            </div> */}
 
             {/* Message */}
             <div className="md:col-span-2">
