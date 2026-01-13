@@ -1,15 +1,18 @@
-import { FormEvent, useEffect, useState } from "react";
+"use client";
+
+import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Contact() {
+  const router = useRouter();
+
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    setSuccess(false);
 
     try {
       const formData = new FormData(e.currentTarget);
@@ -18,31 +21,19 @@ export default function Contact() {
         method: "POST",
         body: formData,
       });
+      console.log(res);
 
-      if (!res.ok) throw new Error("Failed");
-
-      setSuccess(true);
-      e.currentTarget.reset();
+      if (res.status !== 200) throw new Error("Failed");
+      else router.push("/contact/success");
     } catch {
       setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
     }
   }
-
-  // Close modal on ESC
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSuccess(false);
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
 
   return (
     <section id="contact" className="py-24 bg-white">
       <div className="max-w-5xl mx-auto px-6">
-        {/* ✅ Heading (matches image) */}
+        {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-[44px] leading-tight font-semibold text-blue-600">
             Get answers to your questions
@@ -178,43 +169,6 @@ export default function Contact() {
           </form>
         </div>
       </div>
-
-      {/* Success Popup (unchanged, already correct) */}
-      {success && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-[2px]">
-          <div className="bg-white w-full max-w-md rounded-2xl px-10 py-9 text-center shadow-xl">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-              <svg
-                className="h-8 w-8 text-green-600"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={3}
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-            </div>
-
-            <h3 className="text-xl font-semibold text-slate-900">
-              Successfully Submitted
-            </h3>
-            <p className="mt-2 text-sm text-slate-500">
-              Our team will contact you shortly.
-            </p>
-
-            <button
-              onClick={() => setSuccess(false)}
-              className="mt-7 rounded-full bg-blue-600 px-7 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

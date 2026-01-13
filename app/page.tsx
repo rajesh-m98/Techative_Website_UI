@@ -1742,7 +1742,7 @@ export default function Home(): JSX.Element {
     lg:absolute
     lg:mt-0
     lg:top-[450px]
-   lg:left-[-400px]
+   lg:left-[-500px]
     lg:px-4
     lg:py-2
     lg:gap-2

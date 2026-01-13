@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Header from "@/components/common/header";
 import PageTitleContent from "@/components/common/page-title-content";
 import ScrollColorText from "@/components/animation/ScrollColorText";
@@ -18,7 +18,6 @@ export default function Contact() {
   const router = useRouter();
 
   const [loading, setLoading] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -33,18 +32,12 @@ export default function Contact() {
         method: "POST",
         body: formData,
       });
+      console.log(res);
 
-      if (!res.ok) throw new Error("Failed");
-
-      setShowSuccess(true);
-      e.currentTarget.reset();
-
-      // auto close popup
-      setTimeout(() => setShowSuccess(false), 3000);
+      if (res.status !== 200) throw new Error("Failed");
+      else router.push("/contact/success");
     } catch {
       setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -141,29 +134,6 @@ export default function Contact() {
           </div>
         </section>
       </main>
-
-      {/* ✅ SUCCESS POPUP */}
-      {showSuccess && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-xl">
-            <div className="h-14 w-14 mx-auto flex items-center justify-center rounded-full bg-green-100 text-green-600 text-2xl">
-              ✓
-            </div>
-            <h3 className="text-xl font-semibold mt-4">
-              Successfully Submitted
-            </h3>
-            <p className="text-slate-600 mt-2">
-              Our team will contact you shortly.
-            </p>
-            <button
-              onClick={() => setShowSuccess(false)}
-              className="mt-6 bg-blue-600 text-white px-6 py-2 rounded-full"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
       <div className="relative z-30">
         <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
           {/* BRAND */}
