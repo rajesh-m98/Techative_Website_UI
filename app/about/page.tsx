@@ -11,14 +11,10 @@ import localFont from "next/font/local";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   ArrowRight,
-  Phone,
-  Mail,
-  FileText,
-  Newspaper,
-  Database,
-  Smartphone,
   ChevronDown,
   Menu,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import { assets } from "@/app/assets";
@@ -55,6 +51,8 @@ const clientLogos: ClientLogo[] = [
   { label: "Valli Steels", src: assets?.images?.valli },
   { label: "A1 Steels", src: assets?.images?.a1 },
   { label: "Angelform", src: assets?.images?.angel },
+  { label: "KREA", src: assets?.images?.krea },
+  { label: "IFMR", src: assets?.images?.imrf },
 ];
 
 function ClientLogosGrid() {
@@ -77,7 +75,7 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 80%",
         },
-      }
+      },
     );
 
     // LOGOS ANIMATION
@@ -95,7 +93,7 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 70%",
         },
-      }
+      },
     );
 
     return () => ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -106,9 +104,11 @@ function ClientLogosGrid() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="flex justify-center mb-16 logos-header">
-          <div className="rounded-full border border-blue-300 px-8 py-3">
+          <div className="rounded-full border border-blue-300 px-8 py-3 text-center max-w-4xl">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
-              Trusted by Industry Leaders
+              All our clients are industry leaders in their segment. They places
+              their Trust in Techative and we delivered Visibility,
+              Productivity and Profitability.
             </span>
           </div>
         </div>
@@ -161,6 +161,197 @@ function ClientLogosGrid() {
               </div>
             );
           })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TestimonialCompact() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [touched, setTouched] = useState(false);
+
+  const testimonials = [
+    {
+      name: "Digi1 Electronics",
+      role: "Leading Electronics Retailer in Maharashtra & Gujarat",
+      image: "https://www.digi1.in/static/assets/img/digi1-logo.png",
+      quote:
+        "We are extremely pleased with the way Techative has implemented SAP in our organization. Their understanding of the domain and industry truly makes them stand out. The real-time reports and seamless third-party integrations have made the solution extremely useful. Our business and profitability have increased, and our pilferage is now zero. We strongly recommend Techative.",
+    },
+    {
+      name: "Naidu Hall Family Store",
+      role: "Legacy Apparel Retailer & Manufacturer in South India",
+      image:
+        "https://vnhnaiduhall.com/cdn/shop/files/Naiduhall.jpg?v=1667564629",
+      quote:
+        "As an 86-year-old fashion retail brand, we were looking for a robust ERP solution to seamlessly integrate our stores, warehouse, and back-office operations. Implementing SAP Business One HANA with Techative has been a game-changer. Inventory visibility, financial processes, and decision-making have improved significantly through real-time insights. The Techative team understood our unique needs and ensured a smooth implementation with reliable ongoing support.",
+    },
+    {
+      name: "Nandilath G-Mart",
+      role: "Leading Retail Electronics Giant in Kerala",
+      image:
+        "https://www.bing.com/th/id/OIP.XF0R8RZsQoevLpPN2MV9lgHaHa?w=194&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2",
+      quote:
+        "Techative stood out for us because of their strong command over SAP Business One and their experience with multi-store retail environments. Their structured approach—from process mapping to deployment—was clear and well planned. Post go-live, their support has been prompt and dependable. Data flow across outlets, warehouse, and head office is now consistent and reliable.",
+    },
+    {
+      name: "Pai International",
+      role: "Retail Electronics Giant in Karnataka",
+      image:
+        "https://play-lh.googleusercontent.com/69XxPkyEtA02uBBWJ6Y69k8s0-_ulj8SxJ1pdEXnRM9PZiDuaG5XPQYXtVQnXW6GOvWr",
+      quote:
+        "We have been working with Techative for over two years to implement SAP Business One across 200+ stores. They have been extremely professional, prompt, and cooperative, especially with third-party API integrations. Their industry knowledge and close collaboration have helped us continuously improve our business processes.",
+    },
+  ];
+
+  /* AUTO SLIDE */
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % testimonials.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [testimonials.length]);
+
+  const active = testimonials[activeIndex];
+
+  return (
+    <section id="testimonials" className="bg-blue-100 py-20 sm:py-28">
+      <div className="max-w-6xl mx-auto px-6 text-center">
+        {/* LABEL */}
+        <div className="flex justify-center mb-4 text-blue-600 text-sm font-semibold">
+          ★ CLIENT TESTIMONIALS
+        </div>
+
+        <ScrollColorText
+          text="Client Experiences Inspire"
+          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-2"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+
+        <ScrollColorText
+          text="Business Trust"
+          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-14 sm:mb-20"
+          fromColor="#00000055"
+          toColor="#2563eb"
+        />
+
+        {/* SLIDER */}
+        <div className="relative">
+          {/* LEFT ARROW */}
+          <button
+            aria-label="Previous testimonial"
+            onClick={() => {
+              setTouched(true);
+              setActiveIndex(
+                (activeIndex - 1 + testimonials.length) % testimonials.length,
+              );
+            }}
+            className={`
+              absolute left-2 sm:left-[-32px]
+              top-1/2 -translate-y-1/2
+              w-10 h-10 sm:w-14 sm:h-14
+              rounded-full
+              bg-white/90 backdrop-blur
+              border border-slate-200
+              shadow-lg
+              flex items-center justify-center
+              hover:bg-blue-600 hover:text-white
+              transition-all duration-300
+              z-20
+              ${!touched ? "animate-pulse" : ""}
+            `}
+          >
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+          </button>
+
+          {/* RIGHT ARROW */}
+          <button
+            aria-label="Next testimonial"
+            onClick={() => {
+              setTouched(true);
+              setActiveIndex((activeIndex + 1) % testimonials.length);
+            }}
+            className={`
+              absolute right-2 sm:right-[-32px]
+              top-1/2 -translate-y-1/2
+              w-10 h-10 sm:w-14 sm:h-14
+              rounded-full
+              bg-white/90 backdrop-blur
+              border border-slate-200
+              shadow-lg
+              flex items-center justify-center
+              hover:bg-blue-600 hover:text-white
+              transition-all duration-300
+              z-20
+              ${!touched ? "animate-pulse" : ""}
+            `}
+          >
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+          </button>
+
+          {/* CARD */}
+          <div className="relative mx-auto max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.08)] px-4 sm:px-6 py-6">
+            {/* LOGOS */}
+            <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center">
+              {testimonials.map((t, i) => (
+                <div
+                  key={i}
+                  className={`
+                    w-14 h-14 sm:w-16 sm:h-16
+                    rounded-full
+                    bg-white
+                    border-2
+                    flex items-center justify-center
+                    shadow-md
+                    transition-all
+                    ${
+                      i === activeIndex
+                        ? "border-blue-600 scale-110 z-20"
+                        : "border-slate-200 -ml-4 opacity-60"
+                    }
+                  `}
+                >
+                  <Image
+                    src={t.image}
+                    alt={t.name}
+                    width={64}
+                    height={64}
+                    className={`object-contain p-2 transition-all ${
+                      i === activeIndex ? "grayscale-0" : "grayscale"
+                    }`}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* CONTENT */}
+            <div className="bg-slate-50 rounded-2xl px-6 sm:px-16 py-12 sm:py-20 text-center">
+              <p className="text-base sm:text-lg text-slate-800 leading-relaxed mb-8 sm:mb-10">
+                {active.quote}
+              </p>
+
+              <p className="font-semibold text-slate-900">{active.name}</p>
+              <p className="text-sm text-slate-500">{active.role}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* DOTS */}
+        <div className="flex justify-center gap-3 mt-8 sm:mt-10">
+          {testimonials.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveIndex(i)}
+              className={`w-3 h-3 rounded-full transition ${
+                activeIndex === i
+                  ? "bg-blue-600 scale-125"
+                  : "bg-slate-300 hover:bg-blue-400"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -540,7 +731,7 @@ function BlogPageClient() {
 
 function snapshotsToTarget(
   fromSnapshot: Record<string, string | number>,
-  toSnapshots: Array<Record<string, string | number>>
+  toSnapshots: Array<Record<string, string | number>>,
 ): Record<string, Array<number | string>> {
   const all = [fromSnapshot, ...toSnapshots];
   const props = new Set<string>();
@@ -603,7 +794,7 @@ const BlurText: React.FC<{
           if (current) observer.unobserve(current);
         }
       },
-      { threshold, rootMargin }
+      { threshold, rootMargin },
     );
     observer.observe(current);
     return () => observer.disconnect();
@@ -624,7 +815,7 @@ const BlurText: React.FC<{
   const stepCount = toSnapshots.length + 1;
   const totalDuration = stepDuration * (stepCount - 1);
   const times = Array.from({ length: stepCount }, (_, i) =>
-    stepCount === 1 ? 0 : i / (stepCount - 1)
+    stepCount === 1 ? 0 : i / (stepCount - 1),
   );
 
   return (
@@ -639,7 +830,7 @@ const BlurText: React.FC<{
 
         const animateKeyframesObject = snapshotsToTarget(
           fromSnapshot,
-          toSnapshots
+          toSnapshots,
         );
         const animateTarget = animateKeyframesObject as any;
 
@@ -702,7 +893,8 @@ export default function AboutPage(): JSX.Element {
 
               {/* BREADCRUMB */}
               <div className="flex items-center justify-center gap-2 text-sm text-white/80">
-                {/* Home Icon */}
+                <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition cursor-pointer">
+                  {/* Home Icon */}
                 <svg
                   className="w-4 h-4 text-blue-400"
                   fill="currentColor"
@@ -711,9 +903,10 @@ export default function AboutPage(): JSX.Element {
                   <path d="M10.707 1.707a1 1 0 00-1.414 0l-7 7A1 1 0 003 10h1v7a1 1 0 001 1h4a1 1 0 001-1v-4h2v4a1 1 0 001 1h4a1 1 0 001-1v-7h1a1 1 0 00.707-1.707l-7-7z" />
                 </svg>
 
-                <span className="hover:text-white transition cursor-pointer">
-                  Home
-                </span>
+                  <span className="text-white/80 hover:text-white transition">
+                    Home
+                  </span>
+                </Link>
 
                 <span className="opacity-60">/</span>
 
@@ -825,7 +1018,7 @@ export default function AboutPage(): JSX.Element {
             {/* CTA */}
             <div className="mt-8 text-center">
               <Link
-                href="#contact"
+                href="/contact"
                 className="
           inline-flex items-center gap-2
           px-6 py-3
@@ -839,6 +1032,9 @@ export default function AboutPage(): JSX.Element {
             </div>
           </div>
         </section>
+
+        <ClientLogosGrid />
+        <TestimonialCompact />
 
         {/* <CaseStudiesSection /> */}
         <BlogPageClient />
@@ -868,22 +1064,20 @@ export default function AboutPage(): JSX.Element {
                   direction="top"
                   className="font-bold whitespace-nowrap text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight uppercase text-blue-700"
                 />
-
                 <p className="text-base md:text-lg text-gray-800 max-w-xl">
                   If you have a project or need help with ERP, cloud migration
                   or product engineering, let’s talk. We love solving messy
                   problems.
                 </p>
-
                 <Button
                   asChild
                   variant="default"
                   id="contact-button"
                   className="text-sm md:text-lg font-extrabold flex gap-2 items-center px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
                 >
-                  <a href="#contact">
+                  <Link href="/contact">
                     Get in touch <ArrowRight className="w-5 h-5" />
-                  </a>
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -912,7 +1106,7 @@ export default function AboutPage(): JSX.Element {
           </div>
 
           {/* INDUSTRY */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col">
             <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
             <ul className="flex flex-col gap-3 text-sm">
               <li

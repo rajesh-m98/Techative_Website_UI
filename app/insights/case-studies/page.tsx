@@ -114,7 +114,7 @@ export default function CaseStudiesPageClient() {
       <Header headerWrapperRef={headerWrapperRef} />
 
       {/* ===== HERO ===== */}
-      <section className="py-20 bg-white text-black text-center">
+      <section className="pt-32 pb-16 bg-white text-black text-center">
         <h1 className="text-4xl lg:text-5xl font-bold">Case Studies</h1>
         <p className="text-slate-900 mt-3 max-w-3xl mx-auto">
           Real client outcomes — how we solved complex business problems.

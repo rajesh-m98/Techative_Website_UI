@@ -24,10 +24,10 @@ export default function PageTitleContent(props: PageTitleContentProps) {
     });
 
     gsap.from(splitRef.current.chars, {
-      duration: 0.4,
+      duration: 0.3,
       opacity: 0,
-      y: 20,
-      stagger: 0.05,
+      y: 10,
+      stagger: 0.03,
       ease: "power2.out",
       filter: "blur(12px)",
     });
@@ -38,7 +38,7 @@ export default function PageTitleContent(props: PageTitleContentProps) {
   }, []);
 
   return (
-    <section className="flex flex-row justify-between bg-white text-black mt-0 xl:mt-20 px-5 sm:px-10 lg:px-20 items-center">
+    <section className="flex flex-row justify-between bg-white text-black pt-24 xl:pt-32 px-5 sm:px-10 lg:px-20 items-center">
       <h2
         className="font-brockmann font-semibold text-3xl md:text-5xl lg:text-6xl xl:text-8xl py-10 w-full bg-no-repeat bg-cover bg-center"
         ref={textRef}

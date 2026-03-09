@@ -61,7 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* ================= Google Tag Manager ================= */}
+        {/* ================= 1. Google Tag Manager ================= */}
         <Script id="gtm-head" strategy="beforeInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -72,12 +72,11 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* ================= Google Analytics (gtag.js) ================= */}
+        {/* ================= 2. Google Analytics (gtag.js) ================= */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-SZP0E16HXE"
           strategy="afterInteractive"
         />
-
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
@@ -87,18 +86,16 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* ================= Microsoft Clarity ================= */}
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        {/* ================= 3. Google Ads Phone Conversion Tag ================= */}
+        <Script id="google-ads-phone" strategy="afterInteractive">
           {`
-            (function(c,l,a,r,i,t,y){
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "v09az0yu36");
+            gtag('config', 'AW-17860772548/jz9DCI7Gx4McEMSF18RC', {
+              'phone_conversion_number': '+91 9788882076'
+            });
           `}
         </Script>
 
-        {/* ================= Bing UET (Microsoft Ads) ================= */}
+        {/* ================= 4. Microsoft UET Tag (Microsoft Ads) ================= */}
         <Script id="bing-uet" strategy="afterInteractive">
           {`
             (function(w,d,t,r,u){
@@ -116,10 +113,22 @@ export default function RootLayout({
             })(window,document,"script","https://bat.bing.com/bat.js","uetq");
           `}
         </Script>
+
+        {/* ================= 5. Microsoft Clarity (Delayed Load Fix) ================= */}
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            window.addEventListener("load", function () {
+              var script = document.createElement("script");
+              script.src = "https://www.clarity.ms/tag/v09az0yu36";
+              script.async = true;
+              document.head.appendChild(script);
+            });
+          `}
+        </Script>
       </head>
 
       <body className={inter.className}>
-        {/* ================= Google Tag Manager (noscript) ================= */}
+        {/* ================= 1. Google Tag Manager (noscript) ================= */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-PRJT9J5B"
