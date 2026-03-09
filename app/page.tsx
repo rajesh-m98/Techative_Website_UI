@@ -511,8 +511,8 @@ function ClientLogosGrid() {
           <div className="rounded-full border border-blue-300 px-8 py-3 text-center max-w-4xl">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
               All our clients are industry leaders in their segment. They places
-              their Trust in Techative and we delivered Visibility,
-              Productivity and Profitability.
+              their Trust in Techative and we delivered Visibility, Productivity
+              and Profitability.
             </span>
           </div>
         </div>

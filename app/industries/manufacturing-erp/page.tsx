@@ -134,7 +134,7 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   }
 
   const url = `https://${projectId}.api.sanity.io/v1/data/query/${dataset}?query=${encodeURIComponent(
-    query
+    query,
   )}&v=${apiVersion}`;
 
   const headers: Record<string, string> = {};
@@ -382,13 +382,15 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           setCases(result);
         } else {
           setCases(
-            MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Manufacturing")
+            MOCK_CASES.filter(
+              (c) => c.industry?.[0]?.title === "Manufacturing",
+            ),
           );
         }
       } catch (err) {
         console.error("Sanity fetch error (falling back to mock):", err);
         setCases(
-          MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Manufacturing")
+          MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Manufacturing"),
         );
       } finally {
         setLoading(false);
@@ -445,7 +447,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
             trigger: sectionRef.current,
             start: "top 80%",
           },
-        }
+        },
       );
 
       // LOGOS ANIMATION
@@ -467,7 +469,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
             trigger: sectionRef.current,
             start: "top 70%",
           },
-        }
+        },
       );
 
       return () => ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -834,7 +836,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               {/* LEFT CONTENT */}
-              <div>
+              <div className="py-8">
                 <h1 className="text-xl lg:text-2xl font-bold leading-snug">
                   Precision-Driven Manufacturing ERP — SAP Business One for
                   Manufacturers

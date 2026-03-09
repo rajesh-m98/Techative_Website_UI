@@ -67,8 +67,8 @@ export default function MouseFollower() {
           w-8 h-8
           -translate-x-1/2 -translate-y-1/2
           rounded-full
-          bg-blue-500/30
-          border border-blue-500/50
+          bg-blue-500/50
+          border border-blue-500
         "
       />
 
@@ -80,7 +80,7 @@ export default function MouseFollower() {
           w-2 h-2
           -translate-x-1/2 -translate-y-1/2
           rounded-full
-          bg-blue-50
+          bg-blue-500
         "
       />
     </div>

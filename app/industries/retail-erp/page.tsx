@@ -171,7 +171,7 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 80%",
         },
-      }
+      },
     );
 
     // LOGOS ANIMATION
@@ -193,7 +193,7 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 70%",
         },
-      }
+      },
     );
 
     return () => ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -566,7 +566,7 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   }
 
   const url = `https://${projectId}.api.sanity.io/v1/data/query/${dataset}?query=${encodeURIComponent(
-    query
+    query,
   )}&v=${apiVersion}`;
 
   const headers: Record<string, string> = {};
@@ -639,13 +639,13 @@ export default function RetailIndustryPageClient(): JSX.Element {
           setCases(result);
         } else {
           setCases(
-            MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail")
+            MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail"),
           );
         }
       } catch (err) {
         console.error("Sanity fetch error (falling back to mock):", err);
         setCases(
-          MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail")
+          MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail"),
         );
       } finally {
         setLoading(false);
@@ -920,7 +920,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
         >
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-              <div>
+              <div className="py-8">
                 <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
                   Retail ERP — SAP Business One for Retailers
                 </h1>
