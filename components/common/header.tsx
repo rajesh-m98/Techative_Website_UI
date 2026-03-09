@@ -110,6 +110,13 @@ export default function Header(props: HeaderProps) {
             Clients
           </Link>
 
+          <Link
+            href="/#testimonials"
+            className="hover:text-blue-400 transition"
+          >
+            Testimonials
+          </Link>
+
           <button
             onClick={() => toggle("industries")}
             className="hover:text-blue-400 transition flex items-center gap-1"
@@ -128,7 +135,7 @@ export default function Header(props: HeaderProps) {
             href="/insights/case-studies"
             className="hover:text-blue-400 transition"
           >
-            CaseStudy
+            Case Studies
           </Link>
 
           <Link href="/careers" className="hover:text-blue-400 transition">
@@ -137,20 +144,6 @@ export default function Header(props: HeaderProps) {
         </div>
 
         <div className="flex items-center gap-3">
-          <a
-            href="tel:+919788882076"
-            className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
-          >
-            <Phone className="w-4 h-4" />
-          </a>
-
-          <a
-            href="mailto:info@techative.in"
-            className="hidden md:flex w-10 h-10 border border-white/20 rounded-full items-center justify-center hover:bg-white/10 transition"
-          >
-            <Mail className="w-4 h-4" />
-          </a>
-
           <Link
             href="/contact"
             className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"

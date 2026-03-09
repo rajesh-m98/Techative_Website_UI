@@ -128,7 +128,7 @@ export default function BlogPageClient() {
       <Header headerWrapperRef={headerWrapperRef} />
 
       {/* ===== HERO ===== */}
-      <section className="bg-white text-black py-20 text-center">
+      <section className="bg-white text-black pt-32 pb-16 text-center">
         <ScrollColorText
           text="Insights & Stories"
           className="text-3xl lg:text-5xl font-bold mb-2"

@@ -448,7 +448,9 @@ function SAPSolutions() {
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: transform 0.4s ease, background 0.4s ease;
+          transition:
+            transform 0.4s ease,
+            background 0.4s ease;
         }
 
         .solution-card:hover .icon-circle {
@@ -479,7 +481,7 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 80%",
         },
-      }
+      },
     );
 
     // Logos animation
@@ -497,19 +499,20 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 70%",
         },
-      }
+      },
     );
-
     return () => ScrollTrigger.getAll().forEach((t) => t.kill());
   }, []);
 
   return (
     <section id="clients" ref={sectionRef} className="bg-slate-50 py-16">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex justify-center mb-14 logos-header">
-          <div className="rounded-full border border-blue-300 px-6 py-2">
-            <span className="text-blue-700 font-semibold text-sm md:text-base">
-              Trusted by leaders for SAP B1
+        <div className="flex justify-center mb-16 logos-header">
+          <div className="rounded-full border border-blue-300 px-8 py-3 text-center max-w-4xl">
+            <span className="text-blue-700 font-semibold text-base md:text-lg">
+              All our clients are industry leaders in their segment. They places
+              their Trust in Techative and we delivered Visibility,
+              Productivity and Profitability.
             </span>
           </div>
         </div>
@@ -904,7 +907,9 @@ function WhyChooseTechative() {
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: transform 0.4s ease, background 0.4s ease;
+          transition:
+            transform 0.4s ease,
+            background 0.4s ease;
         }
 
         .card:hover .icon-box {
@@ -1010,7 +1015,9 @@ function HowWeWork() {
           background: #ffffff;
           border: 1px solid #e5e7eb;
           overflow: hidden;
-          transition: box-shadow 0.3s ease, border-color 0.3s ease;
+          transition:
+            box-shadow 0.3s ease,
+            border-color 0.3s ease;
         }
 
         .work-card::before {
@@ -1047,7 +1054,9 @@ function HowWeWork() {
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: transform 0.4s ease, background 0.4s ease;
+          transition:
+            transform 0.4s ease,
+            background 0.4s ease;
         }
 
         .work-card:hover .icon-box {
@@ -1069,7 +1078,9 @@ function HowWeWork() {
         /* TEXT */
         .work-title {
           color: #111827;
-          transition: color 0.3s ease, transform 0.3s ease;
+          transition:
+            color 0.3s ease,
+            transform 0.3s ease;
         }
 
         .work-desc {
@@ -1256,7 +1267,7 @@ function TestimonialCompact() {
   const active = testimonials[activeIndex];
 
   return (
-    <section id="test" className="bg-blue-100 py-20 sm:py-28">
+    <section id="testimonials" className="bg-blue-100 py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-6 text-center">
         {/* LABEL */}
         <div className="flex justify-center mb-4 text-blue-600 text-sm font-semibold">
@@ -1285,7 +1296,7 @@ function TestimonialCompact() {
             onClick={() => {
               setTouched(true);
               setActiveIndex(
-                (activeIndex - 1 + testimonials.length) % testimonials.length
+                (activeIndex - 1 + testimonials.length) % testimonials.length,
               );
             }}
             className={`
@@ -1444,11 +1455,11 @@ function CaseStudiesSection() {
   }
 
   return (
-    <section className="py-20 bg-white">
+    <section id="case-studies" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-10">
           <ScrollColorText
-            text=" Where intelligence meets real-world impact"
+            text="Case Studies"
             className="text-3xl lg:text-5xl font-bold mb-2"
             fromColor="#00000055"
             toColor="#2563eb"
@@ -1801,7 +1812,6 @@ export default function Home(): JSX.Element {
           </div>
         </div> */}
 
-        <ClientLogosGrid />
         <SAPSolutions />
         <WhyChooseTechative />
         <HowWeWork />
@@ -1809,8 +1819,8 @@ export default function Home(): JSX.Element {
 
         <TechativeSuite />
 
+        <ClientLogosGrid />
         <TestimonialCompact />
-
         <CaseStudiesSection />
 
         <BlogPageClient />
@@ -1851,9 +1861,9 @@ export default function Home(): JSX.Element {
                   id="contact-button"
                   className="text-sm md:text-lg font-extrabold flex gap-2 items-center px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
                 >
-                  <a href="#contact">
+                  <Link href="/contact">
                     Get in touch <ArrowRight className="w-5 h-5" />
-                  </a>
+                  </Link>
                 </Button>
               </div>
             </div>
@@ -1880,7 +1890,7 @@ export default function Home(): JSX.Element {
           </div>
 
           {/* INDUSTRY */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col">
             <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
             <ul className="flex flex-col gap-3 text-sm">
               <li

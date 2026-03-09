@@ -54,8 +54,8 @@ export default function HiringPage() {
       <Header headerWrapperRef={headerWrapperRef} />
       <PageTitleContent title="Careers at Techative" />
 
-      <div className="max-w-5xl mx-auto px-6 py-16">
-        <section className="py-20">
+      <div className="max-w-5xl mx-auto px-6 py-4">
+        <section className="py-4">
           <ScrollColorText
             text="Apply for a Career With Us"
             className="text-3xl lg:text-5xl font-bold mb-4"
@@ -73,19 +73,29 @@ export default function HiringPage() {
               className="grid grid-cols-1 sm:grid-cols-2 gap-5"
             >
               {[
-                ["fullName", "Full Name"],
-                ["email", "Email"],
-                ["contactNumber", "Contact Number"],
-                ["currentRole", "Current Role"],
-                ["position", "Position Applying For"],
-              ].map(([name, label]) => (
+                { name: "fullName", label: "Full Name" },
+                { name: "email", label: "Email", type: "email" },
+                { name: "contactNumber", label: "Contact Number", type: "tel" },
+                { name: "currentRole", label: "Current Role" },
+                { name: "position", label: "Position Applying For" },
+              ].map(({ name, label, type }) => (
                 <div key={name} className="flex flex-col gap-2">
                   <label className="text-sm font-medium text-[#0B1140]">
                     {label}*
                   </label>
                   <input
                     name={name}
+                    type={type ?? "text"}
                     required
+                    onInput={
+                      type === "tel"
+                        ? (e) => {
+                            e.currentTarget.value =
+                              e.currentTarget.value.replace(/[^0-9]/g, "");
+                          }
+                        : undefined
+                    }
+                    maxLength={type === "tel" ? 15 : undefined}
                     className="h-14 bg-[#F5F6F4] rounded-xl border px-6 text-sm"
                   />
                 </div>

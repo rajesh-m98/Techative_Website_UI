@@ -35,9 +35,10 @@ export default function Contact() {
       <div className="max-w-5xl mx-auto px-6">
         {/* Heading */}
         <div className="text-center mb-12">
-          <h2 className="text-[44px] leading-tight font-semibold text-blue-600">
-            Get answers to your questions
+          <h2 className="text-[40px] leading-tight font-bold text-blue-600">
+            Call us for a Free Demo +91 – 9788882076
           </h2>
+          <p className="text-xl text-slate-600 mt-2 font-medium">Let us call back</p>
         </div>
 
         {/* Form Card */}
@@ -106,8 +107,13 @@ export default function Contact() {
               </label>
               <input
                 name="contactNumber"
+                type="tel"
                 required
                 placeholder="Contact Number*"
+                onInput={(e) => {
+                  e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, "");
+                }}
+                maxLength={15}
                 className="mt-2 w-full h-12 rounded-xl bg-[#F3F6FF] border border-blue-200 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>

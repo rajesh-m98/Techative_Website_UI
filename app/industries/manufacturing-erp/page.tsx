@@ -846,7 +846,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                 </p>
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-4">
-                  <Link href="#talktoexpert">
+                  <Link href="/contact">
                     <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold hover:bg-blue-50 transition">
                       Talk to an expert
                     </button>
@@ -933,7 +933,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
             </div>
 
             {/* INDUSTRY */}
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col">
               <h3 className="font-semibold text-lg mb-4 text-white">
                 Industry
               </h3>

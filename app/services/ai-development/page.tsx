@@ -266,20 +266,7 @@ export default function AIDevelopmentPageClient() {
           </div>
 
           <div className="flex items-center gap-3">
-            <a
-              href="tel:+919788882076"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
-              aria-label="Call"
-            >
-              <Phone className="w-4 h-4" />
-            </a>
-            <a
-              href="mailto:info@techative.in"
-              className="hidden md:inline-flex items-center justify-center w-10 h-10 rounded border border-white/10"
-              aria-label="Email"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
+
 
             <Link
               href="/contact"

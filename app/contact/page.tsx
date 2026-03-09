@@ -48,14 +48,17 @@ export default function Contact() {
       <main id="contact">
         <PageTitleContent title="Contact Us" />
 
-        <section className="py-20">
+        <section className="py-10">
           <div className="max-w-5xl mx-auto px-6">
             <ScrollColorText
-              text="Get answers to your questions"
+              text="Call us for a Free Demo +91 – 9788882076"
               className="text-3xl lg:text-5xl font-bold"
               fromColor="#00000055"
               toColor="#2563eb"
             />
+            <p className="text-xl text-slate-600 mt-4 font-semibold text-center md:text-center">
+              Let us call back
+            </p>
 
             <div className="bg-white rounded-2xl p-8 border shadow-sm mt-8">
               <form
@@ -67,7 +70,7 @@ export default function Contact() {
                   { name: "email", label: "Email", type: "email" },
                   { name: "organization", label: "Organization" },
                   { name: "industry", label: "Industry" },
-                  { name: "contactNumber", label: "Contact Number" },
+                  { name: "contactNumber", label: "Contact Number", type: "tel" },
                 ].map(({ name, label, type }) => (
                   <div key={name} className="flex flex-col gap-2">
                     <label className="text-sm font-medium text-[#0B1140]">
@@ -77,6 +80,17 @@ export default function Contact() {
                       name={name}
                       type={type ?? "text"}
                       required
+                      onInput={
+                        type === "tel"
+                          ? (e) => {
+                              e.currentTarget.value = e.currentTarget.value.replace(
+                                /[^0-9]/g,
+                                ""
+                              );
+                            }
+                          : undefined
+                      }
+                      maxLength={type === "tel" ? 15 : undefined}
                       className="h-14 bg-[#F5F6F4] rounded-xl border px-6 text-sm"
                     />
                   </div>
@@ -152,7 +166,7 @@ export default function Contact() {
           </div>
 
           {/* INDUSTRY */}
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col">
             <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
             <ul className="flex flex-col gap-3 text-sm">
               <li
