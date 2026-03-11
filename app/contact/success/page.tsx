@@ -5,12 +5,32 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
+import Script from "next/script";
+
 export default function ContactSuccess() {
   const headerWrapperRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   return (
     <section className="min-h-screen flex flex-col items-center justify-center bg-slate-50 ">
+      <Script id="ms-enhanced-conversion" strategy="afterInteractive">
+        {`
+          if (typeof window !== 'undefined') {
+            var em = localStorage.getItem("userEmail");
+            var ph = localStorage.getItem("userPhone");
+            if (em || ph) {
+              window.uetq = window.uetq || [];
+              window.uetq.push('set', { 'pid': { 
+                 'em': em || '', 
+                 'ph': ph || '', 
+              } });
+              // Clear after use
+              localStorage.removeItem("userEmail");
+              localStorage.removeItem("userPhone");
+            }
+          }
+        `}
+      </Script>
       <Header headerWrapperRef={headerWrapperRef} />
       <div className="min-h-[80svh] flex items-center">
         <div className="  bg-white w-full max-w-md rounded-2xl px-10 py-9 text-center shadow-xl">

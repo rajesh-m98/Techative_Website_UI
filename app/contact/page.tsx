@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Header from "@/components/common/header";
 import PageTitleContent from "@/components/common/page-title-content";
-import ScrollColorText from "@/components/animation/ScrollColorText";
+
 import localFont from "next/font/local";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -35,7 +35,13 @@ export default function Contact() {
       console.log(res);
 
       if (res.status !== 200) throw new Error("Failed");
-      else router.push("/contact/success");
+      else {
+        const email = formData.get("email")?.toString() || "";
+        const phone = formData.get("contactNumber")?.toString() || "";
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("userPhone", phone);
+        router.push("/contact/success");
+      }
     } catch {
       setError("Something went wrong. Please try again.");
     }
@@ -50,12 +56,9 @@ export default function Contact() {
 
         <section className="py-10">
           <div className="max-w-5xl mx-auto px-6">
-            <ScrollColorText
-              text="Call us for a Free Demo +91 – 9788882076"
-              className="text-3xl lg:text-5xl font-bold"
-              fromColor="#00000055"
-              toColor="#2563eb"
-            />
+            <h2 className="text-3xl lg:text-5xl font-bold text-center text-blue-600">
+              Call us for a Free Demo +91 – 9788882076
+            </h2>
             <p className="text-xl text-slate-600 mt-4 font-semibold text-center md:text-center">
               Let us call back
             </p>

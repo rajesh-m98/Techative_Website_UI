@@ -24,7 +24,13 @@ export default function Contact() {
       console.log(res);
 
       if (res.status !== 200) throw new Error("Failed");
-      else router.push("/contact/success");
+      else {
+        const email = formData.get("email")?.toString() || "";
+        const phone = formData.get("contactNumber")?.toString() || "";
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("userPhone", phone);
+        router.push("/contact/success");
+      }
     } catch {
       setError("Something went wrong. Please try again.");
     }
