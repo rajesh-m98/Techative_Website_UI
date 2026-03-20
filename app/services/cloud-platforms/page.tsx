@@ -531,11 +531,10 @@ export default function CloudPlatformsPageClient() {
 
           <div className="relative h-72 rounded overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+              src="/images/cloud-platforms.jpg"
               alt="Cloud Platforms"
               fill
               className="object-cover"
-              unoptimized
             />
           </div>
         </div>

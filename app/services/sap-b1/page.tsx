@@ -531,11 +531,10 @@ export default function CRMServicesPageClient() {
 
           <div className="relative h-72 rounded overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1556155092-490a1ba16284"
+              src="/images/crm-services.jpg"
               alt="CRM Services"
               fill
               className="object-cover"
-              unoptimized
             />
           </div>
         </div>

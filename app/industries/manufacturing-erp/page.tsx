@@ -5,6 +5,7 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
+import HeroBg from "@/public/images/HeroBg.jpg";
 import {
   ArrowRight,
   Database,
@@ -80,7 +81,7 @@ const MOCK_CASES: CaseStudy[] = [
     publishedAt: "2025-07-15",
     mainImage: {
       asset: {
-        url: "https://images.unsplash.com/photo-1581093588401-5b3f4a6a5b13?w=1400&q=80",
+        url: "/images/manufacturing-shopfloor.jpg",
       },
     },
     industry: [{ title: "Manufacturing" }],
@@ -103,7 +104,7 @@ const MOCK_CASES: CaseStudy[] = [
     publishedAt: "2025-05-22",
     mainImage: {
       asset: {
-        url: "https://images.unsplash.com/photo-1556761175-129418cb2dfe?w=1400&q=80",
+        url: "/images/manufacturing-planning.jpg",
       },
     },
     industry: [{ title: "Manufacturing" }],
@@ -823,8 +824,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
         <section
           className="relative pt-20 pb-12 text-white overflow-hidden min-h-[70svh] flex items-center justify-center"
           style={{
-            backgroundImage:
-              "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
+            backgroundImage: `url(${HeroBg.src})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",

@@ -5,6 +5,7 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
+import HeroBg from "@/public/images/HeroBg.jpg";
 import {
   ArrowRight,
   Database,
@@ -109,7 +110,7 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 80%",
         },
-      }
+      },
     );
 
     // LOGOS ANIMATION
@@ -131,7 +132,7 @@ function ClientLogosGrid() {
           trigger: sectionRef.current,
           start: "top 70%",
         },
-      }
+      },
     );
 
     return () => ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -225,7 +226,7 @@ const MOCK_CASES: CaseStudy[] = [
     publishedAt: "2025-08-02",
     mainImage: {
       asset: {
-        url: "https://images.unsplash.com/photo-1542831371-d531d36971e6?w=1400&q=80",
+        url: "/images/retail-omnichannel.jpg",
       },
     },
     industry: [{ title: "Retail" }],
@@ -249,7 +250,7 @@ const MOCK_CASES: CaseStudy[] = [
     publishedAt: "2025-06-10",
     mainImage: {
       asset: {
-        url: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1400&q=80",
+        url: "/images/retail-pos.jpg",
       },
     },
     industry: [{ title: "Retail" }],
@@ -487,7 +488,7 @@ async function sanityQueryFetch<T = any>(query: string): Promise<T> {
   }
 
   const url = `https://${projectId}.api.sanity.io/v1/data/query/${dataset}?query=${encodeURIComponent(
-    query
+    query,
   )}&v=${apiVersion}`;
 
   const headers: Record<string, string> = {};
@@ -530,7 +531,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
           setCases(result);
         } else {
           setCases(
-            MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Retail")
+            MOCK_CASES.filter((c) => c.industry?.[0]?.title === "Retail"),
           );
         }
       } catch (err) {
@@ -846,8 +847,7 @@ export default function RetailIndustryPageClient(): JSX.Element {
         <section
           className="relative pt-20 pb-12 text-white overflow-hidden min-h-[70svh] flex items-center justify-center"
           style={{
-            backgroundImage:
-              "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
+            backgroundImage: `url(${HeroBg.src})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",

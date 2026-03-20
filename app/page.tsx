@@ -9,6 +9,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { format } from "date-fns";
 import "swiper/css";
 import "swiper/css/pagination";
+import HeroBg from "@/public/images/HeroBg.jpg";
+import HeroImage from "@/public/images/HeroImage.png";
 import {
   ArrowRight,
   Code,
@@ -1643,8 +1645,7 @@ export default function Home(): JSX.Element {
         <section
           className="relative lg:min-h-[100vh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage:
-              "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
+            backgroundImage: `url(${HeroBg.src})`,
           }}
         >
           <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 items-center min-h-[130svh] lg:min-h-[100svh]">
@@ -1714,7 +1715,7 @@ export default function Home(): JSX.Element {
 
               {/* HERO IMAGE */}
               <Image
-                src="https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-1.png"
+                src={HeroImage}
                 alt="Corporate business executive"
                 width={680}
                 height={980}
@@ -1830,12 +1831,11 @@ export default function Home(): JSX.Element {
               {/* Left Image */}
               <div className="flex justify-center lg:justify-start">
                 <Image
-                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+                  src="/images/collaborate.jpg"
                   alt="Team collaboration"
                   width={500}
                   height={400}
                   className="rounded-2xl shadow-xl object-cover"
-                  priority
                 />
               </div>
 

@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import localFont from "next/font/local";
 import { Card, CardContent } from "@/components/ui/card";
+import HeroBg from "@/public/images/HeroBg.jpg";
 import {
   ArrowRight,
   ChevronDown,
@@ -107,8 +108,8 @@ function ClientLogosGrid() {
           <div className="rounded-full border border-blue-300 px-8 py-3 text-center max-w-4xl">
             <span className="text-blue-700 font-semibold text-base md:text-lg">
               All our clients are industry leaders in their segment. They places
-              their Trust in Techative and we delivered Visibility,
-              Productivity and Profitability.
+              their Trust in Techative and we delivered Visibility, Productivity
+              and Profitability.
             </span>
           </div>
         </div>
@@ -875,8 +876,7 @@ export default function AboutPage(): JSX.Element {
         <section
           className="relative h-[40vh] w-full overflow-hidden flex items-center"
           style={{
-            backgroundImage:
-              "url('https://ex-coders.com/html/brevon/assets/img/home-1/hero/hero-bg.jpg')",
+            backgroundImage: `url(${HeroBg.src})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
@@ -893,15 +893,18 @@ export default function AboutPage(): JSX.Element {
 
               {/* BREADCRUMB */}
               <div className="flex items-center justify-center gap-2 text-sm text-white/80">
-                <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition cursor-pointer">
-                  {/* Home Icon */}
-                <svg
-                  className="w-4 h-4 text-blue-400"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
+                <Link
+                  href="/"
+                  className="flex items-center gap-2 hover:opacity-80 transition cursor-pointer"
                 >
-                  <path d="M10.707 1.707a1 1 0 00-1.414 0l-7 7A1 1 0 003 10h1v7a1 1 0 001 1h4a1 1 0 001-1v-4h2v4a1 1 0 001 1h4a1 1 0 001-1v-7h1a1 1 0 00.707-1.707l-7-7z" />
-                </svg>
+                  {/* Home Icon */}
+                  <svg
+                    className="w-4 h-4 text-blue-400"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M10.707 1.707a1 1 0 00-1.414 0l-7 7A1 1 0 003 10h1v7a1 1 0 001 1h4a1 1 0 001-1v-4h2v4a1 1 0 001 1h4a1 1 0 001-1v-7h1a1 1 0 00.707-1.707l-7-7z" />
+                  </svg>
 
                   <span className="text-white/80 hover:text-white transition">
                     Home
@@ -1046,12 +1049,11 @@ export default function AboutPage(): JSX.Element {
               {/* Left Image */}
               <div className="flex justify-center lg:justify-start">
                 <Image
-                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+                  src="/images/collaborate.jpg"
                   alt="Team collaboration"
                   width={500}
                   height={400}
                   className="rounded-2xl shadow-xl object-cover"
-                  priority
                 />
               </div>
 

@@ -525,11 +525,10 @@ export default function ChatbotDevelopmentPageClient() {
 
           <div className="relative h-72 rounded overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a"
+              src="/images/chatbot-development.jpg"
               alt="Chatbot Development"
               fill
               className="object-cover"
-              unoptimized
             />
           </div>
         </div>

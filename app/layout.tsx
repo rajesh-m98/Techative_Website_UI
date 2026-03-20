@@ -62,7 +62,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* ================= 1. Google Tag Manager ================= */}
-        <Script id="gtm-head" strategy="beforeInteractive">
+        <Script id="gtm-head" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -114,15 +114,14 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* ================= 5. Microsoft Clarity (Delayed Load Fix) ================= */}
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        {/* ================= 5. Microsoft Clarity ================= */}
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
-            window.addEventListener("load", function () {
-              var script = document.createElement("script");
-              script.src = "https://www.clarity.ms/tag/v09az0yu36";
-              script.async = true;
-              document.head.appendChild(script);
-            });
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "v09az0yu36");
           `}
         </Script>
       </head>

@@ -527,11 +527,10 @@ export default function DigitalEngineeringPageClient() {
 
           <div className="relative h-72 rounded overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1553877522-43269d4ea984"
+              src="/images/digital-engineering.jpg"
               alt="Digital Engineering"
               fill
               className="object-cover"
-              unoptimized
             />
           </div>
         </div>
