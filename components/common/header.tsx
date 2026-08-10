@@ -97,7 +97,7 @@ export default function Header(props: HeaderProps) {
           />
         </Link>
 
-        <div className="hidden md:flex items-center gap-8 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full text-sm">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-6 bg-white/10 backdrop-blur-md px-6 xl:px-8 py-2.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">
           <Link href="/" className="hover:text-blue-400 transition">
             Home
           </Link>
@@ -144,9 +144,18 @@ export default function Header(props: HeaderProps) {
         </div>
 
         <div className="flex items-center gap-3">
+          <a
+            href="http://support.techative.in:1762"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-full border border-blue-400/50 text-blue-300 hover:bg-blue-600/20 hover:text-white transition text-xs xl:text-sm font-medium whitespace-nowrap"
+          >
+            Support
+          </a>
+
           <Link
             href="/contact"
-            className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-sm"
+            className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-xs xl:text-sm font-medium whitespace-nowrap"
           >
             Contact us
           </Link>

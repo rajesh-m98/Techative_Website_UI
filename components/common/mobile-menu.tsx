@@ -54,9 +54,18 @@ export default function MobileMenu() {
 
       <Link href="/careers">Careers</Link>
 
+      <a
+        href="http://support.techative.in:1762"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 text-center px-4 py-2 rounded-full border border-blue-400/50 text-blue-300 hover:bg-blue-600/20 transition font-medium"
+      >
+        Support
+      </a>
+
       <Link
         href="/contact"
-        className="mt-4 text-center px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition"
+        className="text-center px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition font-medium"
       >
         Contact Us
       </Link>

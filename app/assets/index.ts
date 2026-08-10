@@ -38,6 +38,13 @@ export const assets = {
     a1: "/images/A1-Steels-Logo.png",
     digi1: "/images/digi1-logo.png",
     imrf: "/images/IMRF.jpeg",
+    mec: "/images/Maharashtra Electronics Corporation.png",
+    giri: "/images/Giri Trading Agency Private Limited, Chennai.png",
+    nre: "/images/NRE Electronics _ Manjeri.png",
+    kcp: "/images/kwalitycoil-logo.webp",
+    kcpl: "/images/kwalitycoil-logo.webp",
+    vslIndia: "/images/VSL India.png",
+    within: "/images/Within-Logo.avif",
   },
   icons: {
     insta: "/icons/insta.svg",

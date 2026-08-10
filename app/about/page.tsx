@@ -54,6 +54,12 @@ const clientLogos: ClientLogo[] = [
   { label: "Angelform", src: assets?.images?.angel },
   { label: "KREA", src: assets?.images?.krea },
   { label: "IFMR", src: assets?.images?.imrf },
+  { label: "Maharashtra Electronics Corporation", src: assets?.images?.mec },
+  { label: "Giri Tradings", src: assets?.images?.giri },
+  { label: "National Radio Electronics", src: assets?.images?.nre },
+  { label: "Kwality Coil Products (P) Ltd", src: assets?.images?.kcpl },
+  { label: "VSL Constructions", src: assets?.images?.vslIndia },
+  { label: "Within", src: assets?.images?.within },
 ];
 
 function ClientLogosGrid() {
