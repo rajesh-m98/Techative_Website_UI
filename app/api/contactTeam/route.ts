@@ -112,8 +112,14 @@ Requirement : ${requirement}`;
     });
 
     return Response.json({ message: "Email sent successfully" });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error sending email:", error);
-    return Response.json({ error: "Failed to send email" }, { status: 500 });
+    return Response.json(
+      {
+        error: "Failed to send email",
+        details: error?.message || String(error),
+      },
+      { status: 500 }
+    );
   }
 }
