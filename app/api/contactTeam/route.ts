@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const mailTo = process.env.MAIL_TO || "[EMAIL_ADDRESS]";
+    const mailTo = process.env.MAIL_TO || "karthick@techative.in";
 
     const plainText = `Name : ${name}
 
