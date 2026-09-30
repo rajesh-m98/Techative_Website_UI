@@ -14,10 +14,18 @@ export default function Contact() {
     try {
       const formData = new FormData(e.currentTarget);
 
-      const res = await fetch("/api/contactTeam", {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
+      let res = await fetch(`${API_URL}/contacts/contactTeam`, {
         method: "POST",
         body: formData,
       });
+
+      if (!res.ok) {
+        res = await fetch("/api/contactTeam", {
+          method: "POST",
+          body: formData,
+        });
+      }
 
       if (!res.ok) throw new Error("Failed");
 
