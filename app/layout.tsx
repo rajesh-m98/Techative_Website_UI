@@ -74,7 +74,7 @@ export default function RootLayout({
 
         {/* ================= 2. Google Analytics (gtag.js) ================= */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-SZP0E16HXE"
+          src="https://www.googletagmanager.com/gtag/js?id=G-3N44YL3PL2"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -82,7 +82,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-SZP0E16HXE');
+            gtag('config', 'G-3N44YL3PL2');
           `}
         </Script>
 
