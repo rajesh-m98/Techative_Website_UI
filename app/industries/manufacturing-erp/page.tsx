@@ -5,7 +5,6 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
-import HeroBg from "@/public/images/HeroBg.jpg";
 import {
   ArrowRight,
   Database,
@@ -43,18 +42,13 @@ import { getAllCasestudy } from "@/services/casestudy.service";
 import { CaseStudyItem } from "@/services/models/casestudy.models";
 import { FaqItem } from "@/services/models/faq.models";
 import { getAllFaq } from "@/services/faq.service";
-import localFont from "next/font/local";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import ScrollColorText from "@/components/animation/ScrollColorText";
 import Header from "@/components/common/header";
+import Footer from "@/components/common/footer";
 import Contact from "@/components/common/contact";
-
-const font = localFont({
-  src: "../../fonts/PlusJakartaSans-Regular.ttf",
-  display: "swap",
-});
 
 type CaseStudy = {
   _id: string;
@@ -809,7 +803,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
   const headerWrapperRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className={`${font.className} min-h-screen bg-white`}>
+    <div className="min-h-screen bg-white">
       <Head>
         <title>Manufacturing ERP — Techative Solutions</title>
         <meta
@@ -821,42 +815,35 @@ export default function ManufacturingERPPageClient(): JSX.Element {
       <Header headerWrapperRef={headerWrapperRef} />
 
       <main className="min-h-screen bg-white">
-        <section
-          className="relative pt-20 pb-12 text-white overflow-hidden min-h-[70svh] flex items-center justify-center"
-          style={{
-            backgroundImage: `url(${HeroBg.src})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
-          {/* DARK OVERLAY */}
-
-          {/* CONTENT */}
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <section className="bg-ice-mesh border-b border-slate-200/80 pt-24 pb-10 sm:pt-28 sm:pb-12">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
               {/* LEFT CONTENT */}
-              <div className="py-8">
-                <h1 className="text-xl lg:text-2xl font-bold leading-snug">
-                  Precision-Driven Manufacturing ERP — SAP Business One for
-                  Manufacturers
+              <div>
+                <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan mb-2">
+                  Manufacturing Industry Accelerator
+                </span>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+                  Precision-Driven{" "}
+                  <span className="text-brand-cobalt">Manufacturing ERP</span>
                 </h1>
 
-                <p className="mt-4 text-lg text-blue-100 max-w-2xl">
+                <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
                   Centralize production planning, MRP, maintenance and shopfloor
                   intelligence to reduce costs and hit delivery timelines.
                 </p>
 
-                <div className="mt-6 flex flex-col sm:flex-row gap-4">
-                  <Link href="/contact">
-                    <button className="px-6 py-3 rounded-md bg-white text-blue-700 font-semibold hover:bg-blue-50 transition">
-                      Talk to an expert
-                    </button>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/contact"
+                    className="px-6 py-2.5 rounded-full bg-brand-cobalt hover:bg-brand-cobalt-dark text-white text-sm font-semibold btn-hover-lift"
+                  >
+                    Talk to an expert
                   </Link>
 
                   <Link
                     href="/insights/case-studies"
-                    className="inline-flex items-center gap-2 text-white underline underline-offset-4 hover:text-blue-200 transition"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cobalt hover:underline"
                   >
                     See manufacturing case studies{" "}
                     <ArrowRight className="w-4 h-4" />
@@ -864,7 +851,7 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                 </div>
 
                 {/* STATS */}
-                <div className="mt-8 grid grid-cols-3 gap-4">
+                <div className="mt-6 grid grid-cols-3 gap-3">
                   {(heroStats?.length
                     ? heroStats
                     : [
@@ -884,17 +871,19 @@ export default function ManufacturingERPPageClient(): JSX.Element {
                   ).map((s, i) => (
                     <div
                       key={i}
-                      className="bg-white/10 backdrop-blur p-4 rounded-lg"
+                      className="bg-white border border-slate-200 p-3 sm:p-4 rounded-xl shadow-sm"
                     >
-                      <div className="text-2xl font-bold">{s.value}</div>
-                      <div className="text-sm opacity-90">{s.label}</div>
+                      <div className="text-lg sm:text-2xl font-bold text-brand-cobalt">
+                        {s.value}
+                      </div>
+                      <div className="text-xs text-slate-600">{s.label}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* RIGHT IMAGE */}
-              <div className="relative h-64 md:h-80 w-full rounded-xl overflow-hidden shadow-2xl">
+              <div className="relative h-60 sm:h-72 md:h-80 w-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
                 <Image
                   src="https://static.vecteezy.com/system/resources/previews/000/663/855/original/vector-business-meeting-in-company-office.jpg"
                   alt="Manufacturing ERP"
@@ -907,239 +896,12 @@ export default function ManufacturingERPPageClient(): JSX.Element {
           </div>
         </section>
 
-        {/* <ClientLogosGrid /> */}
         <ManufacturingTabs />
-        {/* 
-        <CaseStudiesSection />
-
-        <FAQSection /> */}
         <div id="talktoexpert">
           <Contact />
         </div>
-
-        <div className="relative z-30">
-          <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
-            {/* BRAND */}
-            <div className="flex flex-col gap-6 col-span-2">
-              <Image
-                src="/images/TechativeLogo.png"
-                alt="logo"
-                width={270}
-                height={48}
-              />
-              <p className="text-sm text-white">
-                We specialize in delivering end-to-end, customized SAP Business
-                One solutions that streamline operations, improve efficiency,
-                and enable sustainable business growth.
-              </p>
-            </div>
-
-            {/* INDUSTRY */}
-            <div className="flex flex-col">
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Industry
-              </h3>
-              <ul className="flex flex-col gap-3 text-sm">
-                <li
-                  onClick={() => router.push("/industries/retail-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Retail
-                </li>
-                <li
-                  onClick={() => router.push("/industries/apparel-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Apparel
-                </li>
-                <li
-                  onClick={() => router.push("/industries/manufacturing-erp")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Manufacturing
-                </li>
-              </ul>
-            </div>
-
-            {/* QUICK LINKS */}
-            <div className="flex flex-col">
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Quick Links
-              </h3>
-              <ul className="flex flex-col gap-3 text-sm">
-                <li
-                  onClick={() => router.push("/about")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  About Us
-                </li>
-                <li
-                  onClick={() => router.push("/contact")}
-                  className="hover:text-gray-300 cursor-pointer"
-                >
-                  Contact Us
-                </li>
-              </ul>
-            </div>
-
-            {/* CONTACT */}
-            <div className="flex flex-col col-span-2 lg:col-span-1">
-              <h3 className="font-semibold text-lg mb-4 text-white">
-                Contact Us
-              </h3>
-              <div className="flex flex-col gap-4 text-sm">
-                <div className="flex items-start gap-3">
-                  <Image
-                    src="/icons/location.svg"
-                    alt="location"
-                    width={20}
-                    height={20}
-                  />
-                  <span>
-                    11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
-                    Chennai, Tamil Nadu 600016
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/icons/phone.svg"
-                    alt="phone"
-                    width={20}
-                    height={20}
-                  />
-                  <span>+91 - 9788882076</span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/icons/mail.svg"
-                    alt="mail"
-                    width={20}
-                    height={20}
-                  />
-                  <span>info@techative.in</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* BOTTOM BAR */}
-          <div className="w-full z-50 bg-blue-700 text-white">
-            <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
-              <p className="text-sm">
-                © Techative Solutions Private Limited 2025 All Rights Reserved
-              </p>
-
-              {/* SOCIAL LINKS */}
-              <div className="flex flex-row gap-4">
-                <a
-                  href="https://www.instagram.com/techativesolutions/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Image
-                    alt="Instagram"
-                    src="/icons/insta.svg"
-                    height={24}
-                    width={24}
-                    className="cursor-pointer"
-                  />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/company/techativesolutionspvtltd/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Image
-                    alt="LinkedIn"
-                    src="/icons/linkedin.svg"
-                    height={24}
-                    width={24}
-                    className="cursor-pointer"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* STICKY BRAND WATERMARK */}
-          <div className="sticky bottom-0 bg-white -z-10">
-            <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
-              <h1
-                className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
-        text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
-                aria-hidden
-              >
-                Techative
-              </h1>
-
-              <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
-                © 2025 Techative.INC.
-              </p>
-            </div>
-          </div>
-        </div>
       </main>
-    </div>
-  );
-}
-
-function MobileAccordion({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div>
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between hover:text-blue-400 transition"
-      >
-        {title}
-        <ChevronDown
-          className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-
-      {open && (
-        <div className="mt-3 ml-4 flex flex-col gap-3 text-white/80">
-          {children}
-        </div>
-      )}
-    </div>
-  );
-}
-function MobileMenu() {
-  return (
-    <div className="mt-10 flex flex-col gap-6 text-sm">
-      <Link href="/">Home</Link>
-      <Link href="/about">About Techative</Link>
-
-      <MobileAccordion title="Industries">
-        <Link href="/industries/retail-erp">Retail ERP</Link>
-        <Link href="/industries/manufacturing-erp">Manufacturing ERP</Link>
-        <Link href="/industries/apparel-erp">Apparel ERP</Link>
-      </MobileAccordion>
-
-      <MobileAccordion title="Insights">
-        <Link href="/insights/blog">Blogs</Link>
-        <Link href="/insights/case-studies">Case Studies</Link>
-      </MobileAccordion>
-
-      <Link href="/careers">Careers</Link>
-
-      <Link
-        href="/contact"
-        className="mt-4 text-center px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition"
-      >
-        Contact Us
-      </Link>
+      <Footer />
     </div>
   );
 }

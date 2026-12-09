@@ -7,9 +7,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import localFont from "next/font/local";
 import { Card, CardContent } from "@/components/ui/card";
-import HeroBg from "@/public/images/HeroBg.jpg";
 import {
   ArrowRight,
   ChevronDown,
@@ -28,12 +26,9 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 import ScrollColorText from "@/components/animation/ScrollColorText";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/common/header";
+import Footer from "@/components/common/footer";
 import Contact from "@/components/common/contact";
-
-const font = localFont({
-  src: "../fonts/PlusJakartaSans-Regular.ttf",
-  display: "swap",
-});
+import LogoMarquee from "@/components/home/LogoMarquee";
 
 type ClientLogo = {
   label: string;
@@ -176,37 +171,33 @@ function ClientLogosGrid() {
 
 function TestimonialCompact() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [touched, setTouched] = useState(false);
 
   const testimonials = [
     {
       name: "Digi1 Electronics",
       role: "Leading Electronics Retailer in Maharashtra & Gujarat",
-      image: "https://www.digi1.in/static/assets/img/digi1-logo.png",
+      image: "/images/digi1-logo.png",
       quote:
         "We are extremely pleased with the way Techative has implemented SAP in our organization. Their understanding of the domain and industry truly makes them stand out. The real-time reports and seamless third-party integrations have made the solution extremely useful. Our business and profitability have increased, and our pilferage is now zero. We strongly recommend Techative.",
     },
     {
       name: "Naidu Hall Family Store",
       role: "Legacy Apparel Retailer & Manufacturer in South India",
-      image:
-        "https://vnhnaiduhall.com/cdn/shop/files/Naiduhall.jpg?v=1667564629",
+      image: "/images/Naiduhall.png",
       quote:
         "As an 86-year-old fashion retail brand, we were looking for a robust ERP solution to seamlessly integrate our stores, warehouse, and back-office operations. Implementing SAP Business One HANA with Techative has been a game-changer. Inventory visibility, financial processes, and decision-making have improved significantly through real-time insights. The Techative team understood our unique needs and ensured a smooth implementation with reliable ongoing support.",
     },
     {
       name: "Nandilath G-Mart",
       role: "Leading Retail Electronics Giant in Kerala",
-      image:
-        "https://www.bing.com/th/id/OIP.XF0R8RZsQoevLpPN2MV9lgHaHa?w=194&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2",
+      image: "/images/Nandilath.png",
       quote:
         "Techative stood out for us because of their strong command over SAP Business One and their experience with multi-store retail environments. Their structured approach—from process mapping to deployment—was clear and well planned. Post go-live, their support has been prompt and dependable. Data flow across outlets, warehouse, and head office is now consistent and reliable.",
     },
     {
       name: "Pai International",
       role: "Retail Electronics Giant in Karnataka",
-      image:
-        "https://play-lh.googleusercontent.com/69XxPkyEtA02uBBWJ6Y69k8s0-_ulj8SxJ1pdEXnRM9PZiDuaG5XPQYXtVQnXW6GOvWr",
+      image: "/images/Pai.png",
       quote:
         "We have been working with Techative for over two years to implement SAP Business One across 200+ stores. They have been extremely professional, prompt, and cooperative, especially with third-party API integrations. Their industry knowledge and close collaboration have helped us continuously improve our business processes.",
     },
@@ -215,6 +206,7 @@ function TestimonialCompact() {
   /* AUTO SLIDE */
   useEffect(() => {
     const timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
     }, 5000);
 
@@ -224,138 +216,102 @@ function TestimonialCompact() {
   const active = testimonials[activeIndex];
 
   return (
-    <section id="testimonials" className="bg-blue-100 py-20 sm:py-28">
-      <div className="max-w-6xl mx-auto px-6 text-center">
+    <section
+      id="testimonials"
+      className="scroll-mt-20 bg-blue-band border-y border-blue-200/80 py-10 sm:py-14"
+    >
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
         {/* LABEL */}
-        <div className="flex justify-center mb-4 text-blue-600 text-sm font-semibold">
-          ★ CLIENT TESTIMONIALS
+        <div className="flex justify-center mb-2 text-brand-cyan text-xs font-bold uppercase tracking-wider">
+          ★ Client Testimonials
         </div>
 
-        <ScrollColorText
-          text="Client Experiences Inspire"
-          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-2"
-          fromColor="#00000055"
-          toColor="#2563eb"
-        />
-
-        <ScrollColorText
-          text="Business Trust"
-          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-14 sm:mb-20"
-          fromColor="#00000055"
-          toColor="#2563eb"
-        />
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-12 sm:mb-14">
+          Client Experiences Inspire{" "}
+          <span className="text-brand-cobalt">Business Trust</span>
+        </h2>
 
         {/* SLIDER */}
-        <div className="relative">
+        <div className="relative max-w-4xl mx-auto">
           {/* LEFT ARROW */}
           <button
+            type="button"
             aria-label="Previous testimonial"
             onClick={() => {
-              setTouched(true);
               setActiveIndex(
                 (activeIndex - 1 + testimonials.length) % testimonials.length,
               );
             }}
-            className={`
-              absolute left-2 sm:left-[-32px]
-              top-1/2 -translate-y-1/2
-              w-10 h-10 sm:w-14 sm:h-14
-              rounded-full
-              bg-white/90 backdrop-blur
-              border border-slate-200
-              shadow-lg
-              flex items-center justify-center
-              hover:bg-blue-600 hover:text-white
-              transition-all duration-300
-              z-20
-              ${!touched ? "animate-pulse" : ""}
-            `}
+            className="absolute left-2 sm:-left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:bg-brand-cobalt hover:text-white hover:border-brand-cobalt transition-all z-20"
           >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
 
           {/* RIGHT ARROW */}
           <button
+            type="button"
             aria-label="Next testimonial"
             onClick={() => {
-              setTouched(true);
               setActiveIndex((activeIndex + 1) % testimonials.length);
             }}
-            className={`
-              absolute right-2 sm:right-[-32px]
-              top-1/2 -translate-y-1/2
-              w-10 h-10 sm:w-14 sm:h-14
-              rounded-full
-              bg-white/90 backdrop-blur
-              border border-slate-200
-              shadow-lg
-              flex items-center justify-center
-              hover:bg-blue-600 hover:text-white
-              transition-all duration-300
-              z-20
-              ${!touched ? "animate-pulse" : ""}
-            `}
+            className="absolute right-2 sm:-right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:bg-brand-cobalt hover:text-white hover:border-brand-cobalt transition-all z-20"
           >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronRight className="w-5 h-5" />
           </button>
 
           {/* CARD */}
-          <div className="relative mx-auto max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.08)] px-4 sm:px-6 py-6">
+          <div className="relative bg-white rounded-3xl border border-blue-200/80 card-elevated px-4 sm:px-6 py-6">
             {/* LOGOS */}
-            <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center">
+            <div className="absolute -top-8 left-1/2 -translate-x-1/2 flex items-center">
               {testimonials.map((t, i) => (
-                <div
+                <button
                   key={i}
-                  className={`
-                    w-14 h-14 sm:w-16 sm:h-16
-                    rounded-full
-                    bg-white
-                    border-2
-                    flex items-center justify-center
-                    shadow-md
-                    transition-all
-                    ${
-                      i === activeIndex
-                        ? "border-blue-600 scale-110 z-20"
-                        : "border-slate-200 -ml-4 opacity-60"
-                    }
-                  `}
+                  type="button"
+                  aria-label={`View testimonial from ${t.name}`}
+                  onClick={() => setActiveIndex(i)}
+                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border-2 flex items-center justify-center shadow-sm transition-all ${
+                    i === activeIndex
+                      ? "border-brand-cobalt scale-110 z-20"
+                      : "border-slate-200 -ml-3 opacity-70 hover:opacity-100"
+                  }`}
                 >
                   <Image
                     src={t.image}
                     alt={t.name}
-                    width={64}
-                    height={64}
-                    className={`object-contain p-2 transition-all ${
+                    width={44}
+                    height={44}
+                    className={`object-contain p-1.5 transition-all ${
                       i === activeIndex ? "grayscale-0" : "grayscale"
                     }`}
                   />
-                </div>
+                </button>
               ))}
             </div>
 
             {/* CONTENT */}
-            <div className="bg-slate-50 rounded-2xl px-6 sm:px-16 py-12 sm:py-20 text-center">
-              <p className="text-base sm:text-lg text-slate-800 leading-relaxed mb-8 sm:mb-10">
-                {active.quote}
+            <div className="bg-brand-ice border border-blue-100 rounded-2xl px-6 sm:px-14 py-10 sm:py-12 text-center mt-2">
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                “{active.quote}”
               </p>
 
-              <p className="font-semibold text-slate-900">{active.name}</p>
-              <p className="text-sm text-slate-500">{active.role}</p>
+              <p className="font-bold text-slate-900">{active.name}</p>
+              <p className="text-xs sm:text-sm text-slate-500">{active.role}</p>
             </div>
           </div>
         </div>
 
         {/* DOTS */}
-        <div className="flex justify-center gap-3 mt-8 sm:mt-10">
+        <div className="flex justify-center gap-2.5 mt-6">
           {testimonials.map((_, i) => (
             <button
               key={i}
+              type="button"
+              aria-label={`Go to testimonial ${i + 1}`}
               onClick={() => setActiveIndex(i)}
-              className={`w-3 h-3 rounded-full transition ${
+              className={`w-2.5 h-2.5 rounded-full transition ${
                 activeIndex === i
-                  ? "bg-blue-600 scale-125"
-                  : "bg-slate-300 hover:bg-blue-400"
+                  ? "bg-brand-cobalt scale-125"
+                  : "bg-slate-300 hover:bg-brand-cobalt/50"
               }`}
             />
           ))}
@@ -875,106 +831,71 @@ export default function AboutPage(): JSX.Element {
   const headerWrapperRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className={`${font.className} min-h-screen `}>
+    <div className="min-h-screen bg-white">
       <Header headerWrapperRef={headerWrapperRef} />
       <main>
         {/* Hero */}
-        <section
-          className="relative h-[40vh] w-full overflow-hidden flex items-center"
-          style={{
-            backgroundImage: `url(${HeroBg.src})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
-          {/* DARK OVERLAY */}
-          <div className="absolute inset-0 " />
+        <section className="bg-ice-mesh border-b border-slate-200/80 pt-24 pb-10 sm:pt-28 sm:pb-12">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan mb-2">
+              About Techative Solutions
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3">
+              Our <span className="text-brand-cobalt">Story</span>
+            </h1>
 
-          {/* CONTENT */}
-          <div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-12">
-            <div className="w-full text-center text-white">
-              {/* TITLE */}
-              <h1 className="text-4xl lg:text-5xl font-bold mb-4">Our Story</h1>
-
-              {/* BREADCRUMB */}
-              <div className="flex items-center justify-center gap-2 text-sm text-white/80">
-                <Link
-                  href="/"
-                  className="flex items-center gap-2 hover:opacity-80 transition cursor-pointer"
-                >
-                  {/* Home Icon */}
-                  <svg
-                    className="w-4 h-4 text-blue-400"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M10.707 1.707a1 1 0 00-1.414 0l-7 7A1 1 0 003 10h1v7a1 1 0 001 1h4a1 1 0 001-1v-4h2v4a1 1 0 001 1h4a1 1 0 001-1v-7h1a1 1 0 00.707-1.707l-7-7z" />
-                  </svg>
-
-                  <span className="text-white/80 hover:text-white transition">
-                    Home
-                  </span>
-                </Link>
-
-                <span className="opacity-60">/</span>
-
-                <span className="text-white font-medium">About Us</span>
-              </div>
+            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-500">
+              <Link
+                href="/"
+                className="hover:text-brand-cobalt transition font-medium"
+              >
+                Home
+              </Link>
+              <span>/</span>
+              <span className="text-slate-900 font-semibold">About Us</span>
             </div>
           </div>
         </section>
 
         {/* Section: Our Story */}
-        <section className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div>
-              {/* <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
-                They understood our unique business needs, ensured smooth
-                implementation, and continue to provide reliable support.
-              </h2> */}
+        <section className="py-10 sm:py-12 bg-white">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Techative Solutions was founded with a simple belief — ERP systems
+              should empower business growth, not slow it down. Over 15 years,
+              our team has worked with dozens of organisations across Retail,
+              Manufacturing, Apparel Manufacturing and Trading, helping them
+              modernize operations, streamline processes, and make confident
+              business decisions.
+            </p>
 
-              <p className="text-slate-600 mb-5 text-xl leading-relaxed">
-                Techative Solutions was founded with a simple belief — ERP
-                systems should empower business growth, not slow it down. Over
-                15 years, our team has worked with dozens of organisations
-                across Retail, Manufacturing, Apparel Manufacturing and Trading,
-                helping them modernize operations, streamline processes, and
-                make confident business decisions.
-              </p>
-
-              <p className="text-slate-600 mb-6 text-xl leading-relaxed">
-                We’ve built ERP systems that think like your business, not like
-                software manuals — blending consulting intelligence with deep
-                technical expertise in SAP Business One and Oracle NetSuite.
-              </p>
-            </div>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+              We’ve built ERP systems that think like your business, not like
+              software manuals — blending consulting intelligence with deep
+              technical expertise in SAP Business One and Oracle NetSuite.
+            </p>
           </div>
         </section>
 
-        {/* <ClientLogosGrid /> */}
         {/* Section: Mission & Philosophy */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-10 sm:py-12 bg-brand-ice border-y border-slate-200/80">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             {/* Heading */}
             <div className="text-center mb-8">
-              <ScrollColorText
-                text="Every business has its own DNA — and so should its ERP."
-                className="text-xl lg:text-4xl font-bold mb-2"
-                fromColor="#00000055"
-                toColor="#2563eb"
-              />
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+                Every business has its own DNA —{" "}
+                <span className="text-brand-cobalt">and so should its ERP.</span>
+              </h2>
 
-              <p className="text-slate-600 max-w-3xl mt-6 mx-auto">
+              <p className="text-sm sm:text-base text-slate-600 max-w-3xl mt-3 mx-auto">
                 We Don’t Just Implement ERP — We Enable Transformation. Our
                 mission is to help leadership teams translate their business
-                vision into technology systems that actually deliver measurable
-                ROI.
+                vision into technology systems that deliver measurable ROI.
               </p>
             </div>
 
             {/* Cards */}
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-4 sm:gap-5">
               {[
                 {
                   title: "Tailored, not templated",
@@ -991,33 +912,12 @@ export default function AboutPage(): JSX.Element {
               ].map((item, index) => (
                 <div
                   key={index}
-                  className="
-            group relative overflow-hidden
-            p-6 rounded-lg
-            bg-white shadow
-            transition-all duration-300
-            hover:bg-blue-600
-            hover:shadow-xl
-          "
+                  className="group p-6 rounded-2xl bg-white border border-blue-200/80 card-elevated card-elevated-hover card-accent-top hover:border-brand-cobalt/50"
                 >
-                  <h3
-                    className="
-              font-semibold mb-2
-              text-slate-900
-              transition-colors duration-300
-              group-hover:text-white
-            "
-                  >
+                  <h3 className="font-bold text-base sm:text-lg mb-2 text-slate-900 group-hover:text-brand-cobalt transition-colors">
                     {item.title}
                   </h3>
-
-                  <p
-                    className="
-              text-sm text-slate-600
-              transition-colors duration-300
-              group-hover:text-blue-100
-            "
-                  >
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -1028,13 +928,7 @@ export default function AboutPage(): JSX.Element {
             <div className="mt-8 text-center">
               <Link
                 href="/contact"
-                className="
-          inline-flex items-center gap-2
-          px-6 py-3
-          bg-blue-600 hover:bg-blue-700
-          text-white font-semibold rounded-lg
-          transition
-        "
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-cobalt hover:bg-brand-cobalt-dark text-white font-semibold rounded-full text-sm btn-hover-lift"
               >
                 Schedule a Strategy Session
               </Link>
@@ -1042,222 +936,15 @@ export default function AboutPage(): JSX.Element {
           </div>
         </section>
 
-        <ClientLogosGrid />
+        <LogoMarquee />
         <TestimonialCompact />
 
-        {/* <CaseStudiesSection /> */}
-        <BlogPageClient />
-
-        {/* <FAQSection /> */}
-        <section className="py-20 lg:py-28 bg-blue-200">
-          <div className="bg-blue-200/20 px-6 py-8 md:px-20 md:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
-              {/* Left Image */}
-              <div className="flex justify-center lg:justify-start">
-                <Image
-                  src="/images/collaborate.jpg"
-                  alt="Team collaboration"
-                  width={500}
-                  height={400}
-                  className="rounded-2xl shadow-xl object-cover"
-                />
-              </div>
-
-              {/* Right Content */}
-              <div className="flex flex-col gap-8 items-center lg:items-start text-center lg:text-left">
-                <BlurText
-                  text="Ready to Collaborate With Us?"
-                  delay={150}
-                  animateBy="words"
-                  direction="top"
-                  className="font-bold whitespace-nowrap text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight uppercase text-blue-700"
-                />
-                <p className="text-base md:text-lg text-gray-800 max-w-xl">
-                  If you have a project or need help with ERP, cloud migration
-                  or product engineering, let’s talk. We love solving messy
-                  problems.
-                </p>
-                <Button
-                  asChild
-                  variant="default"
-                  id="contact-button"
-                  className="text-sm md:text-lg font-extrabold flex gap-2 items-center px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg"
-                >
-                  <Link href="/contact">
-                    Get in touch <ArrowRight className="w-5 h-5" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
         <div id="contact">
           <Contact />
         </div>
       </main>
 
-      <div className="relative z-30">
-        <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
-          {/* BRAND */}
-          <div className="flex flex-col gap-6 col-span-2">
-            <Image
-              src="/images/TechativeLogo.png"
-              alt="logo"
-              width={270}
-              height={48}
-            />
-            <p className="text-sm text-white">
-              We specialize in delivering end-to-end, customized SAP Business
-              One solutions that streamline operations, improve efficiency, and
-              enable sustainable business growth.
-            </p>
-          </div>
-
-          {/* INDUSTRY */}
-          <div className="flex flex-col">
-            <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
-            <ul className="flex flex-col gap-3 text-sm">
-              <li
-                onClick={() => router.push("/industries/retail-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Retail
-              </li>
-              <li
-                onClick={() => router.push("/industries/apparel-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Apparel
-              </li>
-              <li
-                onClick={() => router.push("/industries/manufacturing-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Manufacturing
-              </li>
-            </ul>
-          </div>
-
-          {/* QUICK LINKS */}
-          <div className="flex flex-col">
-            <h3 className="font-semibold text-lg mb-4 text-white">
-              Quick Links
-            </h3>
-            <ul className="flex flex-col gap-3 text-sm">
-              <li
-                onClick={() => router.push("/about")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                About Us
-              </li>
-              <li
-                onClick={() => router.push("/contact")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Contact Us
-              </li>
-            </ul>
-          </div>
-
-          {/* CONTACT */}
-          <div className="flex flex-col col-span-2 lg:col-span-1">
-            <h3 className="font-semibold text-lg mb-4 text-white">
-              Contact Us
-            </h3>
-            <div className="flex flex-col gap-4 text-sm">
-              <div className="flex items-start gap-3">
-                <Image
-                  src="/icons/location.svg"
-                  alt="location"
-                  width={20}
-                  height={20}
-                />
-                <span>
-                  11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
-                  Chennai, Tamil Nadu 600016
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/icons/phone.svg"
-                  alt="phone"
-                  width={20}
-                  height={20}
-                />
-                <span>+91 - 9788882076</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/icons/mail.svg"
-                  alt="mail"
-                  width={20}
-                  height={20}
-                />
-                <span>info@techative.in</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* BOTTOM BAR */}
-        <div className="w-full z-50 bg-blue-700 text-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
-            <p className="text-sm">
-              © Techative Solutions Private Limited 2025 All Rights Reserved
-            </p>
-
-            {/* SOCIAL LINKS */}
-            <div className="flex flex-row gap-4">
-              <a
-                href="https://www.instagram.com/techativesolutions/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="Instagram"
-                  src="/icons/insta.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/company/techativesolutionspvtltd/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="LinkedIn"
-                  src="/icons/linkedin.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* STICKY BRAND WATERMARK */}
-        <div className="sticky bottom-0 bg-white -z-10">
-          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
-            <h1
-              className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
-            text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
-              aria-hidden
-            >
-              Techative
-            </h1>
-
-            <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
-              © 2025 Techative.INC.
-            </p>
-          </div>
-        </div>
-      </div>
+      <Footer />
     </div>
   );
 }

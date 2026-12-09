@@ -1,12 +1,15 @@
-import MouseFollower from "@/components/animation/MouseFollower";
-import SmoothScroll from "@/components/animation/SmoothScroll";
 import "./globals.css";
 
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
+import WhatsAppFloat from "@/components/common/WhatsAppFloat";
+import EnterpriseChatbot from "@/components/common/EnterpriseChatbot";
 
-const inter = Inter({ subsets: ["latin"] });
+const plusJakarta = localFont({
+  src: "./fonts/PlusJakartaSans-Regular.ttf",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.techative.in"),
@@ -31,10 +34,10 @@ export const metadata: Metadata = {
     siteName: "www.techative.in",
     images: [
       {
-        url: "/assets/image/Authorized-SAP-Partner-in-Chennai.jpg",
+        url: "/images/SAPBusinessOne.jpg",
         width: 1200,
         height: 630,
-        alt: "Authorized SAP Partner in Chennai",
+        alt: "Techative Solutions - SAP Business One Partner in Chennai",
       },
     ],
     locale: "en_IN",
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SAP Software Solutions in Tamilnadu",
     description: "Trusted SAP Business One Partner in Chennai",
-    images: ["/assets/image/Authorized-SAP-Partner-in-Chennai.jpg"],
+    images: ["/images/SAPBusinessOne.jpg"],
   },
 
   verification: {
@@ -61,6 +64,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.clarity.ms" />
+        <link rel="dns-prefetch" href="https://bat.bing.com" />
+
         {/* ================= 1. Google Tag Manager ================= */}
         <Script id="gtm-head" strategy="afterInteractive">
           {`
@@ -82,13 +90,15 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-3N44YL3PL2');
+            gtag('config', 'G-3N44YL3PL2', { send_page_view: true });
           `}
         </Script>
 
         {/* ================= 3. Google Ads Phone Conversion Tag ================= */}
-        <Script id="google-ads-phone" strategy="afterInteractive">
+        <Script id="google-ads-phone" strategy="lazyOnload">
           {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
             gtag('config', 'AW-17860772548/jz9DCI7Gx4McEMSF18RC', {
               'phone_conversion_number': '+91 9788882076'
             });
@@ -96,7 +106,7 @@ export default function RootLayout({
         </Script>
 
         {/* ================= 4. Microsoft UET Tag (Microsoft Ads) ================= */}
-        <Script id="bing-uet" strategy="afterInteractive">
+        <Script id="bing-uet" strategy="lazyOnload">
           {`
             (function(w,d,t,r,u){
               var f,n,i;
@@ -126,7 +136,7 @@ export default function RootLayout({
         </Script>
       </head>
 
-      <body className={inter.className}>
+      <body className={plusJakarta.className}>
         {/* ================= 1. Google Tag Manager (noscript) ================= */}
         <noscript>
           <iframe
@@ -137,9 +147,9 @@ export default function RootLayout({
           />
         </noscript>
 
-        <SmoothScroll />
-        <MouseFollower />
         {children}
+        <WhatsAppFloat />
+        <EnterpriseChatbot />
       </body>
     </html>
   );

@@ -1,227 +1,376 @@
 "use client";
 
 import {
-  Mail,
+  ChevronDown,
   Menu,
+  X,
   Phone,
-  FileText,
   Database,
-  Smartphone,
+  Store,
+  Factory,
+  Shirt,
   Newspaper,
+  FileText,
+  Brain,
+  Smartphone,
+  Cloud,
+  Bot,
+  Briefcase,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
 import MobileMenu from "./mobile-menu";
-import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 function MenuCard({
   href,
   icon: Icon,
   title,
   desc,
+  onSelect,
 }: {
   href: string;
-  icon: any;
+  icon: React.ComponentType<{ className?: string }>;
   title: string;
   desc: string;
+  onSelect: () => void;
 }) {
   return (
     <Link
       href={href}
-      className="flex items-start gap-4 p-4 rounded-lg border border-slate-200 hover:shadow-md transition"
+      onClick={onSelect}
+      className="group flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-cobalt/40 hover:bg-brand-tint/60 hover:shadow-sm transition-all"
     >
-      <div className="w-12 h-12 rounded-md bg-blue-50 flex items-center justify-center">
-        <Icon className="w-6 h-6 text-blue-600" />
+      <div className="w-10 h-10 shrink-0 rounded-lg bg-brand-tint border border-blue-100 flex items-center justify-center group-hover:bg-brand-cobalt group-hover:border-brand-cobalt transition-colors">
+        <Icon className="w-5 h-5 text-brand-cobalt group-hover:text-white transition-colors" />
       </div>
       <div>
-        <h4 className="font-semibold text-slate-900">{title}</h4>
-        <p className="text-sm text-slate-600 mt-1">{desc}</p>
+        <h4 className="text-sm font-semibold text-slate-900 group-hover:text-brand-cobalt transition-colors">
+          {title}
+        </h4>
+        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{desc}</p>
       </div>
     </Link>
   );
 }
 
 type HeaderProps = {
-  headerWrapperRef: React.RefObject<HTMLDivElement>;
+  headerWrapperRef?: React.RefObject<HTMLDivElement>;
 };
 
-export default function Header(props: HeaderProps) {
-  const [openMenu, setOpenMenu] = useState<
-    "about" | "industries" | "insights" | null
-  >(null);
+type DropdownKey = "industries" | "services" | "insights" | null;
 
-  const toggle = (menu: "about" | "industries" | "insights") => {
+export default function Header({ headerWrapperRef }: HeaderProps) {
+  const internalRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = headerWrapperRef ?? internalRef;
+  const pathname = usePathname();
+
+  const [openMenu, setOpenMenu] = useState<DropdownKey>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const toggle = (menu: Exclude<DropdownKey, null>) => {
     setOpenMenu((prev) => (prev === menu ? null : menu));
   };
 
-  //   const [isScrolled, setIsScrolled] = useState(false);
-
-  //   useEffect(() => {
-  //     const threshold = 20;
-  //     const onScroll = () => {
-  //       setIsScrolled(window.scrollY > threshold);
-  //     };
-  //     onScroll();
-  //     window.addEventListener("scroll", onScroll, { passive: true });
-  //     return () => window.removeEventListener("scroll", onScroll);
-  //   }, []);
+  useEffect(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (
-        props.headerWrapperRef.current &&
-        !props.headerWrapperRef.current.contains(e.target as Node)
-      ) {
-        setOpenMenu(null); // 🔥 CLOSE DROPDOWN
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
 
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenu(null);
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [wrapperRef]);
 
   return (
     <header
-      ref={props.headerWrapperRef}
-      className="fixed top-0 z-50 bg-gradient-to-r from-[#0f172a] to-[#1e293b] w-screen"
+      ref={wrapperRef}
+      className="fixed top-0 left-0 right-0 z-50 w-full bg-gradient-to-r from-[#0F172A] via-[#152447] to-[#1D3B7A] backdrop-blur-md border-b border-brand-cyan/35 shadow-[0_6px_24px_rgba(15,23,42,0.28)]"
     >
-      <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between text-white">
-        <Link href="/">
+      <nav className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-[72px] flex items-center justify-between gap-3 text-white">
+        {/* LOGO */}
+        <Link
+          href="/"
+          className="flex items-center shrink-0 focus:outline-none"
+          aria-label="Techative Home"
+        >
           <Image
             src="/images/TechativeLogo.png"
-            alt="Techative"
-            width={140}
-            height={40}
+            alt="Techative Solutions"
+            width={144}
+            height={34}
             priority
+            className="h-6 sm:h-7 xl:h-8 w-auto object-contain"
           />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6 bg-white/10 backdrop-blur-md px-6 xl:px-8 py-2.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">
-          <Link href="/" className="hover:text-blue-400 transition">
+        {/* DESKTOP NAV (>= 1024px) */}
+        <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-white/10 backdrop-blur-sm border border-white/15 px-2 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-slate-200 shrink-0">
+          <Link
+            href="/"
+            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition whitespace-nowrap ${pathname === "/"
+                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
+                : "hover:text-white hover:bg-white/15"
+              }`}
+          >
             Home
           </Link>
 
-          <Link href="/about" className="hover:text-blue-400 transition">
-            About Techative
-          </Link>
-
-          <Link href="/#clients" className="hover:text-blue-400 transition">
-            Clients
-          </Link>
-
           <Link
-            href="/#testimonials"
-            className="hover:text-blue-400 transition"
+            href="/about"
+            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition whitespace-nowrap ${pathname === "/about"
+                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
+                : "hover:text-white hover:bg-white/15"
+              }`}
           >
-            Testimonials
+            About
           </Link>
 
           <button
+            type="button"
             onClick={() => toggle("industries")}
-            className="hover:text-blue-400 transition flex items-center gap-1"
+            aria-expanded={openMenu === "industries"}
+            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${openMenu === "industries" || pathname?.startsWith("/industries")
+                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
+                : "hover:text-white hover:bg-white/15"
+              }`}
           >
-            Industries <span className="text-xs">▾</span>
+            Industries
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${openMenu === "industries" ? "rotate-180" : ""
+                }`}
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => toggle("services")}
+            aria-expanded={openMenu === "services"}
+            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${openMenu === "services" || pathname?.startsWith("/services")
+                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
+                : "hover:text-white hover:bg-white/15"
+              }`}
+          >
+            Services
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${openMenu === "services" ? "rotate-180" : ""
+                }`}
+            />
           </button>
 
           <Link
-            href="/insights/blog"
-            className="hover:text-blue-400 transition"
+            href="/#clients"
+            className="px-2.5 xl:px-3 py-1.5 rounded-full hover:text-white hover:bg-white/15 transition whitespace-nowrap"
           >
-            Blogs
+            Clients
           </Link>
+
+          <button
+            type="button"
+            onClick={() => toggle("insights")}
+            aria-expanded={openMenu === "insights"}
+            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${openMenu === "insights" || pathname?.startsWith("/insights")
+                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
+                : "hover:text-white hover:bg-white/15"
+              }`}
+          >
+            Insights
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${openMenu === "insights" ? "rotate-180" : ""
+                }`}
+            />
+          </button>
 
           <Link
-            href="/insights/case-studies"
-            className="hover:text-blue-400 transition"
+            href="/careers"
+            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition whitespace-nowrap ${pathname === "/careers"
+                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
+                : "hover:text-white hover:bg-white/15"
+              }`}
           >
-            Case Studies
-          </Link>
-
-          <Link href="/careers" className="hover:text-blue-400 transition">
             Careers
           </Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        {/* ACTIONS + MOBILE TRIGGER */}
+        <div className="flex items-center gap-2 shrink-0">
+
+
           <a
             href="http://support.techative.in:1762"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-full border border-blue-400/50 text-blue-300 hover:bg-blue-600/20 hover:text-white transition text-xs xl:text-sm font-medium whitespace-nowrap"
+            onClick={() =>
+              trackEvent("cta_click", {
+                cta_name: "Support",
+                location: "navbar",
+              })
+            }
+            className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 rounded-full border border-sky-400/50 bg-white/10 text-sky-100 hover:bg-sky-400/20 hover:text-white transition text-xs xl:text-sm font-medium whitespace-nowrap"
           >
             Support
           </a>
 
           <Link
             href="/contact"
-            className="hidden md:inline-block px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 transition text-xs xl:text-sm font-medium whitespace-nowrap"
+            onClick={() =>
+              trackEvent("cta_click", {
+                cta_name: "Contact Us",
+                location: "navbar",
+              })
+            }
+            className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2 rounded-full bg-gradient-to-r from-brand-cobalt to-brand-cyan hover:from-brand-cobalt-dark hover:to-sky-600 text-white shadow-sm btn-hover-lift text-xs xl:text-sm font-semibold whitespace-nowrap"
           >
-            Contact us
+            Contact Us
           </Link>
 
-          {/* MOBILE SLIDER */}
-          <div className="md:hidden">
-            <Sheet>
+          {/* MOBILE & TABLET DRAWER (< 1024px) */}
+          <div className="lg:hidden">
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <button className="p-2 rounded-md hover:bg-blue-500/10 transition">
-                  <Menu className="w-6 h-6 text-white" />
+                <button
+                  type="button"
+                  aria-label="Open navigation menu"
+                  className="p-2 rounded-lg border border-white/20 bg-white/10 text-white hover:bg-white/20 transition"
+                >
+                  {mobileOpen ? (
+                    <X className="w-5 h-5" />
+                  ) : (
+                    <Menu className="w-5 h-5" />
+                  )}
                 </button>
               </SheetTrigger>
 
               <SheetContent
-                side="left"
-                className="bg-[#0f172a] text-white w-[280px]"
+                side="right"
+                className="bg-white text-slate-900 w-[300px] sm:w-[340px] border-l border-slate-200 p-0 overflow-y-auto"
               >
-                <MobileMenu />
+                <MobileMenu onNavigate={() => setMobileOpen(false)} />
               </SheetContent>
             </Sheet>
           </div>
         </div>
       </nav>
 
+      {/* DESKTOP MEGA DROPDOWN */}
       {openMenu && (
         <div
-          className="absolute left-0 top-full w-full bg-white border-t shadow-xl"
+          className="hidden lg:block absolute left-0 top-full w-full bg-white/95 backdrop-blur-lg border-b border-slate-200 shadow-xl"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6">
             {openMenu === "industries" && (
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-3 gap-4">
                 <MenuCard
                   href="/industries/retail-erp"
-                  icon={FileText}
-                  title="Retail Solution"
-                  desc="POS & omnichannel systems"
+                  icon={Store}
+                  title="Retail ERP Solution"
+                  desc="Online & Hybrid POS, omnichannel promotions, and store operations"
+                  onSelect={() => setOpenMenu(null)}
                 />
                 <MenuCard
                   href="/industries/manufacturing-erp"
-                  icon={Database}
-                  title="Manufacturing Solution"
-                  desc="Production & planning"
+                  icon={Factory}
+                  title="Manufacturing ERP Solution"
+                  desc="MRP, shop-floor planning, quality control, and traceability"
+                  onSelect={() => setOpenMenu(null)}
                 />
                 <MenuCard
                   href="/industries/apparel-erp"
+                  icon={Shirt}
+                  title="Apparel ERP Solution"
+                  desc="PLM, style/size matrix, job work, and garment lifecycle"
+                  onSelect={() => setOpenMenu(null)}
+                />
+              </div>
+            )}
+
+            {openMenu === "services" && (
+              <div className="grid grid-cols-3 gap-4">
+                <MenuCard
+                  href="/services/sap-b1"
+                  icon={Database}
+                  title="SAP Business One"
+                  desc="End-to-end SAP B1 & HANA implementation and support"
+                  onSelect={() => setOpenMenu(null)}
+                />
+                <MenuCard
+                  href="/services/ai-development"
+                  icon={Brain}
+                  title="AI Development"
+                  desc="Intelligent automation, forecasting, and enterprise AI workflows"
+                  onSelect={() => setOpenMenu(null)}
+                />
+                <MenuCard
+                  href="/services/mobile-app"
                   icon={Smartphone}
-                  title="Apparel Solution"
-                  desc="PLM & garment lifecycle"
+                  title="Mobile App Development"
+                  desc="Salesperson, warehouse, and field-force apps integrated with ERP"
+                  onSelect={() => setOpenMenu(null)}
+                />
+                <MenuCard
+                  href="/services/cloud-platforms"
+                  icon={Cloud}
+                  title="Cloud Platforms"
+                  desc="AWS, Azure & Google Cloud hosting, migration, and DevOps"
+                  onSelect={() => setOpenMenu(null)}
+                />
+                <MenuCard
+                  href="/services/chatbot-development"
+                  icon={Bot}
+                  title="Chatbot Development"
+                  desc="WhatsApp & web conversational assistants for support and sales"
+                  onSelect={() => setOpenMenu(null)}
+                />
+                <MenuCard
+                  href="/services/programme-mgmt"
+                  icon={Briefcase}
+                  title="Programme Management"
+                  desc="Enterprise rollout governance, audit, and change management"
+                  onSelect={() => setOpenMenu(null)}
                 />
               </div>
             )}
 
             {openMenu === "insights" && (
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-3 gap-4">
                 <MenuCard
                   href="/insights/blog"
                   icon={Newspaper}
-                  title="Blogs"
-                  desc="ERP trends & insights"
+                  title="Blogs & Articles"
+                  desc="ERP trends, SAP B1 tips, and digital transformation guides"
+                  onSelect={() => setOpenMenu(null)}
                 />
                 <MenuCard
                   href="/insights/case-studies"
                   icon={FileText}
                   title="Case Studies"
-                  desc="Real-world ERP impact"
+                  desc="Real client outcomes across retail, manufacturing & apparel"
+                  onSelect={() => setOpenMenu(null)}
+                />
+                <MenuCard
+                  href="/#testimonials"
+                  icon={FileText}
+                  title="Client Testimonials"
+                  desc="Hear from enterprise leaders running on Techative ERP"
+                  onSelect={() => setOpenMenu(null)}
                 />
               </div>
             )}

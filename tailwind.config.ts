@@ -60,6 +60,14 @@ const config: Config = {
           '4': 'hsl(var(--chart-4))',
           '5': 'hsl(var(--chart-5))',
         },
+        brand: {
+          navy: '#0F172A',
+          cobalt: '#1D4ED8',
+          'cobalt-dark': '#1E40AF',
+          cyan: '#0EA5E9',
+          ice: '#E6F0FF',
+          tint: '#DBEAFE',
+        },
       },
       keyframes: {
         'accordion-down': {
@@ -78,10 +86,20 @@ const config: Config = {
             height: '0',
           },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        'marquee-reverse': {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0%)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        marquee: 'marquee 32s linear infinite',
+        'marquee-reverse': 'marquee-reverse 36s linear infinite',
       },
     },
   },

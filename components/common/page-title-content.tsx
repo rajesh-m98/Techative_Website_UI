@@ -1,62 +1,33 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { Draggable, SplitText } from "gsap/all";
-import { useRef } from "react";
+import Reveal from "@/components/animation/Reveal";
 
 type PageTitleContentProps = {
   title: string;
   subtitle?: string;
 };
 
-gsap.registerPlugin(Draggable, SplitText);
-
 export default function PageTitleContent(props: PageTitleContentProps) {
-  const textRef = useRef<HTMLDivElement | null>(null);
-  const splitRef = useRef<SplitText | null>(null);
-
-  useGSAP(() => {
-    if (!textRef.current) return;
-
-    splitRef.current = new SplitText(textRef.current, {
-      type: "words,chars",
-    });
-
-    gsap.from(splitRef.current.chars, {
-      duration: 0.3,
-      opacity: 0,
-      y: 10,
-      stagger: 0.03,
-      ease: "power2.out",
-      filter: "blur(12px)",
-    });
-
-    return () => {
-      splitRef.current?.revert();
-    };
-  }, []);
+  const words = props.title.trim().split(" ");
+  const lastWord = words.pop();
 
   return (
-    <section className="flex flex-row justify-between bg-white text-black pt-24 xl:pt-32 px-5 sm:px-10 lg:px-20 items-center">
-      <h2
-        className="font-brockmann font-semibold text-3xl md:text-5xl lg:text-6xl xl:text-8xl py-10 w-full bg-no-repeat bg-cover bg-center"
-        ref={textRef}
-      >
-        {(() => {
-          const words = props.title.trim().split(" ");
-          const lastWord = words.pop();
-          return (
-            <>
-              {words.join(" ")}{" "}
-              <span className="text-blue-300">{lastWord}</span>
-            </>
-          );
-        })()}
-      </h2>
-      {props.subtitle && (
-        <h4 className="font-geist h-full text-lg w-full">{props.subtitle}</h4>
-      )}
+    <section className="bg-ice-mesh border-b border-slate-200/80 pt-24 pb-8 sm:pt-28 sm:pb-10">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <Reveal immediate variant="fade-up" duration={0.35}>
+          <h1 className="font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight">
+            {words.join(" ")}{" "}
+            <span className="text-brand-cobalt">{lastWord}</span>
+          </h1>
+        </Reveal>
+        {props.subtitle && (
+          <Reveal immediate variant="fade-up" delay={0.08} duration={0.35}>
+            <p className="text-sm sm:text-base text-slate-600 max-w-xl">
+              {props.subtitle}
+            </p>
+          </Reveal>
+        )}
+      </div>
     </section>
   );
 }

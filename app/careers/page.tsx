@@ -1,22 +1,12 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
 import PageTitleContent from "@/components/common/page-title-content";
-import { ChevronDown } from "lucide-react";
-import localFont from "next/font/local";
-import ScrollColorText from "@/components/animation/ScrollColorText";
 import Header from "@/components/common/header";
-
-const font = localFont({
-  src: "../fonts/PlusJakartaSans-Regular.ttf",
-  display: "swap",
-});
+import Footer from "@/components/common/footer";
+import { trackEvent } from "@/lib/analytics";
 
 export default function HiringPage() {
-  const router = useRouter();
   const headerWrapperRef = useRef<HTMLDivElement>(null);
 
   const [loading, setLoading] = useState(false);
@@ -38,6 +28,11 @@ export default function HiringPage() {
 
       if (!res.ok) throw new Error("Failed");
 
+      trackEvent("generate_lead", {
+        form_location: "careers_page",
+        inquiry_type: formData.get("careerType")?.toString() || "Career",
+      });
+
       setShowSuccess(true);
       e.currentTarget.reset();
 
@@ -50,118 +45,126 @@ export default function HiringPage() {
   };
 
   return (
-    <div className={`${font.className} min-h-screen bg-white`}>
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <Header headerWrapperRef={headerWrapperRef} />
-      <PageTitleContent title="Careers at Techative" />
+      <PageTitleContent
+        title="Careers at Techative"
+        subtitle="Explore technical and functional ERP roles and grow with us."
+      />
 
-      <div className="max-w-5xl mx-auto px-6 py-4">
-        <section className="py-4">
-          <ScrollColorText
-            text="Apply for a Career With Us"
-            className="text-3xl lg:text-5xl font-bold mb-4"
-            fromColor="#00000055"
-            toColor="#2563eb"
-          />
-          <p className="text-slate-600 max-w-2xl mb-8">
-            Explore technical and non-technical opportunities and grow your
-            career with us.
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div className="mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            Apply for a Career{" "}
+            <span className="text-brand-cobalt">With Us</span>
+          </h2>
+          <p className="text-sm text-slate-600 mt-1.5">
+            Share your experience and our HR team will connect with you.
           </p>
+        </div>
 
-          <div className="bg-white rounded-2xl p-8 border shadow-sm">
-            <form
-              onSubmit={handleSubmit}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-            >
-              {[
-                { name: "fullName", label: "Full Name" },
-                { name: "email", label: "Email", type: "email" },
-                { name: "contactNumber", label: "Contact Number", type: "tel" },
-                { name: "currentRole", label: "Current Role" },
-                { name: "position", label: "Position Applying For" },
-              ].map(({ name, label, type }) => (
-                <div key={name} className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-[#0B1140]">
-                    {label}*
-                  </label>
-                  <input
-                    name={name}
-                    type={type ?? "text"}
-                    required
-                    onInput={
-                      type === "tel"
-                        ? (e) => {
-                            e.currentTarget.value =
-                              e.currentTarget.value.replace(/[^0-9]/g, "");
-                          }
-                        : undefined
-                    }
-                    maxLength={type === "tel" ? 15 : undefined}
-                    className="h-14 bg-[#F5F6F4] rounded-xl border px-6 text-sm"
-                  />
-                </div>
-              ))}
-
-              <div className="flex flex-col gap-2">
-                <label>Career Type*</label>
-                <select
-                  name="careerType"
-                  required
-                  className="h-14 bg-[#F5F6F4] rounded-xl border px-6"
-                >
-                  <option value="">Select</option>
-                  <option>Technical</option>
-                  <option>Non-Technical</option>
-                </select>
-              </div>
-
-              <div className="sm:col-span-2 flex flex-col gap-2">
-                <label>Primary Skills</label>
+        <div className="bg-white rounded-2xl p-5 sm:p-8 border border-blue-200/80 card-elevated">
+          <form
+            onSubmit={handleSubmit}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
+            {[
+              { name: "fullName", label: "Full Name" },
+              { name: "email", label: "Email", type: "email" },
+              { name: "contactNumber", label: "Contact Number", type: "tel" },
+              { name: "currentRole", label: "Current Role" },
+              { name: "position", label: "Position Applying For" },
+            ].map(({ name, label, type }) => (
+              <div key={name} className="flex flex-col gap-1.5">
+                <label className="text-xs font-semibold text-slate-700">
+                  {label}*
+                </label>
                 <input
-                  name="skills"
-                  className="h-14 bg-[#F5F6F4] rounded-xl border px-6 text-sm"
+                  name={name}
+                  type={type ?? "text"}
+                  required
+                  onInput={
+                    type === "tel"
+                      ? (e) => {
+                          e.currentTarget.value =
+                            e.currentTarget.value.replace(/[^0-9]/g, "");
+                        }
+                      : undefined
+                  }
+                  maxLength={type === "tel" ? 15 : undefined}
+                  className="h-11 bg-brand-ice rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
                 />
               </div>
+            ))}
 
-              <div className="sm:col-span-2">
-                <textarea
-                  name="coverNote"
-                  rows={6}
-                  placeholder="Why would you like to join us?"
-                  className="w-full bg-[#F5F6F4] rounded-xl border px-6 py-4"
-                />
-              </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-slate-700">
+                Career Type*
+              </label>
+              <select
+                name="careerType"
+                required
+                className="h-11 bg-brand-ice rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
+              >
+                <option value="">Select</option>
+                <option>Technical</option>
+                <option>Non-Technical</option>
+              </select>
+            </div>
 
-              <div className="sm:col-span-2 flex justify-end gap-4">
-                {error && <span className="text-red-600 text-sm">{error}</span>}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full disabled:opacity-50"
-                >
-                  {loading ? "Submitting..." : "Apply Now ▸"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </section>
-      </div>
+            <div className="sm:col-span-2 flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-slate-700">
+                Primary Skills
+              </label>
+              <input
+                name="skills"
+                className="h-11 bg-brand-ice rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
+              />
+            </div>
 
-      {/* ✅ SUCCESS POPUP */}
+            <div className="sm:col-span-2">
+              <label className="text-xs font-semibold text-slate-700">
+                Cover Note
+              </label>
+              <textarea
+                name="coverNote"
+                rows={4}
+                placeholder="Why would you like to join us?"
+                className="mt-1.5 w-full bg-brand-ice rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
+              />
+            </div>
+
+            <div className="sm:col-span-2 flex justify-end items-center gap-4">
+              {error && <span className="text-red-600 text-xs">{error}</span>}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full sm:w-auto bg-brand-cobalt hover:bg-brand-cobalt-dark text-white px-7 py-2.5 rounded-full text-sm font-semibold btn-hover-lift disabled:opacity-50"
+              >
+                {loading ? "Submitting..." : "Apply Now ▸"}
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <Footer />
+
       {showSuccess && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-xl">
-            <div className="h-14 w-14 mx-auto flex items-center justify-center rounded-full bg-green-100 text-green-600 text-2xl">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-xl border border-slate-200">
+            <div className="h-14 w-14 mx-auto flex items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-2xl">
               ✓
             </div>
-            <h3 className="text-xl font-semibold mt-4">
+            <h3 className="text-xl font-bold mt-4 text-slate-900">
               Application Submitted
             </h3>
-            <p className="text-slate-600 mt-2">
+            <p className="text-sm text-slate-600 mt-2">
               Our HR team will get in touch with you soon.
             </p>
             <button
               onClick={() => setShowSuccess(false)}
-              className="mt-6 bg-blue-600 text-white px-6 py-2 rounded-full"
+              className="mt-6 bg-brand-cobalt text-white px-6 py-2 rounded-full text-sm font-semibold"
             >
               Close
             </button>

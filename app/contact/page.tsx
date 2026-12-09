@@ -2,16 +2,11 @@
 
 import React, { useRef, useState } from "react";
 import Header from "@/components/common/header";
+import Footer from "@/components/common/footer";
 import PageTitleContent from "@/components/common/page-title-content";
-
-import localFont from "next/font/local";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-
-const font = localFont({
-  src: "../fonts/PlusJakartaSans-Regular.ttf",
-  display: "swap",
-});
+import { Mail, MapPin, PhoneCall } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
   const headerWrapperRef = useRef<HTMLDivElement>(null);
@@ -32,41 +27,101 @@ export default function Contact() {
         method: "POST",
         body: formData,
       });
-      console.log(res);
 
-      if (res.status !== 200) throw new Error("Failed");
-      else {
-        const email = formData.get("email")?.toString() || "";
-        const phone = formData.get("contactNumber")?.toString() || "";
-        localStorage.setItem("userEmail", email);
-        localStorage.setItem("userPhone", phone);
-        router.push("/contact/success");
-      }
+      if (!res.ok) throw new Error("Failed");
+
+      const email = formData.get("email")?.toString() || "";
+      const phone = formData.get("contactNumber")?.toString() || "";
+      const inquiryType = formData.get("inquiryType")?.toString() || "General";
+      trackEvent("generate_lead", {
+        form_location: "contact_page",
+        inquiry_type: inquiryType,
+      });
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userPhone", phone);
+      router.push("/contact/success");
     } catch {
       setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className={`${font.className} min-h-screen bg-white`}>
+    <div className="min-h-screen bg-white text-slate-900">
       <Header headerWrapperRef={headerWrapperRef} />
 
       <main id="contact">
-        <PageTitleContent title="Contact Us" />
+        <PageTitleContent
+          title="Contact Us"
+          subtitle="Speak directly with our SAP Business One & enterprise software team."
+        />
 
-        <section className="py-10">
-          <div className="max-w-5xl mx-auto px-6">
-            <h2 className="text-3xl lg:text-5xl font-bold text-center text-blue-600">
-              Call us for a Free Demo +91 – 9788882076
-            </h2>
-            <p className="text-xl text-slate-600 mt-4 font-semibold text-center md:text-center">
-              Let us call back
-            </p>
+        <section className="py-10 sm:py-14 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            {/* INFO COLUMN */}
+            <div className="lg:col-span-5 rounded-2xl bg-blue-band border border-blue-200/80 card-elevated p-6 space-y-5">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-cyan">
+                  Free Demo &amp; Consultation
+                </span>
+                <h2 className="text-2xl font-bold text-slate-900 mt-1">
+                  Let&apos;s Discuss Your ERP Roadmap
+                </h2>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Share your requirements and our team will schedule a tailored
+                  walkthrough.
+                </p>
+              </div>
 
-            <div className="bg-white rounded-2xl p-8 border shadow-sm mt-8">
+              <div className="space-y-3">
+                <a
+                  href="tel:+919788882076"
+                  onClick={() =>
+                    trackEvent("phone_call_click", { location: "contact_page" })
+                  }
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-brand-cobalt/40 transition"
+                >
+                  <PhoneCall className="w-5 h-5 text-brand-cobalt shrink-0" />
+                  <div>
+                    <p className="text-xs text-slate-500">Phone</p>
+                    <p className="text-sm font-bold text-slate-900">
+                      +91 – 9788882076
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href="mailto:info@techative.in"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-brand-cobalt/40 transition"
+                >
+                  <Mail className="w-5 h-5 text-brand-cobalt shrink-0" />
+                  <div>
+                    <p className="text-xs text-slate-500">Email</p>
+                    <p className="text-sm font-bold text-slate-900">
+                      info@techative.in
+                    </p>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
+                  <MapPin className="w-5 h-5 text-brand-cobalt shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-xs text-slate-500">Office</p>
+                    <p className="text-sm text-slate-700 leading-snug">
+                      11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
+                      Chennai, Tamil Nadu 600016
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* FORM COLUMN */}
+            <div className="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-8 border border-blue-200/80 card-elevated">
               <form
                 onSubmit={handleSubmit}
-                className="grid grid-cols-1 sm:grid-cols-2 gap-5"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4"
               >
                 {[
                   { name: "name", label: "Name" },
@@ -75,8 +130,8 @@ export default function Contact() {
                   { name: "industry", label: "Industry" },
                   { name: "contactNumber", label: "Contact Number", type: "tel" },
                 ].map(({ name, label, type }) => (
-                  <div key={name} className="flex flex-col gap-2">
-                    <label className="text-sm font-medium text-[#0B1140]">
+                  <div key={name} className="flex flex-col gap-1.5">
+                    <label className="text-xs font-semibold text-slate-700">
                       {label}*
                     </label>
                     <input
@@ -86,25 +141,25 @@ export default function Contact() {
                       onInput={
                         type === "tel"
                           ? (e) => {
-                              e.currentTarget.value = e.currentTarget.value.replace(
-                                /[^0-9]/g,
-                                ""
-                              );
+                              e.currentTarget.value =
+                                e.currentTarget.value.replace(/[^0-9]/g, "");
                             }
                           : undefined
                       }
                       maxLength={type === "tel" ? 15 : undefined}
-                      className="h-14 bg-[#F5F6F4] rounded-xl border px-6 text-sm"
+                      className="h-11 bg-brand-ice rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
                     />
                   </div>
                 ))}
 
-                <div className="flex flex-col gap-2">
-                  <label>Inquiry Type*</label>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-semibold text-slate-700">
+                    Inquiry Type*
+                  </label>
                   <select
                     name="inquiryType"
                     required
-                    className="h-14 bg-[#F5F6F4] rounded-xl px-6"
+                    className="h-11 bg-brand-ice rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
                   >
                     <option>General</option>
                     <option>Sales</option>
@@ -112,36 +167,28 @@ export default function Contact() {
                   </select>
                 </div>
 
-                {/* <div className="sm:col-span-2 flex flex-col gap-2">
-                  <label>Company Turnover*</label>
-                  <select
-                    name="companyTurnover"
-                    required
-                    className="h-14 bg-[#F5F6F4] rounded-xl px-6"
-                  >
-                    <option>15Cr – 25Cr</option>
-                    <option>25Cr – 50Cr</option>
-                    <option>50Cr+</option>
-                  </select>
-                </div> */}
-
                 <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-slate-700">
+                    Message
+                  </label>
                   <textarea
                     name="message"
-                    rows={6}
+                    rows={4}
                     placeholder="Write your message..."
-                    className="w-full bg-[#F5F6F4] rounded-xl border px-6 py-4"
+                    className="mt-1.5 w-full bg-brand-ice rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
                   />
                 </div>
 
-                <div className="sm:col-span-2 flex justify-end items-center gap-4">
+                <div className="sm:col-span-2 flex flex-col sm:flex-row justify-end items-center gap-3">
                   {error && (
-                    <span className="text-sm text-red-600">{error}</span>
+                    <span className="text-xs text-red-600 font-medium">
+                      {error}
+                    </span>
                   )}
                   <button
                     type="submit"
                     disabled={loading}
-                    className="bg-blue-600 text-white px-8 py-3 rounded-full disabled:opacity-50"
+                    className="w-full sm:w-auto bg-brand-cobalt hover:bg-brand-cobalt-dark text-white px-7 py-2.5 rounded-full text-sm font-semibold btn-hover-lift disabled:opacity-50"
                   >
                     {loading ? "Sending..." : "Submit ▸"}
                   </button>
@@ -151,168 +198,8 @@ export default function Contact() {
           </div>
         </section>
       </main>
-      <div className="relative z-30">
-        <div className="bg-blue-700 z-50 text-white mx-auto px-6 lg:px-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 py-12 border-b border-white/20">
-          {/* BRAND */}
-          <div className="flex flex-col gap-6 col-span-2">
-            <Image
-              src="/images/TechativeLogo.png"
-              alt="logo"
-              width={270}
-              height={48}
-            />
-            <p className="text-sm text-white">
-              We specialize in delivering end-to-end, customized SAP Business
-              One solutions that streamline operations, improve efficiency, and
-              enable sustainable business growth.
-            </p>
-          </div>
 
-          {/* INDUSTRY */}
-          <div className="flex flex-col">
-            <h3 className="font-semibold text-lg mb-4 text-white">Industry</h3>
-            <ul className="flex flex-col gap-3 text-sm">
-              <li
-                onClick={() => router.push("/industries/retail-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Retail
-              </li>
-              <li
-                onClick={() => router.push("/industries/apparel-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Apparel
-              </li>
-              <li
-                onClick={() => router.push("/industries/manufacturing-erp")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Manufacturing
-              </li>
-            </ul>
-          </div>
-
-          {/* QUICK LINKS */}
-          <div className="flex flex-col">
-            <h3 className="font-semibold text-lg mb-4 text-white">
-              Quick Links
-            </h3>
-            <ul className="flex flex-col gap-3 text-sm">
-              <li
-                onClick={() => router.push("/about")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                About Us
-              </li>
-              <li
-                onClick={() => router.push("/contact")}
-                className="hover:text-gray-300 cursor-pointer"
-              >
-                Contact Us
-              </li>
-            </ul>
-          </div>
-
-          {/* CONTACT */}
-          <div className="flex flex-col col-span-2 lg:col-span-1">
-            <h3 className="font-semibold text-lg mb-4 text-white">
-              Contact Us
-            </h3>
-            <div className="flex flex-col gap-4 text-sm">
-              <div className="flex items-start gap-3">
-                <Image
-                  src="/icons/location.svg"
-                  alt="location"
-                  width={20}
-                  height={20}
-                />
-                <span>
-                  11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
-                  Chennai, Tamil Nadu 600016
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/icons/phone.svg"
-                  alt="phone"
-                  width={20}
-                  height={20}
-                />
-                <span>+91 - 9788882076</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Image
-                  src="/icons/mail.svg"
-                  alt="mail"
-                  width={20}
-                  height={20}
-                />
-                <span>info@techative.in</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* BOTTOM BAR */}
-        <div className="w-full z-50 bg-blue-700 text-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row justify-between items-center gap-10 border-t border-white/20">
-            <p className="text-sm">
-              © Techative Solutions Private Limited 2025 All Rights Reserved
-            </p>
-
-            {/* SOCIAL LINKS */}
-            <div className="flex flex-row gap-4">
-              <a
-                href="https://www.instagram.com/techativesolutions/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="Instagram"
-                  src="/icons/insta.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/company/techativesolutionspvtltd/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Image
-                  alt="LinkedIn"
-                  src="/icons/linkedin.svg"
-                  height={24}
-                  width={24}
-                  className="cursor-pointer"
-                />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* STICKY BRAND WATERMARK */}
-        <div className="sticky bottom-0 bg-white -z-10">
-          <div className="bg-white h-60 md:h-72 flex items-end justify-center relative overflow-hidden">
-            <h1
-              className="pointer-events-none select-none absolute left-1/2 top-6 md:top-1/2 transform -translate-x-1/2 md:-translate-y-1/2
-                        text-[4rem] md:text-[10rem] lg:text-[12rem] font-bold tracking-wider text-blue-700 whitespace-nowrap uppercase"
-              aria-hidden
-            >
-              Techative
-            </h1>
-
-            <p className="z-10 text-sm text-blue-600/60 mb-4 text-center w-full">
-              © 2025 Techative.INC.
-            </p>
-          </div>
-        </div>
-      </div>
+      <Footer />
     </div>
   );
 }

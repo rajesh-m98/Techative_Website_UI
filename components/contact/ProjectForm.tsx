@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Button } from "../ui/button";
+import { trackEvent } from "@/lib/analytics";
 
 export default function ProjectForm() {
   const inputClass =
-    "w-full px-4 py-2 !bg-transparent !border-b !text-black rounded-none !outline-none !ring-0 focus:!outline-none focus:!ring-0 focus-visible:!outline-none focus-visible:!ring-0";
+    "w-full h-11 px-3.5 rounded-xl bg-brand-ice border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition";
   const selectClass =
-    "w-full px-4 py-2 !border-b !p-2 rounded !text-black  appearance-none !focus:outline-none focus:ring-0 focus:ring-yellow-400 !bg-bgBlack";
+    "w-full h-11 px-3.5 rounded-xl bg-brand-ice border border-slate-200 text-sm text-slate-900 appearance-none focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition";
 
   const [projectFormDetails, setProjectFromDetails] = useState({
     name: "",
@@ -67,16 +68,16 @@ export default function ProjectForm() {
       });
 
       if (response.ok) {
+        trackEvent("generate_lead", {
+          form_location: "service_project_form",
+          inquiry_type: projectFormDetails.projectType || "Project",
+        });
         setIsSuccess(true);
       } else {
-        // try to get error message if any
-        const text = await response.text();
-        console.error("Server response:", text);
-        alert("Something went wrong!");
+        setFormError("Something went wrong. Please try again.");
       }
-    } catch (err) {
-      console.error(err);
-      alert("Something went wrong!");
+    } catch {
+      setFormError("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -84,228 +85,236 @@ export default function ProjectForm() {
 
   if (isSuccess) {
     return (
-      <section className="h-[30svh] flex items-center justify-center">
-        <p className="font-jakarta text-4xl text-bgWhite">
-          Thanks for your submission! Our Team will contact you shortly
-        </p>
+      <section className="py-10 flex items-center justify-center text-center">
+        <div className="space-y-2">
+          <p className="text-xl sm:text-2xl font-bold text-slate-900">
+            Thanks for your submission!
+          </p>
+          <p className="text-sm text-slate-600">
+            Our team will contact you shortly.
+          </p>
+        </div>
       </section>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-6 border border-gray-300 rounded-lg p-6 shadow-md bg-bgBlack font-jakarta"
-    >
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
-            <label className="text-bgWhite font-semibold">Full Name</label>
-            <input
-              className={inputClass}
-              type="text"
-              placeholder="Full Name"
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-semibold text-slate-700">
+            Full Name*
+          </label>
+          <input
+            className={inputClass}
+            type="text"
+            placeholder="Full Name"
+            required
+            value={projectFormDetails.name}
+            onChange={(e) => {
+              setProjectFromDetails((prev) => ({
+                ...prev,
+                name: e.target.value,
+              }));
+            }}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-semibold text-slate-700">
+            Company Name
+          </label>
+          <input
+            className={inputClass}
+            type="text"
+            placeholder="Company / Startup Name (Optional)"
+            value={projectFormDetails.company}
+            onChange={(e) => {
+              setProjectFromDetails((prev) => ({
+                ...prev,
+                company: e.target.value,
+              }));
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-semibold text-slate-700">
+            Email*
+          </label>
+          <input
+            className={inputClass}
+            type="email"
+            placeholder="you@company.com"
+            required
+            value={projectFormDetails.email}
+            onChange={(e) => {
+              setProjectFromDetails((prev) => ({
+                ...prev,
+                email: e.target.value,
+              }));
+            }}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-semibold text-slate-700">
+            Mobile Number*
+          </label>
+          <input
+            className={inputClass}
+            type="tel"
+            placeholder="10-digit Phone Number"
+            required
+            maxLength={10}
+            value={projectFormDetails.mobile}
+            onChange={(e) => {
+              setProjectFromDetails((prev) => ({
+                ...prev,
+                mobile: e.target.value.replace(/[^0-9]/g, ""),
+              }));
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-semibold text-slate-700">
+            Type of Project*
+          </label>
+          <div className="relative">
+            <select
+              className={selectClass}
               required
-              value={projectFormDetails.name}
+              value={projectFormDetails.projectType}
               onChange={(e) => {
                 setProjectFromDetails((prev) => ({
                   ...prev,
-                  name: e.target.value,
+                  projectType: e.target.value,
                 }));
               }}
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-bgWhite font-semibold">Company Name</label>
-            <input
-              className={inputClass}
-              type="text"
-              placeholder="Company / Startup Name (Optional)"
-              value={projectFormDetails.company}
-              onChange={(e) => {
-                setProjectFromDetails((prev) => ({
-                  ...prev,
-                  company: e.target.value,
-                }));
-              }}
-            />
+            >
+              <option value="" disabled>
+                Type of Project
+              </option>
+              <option>Web App</option>
+              <option>Mobile App</option>
+              <option>AI/LLM App</option>
+              <option>E-commerce</option>
+              <option>Custom ERP</option>
+              <option>Design Project</option>
+              <option>Other</option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+              <svg
+                className="w-4 h-4 text-slate-500"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
-            <label className="text-bgWhite font-semibold">Email</label>
-            <input
-              className={inputClass}
-              type="email"
-              placeholder="Email"
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-semibold text-slate-700">
+            Company Turnover*
+          </label>
+          <div className="relative">
+            <select
+              className={selectClass}
               required
-              value={projectFormDetails.email}
+              value={projectFormDetails.companyTurnover}
               onChange={(e) => {
                 setProjectFromDetails((prev) => ({
                   ...prev,
-                  email: e.target.value,
+                  companyTurnover: e.target.value,
                 }));
               }}
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-bgWhite font-semibold">Mobile Number</label>
-            <input
-              className={inputClass}
-              type="tel"
-              placeholder="Phone Number"
-              required
-              value={projectFormDetails.mobile}
-              onChange={(e) => {
-                setProjectFromDetails((prev) => ({
-                  ...prev,
-                  mobile: e.target.value,
-                }));
-              }}
-            />
+            >
+              <option value="" disabled>
+                Company Turnover
+              </option>
+              <option>15Cr – 25Cr</option>
+              <option>25Cr – 50Cr</option>
+              <option>50Cr+</option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+              <svg
+                className="w-4 h-4 text-slate-500"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="flex flex-col gap-1">
-            <label className="text-bgWhite font-semibold">
-              Type of Project
-            </label>
-            <div className="relative">
-              <select
-                className={selectClass}
-                required
-                defaultValue=""
-                value={projectFormDetails.projectType}
-                onChange={(e) => {
-                  setProjectFromDetails((prev) => ({
-                    ...prev,
-                    projectType: e.target.value,
-                  }));
-                }}
+        <div className="flex flex-col gap-1.5">
+          <label className="text-xs font-semibold text-slate-700">
+            Timeline*
+          </label>
+          <div className="relative">
+            <select
+              className={selectClass}
+              required
+              value={projectFormDetails.timeline}
+              onChange={(e) => {
+                setProjectFromDetails((prev) => ({
+                  ...prev,
+                  timeline: e.target.value,
+                }));
+              }}
+            >
+              <option value="" disabled>
+                Timeline
+              </option>
+              <option>ASAP</option>
+              <option>1-2 Months</option>
+              <option>3-6 Months</option>
+              <option>Flexible</option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+              <svg
+                className="w-4 h-4 text-slate-500"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
               >
-                <option value="" disabled>
-                  Type of Project
-                </option>
-                <option>Web App</option>
-                <option>Mobile App</option>
-                <option>AI/LLM App</option>
-                <option>E-commerce</option>
-                <option>Custom ERP</option>
-                <option>Design Project</option>
-                <option>Other</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                <svg
-                  className="w-4 h-4 text-gray-500"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label className="text-bgWhite font-semibold">
-              Company Turnover
-            </label>
-            <div className="relative">
-              <select
-                className={selectClass}
-                required
-                defaultValue=""
-                value={projectFormDetails.companyTurnover}
-                onChange={(e) => {
-                  setProjectFromDetails((prev) => ({
-                    ...prev,
-                    companyTurnover: e.target.value,
-                  }));
-                }}
-              >
-                <option value="" disabled>
-                  Company Turnover
-                </option>
-                <option>15Cr – 25Cr</option>
-                <option>25Cr – 50Cr</option>
-                <option>50Cr+</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                <svg
-                  className="w-4 h-4 text-gray-500"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1 md:col-span-2 lg:col-span-1">
-            <label className="text-bgWhite font-semibold">Timeline</label>
-            <div className="relative">
-              <select
-                className={selectClass}
-                required
-                defaultValue=""
-                value={projectFormDetails.timeline}
-                onChange={(e) => {
-                  setProjectFromDetails((prev) => ({
-                    ...prev,
-                    timeline: e.target.value,
-                  }));
-                }}
-              >
-                <option value="" disabled>
-                  Timeline
-                </option>
-                <option>ASAP</option>
-                <option>1-2 Months</option>
-                <option>3-6 Months</option>
-                <option>Flexible</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                <svg
-                  className="w-4 h-4 text-gray-500"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </div>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-bgWhite font-semibold">
-          Description of the Project
+      <div className="flex flex-col gap-1.5">
+        <label className="text-xs font-semibold text-slate-700">
+          Description of the Project*
         </label>
         <textarea
-          className={inputClass}
-          placeholder="Description of the Project"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-brand-ice border border-slate-200 text-sm text-slate-900 resize-none focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
+          placeholder="Describe your project goals..."
           rows={4}
           required
           value={projectFormDetails.description}
@@ -318,7 +327,7 @@ export default function ProjectForm() {
         />
       </div>
 
-      <label className="flex items-center space-x-2 text-bgWhite">
+      <label className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600 cursor-pointer">
         <input
           type="checkbox"
           required
@@ -326,15 +335,24 @@ export default function ProjectForm() {
           onChange={(e) => {
             setAgree(e.target.checked);
           }}
+          className="rounded border-slate-300 text-brand-cobalt focus:ring-brand-cobalt"
         />
         <span>I agree to share my project details securely.</span>
       </label>
 
-      {formError && <p className="text-red-500">{formError}</p>}
+      {formError && (
+        <p className="text-xs text-red-600 font-medium">{formError}</p>
+      )}
 
-      <Button type="submit" disabled={isLoading || !agree}>
-        {isLoading ? "Sending..." : "Submit"} Inquiry
-      </Button>
+      <div className="flex justify-end">
+        <Button
+          type="submit"
+          disabled={isLoading || !agree}
+          className="rounded-full bg-brand-cobalt hover:bg-brand-cobalt-dark text-white px-7 py-2.5 text-sm font-semibold"
+        >
+          {isLoading ? "Sending..." : "Submit Inquiry"}
+        </Button>
+      </div>
     </form>
   );
 }
