@@ -469,6 +469,11 @@ function SAPSolutions() {
     </section>
   );
 }
+
+
+
+
+
 function ClientLogosGrid() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const logosRef = useRef<HTMLDivElement[]>([]);
@@ -476,103 +481,236 @@ function ClientLogosGrid() {
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    // Header animation
-    gsap.fromTo(
-      sectionRef.current.querySelector(".logos-header"),
-      { y: 40, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-      },
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".logos-header",
+        { y: 15, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power3.out",
+        }
+      );
 
-    // Logos animation
-    gsap.fromTo(
-      logosRef.current,
-      { opacity: 0, scale: 0.95, y: 20 },
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        stagger: 0.06,
-        duration: 0.5,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 70%",
-        },
-      },
-    );
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+      gsap.fromTo(
+        logosRef.current,
+        { opacity: 0, y: 15, scale: 0.95 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.04,
+          duration: 0.5,
+          ease: "power3.out",
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section id="clients" ref={sectionRef} className="bg-slate-50 py-16">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex justify-center mb-16 logos-header">
-          <div className="rounded-full border border-blue-300 px-8 py-3 text-center max-w-4xl">
-            <span className="text-blue-700 font-semibold text-base md:text-lg">
-              All our clients are industry leaders in their segment. They places
-              their Trust in Techative and we delivered Visibility, Productivity
-              and Profitability.
-            </span>
+    <section
+      id="clients"
+      ref={sectionRef}
+      className="
+        relative
+        left-1/2
+        w-screen
+        -translate-x-1/2
+        min-h-[calc(100svh-86px)]
+        scroll-mt-[86px]
+        flex
+        items-center
+        justify-center
+        overflow-hidden
+        bg-gradient-to-br
+        from-slate-100
+        via-blue-50
+        to-indigo-100
+        px-5
+        py-6
+      "
+    >
+      {/* Background effects */}
+      <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-blue-300/20 blur-3xl" />
+      <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-indigo-300/20 blur-3xl" />
+
+      {/* Main container */}
+      <div className="
+        relative
+        mx-auto
+        flex
+        w-full
+        max-w-[1600px]
+        flex-col
+        items-center
+        justify-center
+        gap-5
+      ">
+
+        {/* Heading and description */}
+        <div className="logos-header w-full max-w-[1100px] text-center">
+
+          <h2 className="
+            mb-2
+            text-3xl
+            font-bold
+            tracking-wide
+            text-slate-900
+            md:text-4xl
+          ">
+            Our Clients
+          </h2>
+
+          <div className="
+            w-full
+            rounded-2xl
+            border
+            border-white/80
+            bg-white/75
+            px-6
+            py-3
+            shadow-lg
+            shadow-blue-900/5
+            backdrop-blur-xl
+          ">
+            <p className="
+              text-sm
+              font-semibold
+              leading-relaxed
+              text-slate-700
+              md:text-base
+            ">
+              All our clients are industry leaders in their segment.
+              They place their trust in Techative, and we deliver
+              visibility, productivity, and profitability.
+            </p>
           </div>
         </div>
 
-        {/* Logos Grid */}
-        <div className="max-w-6xl mx-auto">
-          <div
-            className="
-              grid
-              grid-cols-2
-              sm:grid-cols-3
-              md:grid-cols-4
-              lg:grid-cols-5
-              gap-x-16
-              gap-y-16
-              place-items-center
-            "
-          >
-            {clientLogos.map((logo, idx) => {
-              const isExternal = /^https?:\/\//.test(logo.src);
+        {/* Company logos - 7 + 7 + 5 */}
+        <div className="
+          grid
+          w-full
+          grid-cols-2
+          justify-items-center
+          gap-x-4
+          gap-y-4
+          sm:grid-cols-3
+          md:grid-cols-4
+          lg:grid-cols-7
+          lg:gap-x-5
+          lg:gap-y-4
+        ">
 
-              return (
-                <div
-                  key={idx}
-                  ref={(el) => {
-                    if (el) logosRef.current[idx] = el;
-                  }}
-                  className="flex flex-col items-center text-center"
-                >
-                  {/* Logo */}
+          {clientLogos.map((logo, idx) => {
+            const isExternal = /^https?:\/\//.test(logo.src);
+
+            return (
+              <div
+                key={idx}
+                ref={(el) => {
+                  if (el) logosRef.current[idx] = el;
+                }}
+                className={`
+                  group
+                  flex
+                  h-[140px]
+                  w-[140px]
+                  flex-col
+                  items-center
+                  justify-center
+                  rounded-2xl
+                  border
+                  border-white/90
+                  bg-white/80
+                  p-3
+                  text-center
+                  shadow-md
+                  shadow-blue-900/5
+                  backdrop-blur-xl
+                  transition-all
+                  duration-300
+                  hover:-translate-y-2
+                  hover:scale-105
+                  hover:border-blue-400
+                  hover:bg-white
+                  hover:shadow-xl
+                  hover:shadow-blue-500/20
+                  ${idx === 14 ? "lg:col-start-2" : ""}
+                `}
+              >
+
+                {/* Logo image */}
+                <div className="
+                  flex
+                  h-[80px]
+                  w-full
+                  items-center
+                  justify-center
+                  rounded-xl
+                  border
+                  border-slate-100
+                  bg-slate-50
+                  p-2
+                  transition-all
+                  duration-300
+                  group-hover:border-blue-200
+                  group-hover:bg-blue-50
+                ">
                   <Image
                     src={logo.src}
                     alt={logo.label}
                     width={200}
                     height={90}
-                    className="object-contain max-h-[72px]"
+                    className="
+                      max-h-[60px]
+                      max-w-full
+                      h-auto
+                      w-auto
+                      object-contain
+                      transition-transform
+                      duration-300
+                      group-hover:scale-110
+                    "
                     unoptimized={isExternal}
                   />
-
-                  {/* Company Name */}
-                  <span className="mt-3 text-sm font-medium text-slate-700">
-                    {logo.label}
-                  </span>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Company name */}
+                <span className="
+                  mt-2
+                  flex
+                  min-h-[28px]
+                  w-full
+                  items-center
+                  justify-center
+                  text-[11px]
+                  font-semibold
+                  leading-tight
+                  tracking-wide
+                  text-slate-600
+                  transition-colors
+                  duration-300
+                  group-hover:text-blue-700
+                ">
+                  {logo.label}
+                </span>
+
+              </div>
+            );
+          })}
+
         </div>
       </div>
     </section>
   );
 }
+
+
+
 
 function TechativeSuite() {
   const cardsRef = useRef<HTMLDivElement[]>([]);
@@ -1225,9 +1363,11 @@ function FAQSection() {
     </section>
   );
 }
+
+
+
 function TestimonialCompact() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [touched, setTouched] = useState(false);
 
   const testimonials = [
     {
@@ -1263,158 +1403,390 @@ function TestimonialCompact() {
     },
   ];
 
-  /* AUTO SLIDE */
+  const nextSlide = () => {
+    setActiveIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const previousSlide = () => {
+    setActiveIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
+    );
+  };
+
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [testimonials.length]);
+  }, []);
 
   const active = testimonials[activeIndex];
 
   return (
-    <section id="testimonials" className="bg-blue-100 py-20 sm:py-28">
-      <div className="max-w-6xl mx-auto px-6 text-center">
-        {/* LABEL */}
-        <div className="flex justify-center mb-4 text-blue-600 text-sm font-semibold">
-          ★ CLIENT TESTIMONIALS
+    <section
+      id="testimonials"
+      className="
+        relative
+        w-full
+        scroll-mt-[90px]
+        min-h-[calc(100svh-90px)]
+        flex
+        items-center
+        justify-center
+        overflow-hidden
+        bg-gradient-to-br
+        from-slate-100
+        via-blue-50
+        to-indigo-100
+        px-4
+        py-5
+        sm:px-8
+        lg:h-[calc(100svh-90px)]
+        lg:py-3
+      "
+    >
+      {/* Background effects */}
+      <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-blue-300/20 blur-3xl" />
+      <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-indigo-300/20 blur-3xl" />
+
+      <div className="relative mx-auto flex w-full max-w-[1450px] flex-col">
+
+        {/* Heading */}
+        <div className="mb-5 text-center">
+          <p className="mb-2 text-xs font-bold tracking-[0.2em] text-blue-600 sm:text-sm">
+            ★ CLIENT TESTIMONIALS
+          </p>
+
+          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
+            Client Experiences Inspire Business Trust
+          </h2>
         </div>
 
-        <ScrollColorText
-          text="Client Experiences Inspire"
-          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-2"
-          fromColor="#00000055"
-          toColor="#2563eb"
-        />
-
-        <ScrollColorText
-          text="Business Trust"
-          className="text-2xl sm:text-3xl lg:text-5xl font-bold mb-14 sm:mb-20"
-          fromColor="#00000055"
-          toColor="#2563eb"
-        />
-
-        {/* SLIDER */}
-        <div className="relative">
-          {/* LEFT ARROW */}
-          <button
-            aria-label="Previous testimonial"
-            onClick={() => {
-              setTouched(true);
-              setActiveIndex(
-                (activeIndex - 1 + testimonials.length) % testimonials.length,
-              );
-            }}
-            className={`
-              absolute left-2 sm:left-[-32px]
-              top-1/2 -translate-y-1/2
-              w-10 h-10 sm:w-14 sm:h-14
-              rounded-full
-              bg-white/90 backdrop-blur
-              border border-slate-200
-              shadow-lg
-              flex items-center justify-center
-              hover:bg-blue-600 hover:text-white
-              transition-all duration-300
-              z-20
-              ${!touched ? "animate-pulse" : ""}
-            `}
+        {/* LEFT + RIGHT PANELS */}
+        <div
+          className="
+            grid
+            w-full
+            grid-cols-1
+            items-stretch
+            gap-4
+            lg:grid-cols-[minmax(0,0.3fr)_minmax(0,0.7fr)]
+            lg:gap-5
+          "
+        >
+          {/* LEFT - CLIENT PANEL */}
+          <div
+            key={`client-${activeIndex}`}
+            className="
+              relative
+              flex
+              min-h-[420px]
+              flex-col
+              items-center
+              justify-between
+              overflow-hidden
+              rounded-3xl
+              border
+              border-white/80
+              bg-white/80
+              px-5
+              py-6
+              text-center
+              shadow-xl
+              shadow-blue-900/5
+              backdrop-blur-xl
+              lg:h-[min(68svh,560px)]
+              lg:min-h-[460px]
+              lg:px-6
+              lg:py-7
+            "
           >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
+            {/* Background decoration */}
+            <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-blue-100/70" />
+            <div className="pointer-events-none absolute -bottom-14 -left-12 h-40 w-40 rounded-full bg-indigo-100/70" />
 
-          {/* RIGHT ARROW */}
-          <button
-            aria-label="Next testimonial"
-            onClick={() => {
-              setTouched(true);
-              setActiveIndex((activeIndex + 1) % testimonials.length);
-            }}
-            className={`
-              absolute right-2 sm:right-[-32px]
-              top-1/2 -translate-y-1/2
-              w-10 h-10 sm:w-14 sm:h-14
-              rounded-full
-              bg-white/90 backdrop-blur
-              border border-slate-200
-              shadow-lg
-              flex items-center justify-center
-              hover:bg-blue-600 hover:text-white
-              transition-all duration-300
-              z-20
-              ${!touched ? "animate-pulse" : ""}
-            `}
-          >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
+            {/* Top heading */}
+            <div className="relative z-10 w-full">
+              <div className="flex items-center justify-center gap-3">
+                <span className="h-px w-8 bg-blue-300" />
 
-          {/* CARD */}
-          <div className="relative mx-auto max-w-4xl bg-white rounded-3xl border border-slate-200 shadow-[0_20px_60px_rgba(0,0,0,0.08)] px-4 sm:px-6 py-6">
-            {/* LOGOS */}
-            <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center">
-              {testimonials.map((t, i) => (
-                <div
-                  key={i}
-                  className={`
-                    w-14 h-14 sm:w-16 sm:h-16
-                    rounded-full
-                    bg-white
-                    border-2
-                    flex items-center justify-center
-                    shadow-md
-                    transition-all
-                    ${
-                      i === activeIndex
-                        ? "border-blue-600 scale-110 z-20"
-                        : "border-slate-200 -ml-4 opacity-60"
-                    }
-                  `}
-                >
-                  <Image
-                    src={t.image}
-                    alt={t.name}
-                    width={64}
-                    height={64}
-                    className={`object-contain p-2 transition-all ${
-                      i === activeIndex ? "grayscale-0" : "grayscale"
-                    }`}
-                  />
-                </div>
-              ))}
+                <p className="text-xs font-bold tracking-[0.2em] text-blue-600 sm:text-sm">
+                  OUR CLIENT
+                </p>
+
+                <span className="h-px w-8 bg-blue-300" />
+              </div>
+
+              <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-slate-400">
+                Trusted Partnerships
+              </p>
             </div>
 
-            {/* CONTENT */}
-            <div className="bg-slate-50 rounded-2xl px-6 sm:px-16 py-12 sm:py-20 text-center">
-              <p className="text-base sm:text-lg text-slate-800 leading-relaxed mb-8 sm:mb-10">
-                {active.quote}
+            {/* Center logo and details */}
+            <div className="relative z-10 flex w-full flex-col items-center">
+              {/* Logo */}
+              <div
+                className="
+                  flex
+                  h-28
+                  w-28
+                  items-center
+                  justify-center
+                  rounded-3xl
+                  border
+                  border-blue-100
+                  bg-white
+                  p-4
+                  shadow-xl
+                  shadow-blue-900/10
+                  ring-8
+                  ring-blue-50/80
+                  sm:h-32
+                  sm:w-32
+                "
+              >
+                <Image
+                  src={active.image}
+                  alt={active.name}
+                  width={180}
+                  height={180}
+                  className="h-full w-full object-contain"
+                  unoptimized
+                />
+              </div>
+
+              {/* Client name */}
+              <h3 className="mt-6 text-xl font-extrabold text-slate-900 sm:text-2xl">
+                {active.name}
+              </h3>
+
+              {/* Client description */}
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-500">
+                {active.role}
               </p>
 
-              <p className="font-semibold text-slate-900">{active.name}</p>
-              <p className="text-sm text-slate-500">{active.role}</p>
+              {/* Decorative divider */}
+              <div className="mt-5 flex items-center gap-2">
+                <span className="h-1 w-8 rounded-full bg-blue-600" />
+                <span className="h-1 w-2 rounded-full bg-blue-300" />
+                <span className="h-1 w-2 rounded-full bg-indigo-200" />
+              </div>
+            </div>
+
+            {/* Bottom slider controls */}
+            <div className="relative z-10 w-full">
+              <div className="flex items-center justify-between border-t border-slate-200/80 pt-4">
+                <span className="text-xs font-bold tabular-nums text-slate-500">
+                  0{activeIndex + 1} / 0{testimonials.length}
+                </span>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={previousSlide}
+                    aria-label="Previous client"
+                    className="
+                      flex h-9 w-9
+                      items-center justify-center
+                      rounded-full
+                      border border-slate-200
+                      bg-white
+                      text-slate-600
+                      shadow-sm
+                      transition-all
+                      hover:border-blue-600
+                      hover:bg-blue-600
+                      hover:text-white
+                    "
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+
+                  <button
+                    onClick={nextSlide}
+                    aria-label="Next client"
+                    className="
+                      flex h-9 w-9
+                      items-center justify-center
+                      rounded-full
+                      border border-slate-200
+                      bg-white
+                      text-slate-600
+                      shadow-sm
+                      transition-all
+                      hover:border-blue-600
+                      hover:bg-blue-600
+                      hover:text-white
+                    "
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Left slider dots */}
+              <div className="mt-4 flex justify-center gap-2">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveIndex(i)}
+                    aria-label={`Go to client ${i + 1}`}
+                    className={`
+                      h-1.5 rounded-full transition-all duration-300
+                      ${
+                        activeIndex === i
+                          ? "w-8 bg-blue-600"
+                          : "w-2 bg-slate-300 hover:bg-blue-400"
+                      }
+                    `}
+                  />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* DOTS */}
-        <div className="flex justify-center gap-3 mt-8 sm:mt-10">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveIndex(i)}
-              className={`w-3 h-3 rounded-full transition ${
-                activeIndex === i
-                  ? "bg-blue-600 scale-125"
-                  : "bg-slate-300 hover:bg-blue-400"
-              }`}
-            />
-          ))}
+          {/* RIGHT - TESTIMONIAL SLIDER */}
+          <div
+            key={`review-${activeIndex}`}
+            className="
+              flex
+              min-h-[420px]
+              flex-col
+              justify-between
+              rounded-3xl
+              border
+              border-white/80
+              bg-white/80
+              p-6
+              shadow-xl
+              shadow-blue-900/5
+              backdrop-blur-xl
+              sm:p-8
+              lg:h-[min(68svh,560px)]
+              lg:min-h-[460px]
+              lg:p-10
+            "
+          >
+            {/* Review heading and quote */}
+            <div>
+              <div className="mb-6 flex items-center gap-3">
+                <div className="h-1 w-12 rounded-full bg-blue-600" />
+
+                <span className="text-sm font-bold uppercase tracking-widest text-blue-600">
+                  Client Experience
+                </span>
+              </div>
+
+              <span className="block text-6xl font-bold leading-none text-blue-200">
+                “
+              </span>
+
+              <p
+                className="
+                  -mt-2
+                  text-base
+                  leading-8
+                  text-slate-700
+                  sm:text-lg
+                  sm:leading-9
+                  lg:text-xl
+                  lg:leading-9
+                "
+              >
+                {active.quote}
+              </p>
+            </div>
+
+            {/* Review footer and controls */}
+            <div className="mt-7 border-t border-slate-200 pt-5">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+
+                {/* Company details */}
+                <div>
+                  <p className="text-lg font-bold text-slate-900">
+                    {active.name}
+                  </p>
+
+                  <p className="mt-1 text-sm text-slate-500">
+                    {active.role}
+                  </p>
+                </div>
+
+                {/* Previous and Next buttons */}
+                <div className="flex shrink-0 items-center gap-3">
+                  <span className="mr-2 text-sm font-bold tabular-nums text-slate-500">
+                    0{activeIndex + 1} / 0{testimonials.length}
+                  </span>
+
+                  <button
+                    onClick={previousSlide}
+                    aria-label="Previous testimonial"
+                    className="
+                      flex h-11 w-11
+                      items-center justify-center
+                      rounded-full
+                      border border-slate-200
+                      bg-white
+                      text-slate-700
+                      shadow-md
+                      transition-all
+                      hover:border-blue-600
+                      hover:bg-blue-600
+                      hover:text-white
+                    "
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+
+                  <button
+                    onClick={nextSlide}
+                    aria-label="Next testimonial"
+                    className="
+                      flex h-11 w-11
+                      items-center justify-center
+                      rounded-full
+                      border border-slate-200
+                      bg-white
+                      text-slate-700
+                      shadow-md
+                      transition-all
+                      hover:border-blue-600
+                      hover:bg-blue-600
+                      hover:text-white
+                    "
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right slider dots */}
+              <div className="mt-5 flex items-center gap-2">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveIndex(i)}
+                    aria-label={`Go to testimonial ${i + 1}`}
+                    className={`
+                      h-2.5 rounded-full transition-all duration-300
+                      ${
+                        activeIndex === i
+                          ? "w-8 bg-blue-600"
+                          : "w-2.5 bg-slate-300 hover:bg-blue-400"
+                      }
+                    `}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+
 function CaseStudiesSection() {
   const [items, setItems] = useState<CaseStudyItem[]>([]);
   const [loading, setLoading] = useState(true);
