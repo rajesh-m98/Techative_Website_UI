@@ -70,13 +70,13 @@ export default function HeroSection() {
                 {clientLogos.slice(0, 4).map((logo, index) => (
                   <div
                     key={index}
-                    className="relative w-9 h-9 rounded-full border-2 border-white bg-white shadow-sm overflow-hidden"
+                    className="relative w-15 h-15 rounded-full border-2 border-white bg-white shadow-sm overflow-hidden"
                   >
                     <Image
                       src={logo.src}
-                      alt={logo.label}
+                      alt={'Client Logo'}
                       fill
-                      sizes="36px"
+                      sizes="60px"
                       className="object-contain p-1"
                     />
                   </div>

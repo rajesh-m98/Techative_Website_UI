@@ -1,6 +1,11 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
 
 @layer base {
   :root {
@@ -39,22 +44,213 @@
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
     -webkit-text-size-adjust: 100%;
+    min-height: 100%;
   }
 
+  /* =========================================
+     BODY GRADIENT BACKGROUND
+  ========================================= */
+
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply antialiased;
+
+    margin: 0;
     width: 100%;
-    max-width: 100%;
+    min-height: 100vh;
     overflow-x: clip;
     position: relative;
+    isolation: isolate;
+
+    color: #eaf6ff;
+
+    background:
+      radial-gradient(
+        ellipse at 50% 40%,
+        rgba(0, 95, 210, 0.28),
+        transparent 65%
+      ),
+      linear-gradient(
+        135deg,
+        #01040c 0%,
+        #06152d 45%,
+        #020817 100%
+      );
+
+    background-attachment: fixed;
+  }
+
+  
+
+  /* =========================================
+     ANIMATED RECTANGULAR TILE GRID
+  ========================================= */
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+
+      /* Small vertical tile edges */
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 178px,
+        rgba(0, 170, 255, 0.12) 179px,
+        rgba(0, 210, 255, 0.8) 180px,
+        rgba(0, 150, 255, 0.2) 181px,
+        transparent 183px
+      ),
+
+      /* Small horizontal tile edges */
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 128px,
+        rgba(0, 170, 255, 0.12) 129px,
+        rgba(0, 210, 255, 0.8) 130px,
+        rgba(0, 150, 255, 0.2) 131px,
+        transparent 133px
+      ),
+
+      /* Large tile divisions */
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 358px,
+        rgba(0, 140, 255, 0.35) 359px,
+        rgba(0, 190, 255, 0.55) 360px,
+        transparent 362px
+      ),
+
+      repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 258px,
+        rgba(0, 140, 255, 0.35) 259px,
+        rgba(0, 190, 255, 0.55) 260px,
+        transparent 262px
+      ),
+
+      /* Blue light inside tiles */
+      radial-gradient(
+        ellipse at 20% 25%,
+        rgba(0, 90, 255, 0.19),
+        transparent 45%
+      ),
+
+      radial-gradient(
+        ellipse at 80% 75%,
+        rgba(0, 150, 255, 0.16),
+        transparent 45%
+      );
+
+    background-size:
+      180px 130px,
+      180px 130px,
+      360px 260px,
+      360px 260px,
+      100% 100%,
+      100% 100%;
+
+    animation: tileGridMove 18s ease-in-out infinite alternate;
+
+    opacity: 0.85;
+  }
+
+  /* =========================================
+     MOVING LIGHT REFLECTION
+  ========================================= */
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(0, 100, 255, 0.02) 38%,
+      rgba(0, 150, 255, 0.12) 47%,
+      rgba(80, 225, 255, 0.4) 50%,
+      rgba(0, 150, 255, 0.12) 53%,
+      transparent 70%
+    );
+
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+
+    animation: tileLightMove 9s ease-in-out infinite alternate;
+  }
+
+  /* Keep the application above the background */
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  #__next,
+  #root {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
   }
 }
 
-@keyframes floatSlow {
-  0%,
+/* =========================================
+   TILE ANIMATIONS
+========================================= */
+
+@keyframes tileGridMove {
+  0% {
+    background-position:
+      0px 0px,
+      0px 0px,
+      0px 0px,
+      0px 0px,
+      center,
+      center;
+  }
+
   100% {
+    background-position:
+      80px 45px,
+      -55px 35px,
+      40px 25px,
+      -30px 25px,
+      center,
+      center;
+  }
+}
+
+@keyframes tileLightMove {
+  0% {
+    background-position: 100% 0;
+    opacity: 0.2;
+  }
+
+  100% {
+    background-position: 0% 0;
+    opacity: 0.8;
+  }
+}
+
+/* =========================================
+   FLOAT ANIMATIONS
+========================================= */
+
+@keyframes floatSlow {
+  0%, 100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -65,10 +261,10 @@
 }
 
 @keyframes floatSide {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateX(0px);
   }
+
   50% {
     transform: translateX(-8px);
   }
@@ -79,10 +275,10 @@
 }
 
 @keyframes waveFloat {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-4px);
   }
@@ -92,6 +288,10 @@
   animation: waveFloat 3.6s ease-in-out infinite;
 }
 
+/* =========================================
+   MARQUEE
+========================================= */
+
 .marquee-edge-fade {
   -webkit-mask-image: linear-gradient(
     to right,
@@ -100,6 +300,7 @@
     black 93%,
     transparent 100%
   );
+
   mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -108,6 +309,10 @@
     transparent 100%
   );
 }
+
+/* =========================================
+   LOGO SHIMMER
+========================================= */
 
 .logo-pill-shimmer {
   position: relative;
@@ -118,6 +323,7 @@
   content: "";
   position: absolute;
   inset: 0;
+
   background: linear-gradient(
     115deg,
     transparent 25%,
@@ -125,6 +331,7 @@
     rgba(255, 255, 255, 0.75) 52%,
     transparent 75%
   );
+
   transform: translateX(-130%);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -134,11 +341,16 @@
   transform: translateX(130%);
 }
 
+/* =========================================
+   SLIDE ANIMATION
+========================================= */
+
 @keyframes slide-in-left {
   0% {
     opacity: 0;
     transform: translateX(-40px);
   }
+
   100% {
     opacity: 1;
     transform: translateX(0);
@@ -150,24 +362,49 @@
   animation: slide-in-left 0.7s ease-out forwards;
 }
 
+/* =========================================
+   UTILITY CLASSES
+========================================= */
+
 @layer utilities {
+
   .bg-ice-mesh {
-    background-color: #dbeafe;
+    background-color: rgba(3, 15, 35, 0.15);
+
     background-image:
-      radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.34) 0px, transparent 52%),
-      radial-gradient(at 10% 18%, rgba(29, 78, 216, 0.26) 0px, transparent 55%),
-      radial-gradient(at 50% 95%, rgba(191, 219, 254, 0.85) 0px, transparent 60%),
-      linear-gradient(135deg, #d6e7ff 0%, #e6f0ff 48%, #d4eeff 100%);
+      radial-gradient(
+        at 88% 12%,
+        rgba(14, 165, 233, 0.14) 0px,
+        transparent 52%
+      ),
+      radial-gradient(
+        at 10% 18%,
+        rgba(29, 78, 216, 0.14) 0px,
+        transparent 55%
+      ),
+      radial-gradient(
+        at 50% 95%,
+        rgba(0, 130, 255, 0.1) 0px,
+        transparent 60%
+      );
   }
 
   .bg-blue-band {
-    background: linear-gradient(180deg, #dcebff 0%, #e8f2ff 50%, #dbeafe 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(2, 15, 35, 0.18) 0%,
+      rgba(0, 65, 130, 0.16) 50%,
+      rgba(2, 15, 35, 0.18) 100%
+    );
   }
+
+  /* CARD SHADOW */
 
   .card-elevated {
     box-shadow:
       0 14px 32px -6px rgba(15, 23, 42, 0.13),
       0 6px 16px -3px rgba(29, 78, 216, 0.18);
+
     transition:
       box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.25s ease,
@@ -177,10 +414,13 @@
 
   .card-elevated-hover:hover {
     transform: translateY(-5px);
+
     box-shadow:
       0 22px 44px -8px rgba(15, 23, 42, 0.18),
       0 10px 22px -4px rgba(29, 78, 216, 0.28);
   }
+
+  /* TOP ACCENT */
 
   .card-accent-top {
     position: relative;
@@ -194,7 +434,13 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%);
+
+    background: linear-gradient(
+      90deg,
+      #1d4ed8 0%,
+      #0ea5e9 100%
+    );
+
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -204,6 +450,8 @@
   .card-accent-top:hover::before {
     transform: scaleX(1);
   }
+
+  /* BOTTOM ACCENT */
 
   .card-accent-bottom {
     position: relative;
@@ -217,7 +465,13 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #0ea5e9 0%, #1d4ed8 100%);
+
+    background: linear-gradient(
+      90deg,
+      #0ea5e9 0%,
+      #1d4ed8 100%
+    );
+
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -227,6 +481,8 @@
   .card-accent-bottom:hover::after {
     transform: scaleX(1);
   }
+
+  /* LEFT ACCENT */
 
   .card-accent-left {
     position: relative;
@@ -240,7 +496,13 @@
     bottom: 0;
     left: 0;
     width: 4px;
-    background: linear-gradient(180deg, #1d4ed8 0%, #0ea5e9 100%);
+
+    background: linear-gradient(
+      180deg,
+      #1d4ed8 0%,
+      #0ea5e9 100%
+    );
+
     transform: scaleY(0);
     transform-origin: center;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -250,6 +512,8 @@
   .card-accent-left:hover::before {
     transform: scaleY(1);
   }
+
+  /* CARD HOVER GLOW */
 
   .card-hover-glow {
     position: relative;
@@ -264,7 +528,14 @@
     width: 240px;
     height: 240px;
     border-radius: 9999px;
-    background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(29, 78, 216, 0.08) 45%, transparent 72%);
+
+    background: radial-gradient(
+      circle,
+      rgba(14, 165, 233, 0.22) 0%,
+      rgba(29, 78, 216, 0.08) 45%,
+      transparent 72%
+    );
+
     opacity: 0;
     transform: scale(0.7);
     transition: opacity 0.35s ease, transform 0.35s ease;
@@ -276,10 +547,18 @@
     transform: scale(1.15);
   }
 
+  /* DOT GRID */
+
   .bg-dot-grid {
-    background-image: radial-gradient(rgba(29, 78, 216, 0.14) 1px, transparent 1px);
+    background-image: radial-gradient(
+      rgba(29, 78, 216, 0.14) 1px,
+      transparent 1px
+    );
+
     background-size: 22px 22px;
   }
+
+  /* HIDE SCROLLBAR */
 
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -289,6 +568,8 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* BUTTON */
 
   .btn-hover-lift {
     transition:
@@ -305,5 +586,20 @@
 
   .btn-hover-lift:active {
     transform: translateY(0px) scale(0.98);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }

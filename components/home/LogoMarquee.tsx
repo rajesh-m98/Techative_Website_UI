@@ -12,30 +12,48 @@ import {
 import { assets } from "@/app/assets";
 
 export type ClientLogo = {
-  label: string;
   src: string;
 };
 
 export const clientLogos: ClientLogo[] = [
-  { label: "Sathya Agencies", src: assets?.images?.sathya },
-  { label: "Pai International", src: assets?.images?.pai },
-  { label: "Nandilath G Mart", src: assets?.images?.nandilath },
-  { label: "Digi1", src: assets?.images?.digi1 },
-  { label: "Naidu Hall", src: assets?.images?.naiduhall },
-  { label: "Kitser", src: assets?.images?.kitser },
-  { label: "Malabar Group", src: assets?.images?.malabar },
-  { label: "Kothari Group", src: assets?.images?.kothari },
-  { label: "Valli Steels", src: assets?.images?.valli },
-  { label: "A1 Steels", src: assets?.images?.a1 },
-  { label: "Angelform", src: assets?.images?.angel },
-  { label: "KREA", src: assets?.images?.krea },
-  { label: "IFMR", src: assets?.images?.imrf },
-  { label: "Maharashtra Electronics", src: assets?.images?.mec },
-  { label: "Giri Tradings", src: assets?.images?.giri },
-  { label: "National Radio Electronics", src: assets?.images?.nre },
-  { label: "Kwality Coil Products", src: assets?.images?.kcpl },
-  { label: "VSL Constructions", src: assets?.images?.vslIndia },
-  { label: "Within", src: assets?.images?.within },
+  { 
+    src: assets?.images?.sathya },
+  { 
+    src: assets?.images?.pai },
+  { 
+    src: assets?.images?.nandilath },
+  { 
+    src: assets?.images?.digi1 },
+  { 
+    src: assets?.images?.naiduhall },
+  { 
+    src: assets?.images?.kitser },
+  { 
+    src: assets?.images?.malabar },
+  { 
+    src: assets?.images?.kothari },
+  { 
+    src: assets?.images?.valli },
+  { 
+    src: assets?.images?.a1 },
+  { 
+    src: assets?.images?.angel },
+  { 
+    src: assets?.images?.krea },
+  { 
+    src: assets?.images?.imrf },
+  { 
+    src: assets?.images?.mec },
+  { 
+    src: assets?.images?.giri },
+  { 
+    src: assets?.images?.nre },
+  { 
+    src: assets?.images?.kcpl },
+  { 
+    src: assets?.images?.vslIndia },
+  { 
+    src: assets?.images?.within },
 ];
 
 function LogoPill({ logo, index }: { logo: ClientLogo; index: number }) {
@@ -47,19 +65,18 @@ function LogoPill({ logo, index }: { logo: ClientLogo; index: number }) {
       className="animate-wave group-hover/row:[animation-play-state:paused] shrink-0 transition-all duration-300 group-hover/track:opacity-50 group-hover/track:scale-[0.96] hover:!opacity-100 hover:!scale-110 hover:!-translate-y-1.5 hover:z-20"
     >
       <div className="logo-pill-shimmer flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white border border-blue-200/90 shadow-[0_6px_16px_-4px_rgba(15,23,42,0.10),0_3px_8px_-2px_rgba(29,78,216,0.14)] hover:border-brand-cobalt hover:shadow-[0_14px_28px_-6px_rgba(29,78,216,0.28),0_4px_12px_-2px_rgba(14,165,233,0.18)] transition-all duration-300">
-        <div className="relative w-12 h-8 shrink-0">
+        <div className="relative w-32 h-16 shrink-0">
           <Image
             src={logo.src}
-            alt={logo.label}
+            alt={'Client Logo'}
             fill
-            sizes="48px"
+            sizes="76px"
+            quality={100}
             className="object-contain"
             unoptimized={isExternal}
           />
         </div>
-        <span className="text-xs font-semibold text-slate-700 whitespace-nowrap">
-          {logo.label}
-        </span>
+        
       </div>
     </div>
   );
