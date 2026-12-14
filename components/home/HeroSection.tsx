@@ -132,7 +132,7 @@ export default function HeroSection() {
   const SlideIcon = currentSlide.icon;
 
   return (
-    <section className="relative z-10 pt-[82px] pb-7 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-13 bg-navy-cobalt-mesh text-white overflow-hidden border-b border-white/25">
+    <section className="relative z-10 pt-[82px] pb-7 sm:pt-22 sm:pb-10 lg:pt-26 lg:pb-13 bg-navy-cobalt-mesh text-white overflow-hidden border-b border-white/25">
       {/* Full-HD 1920x860 Architectural Backdrop Photo + Uniform Royal-Blue Overlay */}
       <Image
         src="/images/HeroBg.jpg"
@@ -197,12 +197,11 @@ export default function HeroSection() {
               SAP Business One • AI Chatbot • WMS Integration
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[48px] font-extrabold text-white tracking-tight leading-[1.25] sm:leading-[1.22]">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[48px] font-extrabold text-white tracking-tight leading-[1.36] sm:leading-[1.34] lg:leading-[1.32] xl:leading-[1.28]">
               SAP B1 &amp; AI Agents{" "}
-              <span className="font-bold bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent">
+              <span className="font-bold bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent pb-0.5">
                 the Way Your Business Thinks
               </span>{" "}
-
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-xl leading-relaxed">
@@ -448,11 +447,10 @@ export default function HeroSection() {
                     setActiveSlide(idx);
                     setProgress(0);
                   }}
-                  className={`h-1.5 rounded-full transition-all ${
-                    idx === activeSlide
-                      ? "w-6 bg-cyan-300"
-                      : "w-1.5 bg-white/30"
-                  }`}
+                  className={`h-1.5 rounded-full transition-all ${idx === activeSlide
+                    ? "w-6 bg-cyan-300"
+                    : "w-1.5 bg-white/30"
+                    }`}
                 />
               ))}
             </div>
