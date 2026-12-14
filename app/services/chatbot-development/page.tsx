@@ -6,66 +6,66 @@ import ServicePageTemplate from "@/components/services/ServicePageTemplate";
 const capabilities = [
   {
     icon: <Bot />,
-    title: "AI Chatbot Development",
-    desc: "Custom AI-powered chatbots using NLP and LLM technologies.",
+    title: "SAP B1 Conversational Copilot",
+    desc: "Query live SAP Business One stock, pricing, pending POs, and customer aging directly in natural language.",
   },
   {
     icon: <MessageSquare />,
-    title: "Customer Support Bots",
-    desc: "24/7 automated customer service with seamless human handoff.",
+    title: "WhatsApp & Web Order Bots",
+    desc: "24/7 dealer, retail store, and customer bots for instant order status, invoice PDFs, and support ticketing.",
   },
   {
     icon: <Brain />,
-    title: "NLP & Intent Training",
-    desc: "Advanced intent recognition, entity extraction, and contextual memory.",
+    title: "SAP HANA Intent Intelligence",
+    desc: "Context-aware LLM orchestration grounded in your SKU catalog, warehouse rules, and customer master data.",
   },
   {
     icon: <Workflow />,
-    title: "Workflow Automation",
-    desc: "Automate order tracking, ticketing, and lead qualification.",
+    title: "Instant Approval Workflows",
+    desc: "Approve purchase requests, credit limits, and discount exceptions right from WhatsApp or Microsoft Teams.",
   },
   {
     icon: <Cloud />,
     title: "Omnichannel Deployment",
-    desc: "Deploy chatbots on web, mobile, WhatsApp, Slack, and MS Teams.",
+    desc: "Unified deployment across Web, WhatsApp Business API, Slack, Microsoft Teams, and internal ERP portals.",
   },
   {
     icon: <Shield />,
-    title: "Security & Compliance",
-    desc: "Enterprise-grade security with strict data governance.",
+    title: "Role-Based SAP Security",
+    desc: "Mapped to SAP user permissions with encrypted APIs, PII masking, and complete conversation audit logs.",
   },
 ];
 
 const faqs = [
   {
-    q: "What is an enterprise chatbot?",
-    a: "A chatbot is an AI-powered conversational application that interacts with customers or employees via text or voice to automate support and sales.",
+    q: "What can an AI Chatbot do inside SAP Business One?",
+    a: "Authorized staff, field reps, or dealers can ask for live stock across warehouses, check overdue invoices, place repeat orders, or approve documents via WhatsApp, Web, or Teams — synced live with SAP B1.",
   },
   {
-    q: "Do you build custom chatbots?",
-    a: "Yes. We design and develop custom chatbots tailored to your ERP, CRM, and customer support workflows.",
+    q: "Does the chatbot connect securely to live SAP B1 / HANA data?",
+    a: "Yes. Every query runs through authenticated, role-scoped SAP Service Layer endpoints with strict access control so users only see data permitted for their role.",
   },
   {
-    q: "Which platforms do you support?",
-    a: "Web, mobile apps, WhatsApp Business, Slack, Microsoft Teams, and custom portals.",
+    q: "Which channels are supported?",
+    a: "We deploy on WhatsApp Business, company websites, Microsoft Teams, Slack, and custom internal portals.",
   },
 ];
 
 export default function ChatbotDevelopmentPageClient() {
   return (
     <ServicePageTemplate
-      eyebrow="Conversational AI"
-      title="Chatbot Development Services"
-      description="Build intelligent AI chatbots to automate conversations, improve customer engagement, and scale support operations."
-      primaryCtaLabel="Talk to Chatbot Experts"
-      secondaryCtaLabel="Get a Demo"
+      eyebrow="AI Copilot for SAP Business One"
+      title="AI Chatbot for SAP B1"
+      description="Deploy intelligent conversational assistants connected directly to SAP Business One & HANA — automating stock lookups, approvals, dealer self-service, and 24/7 customer support."
+      primaryCtaLabel="Book AI Chatbot Demo"
+      secondaryCtaLabel="Explore Capabilities"
       heroImage="/images/chatbot-development.jpg"
-      heroImageAlt="Chatbot Development"
-      capabilitiesHeading="Our Chatbot Capabilities"
+      heroImageAlt="AI Chatbot for SAP Business One"
+      capabilitiesHeading="AI Chatbot Modules for SAP"
       capabilities={capabilities}
       faqs={faqs}
-      formTitle="Launch Your Chatbot Project"
-      formSubtitle="Share your customer support or sales automation goals with our team."
+      formTitle="Launch Your SAP AI Chatbot"
+      formSubtitle="Share your WhatsApp, Teams, or ERP automation goals — we’ll walk you through a live SAP B1 chatbot demo."
     />
   );
 }

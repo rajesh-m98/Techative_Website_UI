@@ -52,7 +52,7 @@ export default function HiringPage() {
         subtitle="Explore technical and functional ERP roles and grow with us."
       />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-12">
         <div className="mb-6">
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Apply for a Career{" "}
@@ -82,16 +82,26 @@ export default function HiringPage() {
                 <input
                   name={name}
                   type={type ?? "text"}
+                  inputMode={type === "tel" ? "numeric" : undefined}
                   required
                   onInput={
                     type === "tel"
                       ? (e) => {
-                          e.currentTarget.value =
-                            e.currentTarget.value.replace(/[^0-9]/g, "");
+                          e.currentTarget.value = e.currentTarget.value
+                            .replace(/[^0-9]/g, "")
+                            .slice(0, 10);
                         }
                       : undefined
                   }
-                  maxLength={type === "tel" ? 15 : undefined}
+                  minLength={type === "tel" ? 10 : undefined}
+                  maxLength={type === "tel" ? 10 : undefined}
+                  pattern={type === "tel" ? "[0-9]{10}" : undefined}
+                  title={
+                    type === "tel"
+                      ? "Please enter a 10-digit mobile number"
+                      : undefined
+                  }
+                  placeholder={type === "tel" ? "10-digit mobile number" : undefined}
                   className="h-11 bg-brand-ice rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
                 />
               </div>
@@ -128,7 +138,7 @@ export default function HiringPage() {
               </label>
               <textarea
                 name="coverNote"
-                rows={4}
+                rows={2}
                 placeholder="Why would you like to join us?"
                 className="mt-1.5 w-full bg-brand-ice rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
               />

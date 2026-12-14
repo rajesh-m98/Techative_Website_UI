@@ -14,6 +14,7 @@ export type FaqEntry = {
 type FaqAccordionProps = {
   items: FaqEntry[];
   defaultOpenIndex?: number | null;
+  variant?: "light" | "dark";
 };
 
 /**
@@ -22,8 +23,10 @@ type FaqAccordionProps = {
 export default function FaqAccordion({
   items,
   defaultOpenIndex = 0,
+  variant = "light",
 }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
+  const isDark = variant === "dark";
 
   return (
     <div className="space-y-3">
@@ -39,10 +42,14 @@ export default function FaqAccordion({
             duration={0.42}
           >
             <div
-              className={`group rounded-2xl border bg-white card-elevated card-accent-left transition-all duration-200 ${
-                isOpen
-                  ? "border-brand-cobalt/60 shadow-[0_16px_34px_-8px_rgba(29,78,216,0.22)]"
-                  : "border-blue-200/80 hover:border-brand-cobalt/50 hover:translate-x-1"
+              className={`group rounded-2xl border card-accent-left transition-all duration-200 ${
+                isDark
+                  ? isOpen
+                    ? "bg-[#0B1E4B]/90 border-sky-400/60 shadow-[0_16px_34px_-8px_rgba(2,8,23,0.65)]"
+                    : "bg-white/[0.06] border-sky-400/20 hover:border-sky-300/50 hover:bg-white/[0.1] hover:translate-x-1"
+                  : isOpen
+                    ? "bg-white card-elevated border-brand-cobalt/60 shadow-[0_16px_34px_-8px_rgba(29,78,216,0.22)]"
+                    : "bg-white card-elevated border-blue-200/80 hover:border-brand-cobalt/50 hover:translate-x-1"
               }`}
             >
               <button
@@ -54,21 +61,37 @@ export default function FaqAccordion({
                 <div className="flex items-center gap-3 min-w-0">
                   <span
                     className={`shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-full border transition-colors ${
-                      isOpen
-                        ? "bg-brand-cobalt text-white border-brand-cobalt"
-                        : "bg-brand-tint text-brand-cobalt border-blue-200 group-hover:bg-brand-cobalt group-hover:text-white group-hover:border-brand-cobalt"
+                      isDark
+                        ? isOpen
+                          ? "bg-sky-500 text-white border-sky-400"
+                          : "bg-sky-400/15 text-cyan-200 border-sky-400/30 group-hover:bg-sky-500 group-hover:text-white group-hover:border-sky-400"
+                        : isOpen
+                          ? "bg-brand-cobalt text-white border-brand-cobalt"
+                          : "bg-brand-tint text-brand-cobalt border-blue-200 group-hover:bg-brand-cobalt group-hover:text-white group-hover:border-brand-cobalt"
                     }`}
                   >
                     {num}
                   </span>
-                  <span className="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-brand-cobalt transition-colors">
+                  <span
+                    className={`text-sm sm:text-base font-semibold transition-colors ${
+                      isDark
+                        ? "text-white group-hover:text-sky-300"
+                        : "text-slate-900 group-hover:text-brand-cobalt"
+                    }`}
+                  >
                     {faq.question}
                   </span>
                 </div>
 
                 <ChevronDown
-                  className={`w-4 h-4 shrink-0 text-slate-500 transition-transform duration-300 ${
-                    isOpen ? "rotate-180 text-brand-cobalt" : ""
+                  className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
+                    isDark
+                      ? isOpen
+                        ? "rotate-180 text-sky-300"
+                        : "text-slate-300"
+                      : isOpen
+                        ? "rotate-180 text-brand-cobalt"
+                        : "text-slate-500"
                   }`}
                 />
               </button>
@@ -85,7 +108,11 @@ export default function FaqAccordion({
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 sm:px-5 pb-4 pl-14 sm:pl-16 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <div
+                      className={`px-4 sm:px-5 pb-4 pl-14 sm:pl-16 text-xs sm:text-sm leading-relaxed ${
+                        isDark ? "text-slate-300" : "text-slate-600"
+                      }`}
+                    >
                       {faq.answer}
                     </div>
                   </motion.div>

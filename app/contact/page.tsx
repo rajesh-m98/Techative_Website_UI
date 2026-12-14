@@ -57,18 +57,18 @@ export default function Contact() {
           subtitle="Speak directly with our SAP Business One & enterprise software team."
         />
 
-        <section className="py-10 sm:py-14 bg-white">
+        <section className="relative z-10 py-6 sm:py-14 bg-gradient-to-b from-white via-[#F6FAFF] to-[#E8F1FF]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* INFO COLUMN */}
-            <div className="lg:col-span-5 rounded-2xl bg-blue-band border border-blue-200/80 card-elevated p-6 space-y-5">
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0B2B7E] via-[#1D4ED8] to-[#0284C7] border border-blue-400/30 text-white card-elevated p-6 space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-cyan">
+                <span className="text-xs font-bold uppercase tracking-wider text-cyan-200">
                   Free Demo &amp; Consultation
                 </span>
-                <h2 className="text-2xl font-bold text-slate-900 mt-1">
+                <h2 className="text-2xl font-bold text-white mt-1">
                   Let&apos;s Discuss Your ERP Roadmap
                 </h2>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                <p className="text-sm text-sky-100 mt-2 leading-relaxed">
                   Share your requirements and our team will schedule a tailored
                   walkthrough.
                 </p>
@@ -80,35 +80,35 @@ export default function Contact() {
                   onClick={() =>
                     trackEvent("phone_call_click", { location: "contact_page" })
                   }
-                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-brand-cobalt/40 transition"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 backdrop-blur-md transition"
                 >
-                  <PhoneCall className="w-5 h-5 text-brand-cobalt shrink-0" />
+                  <PhoneCall className="w-5 h-5 text-white shrink-0" />
                   <div>
-                    <p className="text-xs text-slate-500">Phone</p>
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-xs text-sky-100">Phone</p>
+                    <p className="text-sm font-bold text-white">
                       +91 – 9788882076
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href="mailto:info@techative.in"
-                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-brand-cobalt/40 transition"
+                  href="mailto:karthick@techative.in"
+                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 backdrop-blur-md transition"
                 >
-                  <Mail className="w-5 h-5 text-brand-cobalt shrink-0" />
+                  <Mail className="w-5 h-5 text-white shrink-0" />
                   <div>
-                    <p className="text-xs text-slate-500">Email</p>
-                    <p className="text-sm font-bold text-slate-900">
-                      info@techative.in
+                    <p className="text-xs text-sky-100">Email</p>
+                    <p className="text-sm font-bold text-white">
+                      karthick@techative.in
                     </p>
                   </div>
                 </a>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
-                  <MapPin className="w-5 h-5 text-brand-cobalt shrink-0 mt-0.5" />
+                <div className="hidden sm:flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.12] border border-white/20 backdrop-blur-md">
+                  <MapPin className="w-5 h-5 text-white shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs text-slate-500">Office</p>
-                    <p className="text-sm text-slate-700 leading-snug">
+                    <p className="text-xs text-sky-100">Office</p>
+                    <p className="text-sm text-white leading-snug">
                       11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
                       Chennai, Tamil Nadu 600016
                     </p>
@@ -137,16 +137,26 @@ export default function Contact() {
                     <input
                       name={name}
                       type={type ?? "text"}
+                      inputMode={type === "tel" ? "numeric" : undefined}
                       required
                       onInput={
                         type === "tel"
                           ? (e) => {
-                              e.currentTarget.value =
-                                e.currentTarget.value.replace(/[^0-9]/g, "");
-                            }
+                            e.currentTarget.value = e.currentTarget.value
+                              .replace(/[^0-9]/g, "")
+                              .slice(0, 10);
+                          }
                           : undefined
                       }
-                      maxLength={type === "tel" ? 15 : undefined}
+                      minLength={type === "tel" ? 10 : undefined}
+                      maxLength={type === "tel" ? 10 : undefined}
+                      pattern={type === "tel" ? "[0-9]{10}" : undefined}
+                      title={
+                        type === "tel"
+                          ? "Please enter a 10-digit mobile number"
+                          : undefined
+                      }
+                      placeholder={type === "tel" ? "10-digit mobile number" : undefined}
                       className="h-11 bg-brand-ice rounded-xl border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
                     />
                   </div>

@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { submitContactTeam } from "@/lib/submitContact";
 import { WHATSAPP_URL } from "./WhatsAppFloat";
 
 type ChatMessage = {
@@ -72,15 +73,27 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
   }
 
   if (
-    q.includes("ai") ||
-    q.includes("cloud") ||
-    q.includes("mobile") ||
-    q.includes("chatbot") ||
-    q.includes("app")
+    q.includes("wms") ||
+    q.includes("warehouse") ||
+    q.includes("inventory") ||
+    q.includes("barcode")
   ) {
     return {
-      text: "Beyond SAP B1, we engineer custom Mobile & Web Apps, Generative AI/ML workflows, WhatsApp/Web Chatbots, and AWS/Azure Cloud migrations.",
-      link: { label: "View AI Services", href: "/services/ai-development" },
+      text: "Our WMS Integration seamlessly connects Warehouse Management Systems with SAP Business One — automating GRN, barcode bin putaway, wave picking, FIFO/batch tracking, and real-time dispatch reconciliation.",
+      link: { label: "Explore WMS Integration", href: "/services/wms-integration" },
+      suggestConnect: true,
+    };
+  }
+
+  if (
+    q.includes("ai") ||
+    q.includes("chatbot") ||
+    q.includes("bot") ||
+    q.includes("whatsapp")
+  ) {
+    return {
+      text: "We build AI Chatbots directly integrated with SAP Business One — letting teams and dealers check live stock, order status, invoices, and approvals over WhatsApp, Web, or Teams.",
+      link: { label: "Explore AI Chatbot for SAP", href: "/services/chatbot-development" },
       suggestConnect: true,
     };
   }
@@ -116,7 +129,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
     q.includes("phone")
   ) {
     return {
-      text: "Our HQ is at 11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016. You can call +91 97888 82076 or email info@techative.in anytime.",
+      text: "Our HQ is at 11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016. You can call +91 97888 82076 or email karthick@techative.in anytime.",
       suggestConnect: true,
     };
   }
@@ -192,20 +205,7 @@ export default function EnterpriseChatbot() {
       const formData = new FormData(e.currentTarget);
       formData.append("inquiryType", "Chatbot Inquiry");
 
-      const API_URL =
-        process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
-
-      let res = await fetch(`${API_URL}/contacts/contactTeam`, {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        res = await fetch("/api/contactTeam", {
-          method: "POST",
-          body: formData,
-        });
-      }
+      const res = await submitContactTeam(formData);
 
       if (!res.ok) throw new Error("Submission failed");
 
@@ -232,7 +232,7 @@ export default function EnterpriseChatbot() {
   }
 
   return (
-    <div className="fixed bottom-7 right-4 sm:bottom-9 sm:right-6 z-40 flex flex-col items-end">
+    <div className="fixed bottom-4 right-3.5 sm:bottom-7 sm:right-6 z-40 flex flex-col items-end">
       {/* CHAT WINDOW */}
       <AnimatePresence>
         {isOpen && (
@@ -454,12 +454,17 @@ export default function EnterpriseChatbot() {
                       <input
                         name="contactNumber"
                         type="tel"
+                        inputMode="numeric"
                         required
-                        maxLength={15}
-                        placeholder="Phone*"
+                        minLength={10}
+                        maxLength={10}
+                        pattern="[0-9]{10}"
+                        title="Please enter a 10-digit mobile number"
+                        placeholder="10-digit Phone*"
                         onInput={(e) => {
-                          e.currentTarget.value =
-                            e.currentTarget.value.replace(/[^0-9]/g, "");
+                          e.currentTarget.value = e.currentTarget.value
+                            .replace(/[^0-9]/g, "")
+                            .slice(0, 10);
                         }}
                         className="w-full h-9 rounded-xl bg-white border border-blue-200/80 px-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-cobalt"
                       />
@@ -505,7 +510,7 @@ export default function EnterpriseChatbot() {
             location: "floating_right",
           });
         }}
-        className="group relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0F172A] via-brand-cobalt to-brand-cyan text-white p-3.5 shadow-[0_14px_32px_-6px_rgba(29,78,216,0.48)] hover:shadow-[0_18px_38px_-6px_rgba(29,78,216,0.65)] hover:-translate-y-0.5 transition-all duration-200"
+        className="group relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0F172A] via-brand-cobalt to-brand-cyan text-white p-3 sm:p-3.5 shadow-[0_14px_32px_-6px_rgba(29,78,216,0.48)] hover:shadow-[0_18px_38px_-6px_rgba(29,78,216,0.65)] hover:-translate-y-0.5 transition-all duration-200"
       >
         <span className="relative flex items-center justify-center">
           {isOpen ? (

@@ -3,7 +3,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
@@ -18,7 +17,7 @@ const suites = [
     id: "retail",
     label: "Retail ERP",
     icon: Store,
-    theme: "from-amber-400 via-orange-400 to-orange-500",
+    theme: "from-[#061437] via-[#133B9B] to-[#0284C7]",
     title: "End-to-End Retail Automation",
     description:
       "Connects your entire retail ecosystem — real-time POS billing, multi-store inventory, finance, dynamic promotions, and vendor rebate operations.",
@@ -30,11 +29,11 @@ const suites = [
     tags: [
       "Online POS",
       "Hybrid POS",
+      "WMS Integration",
       "Dynamic Promotions",
       "Vendor Rebate Automation",
       "ROL & Inventory",
-      "Defective Management",
-      "Salesperson App",
+      "SAP AI Chatbot",
     ],
     cta: "/industries/retail-erp",
     ctaLabel: "Explore Retail ERP",
@@ -43,7 +42,7 @@ const suites = [
     id: "manufacturing",
     label: "Manufacturing ERP",
     icon: Factory,
-    theme: "from-sky-500 via-blue-500 to-indigo-600",
+    theme: "from-[#091D4D] via-[#1D4ED8] to-[#0EA5E9]",
     title: "Core Manufacturing ERP",
     description:
       "Complete shop-floor to dispatch visibility — from material procurement and MRP to subcontracting, quality control, and plant maintenance.",
@@ -54,14 +53,14 @@ const suites = [
     ],
     tags: [
       "Purchase Operations",
-      "Inventory",
+      "WMS & Barcode Sync",
       "MRP",
       "Production Planning",
       "Subcontracting",
       "Traceability",
       "Quality Process",
       "Gate Entry",
-      "HR & Payroll",
+      "SAP AI Chatbot",
       "MIS Reports",
       "Plant Maintenance",
     ],
@@ -72,7 +71,7 @@ const suites = [
     id: "apparel",
     label: "Apparel ERP",
     icon: Shirt,
-    theme: "from-fuchsia-500 via-purple-500 to-violet-600",
+    theme: "from-[#081A45] via-[#1E40AF] to-[#06B6D4]",
     title: "Core Apparel ERP Suite",
     description:
       "Built on SAP Business One for garment & textile manufacturers — PLM, style/size/color matrix, line balancing, job work, and real-time costing.",
@@ -102,19 +101,19 @@ const suites = [
 export default function SuiteTabs() {
   const [activeId, setActiveId] = useState("retail");
 
-  const orderedSuites = [
-    ...suites.filter((suite) => suite.id === activeId),
-    ...suites.filter((suite) => suite.id !== activeId),
-  ];
+  const activeSuite =
+    suites.find((suite) => suite.id === activeId) ?? suites[0];
+  const ActiveMobileIcon = activeSuite.icon;
 
   return (
     <section
       id="learnmore"
       className="
-        relative w-full
-        min-h-[calc(100svh-104px)]
+        relative z-10 w-full
+        lg:min-h-[calc(100svh-104px)]
         scroll-mt-[104px]
-        bg-blue-band
+        bg-white
+        border-b border-slate-200/80
         flex items-center justify-center
         py-8 lg:py-6
         overflow-x-hidden
@@ -167,34 +166,80 @@ export default function SuiteTabs() {
           </p>
         </div>
 
-        {/* ERP CARDS */}
+        {/* MOBILE-ONLY COMPACT INDUSTRY SWITCHER (HIDES DENSE DESKTOP MODULE GRID) */}
+        <div className="lg:hidden space-y-4">
+          <div className="flex gap-1.5 p-1 rounded-full bg-slate-100 border border-slate-200 overflow-x-auto no-scrollbar">
+            {suites.map((suite) => {
+              const isSelected = suite.id === activeId;
+              return (
+                <button
+                  key={suite.id}
+                  type="button"
+                  onClick={() => setActiveId(suite.id)}
+                  className={`flex-1 min-w-fit px-3.5 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap ${
+                    isSelected
+                      ? "bg-brand-cobalt text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {suite.label}
+                </button>
+              );
+            })}
+          </div>
 
-        <Reveal variant="card-pop">
           <div
-            className="
-              flex flex-col lg:flex-row
-              items-stretch gap-4
-              lg:h-[min(620px,calc(100svh-230px))]
-              lg:min-h-[480px]
-            "
+            className={`rounded-2xl border border-sky-400/25 bg-gradient-to-br ${activeSuite.theme} p-5 text-white shadow-lg`}
           >
-            {orderedSuites.map((suite) => {
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <div className="w-9 h-9 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
+                <ActiveMobileIcon className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-cyan-200">
+                {activeSuite.label}
+              </span>
+            </div>
+
+            <h3 className="text-xl font-bold leading-snug text-white">
+              {activeSuite.title}
+            </h3>
+            <p className="mt-2 text-xs text-white/90 leading-relaxed">
+              {activeSuite.description}
+            </p>
+
+            <ul className="mt-3.5 space-y-1.5">
+              {activeSuite.highlights.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2 text-xs font-medium text-white"
+                >
+                  <Check className="w-3.5 h-3.5 text-cyan-300 shrink-0 mt-0.5" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href={activeSuite.cta}
+              className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full bg-white text-brand-cobalt text-xs font-bold shadow-md"
+            >
+              {activeSuite.ctaLabel}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* DESKTOP ERP CARDS — UNCHANGED WEB VIEW */}
+        <Reveal variant="card-pop" className="hidden lg:block">
+          <div className="flex flex-row items-stretch gap-4 h-[480px]">
+            {suites.map((suite) => {
               const isActive = suite.id === activeId;
               const Icon = suite.icon;
 
               return (
-                <motion.div
+                <div
                   key={suite.id}
-                  layout
                   onClick={() => setActiveId(suite.id)}
-                  animate={{
-                    flexGrow: isActive ? 7 : 1.1,
-                  }}
-                  transition={{
-                    duration: 0.55,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  style={{ flexBasis: 0 }}
                   role="button"
                   tabIndex={0}
                   aria-expanded={isActive}
@@ -205,374 +250,125 @@ export default function SuiteTabs() {
                       setActiveId(suite.id);
                     }
                   }}
+                  style={{ flexGrow: isActive ? 7 : 1.15, flexBasis: 0 }}
                   className={`
                     relative min-w-0
                     rounded-3xl overflow-hidden
-                    shadow-xl cursor-pointer
+                    border border-sky-400/25
+                    shadow-[0_20px_50px_-12px_rgba(15,23,42,0.28)] cursor-pointer
                     bg-gradient-to-br ${suite.theme}
-                    ${
-                      isActive
-                        ? "min-h-[560px] lg:min-h-0"
-                        : "min-h-[90px] lg:min-h-0"
-                    }
+                    transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
+                    ${isActive ? "lg:h-full" : "min-h-[82px] lg:min-h-0 lg:h-full"}
                   `}
                 >
                   {/* BACKGROUND DECORATION */}
-
-                  <motion.div
-                    animate={{
-                      scale: isActive ? 1.2 : 1,
-                      rotate: isActive ? 15 : 0,
-                    }}
-                    transition={{ duration: 1 }}
-                    className="
-                      absolute -right-24 -top-24
-                      w-72 h-72 rounded-full
-                      bg-white/10 blur-3xl
-                      pointer-events-none
-                    "
-                  />
-
                   <div
-                    className="
-                      absolute -left-20 -bottom-20
-                      w-64 h-64 rounded-full
-                      bg-black/10 blur-3xl
-                      pointer-events-none
-                    "
+                    aria-hidden="true"
+                    className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-black/15 blur-3xl pointer-events-none"
                   />
 
-                  <AnimatePresence mode="wait">
-                    {isActive ? (
-                      /* EXPANDED CARD */
-
-                      <motion.div
-                        key={`${suite.id}-active`}
-                        initial={{ opacity: 0, x: -15 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="
-                          relative z-10
-                          grid grid-cols-1
-                          lg:grid-cols-[0.85fr_1.15fr]
-                          gap-5
-                          h-full min-h-0
-                          p-5 sm:p-6 lg:p-6 xl:p-7
-                        "
-                      >
-                        {/* LEFT CONTENT */}
-
-                        <div
-                          className="
-                            min-w-0 min-h-0
-                            flex flex-col justify-between
-                          "
-                        >
-                          <div className="min-w-0">
-                            {/* ICON AND LABEL */}
-
-                            <div
-                              className="
-                                flex items-center
-                                gap-3 mb-5
-                              "
-                            >
-                              <motion.div
-                                animate={{
-                                  y: [0, -4, 0],
-                                  rotate: [0, 4, -4, 0],
-                                }}
-                                transition={{
-                                  duration: 4,
-                                  repeat: Infinity,
-                                }}
-                                className="
-                                  w-12 h-12 shrink-0
-                                  rounded-xl bg-white/20
-                                  border border-white/35
-                                  flex items-center justify-center
-                                "
-                              >
-                                <Icon className="w-7 h-7 text-white" />
-                              </motion.div>
-
-                              <span
-                                className="
-                                  text-sm font-bold uppercase
-                                  tracking-wider text-white
-                                "
-                              >
-                                {suite.label}
-                              </span>
+                  {isActive ? (
+                    /* EXPANDED CARD */
+                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-5 h-full p-5 sm:p-6">
+                      {/* LEFT CONTENT */}
+                      <div className="min-w-0 flex flex-col justify-between gap-4">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className="w-10 h-10 shrink-0 rounded-xl bg-white/20 border border-white/35 flex items-center justify-center">
+                              <Icon className="w-5 h-5 text-white" />
                             </div>
-
-                            {/* TITLE */}
-
-                            <h3
-                              className="
-                                text-2xl sm:text-3xl
-                                lg:text-[30px] xl:text-[34px]
-                                font-bold leading-tight text-white
-                              "
-                            >
-                              {suite.title}
-                            </h3>
-
-                            {/* DESCRIPTION */}
-
-                            <p
-                              className="
-                                mt-4 text-sm sm:text-base
-                                leading-7 text-white/90 max-w-xl
-                              "
-                            >
-                              {suite.description}
-                            </p>
-
-                            {/* HIGHLIGHTS */}
-
-                            <ul className="mt-5 space-y-3">
-                              {suite.highlights.map((point, index) => (
-                                <motion.li
-                                  key={point}
-                                  initial={{ opacity: 0, x: -10 }}
-                                  animate={{ opacity: 1, x: 0 }}
-                                  transition={{
-                                    delay: index * 0.08,
-                                  }}
-                                  className="
-                                    flex items-start gap-3
-                                    text-xs sm:text-sm
-                                    leading-5 font-medium text-white
-                                  "
-                                >
-                                  <span
-                                    className="
-                                      w-5 h-5 shrink-0
-                                      rounded-full bg-white/20
-                                      border border-white/30
-                                      flex items-center
-                                      justify-center mt-0.5
-                                    "
-                                  >
-                                    <Check className="w-3 h-3" />
-                                  </span>
-
-                                  <span>{point}</span>
-                                </motion.li>
-                              ))}
-                            </ul>
-
-                            {/* EXPLORE BUTTON */}
-
-                            <Link
-                              href={suite.cta}
-                              onClick={(e) => e.stopPropagation()}
-                              className="
-                                inline-flex items-center gap-2
-                                mt-6 px-5 py-3 rounded-full
-                                bg-white text-slate-900
-                                text-sm font-bold shadow-lg
-                                hover:bg-slate-100
-                                hover:-translate-y-1
-                                transition-all
-                              "
-                            >
-                              {suite.ctaLabel}
-                              <ArrowRight className="w-4 h-4" />
-                            </Link>
-                          </div>
-
-                          {/* FOOTER - ALL THREE INDUSTRIES */}
-
-                          <div
-                            className="
-                              relative mt-5
-                              h-10 w-full shrink-0
-                              overflow-hidden
-                              rounded-lg
-                              bg-orange-500/20
-                              border border-orange-200/30
-                              flex items-center justify-center
-                            "
-                          >
-                            <motion.span
-                              animate={{ x: [15, -15, 15] }}
-                              transition={{
-                                duration: 5,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                              }}
-                              className="
-                                whitespace-nowrap
-                                text-xs sm:text-sm
-                                font-bold uppercase
-                                tracking-[0.16em]
-                                text-orange-100
-                              "
-                            >
-                              TECHATIVE INDUSTRY SOLUTIONS
-                            </motion.span>
-                          </div>
-                        </div>
-
-                        {/* RIGHT MODULE PANEL */}
-
-                        <div
-                          className="
-                            min-w-0 w-full
-                            flex flex-col
-                            justify-start
-                            rounded-2xl
-                            bg-black/[0.07]
-                            border border-white/20
-                            px-5 sm:px-6
-                            pt-5 sm:pt-6
-                            pb-8
-                            overflow-hidden
-                          "
-                        >
-                          {/* MODULE HEADING */}
-
-                          <div className="mb-3 shrink-0 px-1">
-                            <span
-                              className="
-                                text-[10px] sm:text-xs
-                                font-bold uppercase
-                                tracking-widest text-white/75
-                              "
-                            >
+                            <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-200">
                               {suite.label}
                             </span>
-
-                            <h4
-                              className="
-                                text-base sm:text-lg lg:text-xl
-                                font-bold text-white mt-1
-                              "
-                            >
-                              Modules & Capabilities
-                            </h4>
                           </div>
 
-                          {/* MODULE TILES */}
+                          <h3 className="text-xl sm:text-2xl lg:text-[28px] font-bold leading-tight text-white">
+                            {suite.title}
+                          </h3>
 
-                          <div
-                            className="
-                              grid grid-cols-1 sm:grid-cols-2
-                              gap-2.5
-                              w-full min-w-0
-                              px-2 sm:px-3
-                              pt-1 pb-3
-                            "
-                          >
-                            {suite.tags.map((tag, index) => (
-                              <motion.div
-                                key={tag}
-                                initial={{
-                                  opacity: 0,
-                                  y: 8,
-                                }}
-                                animate={{
-                                  opacity: 1,
-                                  y: 0,
-                                }}
-                                transition={{
-                                  delay: index * 0.03,
-                                  duration: 0.25,
-                                }}
-                                whileHover={{ y: -2 }}
-                                className="
-                                  flex items-center justify-center
-                                  w-full min-w-0
-                                  min-h-[48px]
-                                  px-3 py-2
-                                  rounded-xl
-                                  bg-white/20
-                                  border border-white/35
-                                  backdrop-blur-sm
-                                  shadow-sm
-                                  text-center
-                                  text-[11px] sm:text-xs
-                                  font-semibold
-                                  leading-4
-                                  text-white
-                                  hover:bg-white/35
-                                  hover:border-white/70
-                                  transition-colors
-                                "
+                          <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-white/90 max-w-xl">
+                            {suite.description}
+                          </p>
+
+                          <ul className="mt-3.5 space-y-2">
+                            {suite.highlights.map((point) => (
+                              <li
+                                key={point}
+                                className="flex items-start gap-2.5 text-xs sm:text-sm leading-5 font-medium text-white"
                               >
-                                <span
-                                  className="
-                                    block w-full min-w-0
-                                    whitespace-normal
-                                    break-words
-                                    hyphens-none
-                                  "
-                                >
-                                  {tag}
+                                <span className="w-5 h-5 shrink-0 rounded-full bg-white/20 border border-white/30 flex items-center justify-center mt-0.5">
+                                  <Check className="w-3 h-3" />
                                 </span>
-                              </motion.div>
+                                <span>{point}</span>
+                              </li>
                             ))}
-                          </div>
-                        </div>
-                      </motion.div>
-                    ) : (
-                      /* COLLAPSED CARDS */
-
-                      <motion.div
-                        key={`${suite.id}-collapsed`}
-                        initial={{
-                          opacity: 0,
-                          scale: 0.9,
-                        }}
-                        animate={{
-                          opacity: 1,
-                          scale: 1,
-                        }}
-                        exit={{ opacity: 0 }}
-                        className="
-                          relative z-10
-                          w-full h-full
-                          flex flex-row lg:flex-col
-                          items-center justify-center
-                          gap-4 lg:gap-7 p-4
-                        "
-                      >
-                        <div
-                          className="
-                            w-14 h-14 lg:w-16 lg:h-16
-                            shrink-0 rounded-2xl
-                            bg-white/20 border border-white/35
-                            flex items-center justify-center
-                          "
-                        >
-                          <Icon className="w-8 h-8 text-white" />
+                          </ul>
                         </div>
 
-                        <span
-                          className="
-                            text-sm lg:text-base
-                            font-bold text-white text-center
-                            lg:[writing-mode:vertical-rl]
-                            lg:rotate-180 whitespace-nowrap
-                          "
-                        >
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                          <Link
+                            href={suite.cta}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-brand-cobalt text-xs sm:text-sm font-bold shadow-lg hover:bg-sky-50 hover:-translate-y-0.5 transition-all"
+                          >
+                            {suite.ctaLabel}
+                            <ArrowRight className="w-4 h-4" />
+                          </Link>
+
+                          <span className="hidden xl:inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-200/90">
+                            Techative Industry Solutions
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* RIGHT MODULE PANEL */}
+                      <div className="min-w-0 w-full flex flex-col justify-center rounded-2xl bg-[#040E27]/45 backdrop-blur-md border border-sky-300/25 p-4 sm:p-5 overflow-hidden">
+                        <div className="mb-3 shrink-0">
+                          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-cyan-300">
+                            {suite.label}
+                          </span>
+                          <h4 className="text-base sm:text-lg font-bold text-white mt-0.5">
+                            Modules &amp; Capabilities
+                          </h4>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 w-full min-w-0">
+                          {suite.tags.map((tag) => (
+                            <div
+                              key={tag}
+                              className="flex items-center justify-center w-full min-w-0 min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white/[0.12] border border-sky-300/30 text-center text-[11px] sm:text-xs font-semibold leading-tight text-white hover:bg-sky-400/25 hover:border-sky-300/70 transition-colors"
+                            >
+                              <span className="block w-full min-w-0 break-words">
+                                {tag}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    /* COLLAPSED CARD */
+                    <div className="relative z-10 w-full h-full flex flex-row lg:flex-col items-center justify-between lg:justify-center gap-4 lg:gap-6 px-5 py-4 lg:p-4">
+                      <div className="flex items-center lg:flex-col gap-3.5 lg:gap-5">
+                        <div className="w-11 h-11 lg:w-14 lg:h-14 shrink-0 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center">
+                          <Icon className="w-6 h-6 lg:w-7 lg:h-7 text-white" />
+                        </div>
+
+                        <span className="text-sm lg:text-base font-bold text-white text-center lg:[writing-mode:vertical-rl] lg:rotate-180 whitespace-nowrap">
                           {suite.label}
                         </span>
+                      </div>
 
-                        <span
-                          className="
-                            lg:hidden text-xs text-white/80
-                          "
-                        >
-                          Click to explore
-                        </span>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                      <span className="lg:hidden text-xs font-medium text-sky-200">
+                        Explore →
+                      </span>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>

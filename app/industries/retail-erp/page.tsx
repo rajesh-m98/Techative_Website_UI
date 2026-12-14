@@ -1,986 +1,176 @@
 "use client";
 
-import React, {
-  ComponentType,
-  FormEvent,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
 import {
-  ArrowRight,
-  Database,
-  FileText,
-  Phone,
-  Mail,
-  Newspaper,
-  Smartphone,
-  Settings,
-  Code,
-  Calendar,
-  Puzzle,
+  ArrowLeftRight,
   BarChart3,
-  Search,
-  Boxes,
   Bell,
-  AppWindow,
-  BoxIcon,
-  Banknote,
+  Bot,
+  Boxes,
+  CheckCircle2,
   Receipt,
-  Vault,
-  CreditCard,
-  RefreshCcw,
-  BadgeDollarSign,
-  Globe,
-  Package,
-  Truck,
-  ChevronDown,
-  Menu,
-  ChevronRight,
-  ChevronLeft,
+  Settings,
+  ShieldCheck,
+  Store,
+  Tag,
+  TrendingUp,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { format } from "date-fns";
+import IndustryPageTemplate, {
+  IndustryTab,
+} from "@/components/industries/IndustryPageTemplate";
 
-import { assets } from "@/app/assets";
-import TablePaginations from "@/components/common/TablePagination";
-import { getAllCasestudy } from "@/services/casestudy.service";
-import { CaseStudyItem } from "@/services/models/casestudy.models";
-import { FaqItem } from "@/services/models/faq.models";
-import { getAllFaq } from "@/services/faq.service";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
-import ScrollColorText from "@/components/animation/ScrollColorText";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import Contact from "@/components/common/contact";
-import Link from "next/link";
-
-type CaseStudy = {
-  _id: string;
-  title: string;
-  client?: string;
-  slug: { current: string } | string;
-  excerpt?: string;
-  publishedAt?: string;
-  mainImage?: { asset?: { _id?: string; url?: string } };
-  industries?: { title?: string }[];
-  metrics?: { label: string; value: string }[];
-  challenge?: string;
-  solution?: string;
-};
-
-const MOCK_CASES: CaseStudy[] = [
+const tabs: IndustryTab[] = [
   {
-    _id: "c1",
-    title: "Omnichannel retail transformation for Stellar Apparel",
-    client: "Stellar Apparel",
-    slug: { current: "stellar-apparel-omnichannel" },
-    excerpt:
-      "Rebuilt POS, inventory and analytics to reduce stockouts and increase same-store sales.",
-    publishedAt: "2025-08-02",
-    mainImage: {
-      asset: {
-        url: "/images/retail-omnichannel.jpg",
+    id: "pain-points",
+    label: "Pain Points Solved",
+    subtitle: "Eliminating Multi-Store Retail Bottlenecks",
+    items: [
+      {
+        icon: <Settings />,
+        title: "Fragmented POS & ERP Data",
+        desc: "Eliminate manual end-of-day uploads with live billing synced straight to SAP Business One.",
       },
-    },
-    industries: [{ title: "Retail" }],
-    metrics: [
-      { label: "Inventory accuracy", value: "+27%" },
-      { label: "Stockouts", value: "-42%" },
-      { label: "Checkout time", value: "-35%" },
+      {
+        icon: <Boxes />,
+        title: "Stockouts & Overstocking",
+        desc: "Live branch-wise visibility and automated reorder levels keep fast-moving SKUs in stock.",
+      },
+      {
+        icon: <Tag />,
+        title: "Promotional Pricing Errors",
+        desc: "Centralized rules for combos, happy hours, and seasonal schemes prevent cashier overrides.",
+      },
+      {
+        icon: <TrendingUp />,
+        title: "Missed Vendor Rebates",
+        desc: "Track brand schemes and supplier target payouts accurately with zero manual spreadsheets.",
+      },
+      {
+        icon: <ArrowLeftRight />,
+        title: "Slow Inter-Store Transfers",
+        desc: "Streamlined branch requests and barcode dispatch balance stock rapidly across outlets.",
+      },
+      {
+        icon: <ShieldCheck />,
+        title: "Shrinkage & Pilferage Gaps",
+        desc: "Serial/barcode validation and role-based POS controls protect margins across 200+ stores.",
+      },
     ],
-    challenge:
-      "Stellar Apparel had fragmented inventory across channels, causing frequent stockouts and lost sales.",
-    solution:
-      "Implemented SAP B1-based central inventory, modern POS, and nightly ETL to analytics.",
   },
   {
-    _id: "c2",
-    title: "Retail POS & inventory modernization for QuickMart",
-    client: "QuickMart",
-    slug: { current: "quickmart-pos-inventory" },
-    excerpt:
-      "Centralized POS and inventory for a fast-growing convenience-store chain.",
-    publishedAt: "2025-06-10",
-    mainImage: {
-      asset: {
-        url: "/images/retail-pos.jpg",
-      },
-    },
-    industries: [{ title: "Retail" }],
-    metrics: [
-      { label: "Shrinkage", value: "-18%" },
-      { label: "Checkout speed", value: "+22%" },
-    ],
-    challenge:
-      "Manual reconciliations and varying POS integrations across stores.",
-    solution:
-      "Unified POS platform, integrated with SAP B1 stock ledger and nightly syncs.",
-  },
-];
-type LogoGroup = {
-  title: string;
-  logos: string[];
-};
-
-const logoGroups: LogoGroup[] = [
-  {
-    title: "Retail",
-    logos: [
-      assets?.images?.pai, // Pai International
-      assets?.images?.sathya, // Sathya Agencies
-      assets?.images?.nandilath, // Nandilath G-Mart
-      assets?.images?.digi1, // Digi1 Electronics
-      assets?.images?.naiduhall, // Naidu Hall Family Store
-      assets?.images?.kitser, // Kitser Modular Kitchen
-    ],
-  },
-];
-
-function ClientLogosGrid() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const logosRef = useRef<HTMLDivElement[]>([]);
-
-  useEffect(() => {
-    if (!sectionRef.current) return;
-
-    // HEADER ANIMATION
-    gsap.fromTo(
-      sectionRef.current.querySelector(".logos-header"),
+    id: "modules",
+    label: "Core Modules",
+    subtitle: "Purpose-Built Modules for High-Volume Retail",
+    items: [
       {
-        y: 40,
-        opacity: 0,
+        icon: <Store />,
+        title: "Online & Hybrid POS",
+        desc: "Fast browser billing with seamless offline fallback that syncs directly to SAP B1.",
       },
       {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-      },
-    );
-
-    // LOGOS ANIMATION
-    gsap.fromTo(
-      logosRef.current,
-      {
-        opacity: 0,
-        scale: 0.9,
-        y: 20,
+        icon: <Tag />,
+        title: "Dynamic Promotions Engine",
+        desc: "Launch store-specific discounts, loyalty slabs, and festive schemes across outlets in minutes.",
       },
       {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        stagger: 0.08,
-        duration: 0.6,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 70%",
-        },
-      },
-    );
-
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-  }, []);
-
-  return (
-    <section ref={sectionRef} className="bg-slate-50 py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="flex justify-center mb-16 logos-header">
-          <div className="rounded-full border border-blue-300 px-8 py-3">
-            <span className="text-blue-700 font-semibold text-base md:text-lg">
-              Trusted by Retail and Manufacturing{" "}
-              <span className="line-through">Business</span> Leaders
-            </span>
-          </div>
-        </div>
-
-        <div className="space-y-20">
-          {logoGroups.map((group, index) => (
-            <div key={index}>
-              {/* Category Title */}
-              <h3 className="text-center text-lg font-semibold text-slate-700 mb-12">
-                {group.title}
-              </h3>
-
-              {/* Logos Grid */}
-              <div
-                className="
-                  grid
-                  grid-cols-[repeat(auto-fit,minmax(180px,1fr))]
-                  gap-x-16
-                  gap-y-14
-                  max-w-6xl
-                  mx-auto
-                  place-items-center
-                "
-              >
-                {group.logos.map((logo, idx) => {
-                  const isExternal = /^https?:\/\//.test(logo);
-
-                  return (
-                    <div
-                      key={idx}
-                      ref={(el) => {
-                        if (el) logosRef.current.push(el);
-                      }}
-                      className="
-                        w-[180px]
-                        h-[90px]
-                        flex
-                        items-center
-                        justify-center
-                        bg-white
-                        rounded-lg
-                        border
-                        border-slate-200
-                        shadow-sm
-                        hover:shadow-md
-                        transition
-                      "
-                    >
-                      <Image
-                        src={logo}
-                        alt={`${group.title}-logo-${idx}`}
-                        width={180}
-                        height={90}
-                        className="object-contain max-h-[60px]"
-                        unoptimized={isExternal}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MobileSlider({ items }: { items: any[] }) {
-  const [index, setIndex] = useState(0);
-  const total = items.length;
-
-  const prev = () => setIndex((i) => (i === 0 ? 0 : i - 1));
-  const next = () => setIndex((i) => (i === total - 1 ? total - 1 : i + 1));
-
-  return (
-    <div className="relative md:hidden">
-      {/* Slide */}
-      <div className="overflow-hidden">
-        <div
-          className="flex transition-transform duration-300"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {items.map((item, idx) => (
-            <div key={idx} className="min-w-full px-4">
-              <div className="bg-white rounded-2xl border shadow-sm p-8 text-center">
-                <div className="flex justify-center mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                </div>
-
-                <h4 className="text-lg font-semibold mb-3">{item.title}</h4>
-                <p className="text-sm text-slate-600">{item.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Arrows */}
-      <button
-        onClick={prev}
-        disabled={index === 0}
-        className="absolute left-2 top-1/2 -translate-y-1/2 bg-white border rounded-full p-2 shadow disabled:opacity-30"
-      >
-        <ChevronLeft />
-      </button>
-
-      <button
-        onClick={next}
-        disabled={index === total - 1}
-        className="absolute right-2 top-1/2 -translate-y-1/2 bg-white border rounded-full p-2 shadow disabled:opacity-30"
-      >
-        <ChevronRight />
-      </button>
-
-      {/* Bottom Pagination */}
-      <div className="flex justify-center gap-2 mt-4">
-        {items.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setIndex(i)}
-            className={`w-7 h-7 text-xs rounded-full border ${
-              i === index
-                ? "bg-blue-600 text-white border-blue-600"
-                : "bg-white text-slate-600"
-            }`}
-          >
-            {i + 1}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function RetailTabs() {
-  const sections = ["Pain Points Solved", "Core Modules", "Key Integrations"];
-
-  const data: Record<
-    string,
-    { icon: any; title: string; description: string }[]
-  > = {
-    "Pain Points Solved": [
-      {
-        icon: Settings,
-        title: "Disconnected POS & Billing Systems",
-        description:
-          "Sales data is fragmented, causing billing errors and delayed reporting.",
-      },
-      {
-        icon: Puzzle,
-        title: "Delayed Stock Replenishment",
-        description:
-          "Lack of real-time stock visibility leads to stockouts or overstocking.",
-      },
-      {
-        icon: BarChart3,
-        title: "Complex Promotional Schemes",
-        description:
-          "Manual handling of offers causes confusion, errors, and revenue leakage.",
-      },
-      {
-        icon: Search,
-        title: "Vendor Rebate Mismanagement",
-        description:
-          "Poor tracking results in missed claims and disputes with vendors.",
-      },
-      {
-        icon: BarChart3,
-        title: "Complex Scheme Calculations",
-        description:
-          "Complicated calculations slow billing and increase pricing mistakes.",
-      },
-      {
-        icon: Puzzle,
-        title: "Inefficient Inter-Store Transfers",
-        description:
-          "Manual transfers delay stock movement and disrupt store availability.",
-      },
-    ],
-
-    "Core Modules": [
-      {
-        icon: Boxes,
-        title: "Online POS Integration",
-        description:
-          "100% online POS connected directly to SAP B1 (no syncing needed).",
-      },
-      {
-        icon: BarChart3,
-        title: "Hybrid POS Integration",
-        description: "Online & offline billing with real-time SAP B1 sync.",
-      },
-      {
-        icon: Bell,
-        title: "Dynamic Promotional Setup",
-        description:
-          "Automate discounts and run targeted offers across stores in minutes.",
-      },
-      {
-        icon: Boxes,
+        icon: <TrendingUp />,
         title: "Vendor Rebate Automation",
-        description:
-          "Complex brand schemes calculated instantly and error-free.",
+        desc: "Automated brand scheme tracking, claim generation, and credit note reconciliation.",
       },
       {
-        icon: BarChart3,
-        title: "ROL & Inventory Management",
-        description: "Auto re-ordering based on real-time stock levels.",
+        icon: <Boxes />,
+        title: "ROL & Auto-Replenishment",
+        desc: "Dynamic reorder levels trigger central warehouse transfers and PO drafts automatically.",
       },
       {
-        icon: BoxIcon,
-        title: "Defective Management",
-        description: "Automated tracking and processing of damaged goods.",
+        icon: <CheckCircle2 />,
+        title: "Defective & Warranty Tracking",
+        desc: "Trace serial numbers through returns, brand service claims, and store exchanges.",
       },
       {
-        icon: AppWindow,
-        title: "Salesperson App",
-        description:
-          "Faster billing, instant inventory visibility, seamless handoff.",
+        icon: <BarChart3 />,
+        title: "Live Store MIS & Margin Dashboards",
+        desc: "Instant store-level sales, aging stock, and category profitability powered by SAP HANA.",
       },
     ],
-
-    "Key Integrations": [
+  },
+  {
+    id: "integrations",
+    label: "WMS & Integrations",
+    subtitle: "Connected Warehouse, AI Copilot & Compliance",
+    items: [
       {
-        icon: Puzzle,
-        title: "E-commerce",
-        description: "Sync online + offline inventory & customer loyalty.",
+        icon: <Boxes />,
+        title: "Warehouse WMS Integration",
+        desc: "Bidirectional SAP ↔ WMS sync for GRN, barcode bin putaway, wave picking & dispatch.",
       },
       {
-        icon: BarChart3,
-        title: "Finance & EMI Partners",
-        description: "Automate finance partner workflows & payment records.",
+        icon: <Bot />,
+        title: "AI Chatbot for SAP B1",
+        desc: "WhatsApp & Web copilot for store managers to query live stock, schemes, and approvals.",
       },
       {
-        icon: Boxes,
-        title: "Brand EDI",
-        description: "Real-time data sharing with brands.",
+        icon: <Receipt />,
+        title: "GST, E-Invoice & E-Way Bill",
+        desc: "Automated government portal generation and GSTR reconciliation with zero manual entry.",
       },
       {
-        icon: Puzzle,
-        title: "Unicommerce Integration",
-        description: "Unified order management across all sales channels.",
+        icon: <ArrowLeftRight />,
+        title: "Bank & Pine Labs Reconciliation",
+        desc: "Automated card, UPI, and multi-bank settlement matching directly inside SAP finance.",
       },
       {
-        icon: Puzzle,
-        title: "Bank & Pine Labs Integration",
-        description: "Auto-reconcile payments & multi-bank processing.",
+        icon: <Bell />,
+        title: "Omnichannel & E-Commerce Sync",
+        desc: "Unified inventory, web orders, and customer loyalty across stores and online storefronts.",
       },
       {
-        icon: Banknote,
-        title: "E-Invoice & E-Way Bill",
-        description: "Automated generation via government portals.",
-      },
-      {
-        icon: Receipt,
-        title: "GST Reconciliation",
-        description: "Auto-match filings, eliminate manual errors.",
-      },
-      {
-        icon: Vault,
-        title: "Vendor Statement Reconciliation",
-        description: "Instant mismatch detection, accurate payables.",
+        icon: <TrendingUp />,
+        title: "Finance & EMI Partner Workflows",
+        desc: "Seamless EMI partner capture and settlement tracking for consumer durables retail.",
       },
     ],
-  };
+  },
+];
 
+export default function RetailERPPage() {
   return (
-    <section className="w-full bg-white">
-      {sections.map((section) => (
-        <div key={section} className="py-20">
-          <h2 className="text-3xl font-bold text-center mb-12 text-slate-900">
-            {section}
-          </h2>
-
-          <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {data[section].map((item, idx) => (
-              <div
-                key={idx}
-                className="
-                  group relative overflow-hidden
-                  rounded-2xl border border-slate-200
-                  bg-white shadow-sm
-                  p-8 text-center
-                  transition-all duration-300
-                  hover:shadow-xl
-                "
-              >
-                {/* 🔵 BLUE HOVER BG (CENTER → TOP & BOTTOM) */}
-                <span
-                  className="
-                    absolute inset-0
-                    bg-blue-600
-                    scale-y-0
-                    origin-center
-                    transition-transform duration-500 ease-out
-                    group-hover:scale-y-100
-                    z-0
-                  "
-                />
-
-                {/* CONTENT */}
-                <div className="relative z-10 flex flex-col h-full">
-                  {/* ICON */}
-                  <div className="flex justify-center mb-6">
-                    <div
-                      className="
-                        w-14 h-14 rounded-xl
-                        bg-blue-100 text-blue-600
-                        flex items-center justify-center
-                        transition-all duration-500
-                        group-hover:bg-white/20
-                        group-hover:scale-110
-                        group-hover:rotate-6
-                      "
-                    >
-                      <item.icon className="w-6 h-6 group-hover:text-white transition-colors" />
-                    </div>
-                  </div>
-
-                  {/* TITLE */}
-                  <h4 className="text-lg font-semibold mb-3 text-slate-900 transition-colors group-hover:text-white">
-                    {item.title}
-                  </h4>
-
-                  {/* DESCRIPTION */}
-                  <p className="text-sm text-slate-600 leading-relaxed transition-colors group-hover:text-blue-100">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </section>
-  );
-}
-
-async function sanityQueryFetch<T = any>(query: string): Promise<T> {
-  const projectId =
-    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID;
-  const dataset =
-    process.env.NEXT_PUBLIC_SANITY_DATASET ??
-    process.env.SANITY_DATASET ??
-    "production";
-  const apiVersion =
-    process.env.NEXT_PUBLIC_SANITY_API_VERSION ??
-    process.env.SANITY_API_VERSION ??
-    "2024-11-01";
-
-  if (!projectId) {
-    throw new Error("SANITY_NOT_CONFIGURED");
-  }
-
-  const url = `https://${projectId}.api.sanity.io/v1/data/query/${dataset}?query=${encodeURIComponent(
-    query,
-  )}&v=${apiVersion}`;
-
-  const headers: Record<string, string> = {};
-  const token =
-    process.env.NEXT_PUBLIC_SANITY_READ_TOKEN || process.env.SANITY_READ_TOKEN;
-  if (token) headers.Authorization = `Bearer ${token}`;
-
-  const res = await fetch(url, { headers, cache: "no-store" });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Sanity fetch failed: ${res.status} ${text}`);
-  }
-  const json = await res.json();
-  return json.result;
-}
-function MenuCard({
-  href,
-  icon: Icon,
-  title,
-  desc,
-}: {
-  href: string;
-  icon: any;
-  title: string;
-  desc: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="flex items-start gap-4 p-4 rounded-lg border border-slate-200 hover:shadow-md transition"
-    >
-      <div className="w-12 h-12 rounded-md bg-blue-50 flex items-center justify-center">
-        <Icon className="w-6 h-6 text-blue-600" />
-      </div>
-      <div>
-        <h4 className="font-semibold text-slate-900">{title}</h4>
-        <p className="text-sm text-slate-600 mt-1">{desc}</p>
-      </div>
-    </Link>
-  );
-}
-export default function RetailIndustryPageClient(): JSX.Element {
-  const router = useRouter();
-  const [cases, setCases] = useState<CaseStudy[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [openMenu, setOpenMenu] = useState<
-    "about" | "services" | "industries" | "insights" | null
-  >(null);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const headerRef = useRef<HTMLElement | null>(null);
-  const [activeForm, setActiveForm] = useState("project");
-
-  useEffect(() => {
-    const query = `*[_type == "caseStudy" && defined(publishedAt) && "Retail" in industries[]->title] | order(publishedAt desc){
-      _id,
-      title,
-      "slug": slug,
-      client,
-      excerpt,
-      publishedAt,
-      mainImage{asset->{_id, url}},
-      industries[]->{title},
-      metrics
-    }`;
-
-    (async () => {
-      try {
-        const result = await sanityQueryFetch<CaseStudy[]>(query);
-        if (Array.isArray(result) && result.length > 0) {
-          setCases(result);
-        } else {
-          setCases(
-            MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail"),
-          );
-        }
-      } catch (err) {
-        console.error("Sanity fetch error (falling back to mock):", err);
-        setCases(
-          MOCK_CASES.filter((c) => c.industries?.[0]?.title === "Retail"),
-        );
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  useEffect(() => {
-    const threshold = 20;
-    const onScroll = () => setIsScrolled(window.scrollY > threshold);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const toggle = (menu: "about" | "services" | "industries" | "insights") =>
-    setOpenMenu((prev) => (prev === menu ? null : menu));
-
-  const heroStats = useMemo(() => {
-    const all = cases.flatMap((c) => c.metrics ?? []);
-    const unique = new Map<string, string>();
-    all.forEach((m) => unique.set(m.label, m.value));
-    return Array.from(unique)
-      .slice(0, 3)
-      .map(([label, value]) => ({ label, value }));
-  }, [cases]);
-
-  function FAQSection() {
-    const [faqs, setFaqs] = useState<FaqItem[]>([]);
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-    const [page, setPage] = useState(1);
-    const [row, setRow] = useState(5);
-    const [totalPage, setTotalPage] = useState(0);
-    const [totalCount, setTotalCount] = useState(0);
-
-    /* ---------------- Fetch FAQs ---------------- */
-    useEffect(() => {
-      loadFaqs();
-    }, [page, row]);
-
-    const loadFaqs = async () => {
-      try {
-        const res = await getAllFaq({
-          page: page.toString(),
-          size: row.toString(),
-        });
-
-        if (res?.data?.status) {
-          setFaqs(res.data.data.items ?? []);
-          setTotalPage(res.data.data.pages);
-          setTotalCount(res.data.data.total);
-        } else {
-          setFaqs([]);
-        }
-      } catch (error) {
-        console.error("Failed to load FAQs", error);
-        setFaqs([]);
-      }
-    };
-
-    /* ---------------- Pagination range ---------------- */
-    let startPage = 1;
-    let endPage = totalPage;
-
-    if (totalPage > 5) {
-      if (page <= 3) {
-        startPage = 1;
-        endPage = 5;
-      } else if (page + 2 >= totalPage) {
-        startPage = totalPage - 4;
-        endPage = totalPage;
-      } else {
-        startPage = page - 2;
-        endPage = page + 2;
-      }
-    }
-
-    return (
-      <section className="py-20 bg-white border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <ScrollColorText
-            text="Frequently Asked Questions"
-            className="text-3xl lg:text-4xl  font-bold mb-12"
-            fromColor="#00000055"
-            toColor="#2563eb"
-          />
-
-          {/* FAQ LIST */}
-          <div className="space-y-4">
-            {faqs.length === 0 ? (
-              <p className="text-center text-slate-500">No FAQs available.</p>
-            ) : (
-              faqs.map((faq, index) => (
-                <div
-                  key={faq.id ?? index}
-                  className="border border-slate-200 rounded-lg overflow-hidden"
-                >
-                  <button
-                    onClick={() =>
-                      setOpenIndex(openIndex === index ? null : index)
-                    }
-                    className="w-full flex justify-between items-center p-5 text-left font-semibold text-slate-900 hover:bg-slate-50"
-                    aria-expanded={openIndex === index}
-                  >
-                    <span>{faq.question}</span>
-                    <span className="text-xl">
-                      {openIndex === index ? "−" : "+"}
-                    </span>
-                  </button>
-
-                  {openIndex === index && (
-                    <div className="p-5 pt-0 text-slate-600 leading-relaxed">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
-
-          {/* PAGINATION */}
-          {totalPage > 1 && (
-            <div className="mt-10">
-              <TablePaginations
-                startPage={startPage}
-                endPage={endPage}
-                page={page}
-                row={row}
-                setPage={setPage}
-                setRow={setRow}
-                totalPage={totalPage}
-                totalCount={totalCount}
-              />
-            </div>
-          )}
-        </div>
-      </section>
-    );
-  }
-
-  // function CaseStudiesSection() {
-  //   const [items, setItems] = useState<CaseStudyItem[]>([]);
-  //   const [loading, setLoading] = useState(true);
-
-  //   const [page, setPage] = useState(1);
-  //   const [row, setRow] = useState(6);
-  //   const [totalPage, setTotalPage] = useState(0);
-  //   const [totalCount, setTotalCount] = useState(0);
-  //   useEffect(() => {
-  //     loadCaseStudies();
-  //   }, [page, row]);
-
-  //   const loadCaseStudies = async () => {
-  //     try {
-  //       setLoading(true);
-  //       const res = await getAllCasestudy({
-  //         page: String(page),
-  //         size: String(row),
-  //       });
-
-  //       if (res?.data?.status) {
-  //         setItems(res.data.data.items ?? []);
-  //         setTotalPage(res.data.data.pages);
-  //         setTotalCount(res.data.data.total);
-  //       } else {
-  //         setItems([]);
-  //       }
-  //     } catch (error) {
-  //       console.error("Failed to load case studies", error);
-  //       setItems([]);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-
-  //   let startPage = 1;
-  //   let endPage = totalPage;
-
-  //   if (totalPage > 5) {
-  //     if (page <= 3) endPage = 5;
-  //     else if (page >= totalPage - 2) startPage = totalPage - 4;
-  //     else {
-  //       startPage = page - 2;
-  //       endPage = page + 2;
-  //     }
-  //   }
-
-  //   return (
-  //     <section id="casestudy" className="py-20 bg-white">
-  //       <div className="max-w-7xl mx-auto px-6">
-  //         <div className="mb-10">
-  //           <ScrollColorText
-  //             text=" Where intelligence meets real-world impact"
-  //             className="text-3xl lg:text-5xl font-bold mb-2"
-  //             fromColor="#00000055"
-  //             toColor="#2563eb"
-  //           />
-  //           <p className="text-sm text-blue-600 font-medium">Case studies</p>
-  //         </div>
-
-  //         {loading ? (
-  //           <p className="text-center text-slate-500">Loading...</p>
-  //         ) : items.length === 0 ? (
-  //           <p className="text-center text-slate-500">No case studies found.</p>
-  //         ) : (
-  //           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-  //             {items.map((c) => (
-  //               <Card
-  //                 key={c.id}
-  //                 className="overflow-hidden hover:shadow-xl transition"
-  //               >
-  //                 <div className="relative h-56 w-full">
-  //                   <Image
-  //                     src={String(c.images)}
-  //                     alt={c.heading}
-  //                     fill
-  //                     className="object-cover"
-  //                   />
-  //                 </div>
-
-  //                 <CardContent className="p-6">
-  //                   <div className="text-sm text-blue-600 font-semibold mb-2">
-  //                     {c.created_at
-  //                       ? format(new Date(c.created_at), "MMM d, yyyy")
-  //                       : ""}
-  //                   </div>
-
-  //                   <h3 className="text-xl font-semibold mb-2">{c.heading}</h3>
-
-  //                   <p className="text-sm text-slate-600 line-clamp-3 mb-4">
-  //                     {c.subheading}
-  //                   </p>
-  //                 </CardContent>
-  //               </Card>
-  //             ))}
-  //           </div>
-  //         )}
-
-  //         <div className="mt-10">
-  //           <TablePaginations
-  //             startPage={startPage}
-  //             endPage={endPage}
-  //             page={page}
-  //             row={row}
-  //             setPage={setPage}
-  //             setRow={setRow}
-  //             totalPage={totalPage}
-  //             totalCount={totalCount}
-  //           />
-  //         </div>
-  //       </div>
-  //     </section>
-  //   );
-  // }
-  const headerWrapperRef = useRef<HTMLDivElement>(null);
-
-  return (
-    <div className="min-h-screen bg-white">
-      <Header headerWrapperRef={headerWrapperRef} />
-
-      <main className="min-h-screen bg-white">
-        <section className="bg-ice-mesh border-b border-slate-200/80 pt-24 pb-10 sm:pt-28 sm:pb-12">
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan mb-2">
-                  Retail Industry Accelerator
-                </span>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
-                  Retail ERP —{" "}
-                  <span className="text-brand-cobalt">
-                    SAP Business One for Retailers
-                  </span>
-                </h1>
-
-                <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
-                  Modernize POS, inventory and omnichannel operations with SAP
-                  Business One and Techative&apos;s retail accelerators.
-                </p>
-
-                <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/contact"
-                    className="px-6 py-2.5 rounded-full bg-brand-cobalt hover:bg-brand-cobalt-dark text-white text-sm font-semibold btn-hover-lift"
-                  >
-                    Talk to an expert
-                  </Link>
-
-                  <Link
-                    href="/insights/case-studies"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cobalt hover:underline"
-                  >
-                    See retail case studies <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-
-                {/* STATS */}
-                <div className="mt-6 grid grid-cols-3 gap-3">
-                  {(heroStats?.length
-                    ? heroStats
-                    : [
-                        { value: "+20%", label: "Inventory accuracy" },
-                        { value: "-40%", label: "Stockouts" },
-                        { value: "+25%", label: "Checkout speed" },
-                      ]
-                  ).map((s, i) => (
-                    <div
-                      key={i}
-                      className="bg-white border border-slate-200 p-3 sm:p-4 rounded-xl shadow-sm"
-                    >
-                      <div className="text-lg sm:text-2xl font-bold text-brand-cobalt">
-                        {s.value}
-                      </div>
-                      <div className="text-xs text-slate-600">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* RIGHT IMAGE */}
-              <div className="relative h-60 sm:h-72 md:h-80 w-full rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
-                <Image
-                  src="https://img.freepik.com/free-vector/strategic-consulting-concept-illustration_114360-9336.jpg"
-                  alt="Retail ERP"
-                  fill
-                  className="object-cover"
-                  unoptimized
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <RetailTabs />
-
-        <div id="talktoexpert">
-          <Contact />
-        </div>
-      </main>
-      <Footer />
-    </div>
+    <IndustryPageTemplate
+      eyebrow="Retail Industry Accelerator"
+      title="Retail ERP —"
+      titleAccent="SAP Business One for Retailers"
+      description="Unify multi-store POS billing, central warehouse WMS, dynamic promotions, and real-time profitability across your retail chain."
+      heroImage="/images/retail-omnichannel.jpg"
+      heroImageAlt="Retail ERP and Omnichannel SAP Business One"
+      stats={[
+        { value: "+20%", label: "Inventory accuracy" },
+        { value: "-40%", label: "Stockout reduction" },
+        { value: "200+", label: "Live retail outlets" },
+      ]}
+      tabs={tabs}
+      highlightsHeading="Built for Fast-Scaling Retail Chains"
+      highlightsSubtitle="Proven across electronics, lifestyle, and specialty retail leaders in India."
+      highlights={[
+        {
+          badge: "Core POS",
+          title: "Unified Store Billing",
+          desc: "Online & hybrid POS engineered for zero downtime during peak weekend sales.",
+        },
+        {
+          badge: "WMS Sync",
+          title: "Zero Stock Mismatch",
+          desc: "Real-time barcode bin tracking from central hub to branch delivery.",
+        },
+        {
+          badge: "AI Copilot",
+          title: "Instant Store Insights",
+          desc: "Check outlet stock, rebates, and approvals via SAP AI Chatbot.",
+        },
+        {
+          badge: "Compliance",
+          title: "Auto GST & Rebates",
+          desc: "Automated vendor claim tracking, e-invoicing, and bank reconciliation.",
+        },
+      ]}
+    />
   );
 }

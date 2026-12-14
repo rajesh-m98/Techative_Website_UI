@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import FaqAccordion from "@/components/common/FaqAccordion";
-import ProjectForm from "@/components/contact/ProjectForm";
 import Reveal from "@/components/animation/Reveal";
 
 export type ServiceCapability = {
@@ -25,7 +24,7 @@ type ServicePageTemplateProps = {
   title: string;
   description: string;
   primaryCtaLabel: string;
-  secondaryCtaLabel: string;
+  secondaryCtaLabel?: string;
   heroImage: string;
   heroImageAlt: string;
   unoptimizedImage?: boolean;
@@ -41,53 +40,48 @@ export default function ServicePageTemplate({
   title,
   description,
   primaryCtaLabel,
-  secondaryCtaLabel,
   heroImage,
   heroImageAlt,
   unoptimizedImage = false,
   capabilitiesHeading,
   capabilities,
   faqs,
-  formTitle = "Start a Project",
-  formSubtitle = "Tell us about your requirements — our experts will get back within one business day.",
 }: ServicePageTemplateProps) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       <Header />
 
       <main className="flex-1">
-        {/* HERO */}
-        <section className="bg-ice-mesh border-b border-slate-200/80 pt-24 pb-10 sm:pt-28 sm:pb-12">
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-7 space-y-4">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan">
+        {/* DARK ROYAL-BLUE HERO */}
+        <section className="relative z-10 bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-20 pb-7 sm:pt-28 sm:pb-12 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl"
+          />
+          <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div className="md:col-span-7 space-y-2.5 sm:space-y-4">
+              <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
                 {eyebrow}
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
                 {title}
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-base text-slate-300 max-w-xl leading-relaxed">
                 {description}
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   href="/contact"
-                  className="px-6 py-2.5 rounded-full bg-brand-cobalt hover:bg-brand-cobalt-dark text-white text-sm font-semibold btn-hover-lift"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-blue-600 via-brand-cobalt to-sky-500 hover:from-blue-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/30 btn-hover-lift"
                 >
                   {primaryCtaLabel}
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-
-                <a
-                  href="#service-inquiry"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-cobalt hover:underline"
-                >
-                  {secondaryCtaLabel} <ArrowRight className="w-4 h-4" />
-                </a>
               </div>
             </div>
 
-            <div className="md:col-span-5 relative h-56 sm:h-68 md:h-72 rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
+            <div className="hidden md:block md:col-span-5 relative h-56 sm:h-68 md:h-72 rounded-2xl overflow-hidden border border-sky-400/30 shadow-[0_20px_50px_-12px_rgba(2,8,23,0.7)] bg-[#061332]">
               <Image
                 src={heroImage}
                 alt={heroImageAlt}
@@ -99,21 +93,46 @@ export default function ServicePageTemplate({
           </div>
         </section>
 
-        {/* CAPABILITIES */}
-        <section className="py-10 sm:py-14 bg-white">
+        {/* CAPABILITIES — DARK SAPPHIRE GLASS SHOWCASE OR LIGHT GRID */}
+        <section className="relative z-10 py-7 sm:py-14 bg-white border-b border-slate-200/80">
           <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan mb-1">
+            <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
+              <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-cyan mb-1">
                 What We Deliver
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+              <h2 className="text-xl sm:text-3xl font-bold text-slate-900">
                 {capabilitiesHeading}
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {/* MOBILE COMPACT LIST CARD (ZERO HORIZONTAL SCROLL) */}
+            <div className="md:hidden rounded-2xl border border-blue-200/80 bg-white divide-y divide-slate-100 shadow-sm overflow-hidden">
+              {capabilities.map((c) => (
+                <div key={`m-${c.title}`} className="p-3.5 flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center shrink-0 [&>svg]:w-4 [&>svg]:h-4">
+                    {c.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold text-slate-900">
+                      {c.title}
+                    </h3>
+                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                      {c.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* DESKTOP CAPABILITIES GRID (UNCHANGED) */}
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {capabilities.map((c, idx) => (
-                <Reveal key={c.title} variant="card-pop" delay={idx * 0.06} className="h-full">
+                <Reveal
+                  key={c.title}
+                  variant="card-pop"
+                  delay={idx * 0.06}
+                  className="h-full"
+                >
                   <div className="h-full group p-5 sm:p-6 rounded-2xl border border-blue-200/80 bg-white card-elevated card-elevated-hover card-accent-top hover:border-brand-cobalt/50">
                     <div className="w-11 h-11 rounded-xl bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center mb-3.5 group-hover:bg-brand-cobalt group-hover:text-white group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 [&>svg]:w-5 [&>svg]:h-5">
                       {c.icon}
@@ -131,12 +150,15 @@ export default function ServicePageTemplate({
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* LIGHT FAQ BAND */}
         {faqs.length > 0 && (
-          <section className="py-10 sm:py-12 bg-blue-band border-y border-blue-200/80">
+          <section className="relative z-10 py-7 sm:py-12 bg-gradient-to-b from-[#F4F8FF] to-[#EBF3FF] text-slate-900 border-t border-slate-200/80">
             <div className="max-w-4xl mx-auto px-4 sm:px-6">
               <Reveal>
-                <h2 className="text-2xl sm:text-3xl font-bold text-center text-slate-900 mb-6">
+                <span className="block text-center text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-cyan mb-1">
+                  Common Questions
+                </span>
+                <h2 className="text-xl sm:text-3xl font-bold text-center text-slate-900 mb-4 sm:mb-6">
                   Frequently Asked{" "}
                   <span className="text-brand-cobalt">Questions</span>
                 </h2>
@@ -145,29 +167,11 @@ export default function ServicePageTemplate({
               <FaqAccordion
                 items={faqs.map((f) => ({ question: f.q, answer: f.a }))}
                 defaultOpenIndex={0}
+                variant="light"
               />
             </div>
           </section>
         )}
-
-        {/* INQUIRY FORM */}
-        <section id="service-inquiry" className="py-10 sm:py-14 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-6">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan mb-1">
-                Let&apos;s Talk
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-                {formTitle}
-              </h2>
-              <p className="text-sm text-slate-600 mt-1">{formSubtitle}</p>
-            </div>
-
-            <div className="rounded-2xl border border-blue-200/80 bg-white p-5 sm:p-8 card-elevated">
-              <ProjectForm />
-            </div>
-          </div>
-        </section>
       </main>
 
       <Footer />

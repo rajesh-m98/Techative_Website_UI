@@ -143,7 +143,7 @@ export default function TestimonialsAndInsights() {
   return (
     <section
       id="testimonials"
-      className="scroll-mt-20 py-10 sm:py-14 lg:py-16 bg-blue-band border-y border-blue-200/80"
+      className="relative z-10 scroll-mt-20 py-10 sm:py-14 lg:py-16 bg-white border-b border-slate-200/80"
     >
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-12 sm:space-y-14">
         {/* TESTIMONIAL SHOWCASE */}
@@ -167,8 +167,8 @@ export default function TestimonialsAndInsights() {
                   </h2>
                 </div>
 
-                {/* 2x2 GLIDING CLIENT PILLS */}
-                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                {/* 2x2 COMPACT PILLS ON ALL SCREENS (ZERO HORIZONTAL SCROLL) */}
+                <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-1">
                   {testimonials.map((t, i) => {
                     const isActive = i === activeIndex;
                     return (
@@ -177,7 +177,7 @@ export default function TestimonialsAndInsights() {
                         type="button"
                         aria-label={`View testimonial from ${t.name}`}
                         onClick={() => selectTestimonial(i)}
-                        className={`relative text-left rounded-2xl p-2.5 sm:p-3 border transition-colors ${
+                        className={`relative text-left rounded-2xl p-2 sm:p-3 border transition-colors ${
                           isActive
                             ? "border-brand-cobalt/40 bg-brand-tint/60"
                             : "border-slate-200 bg-white hover:border-blue-200 hover:bg-brand-ice/60"
@@ -221,15 +221,15 @@ export default function TestimonialsAndInsights() {
               </div>
 
               {/* RIGHT: 3D CARD-DECK STAGE */}
-              <div className="lg:col-span-7 relative pb-3 sm:pb-4">
-                {/* BACK STACK LAYERS */}
+              <div className="lg:col-span-7 relative pb-1 sm:pb-4">
+                {/* BACK STACK LAYERS (DESKTOP ONLY) */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-4 top-3 bottom-0 rounded-2xl bg-blue-100/75 border border-blue-200/80 scale-[0.96] rotate-[1deg]"
+                  className="hidden sm:block pointer-events-none absolute inset-x-4 top-3 bottom-0 rounded-2xl bg-blue-100/75 border border-blue-200/80 scale-[0.96] rotate-[1deg]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-2 top-1.5 bottom-1.5 rounded-2xl bg-sky-50/90 border border-blue-200/90 scale-[0.985] -rotate-[0.6deg]"
+                  className="hidden sm:block pointer-events-none absolute inset-x-2 top-1.5 bottom-1.5 rounded-2xl bg-sky-50/90 border border-blue-200/90 scale-[0.985] -rotate-[0.6deg]"
                 />
 
                 {/* ACTIVE FRONT QUOTE CARD */}
@@ -427,40 +427,40 @@ export default function TestimonialsAndInsights() {
                 </Link>
               </div>
             ) : (
-              <div className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
                 {caseStudies.map((c, idx) => (
                   <Reveal
                     key={c.id}
                     variant="card-pop"
                     delay={idx * 0.08}
-                    className="snap-start shrink-0 w-[80vw] sm:w-[48vw] md:w-auto h-full"
+                    className={`h-full ${idx === 2 ? "hidden md:block" : ""}`}
                   >
                     <Link
                       href={`/insights/case-studies/${c.id}`}
-                      className="h-full group rounded-2xl bg-white border border-blue-200/80 overflow-hidden card-elevated card-elevated-hover hover:border-brand-cobalt/60 flex flex-col"
+                      className="h-full group rounded-2xl bg-white border border-blue-200/80 overflow-hidden card-elevated card-elevated-hover hover:border-brand-cobalt/60 flex flex-row md:flex-col"
                     >
-                      <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                      <div className="relative w-24 shrink-0 md:w-full h-auto min-h-[96px] md:h-44 bg-slate-100 overflow-hidden">
                         <Image
                           src={getImageUrl(c.images)}
                           alt={c.heading}
                           fill
                           className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </div>
-                      <div className="p-5 flex flex-col flex-1">
-                        <span className="text-xs font-semibold text-brand-cobalt mb-1.5">
+                      <div className="p-3.5 md:p-5 flex flex-col flex-1 min-w-0">
+                        <span className="text-[11px] md:text-xs font-semibold text-brand-cobalt mb-1">
                           {c.created_at
                             ? format(new Date(c.created_at), "MMM d, yyyy")
                             : "Case Study"}
                         </span>
-                        <h3 className="text-base font-bold text-slate-900 line-clamp-2 group-hover:text-brand-cobalt transition-colors">
+                        <h3 className="text-sm md:text-base font-bold text-slate-900 line-clamp-2 group-hover:text-brand-cobalt transition-colors">
                           {c.heading}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 mt-1.5 mb-3">
+                        <p className="hidden md:line-clamp-2 text-sm text-slate-600 mt-1.5 mb-3">
                           {c.subheading}
                         </p>
-                        <span className="mt-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cobalt">
+                        <span className="mt-2 md:mt-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cobalt">
                           Read case study{" "}
                           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                         </span>
@@ -481,40 +481,40 @@ export default function TestimonialsAndInsights() {
               </Link>
             </div>
           ) : (
-            <div className="flex md:grid md:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
               {blogs.map((blog, idx) => (
                 <Reveal
                   key={blog.id}
                   variant="card-pop"
                   delay={idx * 0.08}
-                  className="snap-start shrink-0 w-[80vw] sm:w-[48vw] md:w-auto h-full"
+                  className={`h-full ${idx === 2 ? "hidden md:block" : ""}`}
                 >
                   <Link
                     href={`/insights/blog/${blog.id}`}
-                    className="h-full group rounded-2xl bg-white border border-blue-200/80 overflow-hidden card-elevated card-elevated-hover hover:border-brand-cobalt/60 flex flex-col"
+                    className="h-full group rounded-2xl bg-white border border-blue-200/80 overflow-hidden card-elevated card-elevated-hover hover:border-brand-cobalt/60 flex flex-row md:flex-col"
                   >
-                    <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                    <div className="relative w-24 shrink-0 md:w-full h-auto min-h-[96px] md:h-44 bg-slate-100 overflow-hidden">
                       <Image
                         src={getImageUrl(blog.images)}
                         alt={blog.heading}
                         fill
                         className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
-                    <div className="p-5 flex flex-col flex-1">
-                      <span className="text-xs font-semibold text-brand-cobalt mb-1.5">
+                    <div className="p-3.5 md:p-5 flex flex-col flex-1 min-w-0">
+                      <span className="text-[11px] md:text-xs font-semibold text-brand-cobalt mb-1">
                         {blog.created_at
                           ? format(new Date(blog.created_at), "MMM d, yyyy")
                           : "Article"}
                       </span>
-                      <h3 className="text-base font-bold text-slate-900 line-clamp-2 group-hover:text-brand-cobalt transition-colors">
+                      <h3 className="text-sm md:text-base font-bold text-slate-900 line-clamp-2 group-hover:text-brand-cobalt transition-colors">
                         {blog.heading}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 mt-1.5 mb-3">
+                      <p className="hidden md:line-clamp-2 text-sm text-slate-600 mt-1.5 mb-3">
                         {blog.description?.[0] || ""}
                       </p>
-                      <span className="mt-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cobalt">
+                      <span className="mt-2 md:mt-auto inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cobalt">
                         Read article{" "}
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </span>

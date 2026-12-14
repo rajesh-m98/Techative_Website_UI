@@ -27,7 +27,6 @@ import ScrollColorText from "@/components/animation/ScrollColorText";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
-import Contact from "@/components/common/contact";
 import LogoMarquee from "@/components/home/LogoMarquee";
 
 type ClientLogo = {
@@ -218,17 +217,19 @@ function TestimonialCompact() {
   return (
     <section
       id="testimonials"
-      className="scroll-mt-20 bg-blue-band border-y border-blue-200/80 py-10 sm:py-14"
+      className="relative z-10 scroll-mt-20 bg-navy-cobalt-mesh text-white border-y border-sky-400/20 py-10 sm:py-14 overflow-hidden"
     >
-      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
+      <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
         {/* LABEL */}
-        <div className="flex justify-center mb-2 text-brand-cyan text-xs font-bold uppercase tracking-wider">
+        <div className="flex justify-center mb-2 text-cyan-300 text-xs font-bold uppercase tracking-wider">
           ★ Client Testimonials
         </div>
 
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-12 sm:mb-14">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-12 sm:mb-14">
           Client Experiences Inspire{" "}
-          <span className="text-brand-cobalt">Business Trust</span>
+          <span className="bg-gradient-to-r from-sky-300 to-emerald-300 bg-clip-text text-transparent">
+            Business Trust
+          </span>
         </h2>
 
         {/* SLIDER */}
@@ -242,7 +243,7 @@ function TestimonialCompact() {
                 (activeIndex - 1 + testimonials.length) % testimonials.length,
               );
             }}
-            className="absolute left-2 sm:-left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:bg-brand-cobalt hover:text-white hover:border-brand-cobalt transition-all z-20"
+            className="hidden sm:flex absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0B1E4B]/90 border border-sky-400/35 shadow-md items-center justify-center text-white hover:bg-sky-500 hover:border-sky-400 transition-all z-20"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -254,13 +255,13 @@ function TestimonialCompact() {
             onClick={() => {
               setActiveIndex((activeIndex + 1) % testimonials.length);
             }}
-            className="absolute right-2 sm:-right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:bg-brand-cobalt hover:text-white hover:border-brand-cobalt transition-all z-20"
+            className="hidden sm:flex absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#0B1E4B]/90 border border-sky-400/35 shadow-md items-center justify-center text-white hover:bg-sky-500 hover:border-sky-400 transition-all z-20"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
 
           {/* CARD */}
-          <div className="relative bg-white rounded-3xl border border-blue-200/80 card-elevated px-4 sm:px-6 py-6">
+          <div className="relative bg-[#07163B]/90 backdrop-blur-xl rounded-3xl border border-sky-400/30 shadow-[0_20px_50px_-12px_rgba(2,8,23,0.75)] px-4 sm:px-6 py-6">
             {/* LOGOS */}
             <div className="absolute -top-8 left-1/2 -translate-x-1/2 flex items-center">
               {testimonials.map((t, i) => (
@@ -271,8 +272,8 @@ function TestimonialCompact() {
                   onClick={() => setActiveIndex(i)}
                   className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border-2 flex items-center justify-center shadow-sm transition-all ${
                     i === activeIndex
-                      ? "border-brand-cobalt scale-110 z-20"
-                      : "border-slate-200 -ml-3 opacity-70 hover:opacity-100"
+                      ? "border-cyan-400 scale-110 z-20"
+                      : "border-slate-300 -ml-3 opacity-75 hover:opacity-100"
                   }`}
                 >
                   <Image
@@ -289,13 +290,13 @@ function TestimonialCompact() {
             </div>
 
             {/* CONTENT */}
-            <div className="bg-brand-ice border border-blue-100 rounded-2xl px-6 sm:px-14 py-10 sm:py-12 text-center mt-2">
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+            <div className="bg-white/[0.06] border border-white/10 rounded-2xl px-6 sm:px-14 py-10 sm:py-12 text-center mt-2">
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
                 “{active.quote}”
               </p>
 
-              <p className="font-bold text-slate-900">{active.name}</p>
-              <p className="text-xs sm:text-sm text-slate-500">{active.role}</p>
+              <p className="font-bold text-white">{active.name}</p>
+              <p className="text-xs sm:text-sm text-sky-200">{active.role}</p>
             </div>
           </div>
         </div>
@@ -310,8 +311,8 @@ function TestimonialCompact() {
               onClick={() => setActiveIndex(i)}
               className={`w-2.5 h-2.5 rounded-full transition ${
                 activeIndex === i
-                  ? "bg-brand-cobalt scale-125"
-                  : "bg-slate-300 hover:bg-brand-cobalt/50"
+                  ? "bg-cyan-400 scale-125"
+                  : "bg-white/30 hover:bg-sky-300"
               }`}
             />
           ))}
@@ -829,36 +830,58 @@ export default function AboutPage(): JSX.Element {
   const router = useRouter();
 
   const headerWrapperRef = useRef<HTMLDivElement>(null);
+  const [mobileMissionIdx, setMobileMissionIdx] = useState(0);
+
+  const missionPillars = [
+    {
+      short: "Tailored",
+      title: "Tailored, not templated",
+      desc: "We design workflows and configurations that map to your unique processes — not the other way around.",
+    },
+    {
+      short: "Scalable",
+      title: "Scalable, not static",
+      desc: "Solutions that grow with your business — from single store setups to multi-location enterprise landscapes.",
+    },
+    {
+      short: "Collaborative",
+      title: "Collaborative, not transactional",
+      desc: "We partner with your leadership and operations teams to ensure adoption and outcomes, not just deployments.",
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-white">
       <Header headerWrapperRef={headerWrapperRef} />
       <main>
-        {/* Hero */}
-        <section className="bg-ice-mesh border-b border-slate-200/80 pt-24 pb-10 sm:pt-28 sm:pb-12">
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
-            <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan mb-2">
+        {/* Dark Hero */}
+        <section className="relative z-10 bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-24 pb-10 sm:pt-28 sm:pb-12 overflow-hidden">
+          <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">
               About Techative Solutions
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3">
-              Our <span className="text-brand-cobalt">Story</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
+              Our{" "}
+              <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
+                Story
+              </span>
             </h1>
 
-            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-500">
+            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-300">
               <Link
                 href="/"
-                className="hover:text-brand-cobalt transition font-medium"
+                className="hover:text-sky-300 transition font-medium"
               >
                 Home
               </Link>
               <span>/</span>
-              <span className="text-slate-900 font-semibold">About Us</span>
+              <span className="text-white font-semibold">About Us</span>
             </div>
           </div>
         </section>
 
-        {/* Section: Our Story */}
-        <section className="py-10 sm:py-12 bg-white">
+        {/* Section: Our Story (Light) */}
+        <section className="relative z-10 py-10 sm:py-12 bg-white border-b border-slate-200/80">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
               Techative Solutions was founded with a simple belief — ERP systems
@@ -877,47 +900,64 @@ export default function AboutPage(): JSX.Element {
           </div>
         </section>
 
-        {/* Section: Mission & Philosophy */}
-        <section className="py-10 sm:py-12 bg-brand-ice border-y border-slate-200/80">
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+        {/* Section: Mission & Philosophy (Dark) */}
+        <section className="relative z-10 py-10 sm:py-14 bg-dark-band text-white border-b border-sky-400/15 overflow-hidden">
+          <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             {/* Heading */}
             <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
                 Every business has its own DNA —{" "}
-                <span className="text-brand-cobalt">and so should its ERP.</span>
+                <span className="bg-gradient-to-r from-sky-300 to-emerald-300 bg-clip-text text-transparent">
+                  and so should its ERP.
+                </span>
               </h2>
 
-              <p className="text-sm sm:text-base text-slate-600 max-w-3xl mt-3 mx-auto">
+              <p className="text-sm sm:text-base text-slate-300 max-w-3xl mt-3 mx-auto">
                 We Don’t Just Implement ERP — We Enable Transformation. Our
                 mission is to help leadership teams translate their business
                 vision into technology systems that deliver measurable ROI.
               </p>
             </div>
 
-            {/* Cards */}
-            <div className="grid md:grid-cols-3 gap-4 sm:gap-5">
-              {[
-                {
-                  title: "Tailored, not templated",
-                  desc: "We design workflows and configurations that map to your unique processes — not the other way around.",
-                },
-                {
-                  title: "Scalable, not static",
-                  desc: "Solutions that grow with your business — from single store setups to multi-location enterprise landscapes.",
-                },
-                {
-                  title: "Collaborative, not transactional",
-                  desc: "We partner with your leadership and operations teams to ensure adoption and outcomes, not just deployments.",
-                },
-              ].map((item, index) => (
+            {/* MOBILE PILL SWITCHER (ZERO HORIZONTAL SCROLL) */}
+            <div className="md:hidden space-y-3">
+              <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-white/10 border border-white/15">
+                {missionPillars.map((item, idx) => (
+                  <button
+                    key={item.short}
+                    type="button"
+                    onClick={() => setMobileMissionIdx(idx)}
+                    className={`py-1.5 px-2 rounded-full text-xs font-semibold transition ${
+                      mobileMissionIdx === idx
+                        ? "bg-sky-500 text-white shadow-sm"
+                        : "text-slate-300"
+                    }`}
+                  >
+                    {item.short}
+                  </button>
+                ))}
+              </div>
+              <div className="p-5 rounded-2xl bg-white/[0.07] border border-sky-400/25">
+                <h3 className="font-bold text-base mb-1.5 text-white">
+                  {missionPillars[mobileMissionIdx].title}
+                </h3>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  {missionPillars[mobileMissionIdx].desc}
+                </p>
+              </div>
+            </div>
+
+            {/* DESKTOP 3-COL CARDS (UNCHANGED) */}
+            <div className="hidden md:grid md:grid-cols-3 gap-5">
+              {missionPillars.map((item, index) => (
                 <div
                   key={index}
-                  className="group p-6 rounded-2xl bg-white border border-blue-200/80 card-elevated card-elevated-hover card-accent-top hover:border-brand-cobalt/50"
+                  className="group p-6 rounded-2xl bg-white/[0.06] backdrop-blur-lg border border-sky-400/20 shadow-[0_14px_30px_-8px_rgba(2,8,23,0.5)] hover:-translate-y-1 hover:border-sky-300/55 hover:bg-white/[0.1] transition-all duration-300"
                 >
-                  <h3 className="font-bold text-base sm:text-lg mb-2 text-slate-900 group-hover:text-brand-cobalt transition-colors">
+                  <h3 className="font-bold text-base sm:text-lg mb-2 text-white group-hover:text-sky-300 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -928,7 +968,7 @@ export default function AboutPage(): JSX.Element {
             <div className="mt-8 text-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-cobalt hover:bg-brand-cobalt-dark text-white font-semibold rounded-full text-sm btn-hover-lift"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-full text-sm shadow-lg shadow-blue-600/30 btn-hover-lift"
               >
                 Schedule a Strategy Session
               </Link>
@@ -939,9 +979,20 @@ export default function AboutPage(): JSX.Element {
         <LogoMarquee />
         <TestimonialCompact />
 
-        <div id="contact">
-          <Contact />
-        </div>
+        <section className="relative z-10 py-8 sm:py-10 bg-gradient-to-b from-white via-[#F6FAFF] to-[#EBF3FF] border-t border-slate-200/80 text-center">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <p className="text-sm sm:text-base font-semibold text-slate-800">
+              Ready to build an ERP system tailored to your business?
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-cobalt to-brand-cyan hover:from-brand-cobalt-dark hover:to-sky-600 text-white text-sm font-semibold shadow-md shadow-blue-600/20 btn-hover-lift"
+            >
+              Talk to an Expert
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </section>
       </main>
 
       <Footer />

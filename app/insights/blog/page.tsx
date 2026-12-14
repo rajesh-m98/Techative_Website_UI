@@ -94,15 +94,18 @@ export default function BlogPageClient() {
     <main className="min-h-screen bg-white">
       <Header headerWrapperRef={headerWrapperRef} />
 
-      {/* ===== HERO ===== */}
-      <section className="bg-ice-mesh border-b border-slate-200/80 pt-24 pb-8 sm:pt-28 sm:pb-10 px-4 sm:px-6 text-center">
-        <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-cyan mb-1.5">
+      {/* ===== DARK HERO ===== */}
+      <section className="relative z-10 bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-20 pb-6 sm:pt-28 sm:pb-10 px-4 sm:px-6 text-center overflow-hidden">
+        <span className="inline-block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">
           Insights &amp; Stories
         </span>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900">
-          Technology &amp; <span className="text-brand-cobalt">ERP Blogs</span>
+        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white">
+          Technology &amp;{" "}
+          <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
+            ERP Blogs
+          </span>
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl mx-auto">
+        <p className="text-xs sm:text-base text-slate-300 mt-1.5 sm:mt-2 max-w-2xl mx-auto">
           Practical guides, SAP Business One updates, and digital transformation
           perspectives.
         </p>
@@ -111,7 +114,7 @@ export default function BlogPageClient() {
       {/* ===== BLOG GRID WITH 3D BOOK FLIP ===== */}
       <section
         ref={gridRef}
-        className="scroll-mt-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-10 sm:py-12"
+        className="scroll-mt-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-6 sm:py-12"
       >
         <BookFlipContainer pageKey={`${page}-${row}`} direction={direction}>
           {loading ? (
@@ -126,44 +129,44 @@ export default function BlogPageClient() {
           ) : filteredBlogs.length === 0 ? (
             <p className="text-center text-slate-500">No blogs found.</p>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-6">
               {filteredBlogs.map((blog) => (
-                <Card
+                <Link
                   key={blog.id}
-                  className="group overflow-hidden border-blue-200/80 card-elevated card-elevated-hover hover:border-brand-cobalt/60"
+                  href={`/insights/blog/${blog.id}`}
+                  className="block group h-full"
                 >
-                  <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
-                    <Image
-                      src={blog.images?.[0] || "/images/company-overview.jpeg"}
-                      alt={blog.heading}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  </div>
-
-                  <CardContent className="p-5">
-                    <div className="text-xs text-brand-cobalt font-semibold mb-1.5">
-                      {format(new Date(blog.created_at), "MMM d, yyyy")}
+                  <Card className="h-full overflow-hidden border-blue-200/80 card-elevated card-elevated-hover hover:border-brand-cobalt/60 flex flex-row md:flex-col">
+                    <div className="relative w-24 shrink-0 md:w-full min-h-[104px] md:h-48 bg-slate-100 overflow-hidden">
+                      <Image
+                        src={blog.images?.[0] || "/images/company-overview.jpeg"}
+                        alt={blog.heading}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                      />
+                      <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-brand-navy/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
 
-                    <h2 className="text-lg font-bold text-slate-900 group-hover:text-brand-cobalt transition-colors mb-2 line-clamp-2">
-                      {blog.heading}
-                    </h2>
+                    <CardContent className="p-3.5 md:p-5 flex-1 min-w-0 flex flex-col">
+                      <div className="text-[11px] md:text-xs text-brand-cobalt font-semibold mb-1 md:mb-1.5">
+                        {format(new Date(blog.created_at), "MMM d, yyyy")}
+                      </div>
 
-                    <p className="text-sm text-slate-600 line-clamp-3 mb-4">
-                      {blog.description?.[0] || ""}
-                    </p>
+                      <h2 className="text-sm md:text-lg font-bold text-slate-900 group-hover:text-brand-cobalt transition-colors mb-1.5 md:mb-2 line-clamp-2">
+                        {blog.heading}
+                      </h2>
 
-                    <Link
-                      href={`/insights/blog/${blog.id}`}
-                      className="text-brand-cobalt text-sm font-semibold inline-flex items-center gap-1.5 hover:underline"
-                    >
-                      Read article
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </CardContent>
-                </Card>
+                      <p className="hidden md:line-clamp-3 text-sm text-slate-600 mb-4">
+                        {blog.description?.[0] || ""}
+                      </p>
+
+                      <span className="mt-auto text-brand-cobalt text-xs md:text-sm font-semibold inline-flex items-center gap-1.5 group-hover:underline">
+                        Read article
+                        <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
             </div>
           )}

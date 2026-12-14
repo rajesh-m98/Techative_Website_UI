@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { submitContactTeam } from "@/lib/submitContact";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
@@ -13,19 +14,7 @@ export default function Contact() {
 
     try {
       const formData = new FormData(e.currentTarget);
-
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
-      let res = await fetch(`${API_URL}/contacts/contactTeam`, {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        res = await fetch("/api/contactTeam", {
-          method: "POST",
-          body: formData,
-        });
-      }
+      const res = await submitContactTeam(formData);
 
       if (!res.ok) throw new Error("Failed");
 
@@ -118,8 +107,19 @@ export default function Contact() {
               </label>
               <input
                 name="contactNumber"
+                type="tel"
+                inputMode="numeric"
                 required
-                placeholder="+1 234 567 890"
+                minLength={10}
+                maxLength={10}
+                pattern="[0-9]{10}"
+                title="Please enter a 10-digit mobile number"
+                placeholder="10-digit Mobile Number*"
+                onInput={(e) => {
+                  e.currentTarget.value = e.currentTarget.value
+                    .replace(/[^0-9]/g, "")
+                    .slice(0, 10);
+                }}
                 className="mt-2 w-full h-14 rounded-xl bg-[#F7F8F6] border border-slate-300 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>

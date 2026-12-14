@@ -164,14 +164,18 @@ export default function ProjectForm() {
           <input
             className={inputClass}
             type="tel"
+            inputMode="numeric"
             placeholder="10-digit Phone Number"
             required
+            minLength={10}
             maxLength={10}
+            pattern="[0-9]{10}"
+            title="Please enter a 10-digit mobile number"
             value={projectFormDetails.mobile}
             onChange={(e) => {
               setProjectFromDetails((prev) => ({
                 ...prev,
-                mobile: e.target.value.replace(/[^0-9]/g, ""),
+                mobile: e.target.value.replace(/[^0-9]/g, "").slice(0, 10),
               }));
             }}
           />

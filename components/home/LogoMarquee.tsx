@@ -64,8 +64,8 @@ function LogoPill({ logo, index }: { logo: ClientLogo; index: number }) {
       style={{ animationDelay: `${(index % 5) * -0.7}s` }}
       className="animate-wave group-hover/row:[animation-play-state:paused] shrink-0 transition-all duration-300 group-hover/track:opacity-50 group-hover/track:scale-[0.96] hover:!opacity-100 hover:!scale-110 hover:!-translate-y-1.5 hover:z-20"
     >
-      <div className="logo-pill-shimmer flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white border border-blue-200/90 shadow-[0_6px_16px_-4px_rgba(15,23,42,0.10),0_3px_8px_-2px_rgba(29,78,216,0.14)] hover:border-brand-cobalt hover:shadow-[0_14px_28px_-6px_rgba(29,78,216,0.28),0_4px_12px_-2px_rgba(14,165,233,0.18)] transition-all duration-300">
-        <div className="relative w-32 h-16 shrink-0">
+      <div className="logo-pill-shimmer flex items-center gap-3 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white border border-blue-200/90 shadow-[0_6px_16px_-4px_rgba(15,23,42,0.10),0_3px_8px_-2px_rgba(29,78,216,0.14)] hover:border-brand-cobalt hover:shadow-[0_14px_28px_-6px_rgba(29,78,216,0.28),0_4px_12px_-2px_rgba(14,165,233,0.18)] transition-all duration-300">
+        <div className="relative w-24 h-12 sm:w-32 sm:h-16 shrink-0">
           <Image
             src={logo.src}
             alt={'Client Logo'}
@@ -99,7 +99,7 @@ export default function LogoMarquee() {
   return (
     <section
       id="clients"
-      className="scroll-mt-20 py-9 sm:py-11 bg-blue-band border-b border-blue-200/80 overflow-x-clip"
+      className="relative z-10 scroll-mt-20 py-7 sm:py-11 bg-white border-b border-slate-200/80 overflow-x-clip"
     >
       <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 mb-4 text-center">
         <p className="text-xs sm:text-sm font-semibold text-slate-600">

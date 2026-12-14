@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
+import { submitContactTeam } from "@/lib/submitContact";
 
 export default function Contact() {
   const router = useRouter();
@@ -17,20 +18,7 @@ export default function Contact() {
 
     try {
       const formData = new FormData(e.currentTarget);
-
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
-      let res = await fetch(`${API_URL}/contacts/contactTeam`, {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        res = await fetch("/api/contactTeam", {
-          method: "POST",
-          body: formData,
-        });
-      }
-      console.log(res);
+      const res = await submitContactTeam(formData);
 
       if (!res.ok) throw new Error("Failed");
       else {
@@ -51,7 +39,10 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-10 sm:py-14 bg-white">
+    <section
+      id="contact"
+      className="relative z-10 py-10 sm:py-14 bg-gradient-to-b from-white via-[#F6FAFF] to-[#E8F1FF] text-slate-900 border-t border-slate-200/80"
+    >
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Heading */}
         <div className="text-center mb-8">
@@ -134,12 +125,18 @@ export default function Contact() {
               <input
                 name="contactNumber"
                 type="tel"
+                inputMode="numeric"
                 required
-                placeholder="Contact Number*"
+                placeholder="10-digit Mobile Number*"
                 onInput={(e) => {
-                  e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, "");
+                  e.currentTarget.value = e.currentTarget.value
+                    .replace(/[^0-9]/g, "")
+                    .slice(0, 10);
                 }}
-                maxLength={15}
+                minLength={10}
+                maxLength={10}
+                pattern="[0-9]{10}"
+                title="Please enter a 10-digit mobile number"
                 className="mt-1.5 w-full h-11 rounded-xl bg-brand-ice border border-slate-200 px-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
               />
             </div>

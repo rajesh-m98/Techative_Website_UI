@@ -1,21 +1,17 @@
 "use client";
 
 import {
+  Boxes,
   ChevronDown,
   Menu,
   X,
-  Phone,
   Database,
   Store,
   Factory,
   Shirt,
   Newspaper,
   FileText,
-  Brain,
-  Smartphone,
-  Cloud,
   Bot,
-  Briefcase,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,16 +38,16 @@ function MenuCard({
     <Link
       href={href}
       onClick={onSelect}
-      className="group flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-brand-cobalt/40 hover:bg-brand-tint/60 hover:shadow-sm transition-all"
+      className="group flex items-start gap-3.5 p-4 rounded-xl border border-white/20 bg-white/[0.08] backdrop-blur-xl hover:border-sky-300/60 hover:bg-white/[0.15] hover:shadow-lg hover:shadow-blue-950/40 transition-all"
     >
-      <div className="w-10 h-10 shrink-0 rounded-lg bg-brand-tint border border-blue-100 flex items-center justify-center group-hover:bg-brand-cobalt group-hover:border-brand-cobalt transition-colors">
-        <Icon className="w-5 h-5 text-brand-cobalt group-hover:text-white transition-colors" />
+      <div className="w-10 h-10 shrink-0 rounded-lg bg-sky-400/15 border border-sky-400/30 flex items-center justify-center group-hover:bg-sky-500 group-hover:border-sky-400 transition-colors">
+        <Icon className="w-5 h-5 text-sky-300 group-hover:text-white transition-colors" />
       </div>
       <div>
-        <h4 className="text-sm font-semibold text-slate-900 group-hover:text-brand-cobalt transition-colors">
+        <h4 className="text-sm font-semibold text-white group-hover:text-sky-300 transition-colors">
           {title}
         </h4>
-        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{desc}</p>
+        <p className="text-xs text-slate-300 mt-1 leading-relaxed">{desc}</p>
       </div>
     </Link>
   );
@@ -102,9 +98,9 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
   return (
     <header
       ref={wrapperRef}
-      className="fixed top-0 left-0 right-0 z-50 w-full bg-gradient-to-r from-[#0F172A] via-[#152447] to-[#1D3B7A] backdrop-blur-md border-b border-brand-cyan/35 shadow-[0_6px_24px_rgba(15,23,42,0.28)]"
+      className="fixed top-0 left-0 right-0 z-50 w-full bg-[#05112E]/60 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/20 shadow-[0_8px_32px_rgba(2,8,23,0.45),inset_0_1px_0_rgba(255,255,255,0.18)]"
     >
-      <nav className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-[72px] flex items-center justify-between gap-3 text-white">
+      <nav className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-[68px] flex items-center justify-between gap-4 text-white">
         {/* LOGO */}
         <Link
           href="/"
@@ -117,28 +113,30 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
             width={144}
             height={34}
             priority
-            className="h-6 sm:h-7 xl:h-8 w-auto object-contain"
+            className="h-6 sm:h-7 w-auto object-contain"
           />
         </Link>
 
         {/* DESKTOP NAV (>= 1024px) */}
-        <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-white/10 backdrop-blur-sm border border-white/15 px-2 py-1.5 rounded-full text-[13px] xl:text-sm font-medium text-slate-200 shrink-0">
+        <div className="hidden lg:flex items-center gap-1 xl:gap-2 text-[13px] xl:text-sm font-medium text-slate-200 shrink-0">
           <Link
             href="/"
-            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition whitespace-nowrap ${pathname === "/"
-                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
-                : "hover:text-white hover:bg-white/15"
-              }`}
+            className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
+              pathname === "/"
+                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
+                : "border border-transparent hover:text-white hover:bg-white/10"
+            }`}
           >
             Home
           </Link>
 
           <Link
             href="/about"
-            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition whitespace-nowrap ${pathname === "/about"
-                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
-                : "hover:text-white hover:bg-white/15"
-              }`}
+            className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
+              pathname === "/about"
+                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
+                : "border border-transparent hover:text-white hover:bg-white/10"
+            }`}
           >
             About
           </Link>
@@ -147,15 +145,17 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
             type="button"
             onClick={() => toggle("industries")}
             aria-expanded={openMenu === "industries"}
-            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${openMenu === "industries" || pathname?.startsWith("/industries")
-                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
-                : "hover:text-white hover:bg-white/15"
-              }`}
+            className={`px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${
+              openMenu === "industries" || pathname?.startsWith("/industries")
+                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
+                : "border border-transparent hover:text-white hover:bg-white/10"
+            }`}
           >
             Industries
             <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${openMenu === "industries" ? "rotate-180" : ""
-                }`}
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                openMenu === "industries" ? "rotate-180" : ""
+              }`}
             />
           </button>
 
@@ -163,21 +163,23 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
             type="button"
             onClick={() => toggle("services")}
             aria-expanded={openMenu === "services"}
-            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${openMenu === "services" || pathname?.startsWith("/services")
-                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
-                : "hover:text-white hover:bg-white/15"
-              }`}
+            className={`px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${
+              openMenu === "services" || pathname?.startsWith("/services")
+                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
+                : "border border-transparent hover:text-white hover:bg-white/10"
+            }`}
           >
             Services
             <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${openMenu === "services" ? "rotate-180" : ""
-                }`}
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                openMenu === "services" ? "rotate-180" : ""
+              }`}
             />
           </button>
 
           <Link
             href="/#clients"
-            className="px-2.5 xl:px-3 py-1.5 rounded-full hover:text-white hover:bg-white/15 transition whitespace-nowrap"
+            className="px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/10 transition whitespace-nowrap"
           >
             Clients
           </Link>
@@ -186,24 +188,27 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
             type="button"
             onClick={() => toggle("insights")}
             aria-expanded={openMenu === "insights"}
-            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${openMenu === "insights" || pathname?.startsWith("/insights")
-                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
-                : "hover:text-white hover:bg-white/15"
-              }`}
+            className={`px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${
+              openMenu === "insights" || pathname?.startsWith("/insights")
+                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
+                : "border border-transparent hover:text-white hover:bg-white/10"
+            }`}
           >
             Insights
             <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${openMenu === "insights" ? "rotate-180" : ""
-                }`}
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                openMenu === "insights" ? "rotate-180" : ""
+              }`}
             />
           </button>
 
           <Link
             href="/careers"
-            className={`px-2.5 xl:px-3 py-1.5 rounded-full transition whitespace-nowrap ${pathname === "/careers"
-                ? "bg-white text-brand-cobalt shadow-sm font-semibold"
-                : "hover:text-white hover:bg-white/15"
-              }`}
+            className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
+              pathname === "/careers"
+                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
+                : "border border-transparent hover:text-white hover:bg-white/10"
+            }`}
           >
             Careers
           </Link>
@@ -260,7 +265,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
 
               <SheetContent
                 side="right"
-                className="bg-white text-slate-900 w-[300px] sm:w-[340px] border-l border-slate-200 p-0 overflow-y-auto"
+                className="bg-[#051230]/95 backdrop-blur-2xl text-white w-[300px] sm:w-[340px] border-l border-white/20 p-0 overflow-y-auto"
               >
                 <MobileMenu onNavigate={() => setMobileOpen(false)} />
               </SheetContent>
@@ -272,7 +277,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
       {/* DESKTOP MEGA DROPDOWN */}
       {openMenu && (
         <div
-          className="hidden lg:block absolute left-0 top-full w-full bg-white/95 backdrop-blur-lg border-b border-slate-200 shadow-xl"
+          className="hidden lg:block absolute left-0 top-full w-full bg-[#051230]/[0.82] backdrop-blur-2xl backdrop-saturate-150 border-b border-white/20 shadow-[0_24px_60px_rgba(2,8,23,0.65)]"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6">
@@ -282,21 +287,21 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                   href="/industries/retail-erp"
                   icon={Store}
                   title="Retail ERP Solution"
-                  desc="Online & Hybrid POS, omnichannel promotions, and store operations"
+                  desc="Online & Hybrid POS, omnichannel promotions, dynamic vendor rebates, and 200+ store multi-branch sync"
                   onSelect={() => setOpenMenu(null)}
                 />
                 <MenuCard
                   href="/industries/manufacturing-erp"
                   icon={Factory}
                   title="Manufacturing ERP Solution"
-                  desc="MRP, shop-floor planning, quality control, and traceability"
+                  desc="MRP, shop-floor production planning, quality control checkpoints, gate entry, and batch traceability"
                   onSelect={() => setOpenMenu(null)}
                 />
                 <MenuCard
                   href="/industries/apparel-erp"
                   icon={Shirt}
                   title="Apparel ERP Solution"
-                  desc="PLM, style/size matrix, job work, and garment lifecycle"
+                  desc="PLM, style/color/size matrix, job work tracking, cut-to-pack WIP, and real-time garment costing"
                   onSelect={() => setOpenMenu(null)}
                 />
               </div>
@@ -308,42 +313,21 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                   href="/services/sap-b1"
                   icon={Database}
                   title="SAP Business One"
-                  desc="End-to-end SAP B1 & HANA implementation and support"
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/services/ai-development"
-                  icon={Brain}
-                  title="AI Development"
-                  desc="Intelligent automation, forecasting, and enterprise AI workflows"
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/services/mobile-app"
-                  icon={Smartphone}
-                  title="Mobile App Development"
-                  desc="Salesperson, warehouse, and field-force apps integrated with ERP"
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/services/cloud-platforms"
-                  icon={Cloud}
-                  title="Cloud Platforms"
-                  desc="AWS, Azure & Google Cloud hosting, migration, and DevOps"
+                  desc="End-to-end SAP B1 & HANA implementation covering finance, multi-branch retail POS, GST/e-invoicing, custom add-ons, and dedicated SLA support."
                   onSelect={() => setOpenMenu(null)}
                 />
                 <MenuCard
                   href="/services/chatbot-development"
                   icon={Bot}
-                  title="Chatbot Development"
-                  desc="WhatsApp & web conversational assistants for support and sales"
+                  title="AI Chatbot for SAP"
+                  desc="Conversational AI copilot integrated with SAP Business One — query live stock, pending orders, invoices, and automate WhatsApp & Teams approvals."
                   onSelect={() => setOpenMenu(null)}
                 />
                 <MenuCard
-                  href="/services/programme-mgmt"
-                  icon={Briefcase}
-                  title="Programme Management"
-                  desc="Enterprise rollout governance, audit, and change management"
+                  href="/services/wms-integration"
+                  icon={Boxes}
+                  title="WMS Integration"
+                  desc="Real-time bidirectional SAP B1 ↔ WMS integration delivering GRN, barcode/RFID bin putaway, wave picking, FIFO traceability & dispatch sync."
                   onSelect={() => setOpenMenu(null)}
                 />
               </div>

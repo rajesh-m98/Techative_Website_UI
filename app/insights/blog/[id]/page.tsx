@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { format } from "date-fns";
-import { ArrowLeft, Calendar } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { BlogItem } from "@/services/models/blog.models";
@@ -15,7 +16,6 @@ import { getBlogById } from "@/services/blog.service";
 export default function BlogDetailPage() {
   const headerWrapperRef = useRef<HTMLDivElement>(null);
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { toast } = useToast();
 
   const [blog, setBlog] = useState<BlogItem | null>(null);
@@ -51,37 +51,69 @@ export default function BlogDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        Loading...
-      </div>
+      <main className="min-h-screen flex flex-col bg-white">
+        <Header headerWrapperRef={headerWrapperRef} />
+        <div className="bg-navy-cobalt-mesh pt-24 pb-8 px-4 sm:px-6" />
+        <section className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+          <div className="h-64 sm:h-96 rounded-2xl border border-blue-100 bg-slate-50 animate-pulse" />
+        </section>
+        <Footer />
+      </main>
     );
   }
 
   if (!blog) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        Blog not found
-      </div>
+      <main className="min-h-screen flex flex-col bg-white">
+        <Header headerWrapperRef={headerWrapperRef} />
+        <section className="flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-12 text-center">
+          <p className="text-lg font-bold text-slate-900 mb-3">
+            Blog article not found
+          </p>
+          <Link
+            href="/insights/blog"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-cobalt px-5 py-2.5 text-sm font-semibold text-white"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to all blogs
+          </Link>
+        </section>
+        <Footer />
+      </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen flex flex-col bg-white">
       <Header headerWrapperRef={headerWrapperRef} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-10">
-        <button
-          onClick={() => router.back()}
-          className="inline-flex items-center gap-2 text-brand-cobalt font-semibold text-sm mb-5 hover:underline"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to blogs
-        </button>
+      {/* COMPACT DARK HEADER BANNER */}
+      <section className="bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-20 pb-5 sm:pt-28 sm:pb-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <Link
+            href="/insights/blog"
+            className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-white font-semibold text-xs sm:text-sm mb-3 transition"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to blogs
+          </Link>
 
-        <Card className="overflow-hidden">
-          <div className="relative w-full h-[420px]">
+          <div className="flex items-center gap-2 text-xs text-sky-200 font-semibold mb-2">
+            <Calendar className="w-3.5 h-3.5 text-cyan-300" />
+            {format(new Date(blog.created_at), "MMMM d, yyyy")}
+          </div>
+
+          <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug">
+            {blog.heading}
+          </h1>
+        </div>
+      </section>
+
+      <section className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
+        <Card className="overflow-hidden border-blue-200/80 shadow-sm">
+          <div className="relative w-full h-[190px] sm:h-[380px] bg-slate-100">
             <Image
-              src={blog.images?.[0] || "/images/blog-placeholder.jpg"}
+              src={blog.images?.[0] || "/images/HeroBg.jpg"}
               alt={blog.heading}
               fill
               className="object-cover"
@@ -89,46 +121,36 @@ export default function BlogDetailPage() {
             />
           </div>
 
-          <CardContent className="p-8">
-            <div className="flex items-center gap-2 text-sm text-blue-600 font-semibold mb-4">
-              <Calendar className="w-4 h-4" />
-              {format(new Date(blog.created_at), "MMMM d, yyyy")}
-            </div>
-
-            <h1 className="text-3xl font-bold mb-6">{blog.heading}</h1>
-
-            <div className="prose max-w-none text-slate-700">
-              <div className="flex flex-col gap-8">
+          <CardContent className="p-4 sm:p-8">
+            <div className="prose max-w-none text-slate-700 text-sm sm:text-base">
+              <div className="flex flex-col gap-5 sm:gap-7">
                 {blog.description?.map((block, index) => (
-                  <div key={index} className="flex flex-col gap-4">
+                  <div key={index} className="flex flex-col gap-2.5 sm:gap-3.5">
                     {block.split("\n").map((line, i) => {
                       if (!line.trim()) return null;
 
-                      // SECTION HEADINGS
                       if (line === line.toUpperCase() || line.endsWith(":")) {
                         return (
                           <h3
                             key={i}
-                            className="text-lg font-semibold text-slate-900 mt-4"
+                            className="text-base sm:text-lg font-semibold text-slate-900 mt-2 sm:mt-4"
                           >
                             {line.replace(":", "")}
                           </h3>
                         );
                       }
 
-                      // LIST / HIGHLIGHT LINES
                       if (line.includes(": ")) {
                         return (
                           <p
                             key={i}
-                            className="pl-4 border-l-2 border-blue-600"
+                            className="pl-3.5 border-l-2 border-brand-cobalt leading-relaxed"
                           >
                             {line}
                           </p>
                         );
                       }
 
-                      // NORMAL PARAGRAPH
                       return (
                         <p key={i} className="leading-relaxed">
                           {line}
@@ -141,18 +163,23 @@ export default function BlogDetailPage() {
             </div>
           </CardContent>
         </Card>
+
+        <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 pb-4">
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-cobalt to-brand-cyan px-6 py-2.5 text-sm text-white font-semibold hover:from-brand-cobalt-dark hover:to-sky-600 shadow-md btn-hover-lift"
+          >
+            Get a Free Demo
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/insights/blog"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm text-slate-700 font-semibold hover:border-brand-cobalt hover:text-brand-cobalt transition"
+          >
+            All Blogs
+          </Link>
+        </div>
       </section>
-      <div className="flex justify-center pb-12">
-        <button
-          onClick={() => {
-            router.push("/contact");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="inline-flex items-center justify-center rounded-full bg-brand-cobalt px-7 py-3 text-sm text-white font-semibold hover:bg-brand-cobalt-dark btn-hover-lift"
-        >
-          Get a Free Demo
-        </button>
-      </div>
 
       <Footer />
     </main>
