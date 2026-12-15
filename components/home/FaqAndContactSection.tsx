@@ -359,75 +359,75 @@ export default function FaqAndContactSection() {
 
               <form
                 onSubmit={handleSubmit}
-                className="grid grid-cols-2 gap-2 sm:gap-3.5"
+                className="grid grid-cols-2 gap-2.5 sm:gap-3.5"
               >
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                <div className="order-1 sm:order-none">
+                  <label className="text-xs font-semibold text-slate-700">
                     Name*
                   </label>
-                  <div className="relative mt-0.5 sm:mt-1">
-                    <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative mt-1">
+                    <User className="hidden sm:block w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       name="name"
                       required
                       placeholder="Full name"
-                      className="w-full h-8.5 sm:h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-8 sm:pl-10 pr-2.5 sm:pr-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
+                      className="w-full h-10 rounded-xl bg-slate-50/80 border border-slate-200 px-3 sm:pl-10 sm:pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                <div className="order-3 sm:order-none col-span-2 sm:col-span-1">
+                  <label className="text-xs font-semibold text-slate-700">
                     Email*
                   </label>
-                  <div className="relative mt-0.5 sm:mt-1">
-                    <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative mt-1">
+                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       name="email"
                       type="email"
                       required
                       placeholder="you@company.com"
-                      className="w-full h-8.5 sm:h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-8 sm:pl-10 pr-2.5 sm:pr-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
+                      className="w-full h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                <div className="order-4 sm:order-none">
+                  <label className="text-xs font-semibold text-slate-700">
                     Organization*
                   </label>
-                  <div className="relative mt-0.5 sm:mt-1">
-                    <Building2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative mt-1">
+                    <Building2 className="hidden sm:block w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       name="organization"
                       required
                       placeholder="Company name"
-                      className="w-full h-8.5 sm:h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-8 sm:pl-10 pr-2.5 sm:pr-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
+                      className="w-full h-10 rounded-xl bg-slate-50/80 border border-slate-200 px-3 sm:pl-10 sm:pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                <div className="order-5 sm:order-none">
+                  <label className="text-xs font-semibold text-slate-700">
                     Industry*
                   </label>
-                  <div className="relative mt-0.5 sm:mt-1">
-                    <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative mt-1">
+                    <Briefcase className="hidden sm:block w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       name="industry"
                       required
-                      placeholder="Retail / Mfg / Apparel"
-                      className="w-full h-8.5 sm:h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-8 sm:pl-10 pr-2.5 sm:pr-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
+                      placeholder="Retail / Mfg"
+                      className="w-full h-10 rounded-xl bg-slate-50/80 border border-slate-200 px-3 sm:pl-10 sm:pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                <div className="order-2 sm:order-none">
+                  <label className="text-xs font-semibold text-slate-700">
                     Phone*
                   </label>
-                  <div className="relative mt-0.5 sm:mt-1">
-                    <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative mt-1">
+                    <Phone className="hidden sm:block w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       name="contactNumber"
                       type="tel"
@@ -437,28 +437,55 @@ export default function FaqAndContactSection() {
                       maxLength={10}
                       pattern="[0-9]{10}"
                       title="Please enter a 10-digit mobile number"
-                      placeholder="10-digit number"
+                      placeholder="10-digit mobile"
                       onInput={(e) => {
                         e.currentTarget.value = e.currentTarget.value
                           .replace(/[^0-9]/g, "")
                           .slice(0, 10);
                       }}
-                      className="w-full h-8.5 sm:h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-8 sm:pl-10 pr-2.5 sm:pr-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
+                      className="w-full h-10 rounded-xl bg-slate-50/80 border border-slate-200 px-3 sm:pl-10 sm:pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                {/* MOBILE SEGMENTED INQUIRY PILLS */}
+                <div className="sm:hidden order-6 col-span-2">
+                  <label className="text-xs font-semibold text-slate-700">
                     Inquiry Type*
                   </label>
-                  <div className="relative mt-0.5 sm:mt-1">
-                    <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="mt-1 grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                    {["Sales", "General", "Partnership"].map((option) => {
+                      const active = inquiryType === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setInquiryType(option)}
+                          className={`py-2 rounded-lg text-xs font-semibold transition ${
+                            active
+                              ? "bg-brand-cobalt text-white shadow-sm"
+                              : "text-slate-600 hover:text-slate-900"
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* DESKTOP INQUIRY SELECT (UNCHANGED ON SM+) */}
+                <div className="hidden sm:block sm:order-none">
+                  <label className="text-xs font-semibold text-slate-700">
+                    Inquiry Type*
+                  </label>
+                  <div className="relative mt-1">
+                    <Tag className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <select
                       name="inquiryType"
                       value={inquiryType}
                       onChange={(e) => setInquiryType(e.target.value)}
-                      className="w-full h-8.5 sm:h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-8 sm:pl-10 pr-2.5 sm:pr-3.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
+                      className="w-full h-10 rounded-xl bg-slate-50/80 border border-slate-200 pl-10 pr-3.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
                     >
                       <option value="General">General</option>
                       <option value="Sales">Sales</option>
@@ -467,28 +494,28 @@ export default function FaqAndContactSection() {
                   </div>
                 </div>
 
-                <div className="col-span-2">
-                  <label className="text-[11px] sm:text-xs font-semibold text-slate-700">
+                <div className="order-7 sm:order-none col-span-2">
+                  <label className="text-xs font-semibold text-slate-700">
                     Project Details
                   </label>
-                  <div className="relative mt-0.5 sm:mt-1">
-                    <MessageSquareText className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3.5 top-2 sm:top-2.5 pointer-events-none" />
+                  <div className="relative mt-1">
+                    <MessageSquareText className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5 pointer-events-none" />
                     <textarea
                       name="message"
-                      rows={1}
+                      rows={2}
                       placeholder="Briefly describe your SAP B1 / WMS / AI needs..."
-                      className="w-full min-h-[38px] sm:min-h-[64px] rounded-xl bg-slate-50/80 border border-slate-200 pl-8 sm:pl-10 pr-3 sm:pr-3.5 py-1.5 sm:py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 resize-none focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
+                      className="w-full min-h-[58px] sm:min-h-[64px] rounded-xl bg-slate-50/80 border border-slate-200 pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 resize-none focus:outline-none focus:ring-2 focus:ring-brand-cobalt/20 focus:border-brand-cobalt focus:bg-white transition"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <p className="col-span-2 text-xs text-red-600 font-medium">
+                  <p className="order-8 sm:order-none col-span-2 text-xs text-red-600 font-medium">
                     {error}
                   </p>
                 )}
 
-                <div className="col-span-2 pt-0.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="order-9 sm:order-none col-span-2 pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <p className="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-500">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                     Zero spam • Dedicated ERP architect response
@@ -497,7 +524,7 @@ export default function FaqAndContactSection() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-cobalt via-blue-600 to-sky-500 hover:from-brand-cobalt-dark hover:to-blue-600 px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/25 btn-hover-lift disabled:opacity-50"
+                    className="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-cobalt via-blue-600 to-sky-500 hover:from-brand-cobalt-dark hover:to-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 btn-hover-lift disabled:opacity-50"
                   >
                     <span
                       aria-hidden="true"

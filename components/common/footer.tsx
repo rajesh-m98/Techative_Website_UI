@@ -45,7 +45,7 @@ export default function Footer() {
 
       {/* Frosted Glassmorphism Layer */}
       <div className="relative z-10 bg-white/[0.08] backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.26)]">
-        <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-6 pb-20 sm:py-6 lg:py-7">
+        <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-5 pb-6 sm:py-6 lg:py-7">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8">
             {/* BRAND */}
             <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-2.5 sm:gap-3">
@@ -126,47 +126,54 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* MOBILE ACCORDIONS FOR SOLUTIONS & COMPANY */}
+            {/* MOBILE SIDE-BY-SIDE ACCORDIONS FOR SOLUTIONS & COMPANY */}
             <div className="sm:hidden space-y-2">
-              {[
-                { key: "solutions" as const, title: "Solutions", links: SOLUTION_LINKS },
-                { key: "company" as const, title: "Company", links: COMPANY_LINKS },
-              ].map((group) => {
-                const isOpen = openMobileGroup === group.key;
-                return (
-                  <div
-                    key={group.key}
-                    className="rounded-xl bg-white/[0.06] border border-white/15 overflow-hidden"
-                  >
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { key: "solutions" as const, title: "Solutions" },
+                  { key: "company" as const, title: "Company" },
+                ].map((group) => {
+                  const isOpen = openMobileGroup === group.key;
+                  return (
                     <button
+                      key={group.key}
                       type="button"
                       onClick={() =>
                         setOpenMobileGroup(isOpen ? null : group.key)
                       }
-                      className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-cyan-300"
+                      className={`px-3 py-2 rounded-xl border flex items-center justify-between text-xs font-bold uppercase tracking-wider transition ${
+                        isOpen
+                          ? "bg-white/15 border-cyan-300/60 text-white"
+                          : "bg-white/[0.06] border-white/15 text-cyan-300"
+                      }`}
                     >
                       <span>{group.title}</span>
                       <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
-                          }`}
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-3.5 pb-3 pt-0.5 grid grid-cols-2 gap-1.5">
-                        {group.links.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className="rounded-lg bg-white/[0.07] px-2.5 py-1.5 text-xs text-slate-100 hover:bg-white/15 truncate"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
+
+              {openMobileGroup && (
+                <div className="rounded-xl bg-white/[0.07] border border-white/15 p-2.5 grid grid-cols-2 gap-1.5">
+                  {(openMobileGroup === "solutions"
+                    ? SOLUTION_LINKS
+                    : COMPANY_LINKS
+                  ).map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="rounded-lg bg-white/[0.07] px-2.5 py-1.5 text-xs text-slate-100 hover:bg-white/15 truncate"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* DESKTOP SOLUTIONS + COMPANY */}
@@ -210,27 +217,27 @@ export default function Footer() {
 
             {/* REACH US (CENTERED & CORNER-SAFE ON MOBILE, FULL COLUMN ON DESKTOP) */}
             <div className="sm:col-span-2 lg:col-span-4">
-              <div className="sm:hidden px-6 text-center space-y-2.5 pt-1">
+              <div className="sm:hidden text-center space-y-2 pt-0.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
                   Reach Us
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   <a
                     href="tel:+919788882076"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3 py-1.5 text-xs font-medium text-white"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-2.5 py-1.5 text-[11px] font-medium text-white min-w-0"
                   >
-                    <Phone className="w-3.5 h-3.5 text-cyan-300" />
-                    +91 97888 82076
+                    <Phone className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                    <span className="truncate">+91 97888 82076</span>
                   </a>
                   <a
                     href="mailto:karthick@techative.in"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3 py-1.5 text-xs font-medium text-white"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-2.5 py-1.5 text-[11px] font-medium text-white min-w-0"
                   >
-                    <Mail className="w-3.5 h-3.5 text-cyan-300" />
-                    karthick@techative.in
+                    <Mail className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                    <span className="truncate">karthick@techative.in</span>
                   </a>
                 </div>
-                <p className="text-[11px] text-slate-300 leading-snug inline-flex items-center justify-center gap-1">
+                <p className="text-[11px] text-slate-300 leading-snug inline-flex items-center justify-center gap-1 px-6">
                   <MapPin className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                   11/6, MKN Rd, Alandur, Chennai 600016
                 </p>
@@ -269,7 +276,7 @@ export default function Footer() {
           </div>
 
           {/* SLIM GLASS BOTTOM BAR */}
-          <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-300 text-center sm:text-left px-8 sm:px-0">
+          <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-300 text-center sm:text-left px-14 sm:px-0">
             <p>
               © {new Date().getFullYear()} Techative Solutions Private Limited.
               All Rights Reserved.
