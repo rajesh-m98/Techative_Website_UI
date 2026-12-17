@@ -1,366 +1,771 @@
 "use client";
 
-import {
-  Boxes,
-  ChevronDown,
-  Menu,
-  X,
-  Database,
-  Store,
-  Factory,
-  Shirt,
-  Newspaper,
-  FileText,
-  Bot,
-} from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
-import MobileMenu from "./mobile-menu";
 import { trackEvent } from "@/lib/analytics";
-
-function MenuCard({
-  href,
-  icon: Icon,
-  title,
-  desc,
-  onSelect,
-}: {
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  desc: string;
-  onSelect: () => void;
-}) {
-  return (
-    <Link
-      href={href}
-      onClick={onSelect}
-      className="group flex items-start gap-3.5 p-4 rounded-xl border border-white/20 bg-white/[0.08] backdrop-blur-xl hover:border-sky-300/60 hover:bg-white/[0.15] hover:shadow-lg hover:shadow-blue-950/40 transition-all"
-    >
-      <div className="w-10 h-10 shrink-0 rounded-lg bg-sky-400/15 border border-sky-400/30 flex items-center justify-center group-hover:bg-sky-500 group-hover:border-sky-400 transition-colors">
-        <Icon className="w-5 h-5 text-sky-300 group-hover:text-white transition-colors" />
-      </div>
-      <div>
-        <h4 className="text-sm font-semibold text-white group-hover:text-sky-300 transition-colors">
-          {title}
-        </h4>
-        <p className="text-xs text-slate-300 mt-1 leading-relaxed">{desc}</p>
-      </div>
-    </Link>
-  );
-}
+import {
+  BROCHURE_URL,
+  SUPPORT_PORTAL_URL,
+} from "@/components/landing/LandingData";
 
 type HeaderProps = {
   headerWrapperRef?: React.RefObject<HTMLDivElement>;
 };
 
-type DropdownKey = "industries" | "services" | "insights" | null;
+type MenuKey = "industries" | "services" | "clients" | "insights" | null;
 
 export default function Header({ headerWrapperRef }: HeaderProps) {
   const internalRef = useRef<HTMLDivElement>(null);
   const wrapperRef = headerWrapperRef ?? internalRef;
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
-  const [openMenu, setOpenMenu] = useState<DropdownKey>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<MenuKey>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
 
-  const toggle = (menu: Exclude<DropdownKey, null>) => {
-    setOpenMenu((prev) => (prev === menu ? null : menu));
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedAtRef = useRef(0);
+
+  const openMega = (menu: MenuKey) => {
+    if (menu && openMenu !== menu) {
+      openedAtRef.current = performance.now();
+    }
+    setOpenMenu(menu);
   };
 
   useEffect(() => {
     setOpenMenu(null);
-    setMobileOpen(false);
+    setDrawerOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20 || !isHome);
+      const maxH = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(maxH > 0 ? Math.min(1, Math.max(0, window.scrollY / maxH)) : 0);
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setDrawerOpen(false);
+      }
+    };
+
+    const onClickOutside = (e: MouseEvent) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
       }
     };
 
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenMenu(null);
-    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClickOutside);
 
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleEscape);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClickOutside);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
-  }, [wrapperRef]);
+  }, [isHome, wrapperRef]);
+
+  const handleEnter = (key: Exclude<MenuKey, null>) => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    openMega(key);
+  };
+
+  const handleLeave = () => {
+    closeTimerRef.current = setTimeout(() => setOpenMenu(null), 160);
+  };
+
+  const handleToggleClick = (key: Exclude<MenuKey, null>) => {
+    if (openMenu === key && performance.now() - openedAtRef.current > 350) {
+      setOpenMenu(null);
+    } else {
+      openMega(key);
+    }
+  };
+
+  const closeAll = () => {
+    setOpenMenu(null);
+    setDrawerOpen(false);
+  };
+
+  const handleSelectStory = (index: number) => {
+    closeAll();
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("techative:select-story", { detail: index }),
+      );
+    }
+  };
+
+  const contactHref = isHome ? "#contact" : "/contact";
 
   return (
-    <header
-      ref={wrapperRef}
-      className="fixed top-0 left-0 right-0 z-50 w-full bg-[#05112E]/60 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/20 shadow-[0_8px_32px_rgba(2,8,23,0.45),inset_0_1px_0_rgba(255,255,255,0.18)]"
-    >
-      <nav className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-[68px] flex items-center justify-between gap-4 text-white">
-        {/* LOGO */}
-        <Link
-          href="/"
-          className="flex items-center shrink-0 focus:outline-none"
-          aria-label="Techative Home"
-        >
-          <Image
-            src="/images/TechativeLogo.png"
-            alt="Techative Solutions"
-            width={144}
-            height={34}
-            priority
-            className="h-6 sm:h-7 w-auto object-contain"
-          />
-        </Link>
+    <>
+      <div
+        className="lp-progress"
+        style={{ "--sp": scrollPct } as React.CSSProperties}
+        aria-hidden="true"
+      />
 
-        {/* DESKTOP NAV (>= 1024px) */}
-        <div className="hidden lg:flex items-center gap-1 xl:gap-2 text-[13px] xl:text-sm font-medium text-slate-200 shrink-0">
-          <Link
-            href="/"
-            className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
-              pathname === "/"
-                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
-                : "border border-transparent hover:text-white hover:bg-white/10"
-            }`}
-          >
-            Home
-          </Link>
-
-          <Link
-            href="/about"
-            className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
-              pathname === "/about"
-                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
-                : "border border-transparent hover:text-white hover:bg-white/10"
-            }`}
-          >
-            About
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => toggle("industries")}
-            aria-expanded={openMenu === "industries"}
-            className={`px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${
-              openMenu === "industries" || pathname?.startsWith("/industries")
-                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
-                : "border border-transparent hover:text-white hover:bg-white/10"
-            }`}
-          >
-            Industries
-            <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                openMenu === "industries" ? "rotate-180" : ""
-              }`}
+      <header
+        ref={wrapperRef}
+        className={`lp-hdr${scrolled ? " scrolled" : ""}${
+          openMenu || drawerOpen ? " open" : ""
+        }`}
+        id="hdr"
+      >
+        <div className="lp-wrap lp-hdr-row">
+          <Link href="/" className="lp-logo" aria-label="Techative home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/landing/techative-logo-white.png"
+              alt="Techative"
+              width={760}
+              height={100}
             />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => toggle("services")}
-            aria-expanded={openMenu === "services"}
-            className={`px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${
-              openMenu === "services" || pathname?.startsWith("/services")
-                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
-                : "border border-transparent hover:text-white hover:bg-white/10"
-            }`}
-          >
-            Services
-            <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                openMenu === "services" ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-
-          <Link
-            href="/#clients"
-            className="px-3 py-1.5 rounded-full border border-transparent hover:text-white hover:bg-white/10 transition whitespace-nowrap"
-          >
-            Clients
           </Link>
 
-          <button
-            type="button"
-            onClick={() => toggle("insights")}
-            aria-expanded={openMenu === "insights"}
-            className={`px-3 py-1.5 rounded-full transition inline-flex items-center gap-1 whitespace-nowrap ${
-              openMenu === "insights" || pathname?.startsWith("/insights")
-                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
-                : "border border-transparent hover:text-white hover:bg-white/10"
-            }`}
-          >
-            Insights
-            <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                openMenu === "insights" ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-
-          <Link
-            href="/careers"
-            className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
-              pathname === "/careers"
-                ? "bg-sky-400/20 text-sky-200 border border-sky-400/35 font-semibold"
-                : "border border-transparent hover:text-white hover:bg-white/10"
-            }`}
-          >
-            Careers
-          </Link>
-        </div>
-
-        {/* ACTIONS + MOBILE TRIGGER */}
-        <div className="flex items-center gap-2 shrink-0">
-
-
-          <a
-            href="http://support.techative.in:1762"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent("cta_click", {
-                cta_name: "Support",
-                location: "navbar",
-              })
-            }
-            className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-4 py-2 rounded-full border border-sky-400/50 bg-white/10 text-sky-100 hover:bg-sky-400/20 hover:text-white transition text-xs xl:text-sm font-medium whitespace-nowrap"
-          >
-            Support
-          </a>
-
-          <Link
-            href="/contact"
-            onClick={() =>
-              trackEvent("cta_click", {
-                cta_name: "Contact Us",
-                location: "navbar",
-              })
-            }
-            className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2 rounded-full bg-gradient-to-r from-brand-cobalt to-brand-cyan hover:from-brand-cobalt-dark hover:to-sky-600 text-white shadow-sm btn-hover-lift text-xs xl:text-sm font-semibold whitespace-nowrap"
-          >
-            Contact Us
-          </Link>
-
-          {/* MOBILE & TABLET DRAWER (< 1024px) */}
-          <div className="lg:hidden">
-            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-              <SheetTrigger asChild>
+          <nav aria-label="Main">
+            <ul className="lp-nav">
+              {/* INDUSTRIES */}
+              <li
+                className={openMenu === "industries" ? "on" : ""}
+                onMouseEnter={() => handleEnter("industries")}
+                onMouseLeave={handleLeave}
+              >
                 <button
                   type="button"
-                  aria-label="Open navigation menu"
-                  className="p-2 rounded-lg border border-white/20 bg-white/10 text-white hover:bg-white/20 transition"
+                  className="lp-nav-btn"
+                  aria-expanded={openMenu === "industries"}
+                  onClick={() => handleToggleClick("industries")}
                 >
-                  {mobileOpen ? (
-                    <X className="w-5 h-5" />
-                  ) : (
-                    <Menu className="w-5 h-5" />
-                  )}
+                  Industries
+                  <svg>
+                    <use href="#i-down" />
+                  </svg>
                 </button>
-              </SheetTrigger>
+                <div className="lp-mega">
+                  <div className="lp-wrap lp-mega-in">
+                    <div className="lp-mega-intro">
+                      <h3>Industries</h3>
+                      <p>
+                        Industry-ready SAP Business One accelerators for how
+                        your business actually runs.
+                      </p>
+                      <Link
+                        className="lp-link"
+                        style={{ color: "var(--lp-cyan)" }}
+                        href={isHome ? "#industries" : "/#industries"}
+                        onClick={closeAll}
+                      >
+                        Compare industries
+                        <svg>
+                          <use href="#i-arrow" />
+                        </svg>
+                      </Link>
+                    </div>
+                    <div className="lp-mega-grid">
+                      <Link
+                        className="lp-mega-card"
+                        href="/industries/retail-erp"
+                        onClick={closeAll}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/landing/media/retail.jpg"
+                          alt="Retail ERP"
+                          loading="lazy"
+                        />
+                        <span className="t">
+                          <b>Retail ERP</b>
+                          <span>
+                            Multi-store POS, inventory, promotions and vendor
+                            rebates
+                          </span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="lp-mega-card"
+                        href="/industries/manufacturing-erp"
+                        onClick={closeAll}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/landing/media/Manufacturing.jpg"
+                          alt="Manufacturing ERP"
+                          loading="lazy"
+                        />
+                        <span className="t">
+                          <b>Manufacturing ERP</b>
+                          <span>
+                            BOMs, MRP, subcontracting, QC and batch traceability
+                          </span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="lp-mega-card"
+                        href="/industries/apparel-erp"
+                        onClick={closeAll}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/landing/media/Textile.jpg"
+                          alt="Apparel ERP"
+                          loading="lazy"
+                        />
+                        <span className="t">
+                          <b>Apparel ERP</b>
+                          <span>
+                            Style, colour and size matrix, job work and lot
+                            traceability
+                          </span>
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </li>
 
-              <SheetContent
-                side="right"
-                className="bg-[#051230]/95 backdrop-blur-2xl text-white w-[300px] sm:w-[340px] border-l border-white/20 p-0 overflow-y-auto"
+              {/* SERVICES */}
+              <li
+                className={openMenu === "services" ? "on" : ""}
+                onMouseEnter={() => handleEnter("services")}
+                onMouseLeave={handleLeave}
               >
-                <MobileMenu onNavigate={() => setMobileOpen(false)} />
-              </SheetContent>
-            </Sheet>
+                <button
+                  type="button"
+                  className="lp-nav-btn"
+                  aria-expanded={openMenu === "services"}
+                  onClick={() => handleToggleClick("services")}
+                >
+                  Services
+                  <svg>
+                    <use href="#i-down" />
+                  </svg>
+                </button>
+                <div className="lp-mega">
+                  <div className="lp-wrap lp-mega-in">
+                    <div className="lp-mega-intro">
+                      <h3>Services</h3>
+                      <p>
+                        One partner for ERP, warehouse, point of sale and AI on
+                        SAP Business One.
+                      </p>
+                      <Link
+                        className="lp-link"
+                        style={{ color: "var(--lp-cyan)" }}
+                        href={isHome ? "#platform" : "/#platform"}
+                        onClick={closeAll}
+                      >
+                        See how they connect
+                        <svg>
+                          <use href="#i-arrow" />
+                        </svg>
+                      </Link>
+                    </div>
+                    <div className="lp-mega-list">
+                      <Link
+                        className="lp-mega-item"
+                        href="/services/sap-b1"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-erp" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>SAP Business One</b>
+                          <span>
+                            Implementation, HANA analytics and custom add-ons
+                          </span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="lp-mega-item"
+                        href="/services/wms-integration"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-wms" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>WMS Integration</b>
+                          <span>
+                            Barcode and bin sync between SAP B1 and your
+                            warehouse
+                          </span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="lp-mega-item"
+                        href="/services/chatbot-development"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-chat" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>AI Chatbot for SAP</b>
+                          <span>Live SAP data on WhatsApp, Web and Teams</span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="lp-mega-item"
+                        href="/industries/retail-erp"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-pos" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Retail &amp; Hybrid POS</b>
+                          <span>
+                            Online and hybrid billing synced to SAP B1
+                          </span>
+                        </span>
+                      </Link>
+                      <a
+                        className="lp-mega-item"
+                        href={SUPPORT_PORTAL_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-support" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Dedicated SAP Support</b>
+                          <span>
+                            SLA-backed functional and technical helpdesk
+                          </span>
+                        </span>
+                      </a>
+                      <Link
+                        className="lp-mega-item"
+                        href={isHome ? "#guide" : "/#guide"}
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-play" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Platform guide</b>
+                          <span>Watch the product walkthroughs</span>
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              {/* CLIENTS */}
+              <li
+                className={openMenu === "clients" ? "on" : ""}
+                onMouseEnter={() => handleEnter("clients")}
+                onMouseLeave={handleLeave}
+              >
+                <button
+                  type="button"
+                  className="lp-nav-btn"
+                  aria-expanded={openMenu === "clients"}
+                  onClick={() => handleToggleClick("clients")}
+                >
+                  Clients
+                  <svg>
+                    <use href="#i-down" />
+                  </svg>
+                </button>
+                <div className="lp-mega">
+                  <div className="lp-wrap lp-mega-in">
+                    <div className="lp-mega-intro">
+                      <h3>Clients</h3>
+                      <p>
+                        30+ businesses across retail, apparel and manufacturing
+                        run on SAP Business One with Techative.
+                      </p>
+                      <Link
+                        className="lp-link"
+                        style={{ color: "var(--lp-cyan)" }}
+                        href={isHome ? "#clients" : "/#clients"}
+                        onClick={closeAll}
+                      >
+                        See all clients
+                        <svg>
+                          <use href="#i-arrow" />
+                        </svg>
+                      </Link>
+                    </div>
+                    <div className="lp-mega-list">
+                      {[
+                        {
+                          logo: "Naiduhall.png",
+                          name: "Naidu Hall",
+                          metric: "15–20% lower inventory",
+                          idx: 0,
+                        },
+                        {
+                          logo: "Pai.png",
+                          name: "Pai International",
+                          metric: "20% lower operating cost",
+                          idx: 1,
+                        },
+                        {
+                          logo: "Sathya.png",
+                          name: "Sathya Agencies",
+                          metric: "20% increase in sales",
+                          idx: 2,
+                        },
+                        {
+                          logo: "digi1-logo.png",
+                          name: "Digi1 Electronics",
+                          metric: "Zero pilferage",
+                          idx: 3,
+                        },
+                        {
+                          logo: "Nandilath.png",
+                          name: "Nandilath G-Mart",
+                          metric: "Multi-store sync",
+                          idx: 4,
+                        },
+                      ].map((c) => (
+                        <Link
+                          key={c.name}
+                          className="lp-mega-item lp-mega-client"
+                          href={isHome ? "#stories" : "/#stories"}
+                          onClick={() => handleSelectStory(c.idx)}
+                        >
+                          <span className="lg">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={`/landing/clients/${c.logo}`}
+                              alt={c.name}
+                            />
+                          </span>
+                          <span>
+                            <b>{c.name}</b>
+                            <span>{c.metric}</span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              {/* INSIGHTS (BLOGS + CASE STUDIES) */}
+              <li
+                className={openMenu === "insights" ? "on" : ""}
+                onMouseEnter={() => handleEnter("insights")}
+                onMouseLeave={handleLeave}
+              >
+                <button
+                  type="button"
+                  className="lp-nav-btn"
+                  aria-expanded={openMenu === "insights"}
+                  onClick={() => handleToggleClick("insights")}
+                >
+                  Insights
+                  <svg>
+                    <use href="#i-down" />
+                  </svg>
+                </button>
+                <div className="lp-mega">
+                  <div className="lp-wrap lp-mega-in">
+                    <div className="lp-mega-intro">
+                      <h3>Insights</h3>
+                      <p>
+                        Real SAP Business One case studies, client outcomes, and
+                        practical ERP guides.
+                      </p>
+                      <Link
+                        className="lp-link"
+                        style={{ color: "var(--lp-cyan)" }}
+                        href={isHome ? "#insights" : "/insights/case-studies"}
+                        onClick={closeAll}
+                      >
+                        Explore insights
+                        <svg>
+                          <use href="#i-arrow" />
+                        </svg>
+                      </Link>
+                    </div>
+                    <div className="lp-mega-list lp-mega-list-2">
+                      <Link
+                        className="lp-mega-item"
+                        href="/insights/case-studies"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-trend" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Case Studies</b>
+                          <span>
+                            Measured outcomes from SAP B1, WMS &amp; POS rollouts
+                          </span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="lp-mega-item"
+                        href="/insights/blog"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-book" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Blogs &amp; Articles</b>
+                          <span>
+                            Implementation playbooks, HANA tips &amp; ERP updates
+                          </span>
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li>
+                <Link className="lp-nav-btn" href="/about" onClick={closeAll}>
+                  About
+                </Link>
+              </li>
+
+              <li>
+                <Link className="lp-nav-btn" href="/careers" onClick={closeAll}>
+                  Careers
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  className="lp-nav-btn"
+                  href={contactHref}
+                  onClick={closeAll}
+                >
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          {/* ACTIONS */}
+          <div className="lp-hdr-cta">
+            <a
+              href={BROCHURE_URL}
+              download="Techative-Brochure.pdf"
+              onClick={() =>
+                trackEvent("cta_click", {
+                  cta_name: "Download Brochure",
+                  location: "navbar",
+                })
+              }
+              className="lp-btn lp-btn-ghost lp-btn-desktop-only"
+              title="Download Techative Company Brochure (PDF)"
+            >
+              <svg>
+                <use href="#i-download" />
+              </svg>
+              Brochure
+            </a>
+
+            <a
+              href={SUPPORT_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("cta_click", {
+                  cta_name: "Support",
+                  location: "navbar",
+                })
+              }
+              className="lp-btn lp-btn-ghost lp-btn-desktop-only"
+            >
+              Support
+            </a>
+
+            <Link
+              href={contactHref}
+              onClick={() =>
+                trackEvent("cta_click", {
+                  cta_name: "Book a free demo",
+                  location: "navbar",
+                })
+              }
+              className="lp-btn lp-btn-primary lp-btn-desktop-only"
+            >
+              Book a free demo
+            </Link>
+
+            <button
+              type="button"
+              className="lp-menu-btn"
+              aria-expanded={drawerOpen}
+              aria-controls="lp-mobile-drawer"
+              aria-label={drawerOpen ? "Close menu" : "Open menu"}
+              onClick={() => setDrawerOpen((prev) => !prev)}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                {drawerOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
           </div>
         </div>
-      </nav>
 
-      {/* DESKTOP MEGA DROPDOWN */}
-      {openMenu && (
+        {/* MOBILE DRAWER */}
         <div
-          className="hidden lg:block absolute left-0 top-full w-full bg-[#051230]/[0.82] backdrop-blur-2xl backdrop-saturate-150 border-b border-white/20 shadow-[0_24px_60px_rgba(2,8,23,0.65)]"
-          onClick={(e) => e.stopPropagation()}
+          id="lp-mobile-drawer"
+          className={`lp-drawer${drawerOpen ? " open" : ""}`}
         >
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6">
-            {openMenu === "industries" && (
-              <div className="grid grid-cols-3 gap-4">
-                <MenuCard
-                  href="/industries/retail-erp"
-                  icon={Store}
-                  title="Retail ERP Solution"
-                  desc="Online & Hybrid POS, omnichannel promotions, dynamic vendor rebates, and 200+ store multi-branch sync"
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/industries/manufacturing-erp"
-                  icon={Factory}
-                  title="Manufacturing ERP Solution"
-                  desc="MRP, shop-floor production planning, quality control checkpoints, gate entry, and batch traceability"
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/industries/apparel-erp"
-                  icon={Shirt}
-                  title="Apparel ERP Solution"
-                  desc="PLM, style/color/size matrix, job work tracking, cut-to-pack WIP, and real-time garment costing"
-                  onSelect={() => setOpenMenu(null)}
-                />
-              </div>
-            )}
+          <details>
+            <summary>
+              Industries
+              <svg width="14" height="14">
+                <use href="#i-down" />
+              </svg>
+            </summary>
+            <Link href="/industries/retail-erp" onClick={closeAll}>
+              Retail ERP
+            </Link>
+            <Link href="/industries/manufacturing-erp" onClick={closeAll}>
+              Manufacturing ERP
+            </Link>
+            <Link href="/industries/apparel-erp" onClick={closeAll}>
+              Apparel ERP
+            </Link>
+          </details>
 
-            {openMenu === "services" && (
-              <div className="grid grid-cols-3 gap-4">
-                <MenuCard
-                  href="/services/sap-b1"
-                  icon={Database}
-                  title="SAP Business One"
-                  desc="End-to-end SAP B1 & HANA implementation covering finance, multi-branch retail POS, GST/e-invoicing, custom add-ons, and dedicated SLA support."
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/services/chatbot-development"
-                  icon={Bot}
-                  title="AI Chatbot for SAP"
-                  desc="Conversational AI copilot integrated with SAP Business One — query live stock, pending orders, invoices, and automate WhatsApp & Teams approvals."
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/services/wms-integration"
-                  icon={Boxes}
-                  title="WMS Integration"
-                  desc="Real-time bidirectional SAP B1 ↔ WMS integration delivering GRN, barcode/RFID bin putaway, wave picking, FIFO traceability & dispatch sync."
-                  onSelect={() => setOpenMenu(null)}
-                />
-              </div>
-            )}
+          <details>
+            <summary>
+              Services
+              <svg width="14" height="14">
+                <use href="#i-down" />
+              </svg>
+            </summary>
+            <Link href="/services/sap-b1" onClick={closeAll}>
+              SAP Business One
+            </Link>
+            <Link href="/services/wms-integration" onClick={closeAll}>
+              WMS Integration
+            </Link>
+            <Link href="/services/chatbot-development" onClick={closeAll}>
+              AI Chatbot for SAP
+            </Link>
+            <Link href="/industries/retail-erp" onClick={closeAll}>
+              Retail &amp; Hybrid POS
+            </Link>
+            <Link href={isHome ? "#guide" : "/#guide"} onClick={closeAll}>
+              Platform guide videos
+            </Link>
+          </details>
 
-            {openMenu === "insights" && (
-              <div className="grid grid-cols-3 gap-4">
-                <MenuCard
-                  href="/insights/blog"
-                  icon={Newspaper}
-                  title="Blogs & Articles"
-                  desc="ERP trends, SAP B1 tips, and digital transformation guides"
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/insights/case-studies"
-                  icon={FileText}
-                  title="Case Studies"
-                  desc="Real client outcomes across retail, manufacturing & apparel"
-                  onSelect={() => setOpenMenu(null)}
-                />
-                <MenuCard
-                  href="/#testimonials"
-                  icon={FileText}
-                  title="Client Testimonials"
-                  desc="Hear from enterprise leaders running on Techative ERP"
-                  onSelect={() => setOpenMenu(null)}
-                />
-              </div>
-            )}
+          <details>
+            <summary>
+              Clients
+              <svg width="14" height="14">
+                <use href="#i-down" />
+              </svg>
+            </summary>
+            <Link href={isHome ? "#clients" : "/#clients"} onClick={closeAll}>
+              All clients
+            </Link>
+            <Link href={isHome ? "#stories" : "/#stories"} onClick={closeAll}>
+              Customer stories
+            </Link>
+          </details>
+
+          <details>
+            <summary>
+              Insights
+              <svg width="14" height="14">
+                <use href="#i-down" />
+              </svg>
+            </summary>
+            <Link href="/insights/case-studies" onClick={closeAll}>
+              Case Studies
+            </Link>
+            <Link href="/insights/blog" onClick={closeAll}>
+              Blogs
+            </Link>
+          </details>
+
+          <Link href="/about" onClick={closeAll}>
+            About
+          </Link>
+          <Link href="/careers" onClick={closeAll}>
+            Careers
+          </Link>
+          <Link href={contactHref} onClick={closeAll}>
+            Contact
+          </Link>
+
+          <div className="lp-drawer-actions">
+            <a
+              href={SUPPORT_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeAll}
+              className="lp-btn lp-btn-ghost"
+            >
+              Client Support Portal
+            </a>
+            <a
+              href={BROCHURE_URL}
+              download="Techative-Brochure.pdf"
+              onClick={closeAll}
+              className="lp-btn lp-btn-ghost"
+            >
+              <svg>
+                <use href="#i-download" />
+              </svg>
+              Download Brochure (PDF)
+            </a>
+            <Link
+              href={contactHref}
+              onClick={closeAll}
+              className="lp-btn lp-btn-primary"
+            >
+              Book a free demo
+            </Link>
           </div>
         </div>
-      )}
-    </header>
+      </header>
+    </>
   );
 }

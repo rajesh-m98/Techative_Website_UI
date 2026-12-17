@@ -1,10 +1,12 @@
 import "./globals.css";
+import "./landing.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import EnterpriseChatbot from "@/components/common/EnterpriseChatbot";
+import LandingIcons from "@/components/landing/LandingIcons";
 
 const plusJakarta = localFont({
   src: "./fonts/PlusJakartaSans-Regular.ttf",
@@ -147,6 +149,7 @@ export default function RootLayout({
           />
         </noscript>
 
+        <LandingIcons />
         {children}
         <WhatsAppFloat />
         <EnterpriseChatbot />

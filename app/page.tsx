@@ -1,27 +1,28 @@
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
-import HeroSection from "@/components/home/HeroSection";
-import LogoMarquee from "@/components/home/LogoMarquee";
-import SolutionsBento from "@/components/home/SolutionsBento";
-import SuiteTabs from "@/components/home/SuiteTabs";
-import WhyAndProcess from "@/components/home/WhyAndProcess";
-import TestimonialsAndInsights from "@/components/home/TestimonialsAndInsights";
-import FaqAndContactSection from "@/components/home/FaqAndContactSection";
+import LandingRevealObserver from "@/components/landing/LandingRevealObserver";
+import LandingHero from "@/components/landing/LandingHero";
+import LandingClientsAndGuide from "@/components/landing/LandingClientsAndGuide";
+import LandingProblemAndServices from "@/components/landing/LandingProblemAndServices";
+import LandingIndustriesAndCopilot from "@/components/landing/LandingIndustriesAndCopilot";
+import LandingWhyAndProcess from "@/components/landing/LandingWhyAndProcess";
+import LandingStoriesAndInsights from "@/components/landing/LandingStoriesAndInsights";
+import LandingFaqAndContact from "@/components/landing/LandingFaqAndContact";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[#040b1d]">
       <Header />
 
-      <main>
-        <HeroSection />
-        <LogoMarquee />
-        <SolutionsBento />
-        <SuiteTabs />
-        <WhyAndProcess />
-        <TestimonialsAndInsights />
-        <FaqAndContactSection />
-      </main>
+      <LandingRevealObserver>
+        <LandingHero />
+        <LandingClientsAndGuide />
+        <LandingProblemAndServices />
+        <LandingIndustriesAndCopilot />
+        <LandingWhyAndProcess />
+        <LandingStoriesAndInsights />
+        <LandingFaqAndContact />
+      </LandingRevealObserver>
 
       <Footer />
     </div>
