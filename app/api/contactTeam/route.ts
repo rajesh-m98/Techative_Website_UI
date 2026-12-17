@@ -68,7 +68,7 @@ async function sendViaResend(apiKey: string, payload: SendMailPayload) {
 
 async function sendViaBrevo(apiKey: string, payload: SendMailPayload) {
   const senderEmail =
-    process.env.BREVO_FROM || process.env.MAIL_TO || "karthick@techative.in";
+    process.env.BREVO_FROM || process.env.MAIL_TO || "info@techative.in";
 
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
@@ -105,55 +105,41 @@ async function sendViaBrevo(apiKey: string, payload: SendMailPayload) {
 
 export async function POST(req: NextRequest) {
   try {
-    const formData = await req.formData();
+    const contentType = req.headers.get("content-type") || "";
+    const jsonBody: Record<string, unknown> = contentType.includes(
+      "application/json",
+    )
+      ? await req.json().catch(() => ({}))
+      : {};
+    const formData = contentType.includes("application/json")
+      ? null
+      : await req.formData();
 
-    const name = (
-      formData.get("name") ||
-      formData.get("fullName") ||
-      formData.get("full_Name") ||
-      ""
-    )
-      .toString()
-      .trim();
-    const phone = (
-      formData.get("contactNumber") ||
-      formData.get("phone") ||
-      formData.get("mobile") ||
-      ""
-    )
-      .toString()
-      .trim();
-    const email = (formData.get("email") || "").toString().trim();
-    const organization = (
-      formData.get("organization") ||
-      formData.get("city") ||
-      formData.get("company") ||
-      ""
-    )
-      .toString()
-      .trim();
-    const industry = (formData.get("industry") || "").toString().trim();
-    const inquiryType = (
-      formData.get("inquiryType") ||
-      formData.get("projectType") ||
-      formData.get("careerType") ||
-      ""
-    )
-      .toString()
-      .trim();
-    const companyTurnover = (formData.get("companyTurnover") || "")
-      .toString()
-      .trim();
-    const timeline = (formData.get("timeline") || "").toString().trim();
-    const requirement = (
-      formData.get("message") ||
-      formData.get("requirement") ||
-      formData.get("goals") ||
-      formData.get("description") ||
-      ""
-    )
-      .toString()
-      .trim();
+    const pickField = (...keys: string[]) => {
+      for (const key of keys) {
+        const val = formData ? formData.get(key) : jsonBody[key];
+        if (val !== undefined && val !== null && !(val instanceof File)) {
+          const str = String(val).trim();
+          if (str) return str;
+        }
+      }
+      return "";
+    };
+
+    const name = pickField("name", "fullName", "full_Name");
+    const phone = pickField("contactNumber", "phone", "mobile");
+    const email = pickField("email");
+    const organization = pickField("organization", "city", "company");
+    const industry = pickField("industry");
+    const inquiryType = pickField("inquiryType", "projectType", "careerType");
+    const companyTurnover = pickField("companyTurnover");
+    const timeline = pickField("timeline");
+    const requirement = pickField(
+      "message",
+      "requirement",
+      "goals",
+      "description",
+    );
 
     if (!name && !email && !phone) {
       return Response.json(
@@ -162,7 +148,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const phoneDigits = phone.replace(/\D/g, "");
+    let phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits.length === 12 && phoneDigits.startsWith("91")) {
+      phoneDigits = phoneDigits.slice(2);
+    } else if (phoneDigits.length === 11 && phoneDigits.startsWith("0")) {
+      phoneDigits = phoneDigits.slice(1);
+    }
     if (phone && phoneDigits.length !== 10) {
       return Response.json(
         { error: "Please enter a valid 10-digit mobile number." },
@@ -176,22 +167,20 @@ export async function POST(req: NextRequest) {
       contentType: string;
     }[] = [];
 
-    for (const [key, value] of Array.from(formData.entries())) {
-      if (value instanceof File && value.size > 0) {
-        const buffer = Buffer.from(await value.arrayBuffer());
-        attachments.push({
-          filename: value.name,
-          content: buffer,
-          contentType: value.type,
-        });
+    if (formData) {
+      for (const [, value] of Array.from(formData.entries())) {
+        if (value instanceof File && value.size > 0) {
+          const buffer = Buffer.from(await value.arrayBuffer());
+          attachments.push({
+            filename: value.name,
+            content: buffer,
+            contentType: value.type,
+          });
+        }
       }
     }
 
-    const mailToRaw = process.env.MAIL_TO || "karthick@techative.in";
-    const recipients = mailToRaw
-      .split(",")
-      .map((addr) => addr.trim())
-      .filter(Boolean);
+    const recipient = (process.env.MAIL_TO || "info@techative.in").trim();
 
     const contactDetails = [
       phoneDigits ? `Phone: ${phoneDigits}` : "",
@@ -254,7 +243,9 @@ export async function POST(req: NextRequest) {
       { label: "Organization / City", value: organization },
       industry ? { label: "Industry", value: industry } : null,
       inquiryType ? { label: "Inquiry Type", value: inquiryType } : null,
-      companyTurnover ? { label: "Company Turnover", value: companyTurnover } : null,
+      companyTurnover
+        ? { label: "Company Turnover", value: companyTurnover }
+        : null,
       timeline ? { label: "Timeline", value: timeline } : null,
       { label: "Requirement", value: requirement },
     ].filter((row): row is { label: string; value: string } => Boolean(row));
@@ -294,17 +285,23 @@ export async function POST(req: NextRequest) {
       <td style="padding:20px 24px;">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
           ${htmlRows
-            .map(
-              (row) => `
+            .map((row) => {
+              const renderedVal =
+                row.label === "Phone" && telHref
+                  ? `<a href="${telHref}" style="color:#1d4ed8;text-decoration:underline;font-weight:bold;">${escapeHtml(row.value || "-")}</a>`
+                  : row.label === "Email" && emailHref
+                    ? `<a href="${emailHref}" style="color:#1d4ed8;text-decoration:underline;font-weight:bold;">${escapeHtml(row.value || "-")}</a>`
+                    : escapeHtml(row.value || "-");
+              return `
           <tr>
             <td style="padding:9px 12px 9px 0;border-bottom:1px solid #e2e8f0;font-size:13px;font-weight:bold;color:#475569;width:150px;vertical-align:top;">
               ${escapeHtml(row.label)}
             </td>
             <td style="padding:9px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#0f172a;vertical-align:top;white-space:pre-line;">
-              ${escapeHtml(row.value || "-")}
+              ${renderedVal}
             </td>
-          </tr>`,
-            )
+          </tr>`;
+            })
             .join("")}
         </table>
         ${
@@ -329,7 +326,7 @@ export async function POST(req: NextRequest) {
 </html>`;
 
     const mailPayload: SendMailPayload = {
-      to: recipients,
+      to: [recipient],
       replyTo: email || undefined,
       subject,
       text: plainText,
@@ -358,56 +355,41 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const useGmail = Boolean(gmailUser && gmailPass);
-    const host = process.env.SMTP_HOST || "smtp.office365.com";
-    const port = parseInt(process.env.SMTP_PORT || "587", 10);
-    const user = process.env.SMTP_USER || "support@techative.in";
-    const pass = process.env.SMTP_PASS || "Z.818863468998os";
+    if (!gmailUser || !gmailPass) {
+      return Response.json(
+        {
+          error: "Email service is not configured",
+          details: "Missing GMAIL_USER or GMAIL_PASS environment variable.",
+        },
+        { status: 500 },
+      );
+    }
 
-    const transporter = useGmail
-      ? nodemailer.createTransport({
-          service: "gmail",
-          auth: {
-            user: gmailUser,
-            pass: gmailPass,
-          },
-        })
-      : nodemailer.createTransport({
-          host,
-          port,
-          secure: port === 465,
-          auth: { user, pass },
-          tls: {
-            minVersion: "TLSv1.2",
-            rejectUnauthorized: false,
-          },
-        });
+    const gmailTransporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: gmailUser,
+        pass: gmailPass,
+      },
+    });
 
-    const senderAddress = useGmail ? gmailUser : user;
-    // Use a neutral display name and omit cross-domain Reply-To on free Gmail relays
-    // so Microsoft 365 does not flag it as company-name impersonation.
-    const senderName = useGmail ? "Website Lead Desk" : "Techative Solutions";
-    const finalSubject = useGmail
-      ? `New message from ${name || "visitor"}${organization ? ` (${organization})` : ""}`
-      : subject;
-    const info = await transporter.sendMail({
-      from: `"${senderName}" <${senderAddress}>`,
-      to: recipients,
-      replyTo: useGmail ? undefined : email || undefined,
-      subject: finalSubject,
+    const info = await gmailTransporter.sendMail({
+      from: `"Techative Website" <techativesolutions@gmail.com>`,
+      to: recipient,
+      replyTo: email || undefined,
+      subject,
       text: plainText,
-      html: useGmail ? gmailHtmlBody : htmlBody,
+      html: gmailHtmlBody,
       attachments: attachments.length > 0 ? attachments : undefined,
     });
 
     if (!info.accepted || info.accepted.length === 0) {
-      throw new Error("SMTP server did not accept any recipients.");
+      throw new Error("Gmail SMTP server did not accept any recipients.");
     }
 
     return Response.json({
       message: "Email sent successfully",
-      provider: useGmail ? "gmail" : "smtp",
-      from: senderAddress,
+      provider: "gmail",
       to: info.accepted,
       rejected: info.rejected,
       response: info.response,
@@ -420,7 +402,7 @@ export async function POST(req: NextRequest) {
         error: "Failed to send email",
         details: error?.message || String(error),
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

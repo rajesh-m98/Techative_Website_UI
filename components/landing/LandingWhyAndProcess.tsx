@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HOW_STEPS } from "./LandingData";
 
@@ -118,6 +119,7 @@ export default function LandingWhyAndProcess() {
           </div>
 
           <div className="lp-bento">
+            {/* Commented out 2× SAP Top Selling Partner card per request
             <article className="lp-b-card lp-b-award lp-rv">
               <div className="lp-medal" aria-hidden="true">
                 <svg viewBox="0 0 210 210">
@@ -142,11 +144,44 @@ export default function LandingWhyAndProcess() {
                 Open Ecosystem Partner of SAP, India
               </div>
             </article>
+            */}
+
+            <article className="lp-b-card lp-b-free lp-b-free-feat lp-rv">
+              <div className="lp-free-rings" aria-hidden="true">
+                <svg viewBox="0 0 210 210">
+                  <circle className="glow" cx="105" cy="105" r="70" />
+                  <circle className="r1" cx="105" cy="105" r="100" />
+                  <circle className="r2" cx="105" cy="105" r="78" />
+                </svg>
+                <div className="lp-free-badge">
+                  <b>1:1</b>
+                  <span>Free Demo</span>
+                </div>
+              </div>
+              <span className="k">Free to start</span>
+              <h3>Free consulting and a free demo</h3>
+              <p>
+                Talk to a consultant about what to fix first, then see SAP B1
+                running for a business like yours.
+              </p>
+              <div className="lp-free-chips" aria-hidden="true">
+                <span>Process Audit</span>
+                <span>Live SAP Walkthrough</span>
+                <span>Custom Roadmap</span>
+              </div>
+              <Link className="lp-link" href="/contact">
+                Book yours
+                <svg>
+                  <use href="#i-arrow" />
+                </svg>
+              </Link>
+            </article>
 
             <article className="lp-b-card lp-b-stat lp-s1 lp-rv lp-d1">
-              <span className="k">Experience</span>
+              <span className="k">Track record</span>
               <strong>{whyCounts[0]}+</strong>
-              <span>Years of experience</span>
+              {/* Original: Years of experience */}
+              <span>Excellence &amp; Expertise</span>
             </article>
 
             <article className="lp-b-card lp-b-stat lp-s2 lp-rv lp-d2">
@@ -159,21 +194,6 @@ export default function LandingWhyAndProcess() {
               <span className="k">Team</span>
               <strong>{whyCounts[2]}+</strong>
               <span>Employees and consultants</span>
-            </article>
-
-            <article className="lp-b-card lp-b-free lp-rv lp-d2">
-              <span className="k">Free to start</span>
-              <h3>Free consulting and a free demo</h3>
-              <p>
-                Talk to a consultant about what to fix first, then see SAP B1
-                running for a business like yours.
-              </p>
-              <a className="lp-link" href="#contact">
-                Book yours
-                <svg>
-                  <use href="#i-arrow" />
-                </svg>
-              </a>
             </article>
 
             <article className="lp-b-card lp-b-e2e lp-rv">
@@ -287,12 +307,12 @@ export default function LandingWhyAndProcess() {
               </div>
             </div>
 
-            <a className="lp-btn lp-btn-primary lp-rv" href="#contact">
+            <Link className="lp-btn lp-btn-primary lp-rv" href="/contact">
               Start with a free consultation
               <svg className="arr">
                 <use href="#i-arrow" />
               </svg>
-            </a>
+            </Link>
           </div>
 
           <div

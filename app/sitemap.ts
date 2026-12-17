@@ -27,6 +27,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/services/sap-b1`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/services/wms-integration`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/services/power-bi`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/industries/manufacturing-erp`,
       lastModified: new Date(),
       priority: 0.8,
@@ -46,11 +61,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       priority: 0.9,
     },
+    /* Commented out Careers route per request
     {
       url: `${SITE_URL}/careers`,
       lastModified: new Date(),
       priority: 0.9,
     },
+    */
     {
       url: `${SITE_URL}/contact`,
       lastModified: new Date(),

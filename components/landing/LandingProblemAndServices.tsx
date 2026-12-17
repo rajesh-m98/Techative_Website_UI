@@ -7,12 +7,12 @@ import { BEFORE_AFTER, SUPPORT_PORTAL_URL } from "./LandingData";
 const HUB_NODES: [string, string][] = [
   ["Stores & POS", "i-pos"],
   ["Warehouse", "i-wms"],
-  ["GST & e-invoice", "i-rupee"],
-  ["Vendor portal", "i-cart"],
-  ["Payroll", "i-users"],
-  ["WhatsApp & email", "i-chat"],
-  ["Dashboards", "i-trend"],
-  ["Gate access", "i-shield"],
+  ["GST & e-invoice", "i-gst"],
+  ["Vendor portal", "i-vendor"],
+  ["Payroll", "i-payroll"],
+  ["WhatsApp & email", "i-comms"],
+  ["Dashboards", "i-dashboard"],
+  ["Gate access", "i-gate"],
 ];
 
 const SCAT: [number, number, number][] = [
@@ -170,7 +170,7 @@ export default function LandingProblemAndServices() {
       );
       mk("circle", { cx: -62, cy: 0, r: 16, fill: "#eef2f7" }, g);
       const blue = mk("circle", { cx: -62, cy: 0, r: 16, fill: "#1d4ed8" }, g);
-      const u = mk("use", { href: `#${ic}`, x: -70, y: -8, width: 16, height: 16 }, g);
+      const u = mk("use", { href: `#${ic}`, x: -70.5, y: -8.5, width: 17, height: 17 }, g);
       const t = mk(
         "text",
         { x: -38, y: 5, "font-size": 13.5, "font-weight": 700, fill: "#0f172a" },
@@ -413,9 +413,11 @@ export default function LandingProblemAndServices() {
           <h2 id="plat-h" className="lp-rv">
             One connected SAP Business One landscape
           </h2>
+          {/* Original: SAP B1 keeps the record. Integrations keep stores and warehouses in step. The AI chatbot lets your team act on it from chat. */}
+          {/* Original: SAP B1 keeps the record. WMS and Hybrid POS integrations keep your stores and warehouses in real-time step. */}
           <p className="lp-lead lp-rv">
-            SAP B1 keeps the record. Integrations keep stores and warehouses in
-            step. The AI chatbot lets your team act on it from chat.
+            SAP B1 keeps the record. WMS integration and Power BI dashboards keep
+            your warehouses and leadership in real-time step.
           </p>
 
           <div className="lp-layers">
@@ -475,6 +477,7 @@ export default function LandingProblemAndServices() {
                 </Link>
               </article>
 
+              {/* Commented out Retail & Hybrid POS card per request — replaced with Power BI Dashboard
               <article className="lp-svc">
                 <span className="lp-ico">
                   <svg>
@@ -484,7 +487,7 @@ export default function LandingProblemAndServices() {
                 <h3>Retail &amp; Hybrid POS</h3>
                 <p>
                   Online and hybrid POS billing with dynamic promotions and
-                  supplier rebate automation, live across 200+ outlets.
+                  supplier rebate automation, live across 400+ outlets.
                 </p>
                 <Link className="lp-link" href="/industries/retail-erp">
                   SAP B1 for retail
@@ -493,8 +496,29 @@ export default function LandingProblemAndServices() {
                   </svg>
                 </Link>
               </article>
+              */}
+              <article className="lp-svc">
+                <span className="lp-ico">
+                  <svg>
+                    <use href="#i-powerbi" />
+                  </svg>
+                </span>
+                <h3>Power BI Dashboard</h3>
+                <p>
+                  Live executive KPIs, branch margin trends, inventory ageing,
+                  and automated financial reporting directly over SAP Business One
+                  &amp; HANA.
+                </p>
+                <Link className="lp-link" href="/services/power-bi">
+                  Power BI dashboards for SAP
+                  <svg>
+                    <use href="#i-arrow" />
+                  </svg>
+                </Link>
+              </article>
             </div>
 
+            {/* Commented out Column 3: AI Chatbot for SAP per request
             <div className="lp-pipe" aria-hidden="true" />
 
             <div className="lp-col lp-rv lp-d2">
@@ -526,6 +550,7 @@ export default function LandingProblemAndServices() {
                 </Link>
               </article>
             </div>
+            */}
           </div>
 
           <div className="lp-base lp-rv">

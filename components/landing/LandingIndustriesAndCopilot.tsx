@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { INDUSTRY_SUITES } from "./LandingData";
+// import IndustryCoreOrbit from "./IndustryCoreOrbit";
 
+/* Commented out SAP Chatbot Copilot definitions & helpers per request
 type SourceKey = "sec" | "inv" | "sales" | "ar" | "cust" | "po";
 type ScenarioAction = {
   label: string;
@@ -552,13 +554,17 @@ function ScenarioAnswerContent({ type }: { type: ScenarioDef["type"] }) {
     </>
   );
 }
+*/
 
 export default function LandingIndustriesAndCopilot() {
   const [indIdx, setIndIdx] = useState(0);
   const [indAuto, setIndAuto] = useState(true);
   const [indInView, setIndInView] = useState(false);
+  // const [scrollProgress, setScrollProgress] = useState(0);
+  const indPinRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
 
+  /* Commented out Copilot state & effects per request
   const [activePromptIdx, setActivePromptIdx] = useState(0);
   const [turns, setTurns] = useState<ChatTurnState[]>([]);
   const [sourceState, setSourceState] = useState<{
@@ -568,8 +574,60 @@ export default function LandingIndustriesAndCopilot() {
   const logRef = useRef<HTMLDivElement>(null);
   const botRef = useRef<HTMLElement>(null);
   const runTokenRef = useRef(0);
+  */
 
-  // Industries tabs visibility & auto-cycle
+  // Scroll-pinned industry progression + background hand rotation synced to scroll
+  useEffect(() => {
+    const pinEl = indPinRef.current;
+    if (!pinEl) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const rect = pinEl.getBoundingClientRect();
+      const isDesktop = window.innerWidth > 1020 && !reduce;
+
+      if (isDesktop) {
+        const denom = rect.height - window.innerHeight;
+        const p =
+          denom > 0 ? Math.max(0, Math.min(1, -rect.top / denom)) : 0;
+        // setScrollProgress(p);
+
+        if (rect.top <= 40 && rect.bottom >= window.innerHeight * 0.4) {
+          const nextIdx = Math.min(
+            INDUSTRY_SUITES.length - 1,
+            Math.floor(p * INDUSTRY_SUITES.length),
+          );
+          setIndIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+          setIndAuto(false);
+        }
+      } /* else {
+        const total = rect.height + window.innerHeight;
+        const p =
+          total > 0
+            ? Math.max(0, Math.min(1, (window.innerHeight - rect.top) / total))
+            : 0;
+        setScrollProgress(p);
+      } */
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // Mobile/fallback auto-cycle when not actively scrolled via desktop pin
   useEffect(() => {
     const el = tabsRef.current;
     if (!el) return;
@@ -588,13 +646,31 @@ export default function LandingIndustriesAndCopilot() {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!indInView || !indAuto || reduce) return;
+    const isDesktop = window.innerWidth > 1020;
+    if (!indInView || !indAuto || reduce || isDesktop) return;
     const id = setTimeout(() => {
       setIndIdx((prev) => (prev + 1) % INDUSTRY_SUITES.length);
     }, 9000);
     return () => clearTimeout(id);
   }, [indIdx, indAuto, indInView]);
 
+  const handleSelectIndustry = (i: number) => {
+    setIndAuto(false);
+    setIndIdx(i);
+    if (window.innerWidth > 1020 && indPinRef.current) {
+      const rect = indPinRef.current.getBoundingClientRect();
+      const pinTop = window.scrollY + rect.top;
+      const travel = indPinRef.current.offsetHeight - window.innerHeight;
+      if (travel > 0) {
+        window.scrollTo({
+          top: pinTop + ((i + 0.32) / INDUSTRY_SUITES.length) * travel,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
+  /* Commented out Copilot turn runner & intersection trigger per request
   const scrollChatBottom = () => {
     if (!logRef.current) return;
     logRef.current.scrollTo({
@@ -683,142 +759,158 @@ export default function LandingIndustriesAndCopilot() {
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  */
 
   const currentInd = INDUSTRY_SUITES[indIdx];
 
   return (
     <>
-      {/* 6. INDUSTRIES */}
+      {/* 6. INDUSTRIES (SCROLL-PINNED ATMOSPHERIC COBALT SHOWCASE) */}
       <section
-        className="lp-ind-sec lp-pad"
+        className="lp-ind-sec lp-dark"
         id="industries"
         aria-labelledby="ind-h"
       >
-        <div className="lp-wrap">
-          <span className="lp-eyebrow lp-rv">Industries</span>
-          <h2 id="ind-h" className="lp-rv">
-            Built around how your industry works
-          </h2>
-          <p className="lp-lead lp-rv">
-            Each suite starts from a proven industry template, then maps to your
-            own processes.
-          </p>
+        <div ref={indPinRef} className="lp-ind-pin">
+          <div className="lp-ind-sticky">
+            {/* Commented out rotating hand with orb animation per request
+            <IndustryCoreOrbit scrollProgress={scrollProgress} />
+            */}
 
-          <div className="lp-ind">
-            <div
-              ref={tabsRef}
-              className="lp-tabs lp-rv"
-              role="tablist"
-              aria-label="Industries"
-            >
-              {INDUSTRY_SUITES.map((d, i) => {
-                const selected = i === indIdx;
-                return (
-                  <button
-                    key={d.k}
-                    type="button"
-                    className="lp-tab"
-                    role="tab"
-                    aria-selected={selected}
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => {
-                      setIndAuto(false);
-                      setIndIdx(i);
-                    }}
+            <div className="lp-wrap lp-ind-wrap">
+              <div className="lp-ind-top">
+                <div>
+                  <span className="lp-eyebrow lp-rv">Industries</span>
+                  <h2 id="ind-h" className="lp-rv">
+                    Built around how your industry works
+                  </h2>
+                </div>
+
+              </div>
+
+              <div className="lp-ind">
+                <div className="lp-ind-side">
+                  <div
+                    ref={tabsRef}
+                    className="lp-tabs lp-rv"
+                    role="tablist"
+                    aria-label="Industries"
                   >
-                    <span className="n">0{i + 1}</span>
-                    <span className="t">{d.name}</span>
-                    <span className="d">
-                      <span>{d.d}</span>
-                    </span>
-                    <span
-                      className="bar"
-                      style={{
-                        transition:
-                          selected && indAuto && indInView
-                            ? "transform 9s linear"
-                            : "none",
-                        transform:
-                          selected && indAuto && indInView
-                            ? "scaleX(1)"
-                            : selected
-                            ? "scaleX(1)"
-                            : "scaleX(0)",
-                      }}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lp-ipanel lp-rv lp-d2" role="tabpanel" aria-live="polite">
-              <div key={currentInd.k} className="lp-swap">
-                <div className="lp-ip-hero">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/landing/media/${currentInd.img}`}
-                    alt={`${currentInd.name} business running on SAP Business One`}
-                  />
-                  <div className="cap">
-                    <span>{currentInd.kick}</span>
-                    <h3>{currentInd.h}</h3>
+                    {INDUSTRY_SUITES.map((d, i) => {
+                      const selected = i === indIdx;
+                      return (
+                        <button
+                          key={d.k}
+                          type="button"
+                          className="lp-tab"
+                          role="tab"
+                          aria-selected={selected}
+                          tabIndex={selected ? 0 : -1}
+                          onClick={() => handleSelectIndustry(i)}
+                        >
+                          <span className="n">0{i + 1}</span>
+                          <span className="t">{d.name}</span>
+                          <span className="d">
+                            <span>{d.d}</span>
+                          </span>
+                          <span
+                            className="bar"
+                            style={{
+                              transition:
+                                selected && indAuto && indInView
+                                  ? "transform 9s linear"
+                                  : "none",
+                              transform: selected ? "scaleX(1)" : "scaleX(0)",
+                            }}
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                <div className="lp-ip-body">
-                  <div>
-                    <h4>Pain points solved</h4>
-                    <ul className="lp-pp">
-                      {currentInd.pp.map(([title, desc]) => (
-                        <li key={title}>
-                          <span className="ck">
-                            <svg>
-                              <use href="#i-check" />
-                            </svg>
-                          </span>
-                          <span>
-                            <b>{title}</b>
-                            <span>{desc}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4>Modules</h4>
-                    <div className="lp-chips2">
-                      {currentInd.mods.map((m) => (
-                        <span key={m}>{m}</span>
-                      ))}
+                <div
+                  className="lp-ipanel lp-rv lp-d2"
+                  role="tabpanel"
+                  aria-live="polite"
+                >
+                  <div key={currentInd.k} className="lp-swap">
+                    <div className="lp-ip-hero">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/landing/media/${currentInd.img}`}
+                        alt={`${currentInd.name} business running on SAP Business One`}
+                      />
+                      <div className="cap">
+                        <span>{currentInd.kick}</span>
+                        <h3>{currentInd.h}</h3>
+                      </div>
+                    </div>
+
+                    <div className="lp-ip-body">
+                      <div>
+                        <h4>Pain points solved</h4>
+                        <ul className="lp-pp">
+                          {currentInd.pp.map(([title, desc]) => (
+                            <li key={title}>
+                              <span className="ck">
+                                <svg>
+                                  <use href="#i-check" />
+                                </svg>
+                              </span>
+                              <span>
+                                <b>{title}</b>
+                                <span>{desc}</span>
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>Modules</h4>
+                        <div className="lp-chips2">
+                          {currentInd.mods.map((m) => (
+                            <span key={m}>{m}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="lp-ip-foot">
+                      <Link
+                        className="lp-btn lp-btn-primary"
+                        href={currentInd.link}
+                      >
+                        Explore {currentInd.kick}
+                        <svg className="arr">
+                          <use href="#i-arrow" />
+                        </svg>
+                      </Link>
+                      {/* Commented out video play button per request
+                      <button
+                        className="lp-btn lp-btn-ghost"
+                        type="button"
+                        onClick={() =>
+                          window.dispatchEvent(
+                            new CustomEvent("techative:play-guide", {
+                              detail: currentInd.v,
+                            }),
+                          )
+                        }
+                      >
+                        <span
+                          className="play"
+                          style={{ background: "rgba(56, 189, 248, 0.16)" }}
+                        >
+                          <svg>
+                            <use href="#i-play" />
+                          </svg>
+                        </span>
+                        Watch the {currentInd.name.toLowerCase()} video
+                      </button>
+                      */}
                     </div>
                   </div>
-                </div>
-
-                <div className="lp-ip-foot">
-                  <Link className="lp-btn lp-btn-primary" href={currentInd.link}>
-                    Explore {currentInd.kick}
-                    <svg className="arr">
-                      <use href="#i-arrow" />
-                    </svg>
-                  </Link>
-                  <button
-                    className="lp-btn lp-btn-line"
-                    type="button"
-                    onClick={() =>
-                      window.dispatchEvent(
-                        new CustomEvent("techative:play-guide", {
-                          detail: currentInd.v,
-                        }),
-                      )
-                    }
-                  >
-                    <span className="play" style={{ background: "#eff6ff" }}>
-                      <svg>
-                        <use href="#i-play" />
-                      </svg>
-                    </span>
-                    Watch the {currentInd.name.toLowerCase()} video
-                  </button>
                 </div>
               </div>
             </div>
@@ -826,7 +918,7 @@ export default function LandingIndustriesAndCopilot() {
         </div>
       </section>
 
-      {/* 7. AI COPILOT LIVE DEMO */}
+      {/* 7. AI COPILOT LIVE DEMO (Commented out per request)
       <section
         ref={botRef}
         className="lp-bot lp-dark lp-pad"
@@ -1041,6 +1133,7 @@ export default function LandingIndustriesAndCopilot() {
           </div>
         </div>
       </section>
+      */}
     </>
   );
 }

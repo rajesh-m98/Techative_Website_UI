@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  Bot,
+  // Bot,
   Boxes,
   CheckCircle2,
   Database,
@@ -54,17 +54,18 @@ const HERO_SLIDES = [
     metric: "Zero Stock Discrepancy",
     href: "/services/wms-integration",
   },
-  {
-    id: "ai-chatbot",
-    tabTitle: "AI Chatbot for SAP",
-    tabSub: "PAI • NRE",
-    icon: Bot,
-    badge: "Conversational SAP AI",
-    headline: "Query Live Stock, Invoices & Approvals in Natural Language",
-    desc: "24/7 AI assistants integrated with SAP B1 for dealer self-service, instant approvals, and order alerts.",
-    metric: "24/7 Instant SAP Copilot",
-    href: "/services/chatbot-development",
-  },
+  // Commented out SAP Chatbot module per request
+  // {
+  //   id: "ai-chatbot",
+  //   tabTitle: "AI Chatbot for SAP",
+  //   tabSub: "PAI • NRE",
+  //   icon: Bot,
+  //   badge: "Conversational SAP AI",
+  //   headline: "Query Live Stock, Invoices & Approvals in Natural Language",
+  //   desc: "24/7 AI assistants integrated with SAP B1 for dealer self-service, instant approvals, and order alerts.",
+  //   metric: "24/7 Instant SAP Copilot",
+  //   href: "/services/chatbot-development",
+  // },
   {
     id: "retail-erp",
     tabTitle: "Retail & Hybrid POS",
@@ -205,15 +206,12 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-xl leading-relaxed">
-              3+ years delivering {" "}
-              <span className="text-white font-semibold">SAP Business One</span>
-              , real-time{" "}
-              <span className="text-white font-semibold">WMS integration</span>,
-              and {" "}
-              <span className="text-white font-semibold">
-                AI chatbots for SAP
-              </span>{" "}
-              across Retail, Manufacturing, & Apparels.
+              {/* Original: 3+ years delivering */}
+              15+ years of excellence &amp; expertise delivering{" "}
+              <span className="text-white font-semibold">SAP Business One</span>{" "}
+              and real-time{" "}
+              <span className="text-white font-semibold">WMS integration</span>{" "}
+              across Retail, Manufacturing, &amp; Apparels.
             </p>
 
             {/* CTAs */}
@@ -276,7 +274,7 @@ export default function HeroSection() {
 
               <div className="text-xs sm:text-sm text-slate-300">
                 <span className="font-bold text-white">
-                  Trusted by 200+ retail stores
+                  Trusted by 400+ retail stores
                 </span>{" "}
                 &amp; manufacturers •{" "}
                 <span className="text-emerald-300 font-semibold">
@@ -584,7 +582,7 @@ export default function HeroSection() {
                       GRN, barcode putaway, wave picking &amp; SAP sync
                     </p>
                   </Link>
-                  <Link
+                  {/* <Link
                     href="/services/chatbot-development"
                     onClick={() => setVideoModalOpen(false)}
                     className="p-3.5 rounded-xl bg-white/[0.06] border border-white/10 hover:border-sky-400/50 transition"
@@ -593,7 +591,7 @@ export default function HeroSection() {
                     <p className="text-slate-300 mt-1">
                       WhatsApp &amp; Teams live stock &amp; order copilot
                     </p>
-                  </Link>
+                  </Link> */}
                 </div>
 
                 <div className="flex justify-end gap-3 pt-2">

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import {
-  BROCHURE_URL,
+  // BROCHURE_URL,
+  OFFICE_ADDRESS,
+  OFFICE_MAP_URL,
   SUPPORT_PORTAL_URL,
 } from "@/components/landing/LandingData";
 
@@ -22,7 +24,8 @@ export default function Footer() {
               />
             </Link>
             <p className="about">
-              SAP Business One, WMS integration and AI chatbot partner in
+              {/* SAP Business One, WMS integration and AI chatbot partner */}
+              SAP Business One and WMS integration partner in
               Chennai, for retailers and manufacturers across India.
             </p>
             <div className="lp-social">
@@ -66,10 +69,13 @@ export default function Footer() {
                 <Link href="/services/wms-integration">WMS Integration</Link>
               </li>
               <li>
+                <Link href="/services/power-bi">Power BI Dashboard</Link>
+              </li>
+              {/* <li>
                 <Link href="/services/chatbot-development">
                   AI Chatbot for SAP
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link href="/industries/retail-erp">Retail ERP</Link>
               </li>
@@ -96,9 +102,11 @@ export default function Footer() {
               <li>
                 <Link href="/insights/blog">Blogs</Link>
               </li>
+              {/* Commented out Careers footer link per request
               <li>
                 <Link href="/careers">Careers</Link>
               </li>
+              */}
               <li>
                 <Link href="/contact">Contact</Link>
               </li>
@@ -117,16 +125,18 @@ export default function Footer() {
                   Client support portal
                 </a>
               </li>
+              {/* Commented out Brochure download per request
               <li>
                 <a href={BROCHURE_URL} download="Techative-Brochure.pdf">
                   Download Brochure
                 </a>
               </li>
+              */}
               <li>
                 <a href="tel:+919788882076">+91 97888 82076</a>
               </li>
               <li>
-                <a href="mailto:karthick@techative.in">karthick@techative.in</a>
+                <a href="mailto:info@techative.in">info@techative.in</a>
               </li>
             </ul>
           </nav>
@@ -137,7 +147,14 @@ export default function Footer() {
             © {new Date().getFullYear()} Techative Solutions Private Limited.
             All rights reserved.
           </span>
-          <span>11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016</span>
+          <a
+            href={OFFICE_MAP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Navigate to Techative Solutions on Google Maps"
+          >
+            {OFFICE_ADDRESS}
+          </a>
         </div>
       </div>
     </footer>

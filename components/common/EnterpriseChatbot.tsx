@@ -14,6 +14,7 @@ import {
   UserCheck,
   X,
 } from "lucide-react";
+import { OFFICE_MAP_URL } from "@/components/landing/LandingData";
 import { trackEvent } from "@/lib/analytics";
 import { submitContactTeam } from "@/lib/submitContact";
 import { WHATSAPP_URL } from "./WhatsAppFloat";
@@ -47,7 +48,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
 
   if (q.includes("retail") || q.includes("pos") || q.includes("store")) {
     return {
-      text: "Our Retail ERP suite runs on SAP Business One with Online/Hybrid POS, dynamic promotions, vendor rebate automation, and multi-store inventory sync (powering 200+ retail stores).",
+      text: "Our Retail ERP suite runs on SAP Business One with Online/Hybrid POS, dynamic promotions, vendor rebate automation, and multi-store inventory sync (powering 400+ retail stores).",
       link: { label: "Explore Retail ERP", href: "/industries/retail-erp" },
       suggestConnect: true,
     };
@@ -85,18 +86,19 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
     };
   }
 
-  if (
-    q.includes("ai") ||
-    q.includes("chatbot") ||
-    q.includes("bot") ||
-    q.includes("whatsapp")
-  ) {
-    return {
-      text: "We build AI Chatbots directly integrated with SAP Business One — letting teams and dealers check live stock, order status, invoices, and approvals over WhatsApp, Web, or Teams.",
-      link: { label: "Explore AI Chatbot for SAP", href: "/services/chatbot-development" },
-      suggestConnect: true,
-    };
-  }
+  // Commented out SAP Chatbot service route response per request
+  // if (
+  //   q.includes("ai") ||
+  //   q.includes("chatbot") ||
+  //   q.includes("bot") ||
+  //   q.includes("whatsapp")
+  // ) {
+  //   return {
+  //     text: "We build AI Chatbots directly integrated with SAP Business One — letting teams and dealers check live stock, order status, invoices, and approvals over WhatsApp, Web, or Teams.",
+  //     link: { label: "Explore AI Chatbot for SAP", href: "/services/chatbot-development" },
+  //     suggestConnect: true,
+  //   };
+  // }
 
   if (
     q.includes("demo") ||
@@ -129,7 +131,8 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
     q.includes("phone")
   ) {
     return {
-      text: "Our HQ is at 11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016. You can call +91 97888 82076 or email karthick@techative.in anytime.",
+      text: "Our HQ is at 11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016. You can call +91 97888 82076 or email info@techative.in anytime.",
+      link: { label: "Navigate on Google Maps", href: OFFICE_MAP_URL },
       suggestConnect: true,
     };
   }
@@ -333,16 +336,27 @@ export default function EnterpriseChatbot() {
 
                         {(msg.link || msg.suggestConnect) && (
                           <div className="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap gap-2">
-                            {msg.link && (
-                              <Link
-                                href={msg.link.href}
-                                onClick={() => setIsOpen(false)}
-                                className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-cobalt hover:underline"
-                              >
-                                {msg.link.label}
-                                <ArrowRight className="w-3 h-3" />
-                              </Link>
-                            )}
+                            {msg.link &&
+                              (msg.link.href.startsWith("http") ? (
+                                <a
+                                  href={msg.link.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-cobalt hover:underline"
+                                >
+                                  {msg.link.label}
+                                  <ArrowRight className="w-3 h-3" />
+                                </a>
+                              ) : (
+                                <Link
+                                  href={msg.link.href}
+                                  onClick={() => setIsOpen(false)}
+                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-cobalt hover:underline"
+                                >
+                                  {msg.link.label}
+                                  <ArrowRight className="w-3 h-3" />
+                                </Link>
+                              ))}
                             {msg.suggestConnect && (
                               <button
                                 type="button"

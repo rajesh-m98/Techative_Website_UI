@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CLIENT_LOGOS, GUIDE_VIDEOS } from "./LandingData";
+import { CLIENT_LOGOS, CLIENT_SECTORS, GUIDE_VIDEOS } from "./LandingData";
+import { startWireframeCube } from "./LandingCanvasHelpers";
 
 function extractLogoGlow(
   src: string,
@@ -60,26 +61,48 @@ function extractLogoGlow(
 export default function LandingClientsAndGuide() {
   const trustRef = useRef<HTMLElement>(null);
   const guideStageRef = useRef<HTMLDivElement>(null);
+  const wireRef = useRef<HTMLCanvasElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const glowCacheRef = useRef<Record<string, Promise<string>>>({});
 
   const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [autoAdvance, setAutoAdvance] = useState(true);
   const [inViewGuide, setInViewGuide] = useState(false);
+  /* Commented out placeholderNotice state (play button overlay removed per request)
   const [placeholderNotice, setPlaceholderNotice] = useState<
     Record<number, boolean>
   >({});
-  const [counts, setCounts] = useState([30, 200, 15]);
+  */
+  const [counts, setCounts] = useState([30, 400, 15]);
 
   const row1 = CLIENT_LOGOS.filter((_, i) => i % 2 === 0);
   const row2 = CLIENT_LOGOS.filter((_, i) => i % 2 === 1);
 
   // Dynamic hover glow color from each client logo + count-up stats
   useEffect(() => {
+    const cleanups: (() => void)[] = [];
+    if (wireRef.current) cleanups.push(startWireframeCube(wireRef.current));
+
     const el = trustRef.current;
-    if (!el) return;
+    if (!el) return () => cleanups.forEach((fn) => fn());
 
     const cards = Array.from(el.querySelectorAll<HTMLElement>(".lp-lg-card"));
+    const onCardMove = (e: PointerEvent) => {
+      const card = e.currentTarget as HTMLElement;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      card.style.setProperty("--rx", `${((0.5 - py) * 14).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${((px - 0.5) * 16).toFixed(2)}deg`);
+    };
+    const onCardLeave = (e: PointerEvent) => {
+      const card = e.currentTarget as HTMLElement;
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    };
+
     cards.forEach((card) => {
       const img = card.querySelector("img");
       const src = img?.getAttribute("src");
@@ -88,10 +111,20 @@ export default function LandingClientsAndGuide() {
           card.style.setProperty("--g", color);
         });
       }
+      card.addEventListener("pointermove", onCardMove);
+      card.addEventListener("pointerleave", onCardLeave);
     });
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce) {
+      return () => {
+        cleanups.forEach((fn) => fn());
+        cards.forEach((card) => {
+          card.removeEventListener("pointermove", onCardMove);
+          card.removeEventListener("pointerleave", onCardLeave);
+        });
+      };
+    }
 
     let animated = false;
     const io = new IntersectionObserver(
@@ -99,7 +132,7 @@ export default function LandingClientsAndGuide() {
         if (!entry.isIntersecting || animated) return;
         animated = true;
         io.disconnect();
-        const targets = [30, 200, 15];
+        const targets = [30, 400, 15];
         const t0 = performance.now();
         const dur = 1400;
         const tick = (now: number) => {
@@ -113,7 +146,14 @@ export default function LandingClientsAndGuide() {
       { threshold: 0.2 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      cleanups.forEach((fn) => fn());
+      cards.forEach((card) => {
+        card.removeEventListener("pointermove", onCardMove);
+        card.removeEventListener("pointerleave", onCardLeave);
+      });
+    };
   }, []);
 
   // Platform guide visibility observer + cross-section play listener
@@ -201,12 +241,18 @@ export default function LandingClientsAndGuide() {
               >
                 {marquee.items.map(([file, name]) => (
                   <div key={`${dup}-${file}`} className="lp-lg-card">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/landing/clients/${file}`}
-                      alt={dup === 0 ? name : ""}
-                      loading="lazy"
-                    />
+                    <span className="lp-lg-mark">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/landing/clients/${file}`}
+                        alt={dup === 0 ? name : ""}
+                        loading="lazy"
+                      />
+                    </span>
+                    <span className="lp-lg-text">
+                      <b>{name}</b>
+                      <small>{CLIENT_SECTORS[file] || "SAP B1 Client"}</small>
+                    </span>
                   </div>
                 ))}
               </div>
@@ -226,12 +272,15 @@ export default function LandingClientsAndGuide() {
             </li>
             <li className="lp-stat lp-rv lp-d2">
               <strong>{counts[2]}+</strong>
-              <span>Years of experience</span>
+              {/* Original: Years of experience */}
+              <span>Excellence &amp; Expertise</span>
             </li>
+            {/* Commented out 2× Partner stat per request
             <li className="lp-stat lp-rv lp-d3">
               <strong>2×</strong>
               <span>SAP Top Selling Partner, South</span>
             </li>
+            */}
           </ul>
         </div>
       </section>
@@ -242,6 +291,7 @@ export default function LandingClientsAndGuide() {
         id="guide"
         aria-labelledby="guide-h"
       >
+        <canvas ref={wireRef} className="lp-wire-bg" aria-hidden="true" />
         <div className="lp-wrap">
           <div className="lp-center">
             <span className="lp-eyebrow lp-rv">Platform guide</span>
@@ -249,7 +299,7 @@ export default function LandingClientsAndGuide() {
               See Techative running on SAP Business One
             </h2>
             <p className="lp-lead lp-rv">
-              Short walkthroughs of each suite. Pick one to watch.
+              Interactive overview of each suite running on SAP Business One.
             </p>
           </div>
 
@@ -336,6 +386,7 @@ export default function LandingClientsAndGuide() {
                               </svg>
                             </div>
                           )}
+                          {/* Commented out video play button overlay in Platform Guide per request
                           <div className="over">
                             <button
                               type="button"
@@ -359,6 +410,7 @@ export default function LandingClientsAndGuide() {
                                 : `${v.tab} suite preview`}
                             </span>
                           </div>
+                          */}
                         </>
                       )}
                     </div>

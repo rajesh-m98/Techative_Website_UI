@@ -7,6 +7,8 @@ import PageTitleContent from "@/components/common/page-title-content";
 import { useRouter } from "next/navigation";
 import { Mail, MapPin, PhoneCall } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import ConvergingHandsCanvas from "@/components/landing/ConvergingHandsCanvas";
+import { OFFICE_MAP_URL } from "@/components/landing/LandingData";
 
 export default function Contact() {
   const headerWrapperRef = useRef<HTMLDivElement>(null);
@@ -59,9 +61,18 @@ export default function Contact() {
 
         <section className="relative z-10 py-6 sm:py-14 bg-gradient-to-b from-white via-[#F6FAFF] to-[#E8F1FF]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* INFO COLUMN */}
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0B2B7E] via-[#1D4ED8] to-[#0284C7] border border-blue-400/30 text-white card-elevated p-6 space-y-5">
-              <div>
+            {/* INFO COLUMN (Obsidian frosted card with double real human finger Let's Connect visual) */}
+            <div className="lg:col-span-5 relative overflow-hidden rounded-2xl bg-[#070d1e]/95 border border-sky-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_30px_70px_-30px_rgba(14,165,233,0.45)] text-white p-6 space-y-5">
+              <div className="relative h-44 -mx-6 -mt-6 mb-2 overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(14,165,233,0.22),#040917_78%)] flex items-end justify-center pb-3">
+                <ConvergingHandsCanvas
+                  className="absolute inset-0 w-full h-full"
+                  opacity={0.98}
+                />
+                <span className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#060d1f]/75 border border-cyan-300/30 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider text-cyan-200">
+                  Let&apos;s Connect
+                </span>
+              </div>
+              <div className="relative z-10">
                 <span className="text-xs font-bold uppercase tracking-wider text-cyan-200">
                   Free Demo &amp; Consultation
                 </span>
@@ -92,28 +103,34 @@ export default function Contact() {
                 </a>
 
                 <a
-                  href="mailto:karthick@techative.in"
+                  href="mailto:info@techative.in"
                   className="flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 backdrop-blur-md transition"
                 >
                   <Mail className="w-5 h-5 text-white shrink-0" />
                   <div>
                     <p className="text-xs text-sky-100">Email</p>
                     <p className="text-sm font-bold text-white">
-                      karthick@techative.in
+                      info@techative.in
                     </p>
                   </div>
                 </a>
 
-                <div className="hidden sm:flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.12] border border-white/20 backdrop-blur-md">
+                <a
+                  href={OFFICE_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Navigate to Techative Solutions on Google Maps"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.12] border border-white/20 hover:bg-white/20 backdrop-blur-md transition"
+                >
                   <MapPin className="w-5 h-5 text-white shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs text-sky-100">Office</p>
+                    <p className="text-xs text-sky-100">Office · View on Map</p>
                     <p className="text-sm text-white leading-snug">
                       11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
                       Chennai, Tamil Nadu 600016
                     </p>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
 

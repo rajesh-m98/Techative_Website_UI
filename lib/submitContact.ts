@@ -1,23 +1,24 @@
-const DEFAULT_API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
+// const DEFAULT_API_URL =
+//   process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
 
 /**
  * Sends a lead/contact FormData submission directly to Next.js `/api/contactTeam`
- * so SMTP email delivery always runs, while optionally mirroring to the external API.
+ * so Gmail email delivery runs once cleanly without triggering duplicate external 500 errors.
  */
 export async function submitContactTeam(
   formData: FormData,
-  options: { mirrorExternal?: boolean } = {},
+  _options: { mirrorExternal?: boolean } = {},
 ): Promise<Response> {
-  const { mirrorExternal = true } = options;
+  void _options;
 
-  if (mirrorExternal) {
-    // Best-effort CRM/backend sync without blocking or skipping email delivery.
+  /* Disabled external api.techative.in mirror (was causing duplicate request + 554 SendAsDenied 500 error)
+  if (_options.mirrorExternal) {
     fetch(`${DEFAULT_API_URL}/contacts/contactTeam`, {
       method: "POST",
       body: formData,
     }).catch(() => {});
   }
+  */
 
   return fetch("/api/contactTeam", {
     method: "POST",

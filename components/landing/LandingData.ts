@@ -1,5 +1,9 @@
 export const SUPPORT_PORTAL_URL = "http://support.techative.in:1762";
 export const BROCHURE_URL = "/Techative-Brochure.pdf";
+export const OFFICE_ADDRESS =
+  "11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016";
+export const OFFICE_MAP_URL =
+  "https://www.google.com/maps/search/?api=1&query=Techative+Solutions+Private+Limited,+11%2F6,+MKN+Rd,+Ramapuram,+Thiruvalluvar+Nagar,+Alandur,+Chennai,+Tamil+Nadu+600016";
 
 export const CLIENT_LOGOS: [string, string][] = [
   ["digi1-logo.png", "Digi1 Electronics"],
@@ -15,7 +19,10 @@ export const CLIENT_LOGOS: [string, string][] = [
   ["Angelform.png", "Angelform"],
   ["krea.png", "Krea University"],
   ["IMRF.jpeg", "IFMR"],
-  ["Maharashtra-Electronics-Corporation.png", "Maharashtra Electronics Corporation"],
+  [
+    "Maharashtra-Electronics-Corporation.png",
+    "Maharashtra Electronics Corporation",
+  ],
   ["Giri-Trading-Agency-Private-Limited-Chennai.png", "Giri Trading Agency"],
   ["NRE-Electronics-_-Manjeri.png", "NRE Electronics"],
   ["kwalitycoil-logo.webp", "Kwality Coil"],
@@ -28,6 +35,34 @@ export const CLIENT_LOGOS: [string, string][] = [
   ["Kalinga.png", "Kalinga"],
   ["KCP.png", "KCP"],
 ];
+
+export const CLIENT_SECTORS: Record<string, string> = {
+  "digi1-logo.png": "Electronics Retail",
+  "Naiduhall.png": "Apparel & Retail",
+  "Nandilath.png": "Appliance Chain",
+  "Pai.png": "Consumer Durables",
+  "Malabar-Group-1.webp": "Enterprise Retail",
+  "Sathya.png": "Electronics & Home",
+  "Kitser.png": "Modular Kitchens",
+  "KICLLogo.png": "Industrial Group",
+  "Valli.png": "Steel Manufacturing",
+  "A1-Steels-Logo.png": "Steel & Building",
+  "Angelform.png": "Apparel & Comfort",
+  "krea.png": "Education & Campus",
+  "IMRF.jpeg": "Research Institute",
+  "Maharashtra-Electronics-Corporation.png": "Electronics Distribution",
+  "Giri-Trading-Agency-Private-Limited-Chennai.png": "Speciality Trade",
+  "NRE-Electronics-_-Manjeri.png": "Retail Electronics",
+  "kwalitycoil-logo.webp": "Coil Manufacturing",
+  "VSL-India.png": "Logistics & Trade",
+  "Within-Logo.avif": "Consumer Goods",
+  "Naachiyars.png": "Apparel Retail",
+  "Bondwell.png": "Industrial Adhesives",
+  "Patel-Retail.png": "Multi-Store Retail",
+  "Megatrade.png": "Trade & Distribution",
+  "Kalinga.png": "Consumer Brand",
+  "KCP.png": "Engineering & Infra",
+};
 
 export type GuideVideo = {
   k: string;
@@ -53,7 +88,7 @@ export const GUIDE_VIDEOS: GuideVideo[] = [
     p: "Unify multi-store POS billing, central warehouse WMS, dynamic promotions and real-time profitability across your retail chain.",
     pts: [
       "Online and hybrid POS billing synced to SAP B1",
-      "Unified multi-branch sync across 200+ stores",
+      "Unified multi-branch sync across 400+ stores",
       "Instant supplier scheme and rebate claims",
     ],
     link: ["/industries/retail-erp", "Explore SAP B1 for retail"],
@@ -103,22 +138,23 @@ export const GUIDE_VIDEOS: GuideVideo[] = [
     ],
     link: ["/services/wms-integration", "Explore WMS integration for SAP"],
   },
-  {
-    k: "bot",
-    tab: "SAP Chatbot",
-    url: "chatbot-development",
-    img: "chatbot-development.jpg",
-    video: "/landing/media/sap-chatbot.mp4",
-    kick: "AI chatbot for SAP",
-    h: "Your SAP data, one message away",
-    p: "A conversational copilot on WhatsApp, Web and Teams for live SAP stock, invoices, orders and approvals.",
-    pts: [
-      "Live stock, pricing and pending POs in plain language",
-      "Approve requests from WhatsApp or Teams",
-      "Mapped to SAP user permissions with audit logs",
-    ],
-    link: ["/services/chatbot-development", "Explore the AI chatbot for SAP"],
-  },
+  // Commented out SAP Chatbot platform guide video per request
+  // {
+  //   k: "bot",
+  //   tab: "SAP Chatbot",
+  //   url: "chatbot-development",
+  //   img: "chatbot-development.jpg",
+  //   video: "/landing/media/sap-chatbot.mp4",
+  //   kick: "AI chatbot for SAP",
+  //   h: "Your SAP data, one message away",
+  //   p: "A conversational copilot on WhatsApp, Web and Teams for live SAP stock, invoices, orders and approvals.",
+  //   pts: [
+  //     "Live stock, pricing and pending POs in plain language",
+  //     "Approve requests from WhatsApp or Teams",
+  //     "Mapped to SAP user permissions with audit logs",
+  //   ],
+  //   link: ["/services/chatbot-development", "Explore the AI chatbot for SAP"],
+  // },
 ];
 
 export const BEFORE_AFTER: [string, string, string, string][] = [
@@ -190,7 +226,7 @@ export const INDUSTRY_SUITES: IndustrySuite[] = [
       "Dynamic Promotions",
       "Vendor Rebate Automation",
       "ROL & Inventory",
-      "SAP AI Chatbot",
+      // "SAP AI Chatbot",
     ],
     link: "/industries/retail-erp",
     v: 0,
@@ -223,7 +259,8 @@ export const INDUSTRY_SUITES: IndustrySuite[] = [
       "Batch & Bin Traceability",
       "QC Gates",
       "Production Costing",
-      "Live Plant Alerts (AI)",
+      // "Live Plant Alerts (AI)",
+      "Live Plant Alerts",
     ],
     link: "/industries/manufacturing-erp",
     v: 2,
@@ -255,10 +292,42 @@ export const INDUSTRY_SUITES: IndustrySuite[] = [
       "Carton & Roll Tracking",
       "Lot Traceability",
       "Buyer Order Costing",
-      "Merchandiser Updates (AI)",
+      // "Merchandiser Updates (AI)",
+      "Merchandiser Updates",
     ],
     link: "/industries/apparel-erp",
     v: 1,
+  },
+  {
+    k: "others",
+    name: "Others",
+    img: "retail.jpg",
+    d: "Speciality trade, multi-channel distribution & heritage chains like Giri Trading Agency unified on SAP Business One.",
+    kick: "Speciality Trade · Giri Trading",
+    h: "Unified specialty trade & distribution",
+    pp: [
+      [
+        "Multi-branch catalogue & store complexity",
+        "Thousands of speciality SKUs synced across temples, retail outlets and e-commerce.",
+      ],
+      [
+        "Disjointed wholesale & retail billing",
+        "One SAP B1 core unifies B2B agency orders, retail POS counters and festival demand.",
+      ],
+      [
+        "Manual inter-warehouse replenishment",
+        "Automated hub-to-branch allocation and GST-ready distribution across regions.",
+      ],
+    ],
+    mods: [
+      "SAP B1 Core ERP",
+      "WMS & Bin Sync",
+      "B2B Dealer Orders",
+      "GST & E-Way Automation",
+      "Giri Trading Reference",
+    ],
+    link: "/industries/retail-erp",
+    v: 0,
   },
 ];
 
@@ -336,7 +405,7 @@ export const DEFAULT_FAQS: { question: string; answer: string }[] = [
   {
     question: "What does Techative do?",
     answer:
-      "Techative Solutions is an SAP Business One partner in Chennai. We implement SAP B1, integrate it with warehouse WMS and POS, and build AI chatbots for SAP for retail, manufacturing and apparel businesses across India.",
+      "Techative Solutions is an SAP Business One partner in Chennai. We implement SAP B1 and integrate it with warehouse WMS and POS for retail, manufacturing and apparel businesses across India.",
   },
   {
     question: "Do you provide custom SAP B1 solutions?",
@@ -359,21 +428,22 @@ export const DEFAULT_FAQS: { question: string; answer: string }[] = [
     answer:
       "Yes. Whether you run an existing third-party WMS, RF/Android barcode scanners or bespoke warehouse workflows, we unify them with your SAP Business One SQL or HANA landscape.",
   },
-  {
-    question: "What can an AI chatbot do inside SAP Business One?",
-    answer:
-      "Authorised staff, field reps or dealers can ask for live stock across warehouses, check overdue invoices, place repeat orders, or approve documents via WhatsApp, Web or Teams, synced live with SAP B1.",
-  },
-  {
-    question: "Does the chatbot connect securely to live SAP B1 / HANA data?",
-    answer:
-      "Yes. Every query runs through authenticated, role-scoped SAP Service Layer endpoints with strict access control, so users only see data permitted for their role.",
-  },
-  {
-    question: "Which channels does the chatbot support?",
-    answer:
-      "WhatsApp Business, company websites, Microsoft Teams, Slack and custom internal portals.",
-  },
+  // Commented out SAP Chatbot FAQ items per request
+  // {
+  //   question: "What can an AI chatbot do inside SAP Business One?",
+  //   answer:
+  //     "Authorised staff, field reps or dealers can ask for live stock across warehouses, check overdue invoices, place repeat orders, or approve documents via WhatsApp, Web or Teams, synced live with SAP B1.",
+  // },
+  // {
+  //   question: "Does the chatbot connect securely to live SAP B1 / HANA data?",
+  //   answer:
+  //     "Yes. Every query runs through authenticated, role-scoped SAP Service Layer endpoints with strict access control, so users only see data permitted for their role.",
+  // },
+  // {
+  //   question: "Which channels does the chatbot support?",
+  //   answer:
+  //     "WhatsApp Business, company websites, Microsoft Teams, Slack and custom internal portals.",
+  // },
 ];
 
 export const HOW_STEPS = [

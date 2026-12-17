@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { format } from "date-fns";
 import { getAllCasestudy } from "@/services/casestudy.service";
 import { CaseStudyItem } from "@/services/models/casestudy.models";
 import { getAllBlogs } from "@/services/blog.service";
 import { BlogItem } from "@/services/models/blog.models";
-import { CLIENT_STORIES } from "./LandingData";
+import ClientTestimonialsBlock from "./ClientTestimonialsBlock";
 
 function pickImageUrl(imgs?: string | string[] | null): string {
   if (Array.isArray(imgs) && imgs[0]) return imgs[0];
@@ -16,22 +16,15 @@ function pickImageUrl(imgs?: string | string[] | null): string {
 }
 
 export default function LandingStoriesAndInsights() {
-  const [openIdx, setOpenIdx] = useState(0);
   const [activeTab, setActiveTab] = useState<"cases" | "blogs">("cases");
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [inViewInsights, setInViewInsights] = useState(false);
+  const insightsRef = useRef<HTMLDivElement>(null);
+
   const [caseStudies, setCaseStudies] = useState<CaseStudyItem[]>([]);
   const [blogs, setBlogs] = useState<BlogItem[]>([]);
   const [loadingInsights, setLoadingInsights] = useState(true);
-
-  // Sync story index when clicked from Clients navbar mega-menu
-  useEffect(() => {
-    const onSelectStory = (e: Event) => {
-      const idx = (e as CustomEvent<number>).detail;
-      if (typeof idx === "number") setOpenIdx(idx);
-    };
-    window.addEventListener("techative:select-story", onSelectStory);
-    return () =>
-      window.removeEventListener("techative:select-story", onSelectStory);
-  }, []);
 
   // Load live Case Studies & Blogs from API without altering existing backend contracts
   useEffect(() => {
@@ -40,22 +33,16 @@ export default function LandingStoriesAndInsights() {
       try {
         setLoadingInsights(true);
         const [caseRes, blogRes] = await Promise.allSettled([
-          getAllCasestudy({ page: "1", size: "3" }),
-          getAllBlogs({ page: "1", size: "3" }),
+          getAllCasestudy({ page: "1", size: "5" }),
+          getAllBlogs({ page: "1", size: "5" }),
         ]);
 
         if (!active) return;
 
-        if (
-          caseRes.status === "fulfilled" &&
-          caseRes.value?.data?.status
-        ) {
+        if (caseRes.status === "fulfilled" && caseRes.value?.data?.status) {
           setCaseStudies(caseRes.value.data.data.items ?? []);
         }
-        if (
-          blogRes.status === "fulfilled" &&
-          blogRes.value?.data?.status
-        ) {
+        if (blogRes.status === "fulfilled" && blogRes.value?.data?.status) {
           setBlogs(blogRes.value.data.data.items ?? []);
         }
       } finally {
@@ -68,168 +55,99 @@ export default function LandingStoriesAndInsights() {
     };
   }, []);
 
-  // Match client story button to a live case study ID if available in API
-  const resolveCaseStudyHref = (clientName: string, fallback: string) => {
-    const keyword = clientName.split(" ")[0].toLowerCase();
-    const match = caseStudies.find((c) =>
-      `${c.heading} ${Array.isArray(c.subheading) ? c.subheading.join(" ") : ""}`
-        .toLowerCase()
-        .includes(keyword),
+  const currentItems =
+    activeTab === "cases"
+      ? caseStudies.map((c) => ({
+          id: c.id,
+          href: `/insights/case-studies/${c.id}`,
+          img: pickImageUrl(c.images),
+          date: c.created_at
+            ? format(new Date(c.created_at), "MMM d, yyyy")
+            : "Case Study",
+          title: c.heading,
+          desc: Array.isArray(c.subheading)
+            ? c.subheading[0] || ""
+            : String(c.subheading || ""),
+          cta: "Read case study →",
+        }))
+      : blogs.map((b) => ({
+          id: b.id,
+          href: `/insights/blog/${b.id}`,
+          img: pickImageUrl(b.images),
+          date: b.created_at
+            ? format(new Date(b.created_at), "MMM d, yyyy")
+            : "Article",
+          title: b.heading,
+          desc: b.description?.[0] || "",
+          cta: "Read article →",
+        }));
+
+  // Reset slide index when switching tabs
+  const handleTabSwitch = (tab: "cases" | "blogs") => {
+    setActiveTab(tab);
+    setSlideIdx(0);
+  };
+
+  // Visibility observer for gentle slider auto-advance
+  useEffect(() => {
+    const el = insightsRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInViewInsights(entry.isIntersecting),
+      { threshold: 0.2 },
     );
-    return match ? `/insights/case-studies/${match.id}` : fallback;
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!inViewInsights || hoverPaused || reduce || currentItems.length <= 1) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setSlideIdx((prev) => (prev + 1) % currentItems.length);
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, [slideIdx, inViewInsights, hoverPaused, currentItems.length]);
+
+  const total = currentItems.length;
+  const stepSlide = (dir: number) => {
+    if (total <= 1) return;
+    setSlideIdx((prev) => (prev + dir + total) % total);
   };
 
   return (
     <section
-      className="lp-stories lp-dark lp-pad"
+      className="lp-stories lp-pad"
       id="stories"
       aria-labelledby="stories-h"
     >
       <div className="lp-wrap">
-        <span className="lp-eyebrow lp-rv">Client testimonials</span>
-        <h2 id="stories-h" className="lp-rv">
-          What our clients achieved with SAP Business One
-        </h2>
-        <p className="lp-lead lp-rv">
-          In their own words, with the outcomes reported in Techative client
-          case studies.
-        </p>
+        <ClientTestimonialsBlock />
 
-        {/* INTERACTIVE ACCORDION TESTIMONIALS */}
-        <div className="lp-acc lp-rv">
-          {CLIENT_STORIES.map((s, i) => {
-            const isOpen = openIdx === i;
-            return (
-              <article
-                key={s.name}
-                className={`lp-story${isOpen ? " open" : ""}`}
-                style={{ "--c": s.c } as React.CSSProperties}
-              >
-                <button
-                  className="strip"
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-label={`Show the ${s.name} story`}
-                  onClick={() => setOpenIdx(i)}
-                >
-                  <span className="lg">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/landing/clients/${s.logo}`} alt="" />
-                  </span>
-                  {s.res && <span className="tagr">Case study</span>}
-                  <span className="vt">{s.name}</span>
-                </button>
-
-                <div className="body">
-                  <div className="top">
-                    <span className="lg2">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`/landing/clients/${s.logo}`}
-                        alt={`${s.name} logo`}
-                      />
-                    </span>
-                    <span className="kpi">{s.kpi}</span>
-                  </div>
-
-                  {s.q ? (
-                    <q>{s.q}</q>
-                  ) : (
-                    <p className="nq">
-                      {s.name} has no published quote yet. These are the outcomes
-                      from its Techative case study.
-                    </p>
-                  )}
-
-                  {s.res && (
-                    <div className="lp-res">
-                      <h4>
-                        <svg>
-                          <use href="#i-trend" />
-                        </svg>
-                        Case study results
-                      </h4>
-                      <ul>
-                        {s.res.map(([pct, label, val]) => (
-                          <li key={label}>
-                            <span className="lp-gauge">
-                              <svg viewBox="0 0 66 66">
-                                <circle className="bg" cx="33" cy="33" r="28" />
-                                <circle
-                                  className="fg"
-                                  cx="33"
-                                  cy="33"
-                                  r="28"
-                                  style={{ "--v": val } as React.CSSProperties}
-                                />
-                              </svg>
-                              <b>{pct}</b>
-                            </span>
-                            <span>{label}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {s.cs?.t && (
-                        <p className="cst">
-                          Case study: <b>{s.cs.t}</b>
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  <div className="who">
-                    <span>
-                      <b>{s.name}</b>
-                      <span>{s.role}</span>
-                    </span>
-                    {s.cs ? (
-                      <Link
-                        className="lp-link cs-link"
-                        href={resolveCaseStudyHref(s.name, s.cs.href)}
-                      >
-                        Read the case study
-                        <svg>
-                          <use href="#i-arrow" />
-                        </svg>
-                      </Link>
-                    ) : (
-                      <span className="ver">
-                        <svg>
-                          <use href="#i-shield" />
-                        </svg>
-                        Verified SAP B1 client
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* LIVE API CASE STUDIES & BLOGS SHOWCASE */}
-        <div id="insights" className="lp-insights-strip">
+        {/* LIVE API CASE STUDIES & BLOGS — AUTHKIT OBSIDIAN GLASSMORPHIC DEPTH SLIDER */}
+        <div
+          id="insights"
+          ref={insightsRef}
+          className="lp-insights-strip"
+          onMouseEnter={() => setHoverPaused(true)}
+          onMouseLeave={() => setHoverPaused(false)}
+        >
           <div className="lp-insights-head">
             <div>
               <span className="lp-eyebrow">Insights &amp; Outcomes</span>
               <h3>Case Studies &amp; ERP Blogs</h3>
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                flexWrap: "wrap",
-              }}
-            >
+            <div className="lp-insights-head-acts">
               <div className="lp-insights-tabs" role="tablist">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === "cases"}
                   className={activeTab === "cases" ? "on" : ""}
-                  onClick={() => setActiveTab("cases")}
+                  onClick={() => handleTabSwitch("cases")}
                 >
                   Case Studies
                 </button>
@@ -238,7 +156,7 @@ export default function LandingStoriesAndInsights() {
                   role="tab"
                   aria-selected={activeTab === "blogs"}
                   className={activeTab === "blogs" ? "on" : ""}
-                  onClick={() => setActiveTab("blogs")}
+                  onClick={() => handleTabSwitch("blogs")}
                 >
                   Blogs
                 </button>
@@ -261,103 +179,127 @@ export default function LandingStoriesAndInsights() {
           </div>
 
           {loadingInsights ? (
-            <div className="lp-ins-grid">
-              {[0, 1, 2].map((skeleton) => (
-                <div
-                  key={skeleton}
-                  className="lp-ins-card"
-                  style={{ minHeight: 280, opacity: 0.45 }}
-                />
-              ))}
-            </div>
-          ) : activeTab === "cases" ? (
-            caseStudies.length === 0 ? (
+            <div className="lp-ak-stage">
               <div
-                className="lp-ins-card"
-                style={{ padding: 28, textAlign: "center" }}
-              >
-                <p>
-                  No published case studies yet.{" "}
-                  <Link className="lp-link" href="/insights/case-studies">
-                    Open Case Studies page
-                  </Link>
-                </p>
-              </div>
-            ) : (
-              <div className="lp-ins-grid">
-                {caseStudies.map((c) => (
-                  <Link
-                    key={c.id}
-                    href={`/insights/case-studies/${c.id}`}
-                    className="lp-ins-card"
-                  >
-                    <div className="lp-ins-img">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={pickImageUrl(c.images)}
-                        alt={c.heading}
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="lp-ins-body">
-                      <span className="lp-ins-date">
-                        {c.created_at
-                          ? format(new Date(c.created_at), "MMM d, yyyy")
-                          : "Case Study"}
-                      </span>
-                      <h4>{c.heading}</h4>
-                      <p>
-                        {Array.isArray(c.subheading)
-                          ? c.subheading[0] || ""
-                          : String(c.subheading || "")}
-                      </p>
-                      <span className="lp-ins-more">Read case study →</span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )
-          ) : blogs.length === 0 ? (
+                className="lp-ak-card is-center"
+                style={{ opacity: 0.45, pointerEvents: "none" }}
+              />
+            </div>
+          ) : total === 0 ? (
             <div
-              className="lp-ins-card"
-              style={{ padding: 28, textAlign: "center" }}
+              className="lp-ak-card is-center"
+              style={{
+                position: "relative",
+                transform: "none",
+                marginInline: "auto",
+                padding: 28,
+                textAlign: "center",
+              }}
             >
               <p>
-                No blogs available right now.{" "}
-                <Link className="lp-link" href="/insights/blog">
-                  Open Blogs page
+                {activeTab === "cases"
+                  ? "No published case studies yet."
+                  : "No blogs available right now."}{" "}
+                <Link
+                  className="lp-link"
+                  href={
+                    activeTab === "cases"
+                      ? "/insights/case-studies"
+                      : "/insights/blog"
+                  }
+                >
+                  Open archive →
                 </Link>
               </p>
             </div>
           ) : (
-            <div className="lp-ins-grid">
-              {blogs.map((blog) => (
-                <Link
-                  key={blog.id}
-                  href={`/insights/blog/${blog.id}`}
-                  className="lp-ins-card"
-                >
-                  <div className="lp-ins-img">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={pickImageUrl(blog.images)}
-                      alt={blog.heading}
-                      loading="lazy"
-                    />
+            <>
+              <div className="lp-ak-stage">
+                {currentItems.map((item, idx) => {
+                  const diff = (idx - slideIdx + total) % total;
+                  let posClass = "is-hidden";
+                  if (diff === 0) posClass = "is-center";
+                  else if (total === 2 && diff === 1) posClass = "is-right";
+                  else if (diff === 1) posClass = "is-right";
+                  else if (diff === total - 1) posClass = "is-left";
+
+                  const isCenter = posClass === "is-center";
+
+                  return (
+                    <article
+                      key={`${activeTab}-${item.id}`}
+                      className={`lp-ak-card ${posClass}`}
+                      onClick={
+                        !isCenter && (posClass === "is-left" || posClass === "is-right")
+                          ? () => setSlideIdx(idx)
+                          : undefined
+                      }
+                    >
+                      <span className="lp-ak-pin tl" aria-hidden="true" />
+                      <span className="lp-ak-pin tr" aria-hidden="true" />
+                      <span className="lp-ak-pin bl" aria-hidden="true" />
+                      <span className="lp-ak-pin br" aria-hidden="true" />
+
+                      <div className="lp-ak-img">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.img}
+                          alt={item.title}
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <div className="lp-ak-body">
+                        <span className="lp-ak-date">{item.date}</span>
+                        <h4>{item.title}</h4>
+                        <p>{item.desc}</p>
+                        {isCenter ? (
+                          <Link href={item.href} className="lp-ak-cta">
+                            {item.cta}
+                          </Link>
+                        ) : (
+                          <span className="lp-ak-cta muted">{item.cta}</span>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {total > 1 && (
+                <div className="lp-ak-controls">
+                  <button
+                    type="button"
+                    className="lp-ak-nav"
+                    aria-label="Previous slide"
+                    onClick={() => stepSlide(-1)}
+                  >
+                    ‹
+                  </button>
+                  <div className="lp-ak-dots" role="tablist" aria-label="Slides">
+                    {currentItems.map((it, i) => (
+                      <button
+                        key={`dot-${it.id}`}
+                        type="button"
+                        role="tab"
+                        aria-label={`Go to slide ${i + 1}`}
+                        aria-selected={i === slideIdx}
+                        className={i === slideIdx ? "on" : ""}
+                        onClick={() => setSlideIdx(i)}
+                      />
+                    ))}
                   </div>
-                  <div className="lp-ins-body">
-                    <span className="lp-ins-date">
-                      {blog.created_at
-                        ? format(new Date(blog.created_at), "MMM d, yyyy")
-                        : "Article"}
-                    </span>
-                    <h4>{blog.heading}</h4>
-                    <p>{blog.description?.[0] || ""}</p>
-                    <span className="lp-ins-more">Read article →</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+                  <button
+                    type="button"
+                    className="lp-ak-nav"
+                    aria-label="Next slide"
+                    onClick={() => stepSlide(1)}
+                  >
+                    ›
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

@@ -64,15 +64,15 @@ function LogoPill({ logo, index }: { logo: ClientLogo; index: number }) {
       style={{ animationDelay: `${(index % 5) * -0.7}s` }}
       className="animate-wave group-hover/row:[animation-play-state:paused] shrink-0 transition-all duration-300 group-hover/track:opacity-50 group-hover/track:scale-[0.96] hover:!opacity-100 hover:!scale-110 hover:!-translate-y-1.5 hover:z-20"
     >
-      <div className="logo-pill-shimmer flex items-center gap-3 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white border border-blue-200/90 shadow-[0_6px_16px_-4px_rgba(15,23,42,0.10),0_3px_8px_-2px_rgba(29,78,216,0.14)] hover:border-brand-cobalt hover:shadow-[0_14px_28px_-6px_rgba(29,78,216,0.28),0_4px_12px_-2px_rgba(14,165,233,0.18)] transition-all duration-300">
-        <div className="relative w-24 h-12 sm:w-32 sm:h-16 shrink-0">
+      <div className="logo-pill-shimmer flex items-center gap-3 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-br from-white/95 to-slate-50/90 backdrop-blur-md border border-blue-200/80 shadow-[0_8px_20px_-6px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] hover:border-brand-cobalt/70 hover:shadow-[0_16px_32px_-8px_rgba(29,78,216,0.32),0_4px_14px_-2px_rgba(14,165,233,0.22)] transition-all duration-300">
+        <div className="relative w-24 h-12 sm:w-32 sm:h-16 shrink-0 rounded-lg bg-white p-1.5 border border-slate-100">
           <Image
             src={logo.src}
             alt={'Client Logo'}
             fill
             sizes="76px"
             quality={100}
-            className="object-contain"
+            className="object-contain mix-blend-multiply p-1"
             unoptimized={isExternal}
           />
         </div>

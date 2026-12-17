@@ -23,6 +23,7 @@ import {
 import Reveal from "@/components/animation/Reveal";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import { trackEvent } from "@/lib/analytics";
+import { OFFICE_ADDRESS, OFFICE_MAP_URL } from "@/components/landing/LandingData";
 import { submitContactTeam } from "@/lib/submitContact";
 import { getAllFaq } from "@/services/faq.service";
 import { FaqItem } from "@/services/models/faq.models";
@@ -190,12 +191,12 @@ export default function FaqAndContactSection() {
                     </span>
                   </a>
                   <a
-                    href="mailto:karthick@techative.in"
+                    href="mailto:info@techative.in"
                     className="flex items-center gap-2 rounded-xl bg-white/15 border border-white/25 px-2.5 py-2 backdrop-blur-md"
                   >
                     <Mail className="w-3.5 h-3.5 text-cyan-200 shrink-0" />
                     <span className="text-[11px] font-bold text-white truncate">
-                      karthick@techative.in
+                      info@techative.in
                     </span>
                   </a>
                 </div>
@@ -256,7 +257,7 @@ export default function FaqAndContactSection() {
 
                   <div className="group flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/15 hover:bg-white/20 border border-white/25 hover:border-white/45 backdrop-blur-md shadow-sm transition-all duration-200">
                     <a
-                      href="mailto:karthick@techative.in"
+                      href="mailto:info@techative.in"
                       className="flex items-center gap-2.5 min-w-0 flex-1"
                     >
                       <div className="w-8 h-8 rounded-lg bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
@@ -267,7 +268,7 @@ export default function FaqAndContactSection() {
                           Email Us
                         </p>
                         <p className="text-xs sm:text-sm font-bold text-white truncate">
-                          karthick@techative.in
+                          info@techative.in
                         </p>
                       </div>
                     </a>
@@ -276,7 +277,7 @@ export default function FaqAndContactSection() {
                       <button
                         type="button"
                         onClick={(e) =>
-                          handleCopy(e, "email", "karthick@techative.in")
+                          handleCopy(e, "email", "info@techative.in")
                         }
                         aria-label="Copy email address"
                         className="inline-flex items-center gap-1 rounded-lg bg-white/15 hover:bg-white/25 px-2 py-1 text-[11px] font-medium text-white transition cursor-pointer"
@@ -294,7 +295,7 @@ export default function FaqAndContactSection() {
                         )}
                       </button>
                       <a
-                        href="mailto:karthick@techative.in"
+                        href="mailto:info@techative.in"
                         aria-label="Email Techative"
                         className="p-1 text-sky-100 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                       >
@@ -303,19 +304,25 @@ export default function FaqAndContactSection() {
                     </div>
                   </div>
 
-                  <div className="hidden sm:flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.12] border border-white/20 backdrop-blur-md shadow-sm">
+                  <a
+                    href={OFFICE_MAP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Navigate to Techative Solutions on Google Maps"
+                    className="hidden sm:flex items-start gap-2.5 p-2.5 rounded-xl bg-white/[0.12] hover:bg-white/20 border border-white/20 backdrop-blur-md shadow-sm transition"
+                  >
                     <div className="w-8 h-8 rounded-lg bg-white/20 border border-white/30 flex items-center justify-center shrink-0">
                       <MapPin className="w-4 h-4 text-white" />
                     </div>
                     <div>
                       <p className="text-[11px] text-sky-100/90 leading-tight">
-                        Chennai HQ
+                        Chennai HQ · View Map
                       </p>
                       <p className="text-xs font-medium text-white leading-snug">
-                        11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016
+                        {OFFICE_ADDRESS}
                       </p>
                     </div>
-                  </div>
+                  </a>
                 </div>
               </div>
 
@@ -326,7 +333,7 @@ export default function FaqAndContactSection() {
                   15+ Yrs SAP Partner
                 </span>
                 <span className="text-white/40">•</span>
-                <span>200+ Live Rollouts</span>
+                <span>400+ Live Rollouts</span>
                 <span className="text-white/40">•</span>
                 <span>NDA Protected</span>
               </div>

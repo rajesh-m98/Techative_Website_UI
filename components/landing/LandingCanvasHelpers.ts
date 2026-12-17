@@ -139,3 +139,122 @@ export function startWave(
     }
   });
 }
+
+/**
+ * Architectural 3D isometric subdivided wireframe cube lattice (Image 11 aesthetic).
+ * Renders crisp intersecting structural lines, glowing vertex cross-nodes, and floating dust.
+ */
+export function startWireframeCube(canvas: HTMLCanvasElement): () => void {
+  const small =
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 720px)").matches;
+  const sub = small ? 2 : 3;
+
+  // Build unit cube lattice vertices & axis-aligned interior/exterior struts
+  const verts: [number, number, number][] = [];
+  const edges: [number, number][] = [];
+  const idx = (ix: number, iy: number, iz: number) =>
+    ix * (sub + 1) * (sub + 1) + iy * (sub + 1) + iz;
+
+  for (let x = 0; x <= sub; x++) {
+    for (let y = 0; y <= sub; y++) {
+      for (let z = 0; z <= sub; z++) {
+        verts.push([
+          (x / sub - 0.5) * 2,
+          (y / sub - 0.5) * 2,
+          (z / sub - 0.5) * 2,
+        ]);
+        const isShell =
+          x === 0 || x === sub || y === 0 || y === sub || z === 0 || z === sub;
+        if (!isShell) continue;
+        if (x < sub && (y === 0 || y === sub || z === 0 || z === sub)) {
+          edges.push([idx(x, y, z), idx(x + 1, y, z)]);
+        }
+        if (y < sub && (x === 0 || x === sub || z === 0 || z === sub)) {
+          edges.push([idx(x, y, z), idx(x, y + 1, z)]);
+        }
+        if (z < sub && (x === 0 || x === sub || y === 0 || y === sub)) {
+          edges.push([idx(x, y, z), idx(x, y, z + 1)]);
+        }
+      }
+    }
+  }
+
+  let motes: { x: number; y: number; r: number; a: number; sp: number }[] = [];
+
+  return startCanvasLoop(
+    canvas,
+    (ctx, w, h, t) => {
+      ctx.clearRect(0, 0, w, h);
+
+      // Ambient micro-dust motes
+      for (const m of motes) {
+        const pulse = 0.4 + 0.6 * Math.sin(t * m.sp + m.x);
+        ctx.fillStyle = `rgba(186, 230, 253, ${m.a * pulse})`;
+        ctx.fillRect(m.x, m.y, m.r, m.r);
+      }
+
+      const cx = w * 0.5;
+      const cy = h * 0.52;
+      const scale = Math.min(w, h) * (small ? 0.3 : 0.27);
+      const ax = 0.58 + Math.sin(t * 0.32) * 0.14;
+      const ay = t * 0.35;
+      const cosX = Math.cos(ax);
+      const sinX = Math.sin(ax);
+      const cosY = Math.cos(ay);
+      const sinY = Math.sin(ay);
+
+      const proj: { x: number; y: number; z: number }[] = verts.map(
+        ([vx, vy, vz]) => {
+          const x1 = vx * cosY - vz * sinY;
+          const z1 = vx * sinY + vz * cosY;
+          const y2 = vy * cosX - z1 * sinX;
+          const z2 = vy * sinX + z1 * cosX;
+          const p = 3.8 / (3.8 - z2);
+          return { x: cx + x1 * scale * p, y: cy + y2 * scale * p, z: z2 };
+        },
+      );
+
+      // Precision wireframe segments weighted by z-depth
+      ctx.lineWidth = 1;
+      for (const [i, j] of edges) {
+        const a = proj[i];
+        const b = proj[j];
+        const depth = Math.max(0.05, Math.min(0.42, (a.z + b.z + 2.4) * 0.085));
+        ctx.strokeStyle = `rgba(186, 230, 253, ${depth})`;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      // Luminous specular glints at forward cube corners
+      for (let k = 0; k < verts.length; k++) {
+        const [vx, vy, vz] = verts[k];
+        const corner =
+          Math.abs(vx) === 1 && Math.abs(vy) === 1 && Math.abs(vz) === 1;
+        if (!corner) continue;
+        const p = proj[k];
+        if (p.z < -0.1) continue;
+        const glow = Math.min(0.85, 0.25 + (p.z + 0.3) * 0.35);
+        const rad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 12);
+        rad.addColorStop(0, `rgba(224, 242, 254, ${glow})`);
+        rad.addColorStop(0.4, `rgba(56, 189, 248, ${glow * 0.45})`);
+        rad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = rad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 12, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    },
+    (w, h) => {
+      motes = Array.from({ length: small ? 28 : 65 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.6,
+        a: Math.random() * 0.35 + 0.08,
+        sp: Math.random() * 1.6 + 0.4,
+      }));
+    },
+  );
+}

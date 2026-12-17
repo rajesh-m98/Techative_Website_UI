@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import {
-  BROCHURE_URL,
+  // BROCHURE_URL,
   SUPPORT_PORTAL_URL,
 } from "@/components/landing/LandingData";
 
@@ -105,7 +105,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
     }
   };
 
-  const contactHref = isHome ? "#contact" : "/contact";
+  const contactHref = "/contact";
 
   return (
     <>
@@ -256,8 +256,8 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                     <div className="lp-mega-intro">
                       <h3>Services</h3>
                       <p>
-                        One partner for ERP, warehouse, point of sale and AI on
-                        SAP Business One.
+                        One partner for ERP, warehouse integration and Power BI
+                        analytics on SAP Business One.
                       </p>
                       <Link
                         className="lp-link"
@@ -307,7 +307,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                           </span>
                         </span>
                       </Link>
-                      <Link
+                      {/* <Link
                         className="lp-mega-item"
                         href="/services/chatbot-development"
                         onClick={closeAll}
@@ -321,7 +321,8 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                           <b>AI Chatbot for SAP</b>
                           <span>Live SAP data on WhatsApp, Web and Teams</span>
                         </span>
-                      </Link>
+                      </Link> */}
+                      {/* Commented out Retail & Hybrid POS link per request — replaced with Power BI Dashboard
                       <Link
                         className="lp-mega-item"
                         href="/industries/retail-erp"
@@ -336,6 +337,24 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                           <b>Retail &amp; Hybrid POS</b>
                           <span>
                             Online and hybrid billing synced to SAP B1
+                          </span>
+                        </span>
+                      </Link>
+                      */}
+                      <Link
+                        className="lp-mega-item"
+                        href="/services/power-bi"
+                        onClick={closeAll}
+                      >
+                        <span className="lp-ico">
+                          <svg>
+                            <use href="#i-powerbi" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Power BI Dashboard</b>
+                          <span>
+                            Live KPIs, margin trends &amp; stock analytics on SAP B1
                           </span>
                         </span>
                       </Link>
@@ -365,12 +384,12 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                       >
                         <span className="lp-ico">
                           <svg>
-                            <use href="#i-play" />
+                            <use href="#i-layers" />
                           </svg>
                         </span>
                         <span>
                           <b>Platform guide</b>
-                          <span>Watch the product walkthroughs</span>
+                          <span>Explore the product suites</span>
                         </span>
                       </Link>
                     </div>
@@ -555,11 +574,13 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                 </Link>
               </li>
 
+              {/* Commented out Careers nav link per request
               <li>
                 <Link className="lp-nav-btn" href="/careers" onClick={closeAll}>
                   Careers
                 </Link>
               </li>
+              */}
 
               <li>
                 <Link
@@ -575,6 +596,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
 
           {/* ACTIONS */}
           <div className="lp-hdr-cta">
+            {/* Commented out Brochure download button per request
             <a
               href={BROCHURE_URL}
               download="Techative-Brochure.pdf"
@@ -592,6 +614,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
               </svg>
               Brochure
             </a>
+            */}
 
             <a
               href={SUPPORT_PORTAL_URL}
@@ -684,14 +707,17 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
             <Link href="/services/wms-integration" onClick={closeAll}>
               WMS Integration
             </Link>
-            <Link href="/services/chatbot-development" onClick={closeAll}>
+            {/* <Link href="/services/chatbot-development" onClick={closeAll}>
               AI Chatbot for SAP
-            </Link>
-            <Link href="/industries/retail-erp" onClick={closeAll}>
+            </Link> */}
+            {/* <Link href="/industries/retail-erp" onClick={closeAll}>
               Retail &amp; Hybrid POS
+            </Link> */}
+            <Link href="/services/power-bi" onClick={closeAll}>
+              Power BI Dashboard
             </Link>
             <Link href={isHome ? "#guide" : "/#guide"} onClick={closeAll}>
-              Platform guide videos
+              Platform guide
             </Link>
           </details>
 
@@ -728,9 +754,11 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
           <Link href="/about" onClick={closeAll}>
             About
           </Link>
+          {/* Commented out Careers drawer link per request
           <Link href="/careers" onClick={closeAll}>
             Careers
           </Link>
+          */}
           <Link href={contactHref} onClick={closeAll}>
             Contact
           </Link>
@@ -745,6 +773,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
             >
               Client Support Portal
             </a>
+            {/* Commented out Brochure download button per request
             <a
               href={BROCHURE_URL}
               download="Techative-Brochure.pdf"
@@ -756,6 +785,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
               </svg>
               Download Brochure (PDF)
             </a>
+            */}
             <Link
               href={contactHref}
               onClick={closeAll}

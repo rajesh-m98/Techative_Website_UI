@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Bot,
+  // Bot,
   Boxes,
   Database,
   Headphones,
@@ -38,12 +38,12 @@ const capabilities = [
     desc: "Bidirectional SAP B1 ↔ WMS sync covering GRN, barcode bin putaway, wave picking, FIFO & dispatch.",
     href: "/services/wms-integration",
   },
-  {
-    icon: Bot,
-    title: "AI Chatbot for SAP",
-    desc: "Conversational WhatsApp, Web & Teams copilot for live SAP stock, invoices, orders & approvals.",
-    href: "/services/chatbot-development",
-  },
+  // {
+  //   icon: Bot,
+  //   title: "AI Chatbot for SAP",
+  //   desc: "Conversational WhatsApp, Web & Teams copilot for live SAP stock, invoices, orders & approvals.",
+  //   href: "/services/chatbot-development",
+  // },
   {
     icon: Store,
     title: "Omnichannel Retail POS",
@@ -103,16 +103,16 @@ export default function SolutionsBento() {
               sub: "Barcode & Bin Sync",
               href: "/services/wms-integration",
             },
-            {
+            /* {
               icon: Bot,
               title: "AI Chatbot for SAP",
               sub: "WhatsApp & Teams",
               href: "/services/chatbot-development",
-            },
+            }, */
             {
               icon: Store,
               title: "Retail & Hybrid POS",
-              sub: "200+ Live Outlets",
+              sub: "400+ Live Outlets",
               href: "/industries/retail-erp",
             },
           ].map((m) => {

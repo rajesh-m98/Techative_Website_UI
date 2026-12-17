@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { BROCHURE_URL } from "./LandingData";
+// import { BROCHURE_URL } from "./LandingData";
 import { startStarfield, startWave } from "./LandingCanvasHelpers";
 
 export default function LandingHero() {
@@ -92,14 +92,16 @@ export default function LandingHero() {
             in India
           </h1>
 
+          {/* Original: ERP with real-time WMS integration and an AI chatbot for SAP. 15+ years and 30+ clients, live across 200+ retail stores. */}
           <p className="sub">
-            ERP with real-time WMS integration and an AI chatbot for SAP. 15+
-            years and 30+ clients, live across 200+ retail stores.
+            ERP with real-time WMS integration and hybrid POS for SAP. 15+ years
+            of excellence &amp; expertise across 30+ clients and 400+ live
+            retail stores.
           </p>
 
           <div className="ctas">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={() =>
                 trackEvent("cta_click", {
                   cta_name: "Book a free demo",
@@ -112,26 +114,29 @@ export default function LandingHero() {
               <svg className="arr">
                 <use href="#i-arrow" />
               </svg>
-            </a>
+            </Link>
 
             <a
               href="#guide"
               onClick={() =>
                 trackEvent("cta_click", {
-                  cta_name: "Watch platform guide",
+                  cta_name: "Explore platform guide",
                   location: "hero",
                 })
               }
               className="lp-btn lp-btn-ghost"
             >
+              {/* Commented out video play badge per request
               <span className="play">
                 <svg>
                   <use href="#i-play" />
                 </svg>
               </span>
-              Watch platform guide
+              */}
+              Explore platform guide
             </a>
 
+            {/* Commented out Brochure download per request
             <a
               href={BROCHURE_URL}
               download="Techative-Brochure.pdf"
@@ -148,6 +153,7 @@ export default function LandingHero() {
               </svg>
               Download Brochure
             </a>
+            */}
           </div>
 
           <nav className="lp-quick" aria-label="Solutions">
@@ -155,7 +161,7 @@ export default function LandingHero() {
             <Link href="/industries/manufacturing-erp">Manufacturing</Link>
             <Link href="/industries/apparel-erp">Apparel</Link>
             <Link href="/services/wms-integration">WMS</Link>
-            <Link href="/services/chatbot-development">AI chatbot</Link>
+            {/* <Link href="/services/chatbot-development">AI chatbot</Link> */}
           </nav>
         </div>
 
@@ -208,10 +214,16 @@ export default function LandingHero() {
               WMS Integration<small>Barcode &amp; bin sync</small>
             </span>
           </span>
-          <span className="tag t3">
+          {/* <span className="tag t3">
             <i />
             <span>
               AI Chatbot for SAP<small>WhatsApp, Web &amp; Teams</small>
+            </span>
+          </span> */}
+          <span className="tag t3">
+            <i />
+            <span>
+              Retail &amp; Hybrid POS<small>400+ live retail stores</small>
             </span>
           </span>
         </div>

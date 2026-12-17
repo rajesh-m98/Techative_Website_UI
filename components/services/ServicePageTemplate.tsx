@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import FaqAccordion from "@/components/common/FaqAccordion";
+import TiltGlassCard from "@/components/common/TiltGlassCard";
 import Reveal from "@/components/animation/Reveal";
 
 export type ServiceCapability = {
@@ -52,8 +53,8 @@ export default function ServicePageTemplate({
       <Header />
 
       <main className="flex-1">
-        {/* DARK ROYAL-BLUE HERO */}
-        <section className="relative z-10 bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-20 pb-7 sm:pt-28 sm:pb-12 overflow-hidden">
+        {/* DARK OBSIDIAN HERO */}
+        <section className="relative z-10 bg-[radial-gradient(ellipse_at_top,#0b1738,#040917_75%)] text-white border-b border-sky-400/20 pt-20 pb-7 sm:pt-28 sm:pb-12 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl"
@@ -81,15 +82,20 @@ export default function ServicePageTemplate({
               </div>
             </div>
 
-            <div className="hidden md:block md:col-span-5 relative h-56 sm:h-68 md:h-72 rounded-2xl overflow-hidden border border-sky-400/30 shadow-[0_20px_50px_-12px_rgba(2,8,23,0.7)] bg-[#061332]">
-              <Image
-                src={heroImage}
-                alt={heroImageAlt}
-                fill
-                className="object-cover"
-                unoptimized={unoptimizedImage}
-              />
-            </div>
+            <TiltGlassCard
+              variant="obsidian"
+              className="hidden md:block md:col-span-5 rounded-2xl"
+            >
+              <div className="relative h-56 sm:h-68 md:h-72 w-full">
+                <Image
+                  src={heroImage}
+                  alt={heroImageAlt}
+                  fill
+                  className="object-cover"
+                  unoptimized={unoptimizedImage}
+                />
+              </div>
+            </TiltGlassCard>
           </div>
         </section>
 
@@ -124,7 +130,7 @@ export default function ServicePageTemplate({
               ))}
             </div>
 
-            {/* DESKTOP CAPABILITIES GRID (UNCHANGED) */}
+            {/* DESKTOP CAPABILITIES GRID WITH 3D TILT GLASSMORPHISM */}
             <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {capabilities.map((c, idx) => (
                 <Reveal
@@ -133,7 +139,10 @@ export default function ServicePageTemplate({
                   delay={idx * 0.06}
                   className="h-full"
                 >
-                  <div className="h-full group p-5 sm:p-6 rounded-2xl border border-blue-200/80 bg-white card-elevated card-elevated-hover card-accent-top hover:border-brand-cobalt/50">
+                  <TiltGlassCard
+                    variant="light"
+                    className="h-full group p-5 sm:p-6 rounded-2xl"
+                  >
                     <div className="w-11 h-11 rounded-xl bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center mb-3.5 group-hover:bg-brand-cobalt group-hover:text-white group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 [&>svg]:w-5 [&>svg]:h-5">
                       {c.icon}
                     </div>
@@ -143,8 +152,70 @@ export default function ServicePageTemplate({
                     <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
                       {c.desc}
                     </p>
-                  </div>
+                  </TiltGlassCard>
                 </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* OBSIDIAN DELIVERY FLOW BAND (MATCHING HOME RHYTHM) */}
+        <section className="relative z-10 py-8 sm:py-14 bg-[radial-gradient(ellipse_at_top,#09142f,#040814_78%)] text-white border-b border-white/10 overflow-hidden">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+              <div>
+                <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">
+                  How We Deliver
+                </span>
+                <h2 className="text-xl sm:text-3xl font-bold text-white">
+                  Consultation to Long-Term Optimization
+                </h2>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-cyan-300 hover:text-white transition"
+              >
+                Book a tailored walkthrough
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                [
+                  "01",
+                  "Free Consulting & Demo",
+                  "Map pain points first and watch SAP B1 running scenarios from your business.",
+                ],
+                [
+                  "02",
+                  "Process Blueprinting",
+                  "Clean data migration plan, GST alignment, and multi-branch approval architecture.",
+                ],
+                [
+                  "03",
+                  "Integration & Go-Live",
+                  "Real-time SAP Service Layer connectors, barcode WMS scanning, and store rollout.",
+                ],
+                [
+                  "04",
+                  "Dedicated SLA Support",
+                  "Continuous add-ons, performance tuning, and L1/L2/L3 functional helpdesk.",
+                ],
+              ].map(([step, heading, copy]) => (
+                <TiltGlassCard
+                  key={step}
+                  variant="obsidian"
+                  className="rounded-2xl p-5"
+                >
+                  <span className="inline-block text-xs font-extrabold tracking-widest text-cyan-300 mb-2">
+                    {step}
+                  </span>
+                  <h3 className="text-base font-bold text-white">{heading}</h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                    {copy}
+                  </p>
+                </TiltGlassCard>
               ))}
             </div>
           </div>

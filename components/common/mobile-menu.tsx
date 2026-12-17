@@ -109,13 +109,13 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
             >
               SAP Business One
             </Link>
-            <Link
+            {/* <Link
               href="/services/chatbot-development"
               onClick={close}
               className="hover:text-sky-300 transition"
             >
               AI Chatbot for SAP
-            </Link>
+            </Link> */}
             <Link
               href="/services/wms-integration"
               onClick={close}
@@ -157,6 +157,7 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
             Case Studies
           </Link>
 
+          {/* Commented out Careers mobile menu link per request
           <Link
             href="/careers"
             onClick={close}
@@ -164,6 +165,7 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
           >
             Careers
           </Link>
+          */}
         </nav>
       </div>
 

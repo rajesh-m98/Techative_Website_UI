@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
+import TiltGlassCard from "@/components/common/TiltGlassCard";
 import Reveal from "@/components/animation/Reveal";
 
 export type IndustryStat = {
@@ -70,8 +71,8 @@ export default function IndustryPageTemplate({
       <Header />
 
       <main className="flex-1">
-        {/* DARK HERO */}
-        <section className="relative z-10 bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-20 pb-6 sm:pt-28 sm:pb-12 overflow-hidden">
+        {/* DARK OBSIDIAN HERO */}
+        <section className="relative z-10 bg-[radial-gradient(ellipse_at_top,#0b1738,#040917_75%)] text-white border-b border-sky-400/20 pt-20 pb-6 sm:pt-28 sm:pb-12 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl"
@@ -118,16 +119,21 @@ export default function IndustryPageTemplate({
               </div>
             </div>
 
-            <div className="hidden md:block md:col-span-5 relative h-60 sm:h-72 md:h-80 w-full rounded-2xl overflow-hidden border border-sky-400/30 shadow-[0_20px_50px_-12px_rgba(2,8,23,0.7)] bg-[#061332]">
-              <Image
-                src={heroImage}
-                alt={heroImageAlt}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 560px"
-                className="object-cover"
-              />
-            </div>
+            <TiltGlassCard
+              variant="obsidian"
+              className="hidden md:block md:col-span-5 rounded-2xl"
+            >
+              <div className="relative h-60 sm:h-72 md:h-80 w-full">
+                <Image
+                  src={heroImage}
+                  alt={heroImageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="object-cover"
+                />
+              </div>
+            </TiltGlassCard>
           </div>
         </section>
 
@@ -186,7 +192,7 @@ export default function IndustryPageTemplate({
                 ))}
               </div>
 
-              {/* DESKTOP 3-COL GRID (UNCHANGED) */}
+              {/* DESKTOP 3-COL GRID WITH 3D TILT GLASSMORPHISM */}
               <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {activeTab.items.map((item, idx) => (
                   <Reveal
@@ -195,7 +201,10 @@ export default function IndustryPageTemplate({
                     delay={idx * 0.05}
                     className="h-full"
                   >
-                    <div className="h-full group p-5 sm:p-6 rounded-2xl border border-blue-200/80 bg-white card-elevated card-elevated-hover card-accent-top hover:border-brand-cobalt/50">
+                    <TiltGlassCard
+                      variant="light"
+                      className="h-full group p-5 sm:p-6 rounded-2xl"
+                    >
                       <div className="w-11 h-11 rounded-xl bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center mb-3.5 group-hover:bg-brand-cobalt group-hover:text-white group-hover:scale-110 transition-all duration-300 [&>svg]:w-5 [&>svg]:h-5">
                         {item.icon}
                       </div>
@@ -205,7 +214,7 @@ export default function IndustryPageTemplate({
                       <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
                         {item.desc}
                       </p>
-                    </div>
+                    </TiltGlassCard>
                   </Reveal>
                 ))}
               </div>
@@ -213,8 +222,8 @@ export default function IndustryPageTemplate({
           </section>
         )}
 
-        {/* DARK HIGHLIGHTS BAND */}
-        <section className="relative z-10 py-7 sm:py-14 bg-dark-band text-white border-b border-sky-400/15 overflow-hidden">
+        {/* DARK OBSIDIAN HIGHLIGHTS BAND */}
+        <section className="relative z-10 py-7 sm:py-14 bg-[radial-gradient(ellipse_at_top,#09142f,#040814_78%)] text-white border-b border-white/10 overflow-hidden">
           <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             <Reveal className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
               <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">
@@ -246,7 +255,7 @@ export default function IndustryPageTemplate({
               ))}
             </div>
 
-            {/* DESKTOP 4-COL HIGHLIGHTS (UNCHANGED) */}
+            {/* DESKTOP 4-COL HIGHLIGHTS WITH OBSIDIAN GLASS + TILT */}
             <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5">
               {highlights.map((h, idx) => (
                 <Reveal
@@ -255,7 +264,10 @@ export default function IndustryPageTemplate({
                   delay={idx * 0.06}
                   className="h-full"
                 >
-                  <div className="h-full rounded-2xl border border-sky-400/20 bg-white/[0.06] backdrop-blur-lg p-5 hover:-translate-y-1 hover:border-sky-300/55 hover:bg-white/[0.1] transition-all duration-300">
+                  <TiltGlassCard
+                    variant="obsidian"
+                    className="h-full rounded-2xl p-5"
+                  >
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-200 bg-sky-400/15 border border-sky-400/30 px-2.5 py-0.5 rounded-full">
                         {h.badge}
@@ -268,7 +280,7 @@ export default function IndustryPageTemplate({
                     <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
                       {h.desc}
                     </p>
-                  </div>
+                  </TiltGlassCard>
                 </Reveal>
               ))}
             </div>
