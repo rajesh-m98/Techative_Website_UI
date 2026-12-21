@@ -18,7 +18,7 @@ export default function Reveal({
   children,
   variant = "fade-up",
   delay = 0,
-  duration = 0.45,
+  duration = 0.52,
   className = "",
   immediate = false,
 }: RevealProps) {
@@ -32,10 +32,10 @@ export default function Reveal({
     RevealVariant,
     { opacity: number; x?: number; y?: number; scale?: number }
   > = {
-    "fade-up": { opacity: 0, y: 20 },
-    "card-pop": { opacity: 0, y: 22, scale: 0.97 },
-    "slide-left": { opacity: 0, x: -24 },
-    "slide-right": { opacity: 0, x: 24 },
+    "fade-up": { opacity: 0, y: 24 },
+    "card-pop": { opacity: 0, y: 28, scale: 0.96 },
+    "slide-left": { opacity: 0, x: -28 },
+    "slide-right": { opacity: 0, x: 28 },
   };
 
   const target = { opacity: 1, x: 0, y: 0, scale: 1 };
@@ -61,7 +61,7 @@ export default function Reveal({
     <motion.div
       initial={initialByVariant[variant]}
       whileInView={target}
-      viewport={{ once: true, margin: "0px 240px -40px 240px" }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
         duration,
         delay,

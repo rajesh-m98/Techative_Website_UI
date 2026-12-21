@@ -49,7 +49,9 @@ export default function LandingProblemAndServices() {
   const hubSvgRef = useRef<SVGSVGElement>(null);
   const pbarRef = useRef<HTMLElement>(null);
   const platRef = useRef<HTMLElement>(null);
+  const layersRef = useRef<HTMLDivElement>(null);
   const [activeBeat, setActiveBeat] = useState(0);
+  const [layersLock, setLayersLock] = useState(0);
 
   // Build and animate SVG integration hub synced to scroll inside .lp-prob-pin
   useEffect(() => {
@@ -161,23 +163,100 @@ export default function LandingProblemAndServices() {
     );
     ct.textContent = "SAP Business One";
 
-    const nodes = HUB_NODES.map(([label, ic]) => {
+    const drawDoc = (i: number, g: SVGGElement) => {
+      const W = "#ffffff";
+      const L = "#cbd5e1";
+      const T = "#94a3b8";
+      const F = "#e2e8f0";
+      const A = "#2563eb";
+      const ln = (x1: number, y1: number, x2: number, y2: number, c = F, w = 4) =>
+        mk("line", { x1, y1, x2, y2, stroke: c, "stroke-width": w, "stroke-linecap": "round" }, g);
+      const rc = (x: number, y: number, w: number, h: number, f = W, rx = 6, s = L) =>
+        mk("rect", { x, y, width: w, height: h, rx, fill: f, stroke: s, "stroke-width": 1.5 }, g);
+      if (i === 0) {
+        mk("path", { d: "M-34 -50 H34 V44 l-8.5 6 -8.5 -6 -8.5 6 -8.5 -6 -8.5 6 -8.5 -6 -8.5 6 -8.5 -6 Z", fill: W, stroke: L, "stroke-width": 1.5 }, g);
+        ln(-20, -36, 20, -36, T, 3);
+        for (let k = 0; k < 4; k++) {
+          ln(-22, -20 + k * 12, 6, -20 + k * 12);
+          ln(14, -20 + k * 12, 22, -20 + k * 12);
+        }
+        ln(-22, 32, 22, 32, A, 4);
+      } else if (i === 1) {
+        rc(-58, -36, 116, 72);
+        for (let k = 0; k < 22; k++) {
+          mk("rect", { x: -48 + k * 4.4, y: -24, width: k % 3 ? 1.6 : 3, height: 36, fill: "#334155" }, g);
+        }
+        ln(-40, 24, 40, 24, T, 3);
+      } else if (i === 2) {
+        rc(-46, -56, 92, 112);
+        mk("rect", { x: -46, y: -56, width: 92, height: 20, rx: 6, fill: A }, g);
+        const gt = mk("text", { x: 0, y: -42, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "#fff" }, g);
+        gt.textContent = "GSTR-1";
+        for (let k = 0; k < 5; k++) {
+          ln(-34, -22 + k * 14, -6, -22 + k * 14, T, 3);
+          rc(0, -27 + k * 14, 34, 10, "#f8fafc", 2);
+        }
+      } else if (i === 3) {
+        rc(-60, -40, 120, 80);
+        mk("rect", { x: -60, y: -40, width: 120, height: 16, rx: 6, fill: F }, g);
+        [-50, -42, -34].forEach((cx) => mk("circle", { cx, cy: -32, r: 2.5, fill: T }, g));
+        rc(-48, -14, 40, 40, "#f1f5f9", 4, F);
+        ln(0, -8, 46, -8);
+        ln(0, 4, 40, 4);
+        ln(0, 16, 30, 16);
+      } else if (i === 4) {
+        rc(-44, -54, 88, 108);
+        const pt = mk("text", { x: -32, y: -34, "font-size": 12, "font-weight": 800, fill: "#475569" }, g);
+        pt.textContent = "Payslip";
+        for (let k = 0; k < 5; k++) {
+          ln(-32, -16 + k * 13, 0, -16 + k * 13);
+          const rt = mk("text", { x: 30, y: -12 + k * 13, "text-anchor": "end", "font-size": 10, "font-weight": 700, fill: T }, g);
+          rt.textContent = "₹";
+        }
+        ln(-32, 48, 32, 48, A, 3);
+      } else if (i === 5) {
+        mk("path", { d: "M-56 -34 a10 10 0 0 1 10 -10 H40 a10 10 0 0 1 10 10 V2 a10 10 0 0 1 -10 10 H-30 l-14 12 v-12 h-2 a10 10 0 0 1 -10 -10 Z", fill: "#dcfce7", stroke: "#86efac", "stroke-width": 1.5 }, g);
+        ln(-42, -28, 30, -28, "#86efac", 4);
+        ln(-42, -14, 10, -14, "#86efac", 4);
+        mk("path", { d: "M-20 18 H54 a8 8 0 0 1 8 8 V46 a8 8 0 0 1 -8 8 H-20 a8 8 0 0 1 -8 -8 V26 a8 8 0 0 1 8 -8 Z", fill: W, stroke: L, "stroke-width": 1.5 }, g);
+        mk("path", { d: "M-24 22 L17 40 L58 22", fill: "none", stroke: T, "stroke-width": 1.5 }, g);
+      } else if (i === 6) {
+        rc(-60, -42, 120, 84);
+        mk("rect", { x: -60, y: -42, width: 120, height: 14, rx: 6, fill: "#dcfce7" }, g);
+        for (let c = 1; c < 5; c++) ln(-60 + c * 24, -42, -60 + c * 24, 42, F, 1);
+        for (let r = 1; r < 6; r++) ln(-60, -42 + r * 14, 60, -42 + r * 14, F, 1);
+      } else {
+        rc(-38, -52, 76, 104);
+        mk("rect", { x: -10, y: -46, width: 20, height: 6, rx: 3, fill: F }, g);
+        mk("circle", { cx: 0, cy: -14, r: 14, fill: F }, g);
+        ln(-22, 14, 22, 14, T, 4);
+        ln(-16, 28, 16, 28);
+        mk("rect", { x: -38, y: 38, width: 76, height: 14, fill: A, opacity: 0.85 }, g);
+      }
+    };
+
+    const nodes = HUB_NODES.map(([label, ic], di) => {
       const g = mk("g", { class: "nd" }, hs);
+      const doc = mk("g", { class: "doc" }, g);
+      drawDoc(di, doc);
+      const cap = mk("text", { x: 0, y: 76, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#64748b" }, doc);
+      cap.textContent = label;
+      const pill = mk("g", { class: "pill" }, g);
       const box = mk(
         "rect",
         { x: -88, y: -24, width: 176, height: 48, rx: 24, fill: "#fff", "stroke-width": 1.5 },
-        g,
+        pill,
       );
-      mk("circle", { cx: -62, cy: 0, r: 16, fill: "#eef2f7" }, g);
-      const blue = mk("circle", { cx: -62, cy: 0, r: 16, fill: "#1d4ed8" }, g);
-      const u = mk("use", { href: `#${ic}`, x: -70.5, y: -8.5, width: 17, height: 17 }, g);
+      mk("circle", { cx: -62, cy: 0, r: 16, fill: "#eef2f7" }, pill);
+      const blue = mk("circle", { cx: -62, cy: 0, r: 16, fill: "#1d4ed8" }, pill);
+      const u = mk("use", { href: `#${ic}`, x: -70.5, y: -8.5, width: 17, height: 17 }, pill);
       const t = mk(
         "text",
         { x: -38, y: 5, "font-size": 13.5, "font-weight": 700, fill: "#0f172a" },
-        g,
+        pill,
       );
       t.textContent = label;
-      return { g, box, blue, u };
+      return { g, box, blue, u, doc, pill };
     });
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -213,6 +292,8 @@ export default function LandingProblemAndServices() {
           "transform",
           `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)})`,
         );
+        n.doc.setAttribute("opacity", (1 - smoothStep(0, 0.55, c)).toFixed(3));
+        n.pill.setAttribute("opacity", smoothStep(0.3, 0.8, c).toFixed(3));
         n.box.setAttribute(
           "stroke",
           mixColor([203, 213, 225], [147, 197, 253], c),
@@ -298,7 +379,7 @@ export default function LandingProblemAndServices() {
     };
   }, []);
 
-  // Service cards radial hover spotlight
+  // Service cards radial hover spotlight + scroll-lock joint choreography
   useEffect(() => {
     const el = platRef.current;
     if (!el) return;
@@ -310,7 +391,33 @@ export default function LandingProblemAndServices() {
       target.style.setProperty("--my", `${e.clientY - r.top}px`);
     };
     cards.forEach((c) => c.addEventListener("pointermove", onMove));
-    return () => cards.forEach((c) => c.removeEventListener("pointermove", onMove));
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const updateLock = () => {
+      raf = 0;
+      const layersEl = layersRef.current;
+      if (!layersEl) return;
+      if (reduce) {
+        setLayersLock(1);
+        return;
+      }
+      const r = layersEl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      let p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.6)));
+      p = p * p * (3 - 2 * p);
+      setLayersLock(p);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateLock);
+    };
+    updateLock();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cards.forEach((c) => c.removeEventListener("pointermove", onMove));
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   const beats = [
@@ -410,17 +517,22 @@ export default function LandingProblemAndServices() {
       >
         <div className="lp-wrap">
           <span className="lp-eyebrow lp-rv">Services</span>
-          <h2 id="plat-h" className="lp-rv">
+          <h2 id="plat-h" className="lp-split">
             One connected SAP Business One landscape
           </h2>
           {/* Original: SAP B1 keeps the record. Integrations keep stores and warehouses in step. The AI chatbot lets your team act on it from chat. */}
           {/* Original: SAP B1 keeps the record. WMS and Hybrid POS integrations keep your stores and warehouses in real-time step. */}
           <p className="lp-lead lp-rv">
             SAP B1 keeps the record. WMS integration and Power BI dashboards keep
-            your warehouses and leadership in real-time step.
+            warehouses and leadership in step. Nexativ AI lets your team act on
+            it from chat.
           </p>
 
-          <div className="lp-layers">
+          <div
+            ref={layersRef}
+            className={`lp-layers${layersLock > 0.995 ? " locked" : ""}`}
+            style={{ "--lk": layersLock.toFixed(3) } as React.CSSProperties}
+          >
             <div className="lp-col lp-rv">
               <div className="lp-col-h">
                 <b>1</b>Run the business
@@ -452,7 +564,13 @@ export default function LandingProblemAndServices() {
               </article>
             </div>
 
-            <div className="lp-pipe" aria-hidden="true" />
+            <div className="lp-pipe" aria-hidden="true">
+              <span className="lp-pipe-track">
+                <i className="pl" />
+                <i className="pr" />
+              </span>
+              <b className="lp-pipe-joint" />
+            </div>
 
             <div className="lp-col lp-rv lp-d1">
               <div className="lp-col-h">
@@ -518,8 +636,13 @@ export default function LandingProblemAndServices() {
               </article>
             </div>
 
-            {/* Commented out Column 3: AI Chatbot for SAP per request
-            <div className="lp-pipe" aria-hidden="true" />
+            <div className="lp-pipe" aria-hidden="true">
+              <span className="lp-pipe-track">
+                <i className="pl" />
+                <i className="pr" />
+              </span>
+              <b className="lp-pipe-joint" />
+            </div>
 
             <div className="lp-col lp-rv lp-d2">
               <div className="lp-col-h">
@@ -531,26 +654,25 @@ export default function LandingProblemAndServices() {
                     <use href="#i-chat" />
                   </svg>
                 </span>
-                <h3>AI Chatbot for SAP</h3>
+                <h3>Nexativ AI</h3>
                 <p>
-                  A conversational copilot for live SAP stock, pricing,
-                  invoices, orders and approvals, mapped to SAP user
-                  permissions.
+                  Our AI chatbot for SAP: a conversational copilot for live SAP
+                  stock, pricing, invoices, orders and approvals, mapped to SAP
+                  user permissions.
                 </p>
                 <div className="tags">
                   <span>WhatsApp</span>
                   <span>Web</span>
                   <span>Teams</span>
                 </div>
-                <Link className="lp-link" href="/services/chatbot-development">
-                  AI chatbot for SAP Business One
+                <Link className="lp-link" href="/products/nexativ-ai">
+                  Explore Nexativ AI
                   <svg>
                     <use href="#i-arrow" />
                   </svg>
                 </Link>
               </article>
             </div>
-            */}
           </div>
 
           <div className="lp-base lp-rv">

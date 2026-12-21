@@ -8,6 +8,12 @@ import Footer from "@/components/common/footer";
 import FaqAccordion from "@/components/common/FaqAccordion";
 import TiltGlassCard from "@/components/common/TiltGlassCard";
 import Reveal from "@/components/animation/Reveal";
+import {
+  DeliveryStepper,
+  EditorialCtaBand,
+  LiveTelemetryCard,
+  SplitText,
+} from "@/components/animation/MotionPrimitives";
 
 export type ServiceCapability = {
   icon: React.ReactNode;
@@ -54,24 +60,29 @@ export default function ServicePageTemplate({
 
       <main className="flex-1">
         {/* DARK OBSIDIAN HERO */}
-        <section className="relative z-10 bg-[radial-gradient(ellipse_at_top,#0b1738,#040917_75%)] text-white border-b border-sky-400/20 pt-20 pb-7 sm:pt-28 sm:pb-12 overflow-hidden">
+        <section className="sp-hero-ambient relative z-10 bg-[radial-gradient(ellipse_at_top,#0b1738,#040917_75%)] text-white border-b border-sky-400/20 pt-28 pb-9 sm:pt-36 sm:pb-14 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl"
           />
           <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="md:col-span-7 space-y-2.5 sm:space-y-4">
-              <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
-                {eyebrow}
-              </span>
+              <Reveal immediate variant="fade-up" duration={0.38}>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
+                  <span className="sp-live-dot w-1.5 h-1.5 rounded-full bg-cyan-300" />
+                  {eyebrow}
+                </span>
+              </Reveal>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-                {title}
+                <SplitText immediate>{title}</SplitText>
               </h1>
-              <p className="text-xs sm:text-base text-slate-300 max-w-xl leading-relaxed">
-                {description}
-              </p>
+              <Reveal variant="fade-up" delay={0.14} immediate>
+                <p className="text-xs sm:text-base text-slate-300 max-w-xl leading-relaxed">
+                  {description}
+                </p>
+              </Reveal>
 
-              <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3">
+              <Reveal variant="fade-up" delay={0.22} immediate className="pt-1 sm:pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-gradient-to-r from-blue-600 via-brand-cobalt to-sky-500 hover:from-blue-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/30 btn-hover-lift"
@@ -79,56 +90,74 @@ export default function ServicePageTemplate({
                   {primaryCtaLabel}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-              </div>
+              </Reveal>
             </div>
 
-            <TiltGlassCard
-              variant="obsidian"
-              className="hidden md:block md:col-span-5 rounded-2xl"
-            >
-              <div className="relative h-56 sm:h-68 md:h-72 w-full">
-                <Image
-                  src={heroImage}
-                  alt={heroImageAlt}
-                  fill
-                  className="object-cover"
-                  unoptimized={unoptimizedImage}
+            <Reveal variant="card-pop" delay={0.18} immediate className="hidden md:block md:col-span-5">
+              <TiltGlassCard
+                variant="obsidian"
+                className="rounded-2xl p-3 space-y-3"
+              >
+                <div className="sp-sheen-dark relative h-44 lg:h-48 w-full rounded-xl overflow-hidden border border-white/10">
+                  <Image
+                    src={heroImage}
+                    alt={heroImageAlt}
+                    fill
+                    className="object-cover"
+                    unoptimized={unoptimizedImage}
+                  />
+                </div>
+                <LiveTelemetryCard
+                  headerTitle="SAP Business One · Live Sync"
+                  headerSubtitle={eyebrow}
+                  rows={capabilities.slice(0, 3).map((cap) => ({
+                    icon: cap.icon,
+                    title: cap.title,
+                    subtitle: "Service Layer connected",
+                  }))}
                 />
-              </div>
-            </TiltGlassCard>
+              </TiltGlassCard>
+            </Reveal>
           </div>
         </section>
 
         {/* CAPABILITIES — DARK SAPPHIRE GLASS SHOWCASE OR LIGHT GRID */}
         <section className="relative z-10 py-7 sm:py-14 bg-white border-b border-slate-200/80">
           <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-            <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
+            <Reveal className="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
               <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-cyan mb-1">
                 What We Deliver
               </span>
               <h2 className="text-xl sm:text-3xl font-bold text-slate-900">
-                {capabilitiesHeading}
+                <SplitText>{capabilitiesHeading}</SplitText>
               </h2>
-            </div>
+            </Reveal>
 
             {/* MOBILE COMPACT LIST CARD (ZERO HORIZONTAL SCROLL) */}
-            <div className="md:hidden rounded-2xl border border-blue-200/80 bg-white divide-y divide-slate-100 shadow-sm overflow-hidden">
-              {capabilities.map((c) => (
-                <div key={`m-${c.title}`} className="p-3.5 flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center shrink-0 [&>svg]:w-4 [&>svg]:h-4">
-                    {c.icon}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-xs font-bold text-slate-900">
-                      {c.title}
-                    </h3>
-                    <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                      {c.desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Reveal variant="card-pop" className="md:hidden">
+              <div className="sp-accent-card rounded-2xl border border-blue-200/80 bg-white divide-y divide-slate-100 shadow-sm overflow-hidden">
+                {capabilities.map((c, idx) => (
+                  <Reveal
+                    key={`m-${c.title}`}
+                    variant="fade-up"
+                    delay={idx * 0.04}
+                    className="p-3.5 flex items-start gap-3"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center shrink-0 [&>svg]:w-4 [&>svg]:h-4">
+                      {c.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-xs font-bold text-slate-900">
+                        {c.title}
+                      </h3>
+                      <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                        {c.desc}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </Reveal>
 
             {/* DESKTOP CAPABILITIES GRID WITH 3D TILT GLASSMORPHISM */}
             <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -141,10 +170,15 @@ export default function ServicePageTemplate({
                 >
                   <TiltGlassCard
                     variant="light"
-                    className="h-full group p-5 sm:p-6 rounded-2xl"
+                    className="sp-accent-card h-full group p-5 sm:p-6 rounded-2xl"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center mb-3.5 group-hover:bg-brand-cobalt group-hover:text-white group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 [&>svg]:w-5 [&>svg]:h-5">
-                      {c.icon}
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <div className="w-11 h-11 rounded-xl bg-brand-tint border border-blue-100 text-brand-cobalt flex items-center justify-center group-hover:bg-brand-cobalt group-hover:text-white group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 [&>svg]:w-5 [&>svg]:h-5">
+                        {c.icon}
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-brand-tint border border-blue-100 text-xs font-extrabold tracking-wider text-brand-cobalt group-hover:bg-brand-cobalt group-hover:text-white group-hover:border-brand-cobalt transition-colors duration-300">
+                        0{idx + 1}
+                      </span>
                     </div>
                     <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-cobalt transition-colors">
                       {c.title}
@@ -159,16 +193,16 @@ export default function ServicePageTemplate({
           </div>
         </section>
 
-        {/* OBSIDIAN DELIVERY FLOW BAND (MATCHING HOME RHYTHM) */}
+        {/* OBSIDIAN DELIVERY FLOW BAND (SCROLL-DRIVEN STEPPER MATCHING INDEX 2) */}
         <section className="relative z-10 py-8 sm:py-14 bg-[radial-gradient(ellipse_at_top,#09142f,#040814_78%)] text-white border-b border-white/10 overflow-hidden">
           <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-9">
               <div>
                 <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">
                   How We Deliver
                 </span>
                 <h2 className="text-xl sm:text-3xl font-bold text-white">
-                  Consultation to Long-Term Optimization
+                  <SplitText>Consultation to Long-Term Optimization</SplitText>
                 </h2>
               </div>
               <Link
@@ -180,44 +214,7 @@ export default function ServicePageTemplate({
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                [
-                  "01",
-                  "Free Consulting & Demo",
-                  "Map pain points first and watch SAP B1 running scenarios from your business.",
-                ],
-                [
-                  "02",
-                  "Process Blueprinting",
-                  "Clean data migration plan, GST alignment, and multi-branch approval architecture.",
-                ],
-                [
-                  "03",
-                  "Integration & Go-Live",
-                  "Real-time SAP Service Layer connectors, barcode WMS scanning, and store rollout.",
-                ],
-                [
-                  "04",
-                  "Dedicated SLA Support",
-                  "Continuous add-ons, performance tuning, and L1/L2/L3 functional helpdesk.",
-                ],
-              ].map(([step, heading, copy]) => (
-                <TiltGlassCard
-                  key={step}
-                  variant="obsidian"
-                  className="rounded-2xl p-5"
-                >
-                  <span className="inline-block text-xs font-extrabold tracking-widest text-cyan-300 mb-2">
-                    {step}
-                  </span>
-                  <h3 className="text-base font-bold text-white">{heading}</h3>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-                    {copy}
-                  </p>
-                </TiltGlassCard>
-              ))}
-            </div>
+            <DeliveryStepper />
           </div>
         </section>
 
@@ -243,6 +240,8 @@ export default function ServicePageTemplate({
             </div>
           </section>
         )}
+
+        <EditorialCtaBand />
       </main>
 
       <Footer />

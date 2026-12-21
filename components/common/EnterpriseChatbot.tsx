@@ -52,6 +52,46 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
   }
 
   if (
+    q.includes("nexativ ai") ||
+    q.includes("chatbot") ||
+    q.includes("whatsapp")
+  ) {
+    return {
+      text: "Opening our Nexativ AI page — Techative's role-scoped conversational copilot for SAP Business One over WhatsApp, Web, and Teams.",
+      link: { label: "Open Nexativ AI", href: "/products/nexativ-ai" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (q.includes("nexativ app") || q.includes("mobile app") || q.includes("field app")) {
+    return {
+      text: "Opening our Nexativ App page — mobile warehouse scanning, field sales orders, proof of delivery, and SAP B1 approvals.",
+      link: { label: "Open Nexativ App", href: "/products/nexativ-app" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (q.includes("nexativ pos") || (q.includes("nexativ") && q.includes("pos"))) {
+    return {
+      text: "Opening our Nexativ POS page — online & hybrid retail billing that writes directly into SAP Business One across 400+ stores.",
+      link: { label: "Open Nexativ POS", href: "/products/nexativ-pos" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (q.includes("nexativ") || q.includes("product")) {
+    return {
+      text: "Opening our Nexativ Product Suite page showcasing Nexativ POS, Nexativ AI, and Nexativ App built natively for SAP Business One.",
+      link: { label: "Open Nexativ Products", href: "/products" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (
     q.includes("retail") ||
     q.includes("pos") ||
     q.includes("store") ||

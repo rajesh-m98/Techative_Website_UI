@@ -1,0 +1,32 @@
+# Techative Solutions Private Limited
+
+> SAP Business One Partner in Chennai, WMS Integration, Power BI Dashboards, and Nexativ Product Suite for Retailers, Apparel Brands, and Manufacturers across India.
+
+- Website: https://www.techative.in/
+- Location: 11/6, MKN Rd, Ramapuram, Alandur, Chennai, Tamil Nadu 600016, India
+- Phone: +91 97888 82076
+- Email: info@techative.in
+- Support Portal: http://support.techative.in:1762
+
+## Core Services
+- [SAP Business One Implementation](https://www.techative.in/services/sap-b1): End-to-end ERP implementation, HANA analytics, GST & e-invoicing compliance, and custom SAP B1 add-ons.
+- [WMS Integration](https://www.techative.in/services/wms-integration): Bidirectional SAP Business One to Warehouse Management System sync (GRN, barcode bin putaway, wave picking, FIFO, batch/serial tracking).
+- [Power BI Dashboards](https://www.techative.in/services/power-bi): Real-time executive KPIs, branch margin trends, inventory ageing, and financial BI over SAP B1 & HANA.
+
+## Nexativ Products (Built by Techative for SAP Business One)
+- [Nexativ Products Overview](https://www.techative.in/products): Product family built directly on SAP Business One Service Layer.
+- [Nexativ POS](https://www.techative.in/products/nexativ-pos): Online and hybrid retail POS billing, dynamic promotions, and vendor rebate automation synced live with SAP B1 across 400+ retail stores.
+- [Nexativ AI](https://www.techative.in/products/nexativ-ai): Conversational SAP Business One assistant for stock lookups, order status, receivables, and document approvals on WhatsApp, Web, and Microsoft Teams.
+- [Nexativ App](https://www.techative.in/products/nexativ-app): Mobile warehouse, barcode scanning, field-sales, and management approval companion app synced live with SAP Business One.
+
+## Industry Suites
+- [Retail ERP](https://www.techative.in/industries/retail-erp): Multi-store POS, centralized merchandising, promotions, and supplier scheme rebates.
+- [Manufacturing ERP](https://www.techative.in/industries/manufacturing-erp): Multi-level BOMs, MRP, shopfloor planning, subcontracting, QC gates, and production costing.
+- [Apparel ERP](https://www.techative.in/industries/apparel-erp): Style/colour/size matrices, cut-to-pack WIP, job work, carton & roll tracking, and buyer order costing.
+
+## Verified Enterprises & Resources
+- Selected Clients: Naidu Hall Family Store, Pai International (200+ stores), Sathya Agencies (100+ stores), Digi1 Electronics, Nandilath G-Mart, Giri Trading Agency, Malabar Group, Patel Retail.
+- [About Techative](https://www.techative.in/about)
+- [Case Studies](https://www.techative.in/insights/case-studies)
+- [Blogs & Playbooks](https://www.techative.in/insights/blog)
+- [Contact & Free Demo](https://www.techative.in/contact)

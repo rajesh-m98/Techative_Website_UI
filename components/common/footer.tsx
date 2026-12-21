@@ -25,8 +25,9 @@ export default function Footer() {
             </Link>
             <p className="about">
               {/* SAP Business One, WMS integration and AI chatbot partner */}
-              SAP Business One and WMS integration partner in
-              Chennai, for retailers and manufacturers across India.
+              SAP Business One and WMS integration partner in Chennai, and maker
+              of Nexativ POS &amp; Nexativ AI, for retailers and manufacturers
+              across India.
             </p>
             <div className="lp-social">
               <a
@@ -71,11 +72,11 @@ export default function Footer() {
               <li>
                 <Link href="/services/power-bi">Power BI Dashboard</Link>
               </li>
-              {/* <li>
+              <li>
                 <Link href="/services/chatbot-development">
                   AI Chatbot for SAP
                 </Link>
-              </li> */}
+              </li>
               <li>
                 <Link href="/industries/retail-erp">Retail ERP</Link>
               </li>
@@ -93,6 +94,12 @@ export default function Footer() {
           <nav aria-labelledby="f-co">
             <h3 id="f-co">Company</h3>
             <ul>
+              <li>
+                <Link href="/products">Nexativ Products</Link>
+              </li>
+              <li>
+                <Link href="/products/nexativ-pos">Nexativ POS</Link>
+              </li>
               <li>
                 <Link href="/about">About us</Link>
               </li>

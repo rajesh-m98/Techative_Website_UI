@@ -4,39 +4,80 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HOW_STEPS } from "./LandingData";
 
+const CLIENT_DOT_ORDER = [
+  7, 22, 3, 15, 28, 11, 0, 19, 25, 6, 13, 1, 29, 9, 17, 24, 4, 21, 12, 27, 2,
+  16, 8, 23, 10, 26, 5, 18, 14, 20,
+];
+
 export default function LandingWhyAndProcess() {
   const whyRef = useRef<HTMLElement>(null);
+  const bentoRef = useRef<HTMLDivElement>(null);
   const stepsRef = useRef<HTMLDivElement>(null);
 
   const [stepProgress, setStepProgress] = useState(0);
   const [activeStepIdx, setActiveStepIdx] = useState(-1);
   const [whyCounts, setWhyCounts] = useState([15, 30, 30]);
 
-  // Bento card radial spotlight + count-up stats
+  // Bento card radial spotlight + 3D tilt + scroll parallax + client dot ping + count-up stats
   useEffect(() => {
     const el = whyRef.current;
-    if (!el) return;
+    const bento = bentoRef.current;
+    if (!el || !bento) return;
 
-    const cards = Array.from(el.querySelectorAll<HTMLElement>(".lp-b-card"));
+    const cards = Array.from(bento.querySelectorAll<HTMLElement>(".lp-b-card"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia(
+      "(hover:hover) and (pointer:fine)",
+    ).matches;
+
+    const onTransitionEnd = (e: TransitionEvent) => {
+      const card = e.currentTarget as HTMLElement;
+      if (e.propertyName === "clip-path" && card.classList.contains("in")) {
+        card.classList.add("settled");
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
       const card = e.currentTarget as HTMLElement;
       const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", `${(x * 100).toFixed(2)}%`);
+      card.style.setProperty("--my", `${(y * 100).toFixed(2)}%`);
+      if (finePointer && !reduce) {
+        card.style.setProperty("--ry", `${((x - 0.5) * 5).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${((0.5 - y) * 5).toFixed(2)}deg`);
+      }
     };
-    cards.forEach((c) => c.addEventListener("pointermove", onMove));
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const onLeave = (e: PointerEvent) => {
+      const card = e.currentTarget as HTMLElement;
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    };
+
+    cards.forEach((c) => {
+      c.addEventListener("transitionend", onTransitionEnd);
+      c.addEventListener("pointermove", onMove);
+      c.addEventListener("pointerleave", onLeave);
+    });
+
     if (reduce) {
-      return () => cards.forEach((c) => c.removeEventListener("pointermove", onMove));
+      return () =>
+        cards.forEach((c) => {
+          c.removeEventListener("transitionend", onTransitionEnd);
+          c.removeEventListener("pointermove", onMove);
+          c.removeEventListener("pointerleave", onLeave);
+        });
     }
 
     let animated = false;
+    let bentoVisible = false;
     const io = new IntersectionObserver(
       ([entry]) => {
+        bentoVisible = entry.isIntersecting;
         if (!entry.isIntersecting || animated) return;
         animated = true;
-        io.disconnect();
         const targets = [15, 30, 30];
         const t0 = performance.now();
         const dur = 1400;
@@ -48,13 +89,48 @@ export default function LandingWhyAndProcess() {
         };
         requestAnimationFrame(tick);
       },
-      { threshold: 0.15 },
+      { threshold: 0.12 },
     );
-    io.observe(el);
+    io.observe(bento);
+
+    let parRaf = 0;
+    const updateParallax = () => {
+      parRaf = 0;
+      const r = bento.getBoundingClientRect();
+      const p = Math.max(
+        -1,
+        Math.min(
+          1,
+          (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight,
+        ),
+      );
+      bento.style.setProperty("--wp", p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!parRaf) parRaf = requestAnimationFrame(updateParallax);
+    };
+    updateParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const dots = Array.from(bento.querySelectorAll<HTMLElement>(".lp-cdots i"));
+    const dotTimer = window.setInterval(() => {
+      if (!bentoVisible || document.hidden || dots.length === 0) return;
+      const d = dots[(Math.random() * dots.length) | 0];
+      d.classList.remove("ping");
+      void d.offsetWidth;
+      d.classList.add("ping");
+    }, 700);
 
     return () => {
       io.disconnect();
-      cards.forEach((c) => c.removeEventListener("pointermove", onMove));
+      window.removeEventListener("scroll", onScroll);
+      window.clearInterval(dotTimer);
+      if (parRaf) cancelAnimationFrame(parRaf);
+      cards.forEach((c) => {
+        c.removeEventListener("transitionend", onTransitionEnd);
+        c.removeEventListener("pointermove", onMove);
+        c.removeEventListener("pointerleave", onLeave);
+      });
     };
   }, []);
 
@@ -107,7 +183,7 @@ export default function LandingWhyAndProcess() {
           <div className="lp-why-head">
             <div>
               <span className="lp-eyebrow lp-rv">Why Techative</span>
-              <h2 id="why-h" className="lp-rv">
+              <h2 id="why-h" className="lp-split">
                 One partner for your ERP, your warehouse and the software around
                 them
               </h2>
@@ -118,7 +194,7 @@ export default function LandingWhyAndProcess() {
             </p>
           </div>
 
-          <div className="lp-bento">
+          <div ref={bentoRef} className="lp-bento">
             {/* Commented out 2× SAP Top Selling Partner card per request
             <article className="lp-b-card lp-b-award lp-rv">
               <div className="lp-medal" aria-hidden="true">
@@ -146,7 +222,11 @@ export default function LandingWhyAndProcess() {
             </article>
             */}
 
-            <article className="lp-b-card lp-b-free lp-b-free-feat lp-rv">
+            <article
+              className="lp-b-card lp-b-free lp-b-free-feat lp-rv"
+              style={{ "--o": 0 } as React.CSSProperties}
+            >
+              <span className="lp-free-sheen" aria-hidden="true" />
               <div className="lp-free-rings" aria-hidden="true">
                 <svg viewBox="0 0 210 210">
                   <circle className="glow" cx="105" cy="105" r="70" />
@@ -177,26 +257,57 @@ export default function LandingWhyAndProcess() {
               </Link>
             </article>
 
-            <article className="lp-b-card lp-b-stat lp-s1 lp-rv lp-d1">
+            <article
+              className="lp-b-card lp-b-stat lp-s1 lp-rv lp-d1"
+              style={{ "--o": 1 } as React.CSSProperties}
+            >
+              <span className="lp-viz lp-yrs" aria-hidden="true">
+                {Array.from({ length: 15 }, (_, idx) => (
+                  <i key={idx} style={{ "--n": idx } as React.CSSProperties} />
+                ))}
+              </span>
               <span className="k">Track record</span>
               <strong>{whyCounts[0]}+</strong>
               {/* Original: Years of experience */}
               <span>Excellence &amp; Expertise</span>
             </article>
 
-            <article className="lp-b-card lp-b-stat lp-s2 lp-rv lp-d2">
+            <article
+              className="lp-b-card lp-b-stat lp-s2 lp-rv lp-d2"
+              style={{ "--o": 2 } as React.CSSProperties}
+            >
+              <span className="lp-viz lp-cdots" aria-hidden="true">
+                {CLIENT_DOT_ORDER.map((n, idx) => (
+                  <i key={idx} style={{ "--n": n } as React.CSSProperties} />
+                ))}
+              </span>
               <span className="k">Clients</span>
               <strong>{whyCounts[1]}+</strong>
               <span>Clients across industries</span>
             </article>
 
-            <article className="lp-b-card lp-b-stat lp-s3 lp-rv lp-d1">
+            <article
+              className="lp-b-card lp-b-stat lp-s3 lp-rv lp-d1"
+              style={{ "--o": 3 } as React.CSSProperties}
+            >
+              <span className="lp-viz lp-crew" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((n) => (
+                  <i key={n} style={{ "--n": n } as React.CSSProperties}>
+                    <svg>
+                      <use href="#i-users" />
+                    </svg>
+                  </i>
+                ))}
+              </span>
               <span className="k">Team</span>
               <strong>{whyCounts[2]}+</strong>
               <span>Employees and consultants</span>
             </article>
 
-            <article className="lp-b-card lp-b-e2e lp-rv">
+            <article
+              className="lp-b-card lp-b-e2e lp-rv"
+              style={{ "--o": 4 } as React.CSSProperties}
+            >
               <span className="k">End to end</span>
               <h3>
                 Your ERP, warehouse and custom software, running as one system
@@ -219,7 +330,10 @@ export default function LandingWhyAndProcess() {
               </div>
             </article>
 
-            <article className="lp-b-card lp-b-bi lp-rv lp-d1">
+            <article
+              className="lp-b-card lp-b-bi lp-rv lp-d1"
+              style={{ "--o": 5 } as React.CSSProperties}
+            >
               <span className="k">Analytics</span>
               <h3>Power BI on SAP B1</h3>
               <p>
@@ -249,10 +363,16 @@ export default function LandingWhyAndProcess() {
               </div>
             </article>
 
-            <article className="lp-b-card lp-b-sup lp-rv lp-d2">
+            <article
+              className="lp-b-card lp-b-sup lp-rv lp-d2"
+              style={{ "--o": 6 } as React.CSSProperties}
+            >
               <span className="k">Managed support</span>
               <h3>Always on, after go-live</h3>
               <div className="lp-ladder" aria-hidden="true">
+                <span className="rail">
+                  <b />
+                </span>
                 <div>
                   L3
                   <i />
@@ -265,6 +385,11 @@ export default function LandingWhyAndProcess() {
                   L1
                   <i />
                 </div>
+                <span className="tk">
+                  <svg>
+                    <use href="#i-check" />
+                  </svg>
+                </span>
               </div>
               <div className="lp-mini">
                 <span>Phone</span>
@@ -282,7 +407,7 @@ export default function LandingWhyAndProcess() {
         <div className="lp-wrap lp-how-grid">
           <div className="lp-how-side">
             <span className="lp-eyebrow lp-rv">How we work</span>
-            <h2 id="how-h" className="lp-rv">
+            <h2 id="how-h" className="lp-split">
               From first conversation to long-term support
             </h2>
             <p className="lp-lead lp-rv">

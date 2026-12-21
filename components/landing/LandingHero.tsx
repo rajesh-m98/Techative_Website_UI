@@ -94,9 +94,9 @@ export default function LandingHero() {
 
           {/* Original: ERP with real-time WMS integration and an AI chatbot for SAP. 15+ years and 30+ clients, live across 200+ retail stores. */}
           <p className="sub">
-            ERP with real-time WMS integration and hybrid POS for SAP. 15+ years
-            of excellence &amp; expertise across 30+ clients and 400+ live
-            retail stores.
+            ERP with real-time WMS integration, Power BI dashboards, and{" "}
+            <strong>Nexativ POS</strong> for SAP. 15+ years of excellence &amp;
+            expertise across 30+ clients and 400+ live retail stores.
           </p>
 
           <div className="ctas">
@@ -161,7 +161,9 @@ export default function LandingHero() {
             <Link href="/industries/manufacturing-erp">Manufacturing</Link>
             <Link href="/industries/apparel-erp">Apparel</Link>
             <Link href="/services/wms-integration">WMS</Link>
-            {/* <Link href="/services/chatbot-development">AI chatbot</Link> */}
+            <Link href="/products/nexativ-pos">Nexativ POS</Link>
+            <Link href="/products/nexativ-ai">Nexativ AI</Link>
+            <Link href="/services/chatbot-development">AI chatbot</Link>
           </nav>
         </div>
 
@@ -223,7 +225,7 @@ export default function LandingHero() {
           <span className="tag t3">
             <i />
             <span>
-              Retail &amp; Hybrid POS<small>400+ live retail stores</small>
+              Nexativ POS &amp; AI<small>400+ live retail stores</small>
             </span>
           </span>
         </div>

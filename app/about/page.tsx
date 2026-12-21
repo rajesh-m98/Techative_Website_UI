@@ -6,7 +6,10 @@ import { ArrowRight } from "lucide-react";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import TiltGlassCard from "@/components/common/TiltGlassCard";
+import Reveal from "@/components/animation/Reveal";
+import LandingRevealObserver from "@/components/landing/LandingRevealObserver";
 import ClientTestimonialsBlock from "@/components/landing/ClientTestimonialsBlock";
+import { EditorialCtaBand, SplitText } from "@/components/animation/MotionPrimitives";
 import { CLIENT_LOGOS, CLIENT_SECTORS } from "@/components/landing/LandingData";
 // import { getAllCasestudy } from "@/services/casestudy.service";
 // import { CaseStudyItem } from "@/services/models/casestudy.models";
@@ -109,26 +112,30 @@ export default function AboutPage(): JSX.Element {
     <div className="min-h-screen flex flex-col bg-white">
       <Header headerWrapperRef={headerWrapperRef} />
 
-      <main className="lp-root flex-1">
+      <LandingRevealObserver>
         {/* DARK OBSIDIAN HERO MATCHING LANDING */}
-        <section className="relative z-10 bg-[radial-gradient(ellipse_at_top,#0b1738,#040917_75%)] text-white border-b border-sky-400/20 pt-24 pb-10 sm:pt-32 sm:pb-14 overflow-hidden">
+        <section className="sp-hero-ambient relative z-10 bg-[radial-gradient(ellipse_at_top,#0b1738,#040917_75%)] text-white border-b border-sky-400/20 pt-28 pb-10 sm:pt-36 sm:pb-14 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-72 rounded-full bg-sky-500/20 blur-3xl"
           />
           <div className="lp-wrap relative z-10 text-center">
-            <span className="lp-pill mb-4">
-              <b>SAP B1</b>
-              About Techative Solutions
-            </span>
+            <Reveal immediate variant="fade-up" duration={0.38}>
+              <span className="lp-pill mb-4">
+                <b>SAP B1</b>
+                About Techative Solutions
+              </span>
+            </Reveal>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-[1.12]">
-              ERP Systems That{" "}
+              <SplitText immediate>ERP Systems That</SplitText>{" "}
               <span className="lp-grad-text">Think Like Your Business</span>
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mt-4 leading-relaxed">
-              15+ years of excellence &amp; expertise unifying SAP Business One,
-              warehouse WMS, and hybrid POS operations across India.
-            </p>
+            <Reveal variant="fade-up" delay={0.15} immediate>
+              <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mt-4 leading-relaxed">
+                15+ years of excellence &amp; expertise unifying SAP Business One,
+                warehouse WMS, and hybrid POS operations across India.
+              </p>
+            </Reveal>
             <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-400 mt-5">
               <Link
                 href="/"
@@ -149,13 +156,13 @@ export default function AboutPage(): JSX.Element {
         >
           <div className="lp-wrap">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-              <div className="lg:col-span-5">
+              <Reveal variant="slide-left" className="lg:col-span-5">
                 <span className="lp-eyebrow">Our Story</span>
                 <h2 className="mt-2">
-                  Built on real operations, not generic templates
+                  <SplitText>Built on real operations, not generic templates</SplitText>
                 </h2>
-              </div>
-              <div className="lg:col-span-7 space-y-4 text-slate-600 text-base leading-relaxed">
+              </Reveal>
+              <Reveal variant="fade-up" delay={0.1} className="lg:col-span-7 space-y-4 text-slate-600 text-base leading-relaxed">
                 <p>
                   Techative Solutions was founded with a straightforward belief —
                   ERP systems should accelerate growth rather than slow daily
@@ -168,7 +175,7 @@ export default function AboutPage(): JSX.Element {
                   Business One and Oracle NetSuite with resilient WMS, POS, and
                   custom integration engineering.
                 </p>
-              </div>
+              </Reveal>
             </div>
 
             <ul className="lp-stats mb-12">
@@ -209,7 +216,9 @@ export default function AboutPage(): JSX.Element {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={`/landing/clients/${file}`}
-                          alt={dup === 0 ? name : ""}
+                          alt={`${name} logo`}
+                          width={120}
+                          height={60}
                           loading="lazy"
                         />
                       </span>
@@ -271,19 +280,23 @@ export default function AboutPage(): JSX.Element {
 
             {/* Desktop Obsidian Glass 3D Tilt Pillars */}
             <div className="hidden md:grid md:grid-cols-3 gap-5">
-              {MISSION_PILLARS.map((item) => (
-                <TiltGlassCard
-                  key={item.title}
-                  variant="obsidian"
-                  className="group p-6 rounded-2xl"
-                >
-                  <h3 className="font-bold text-lg mb-2 text-white group-hover:text-sky-300 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </TiltGlassCard>
+              {MISSION_PILLARS.map((item, idx) => (
+                <Reveal key={item.title} variant="card-pop" delay={idx * 0.08} className="h-full">
+                  <TiltGlassCard
+                    variant="obsidian"
+                    className="sp-accent-card group h-full p-6 rounded-2xl"
+                  >
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-sky-400/15 border border-sky-400/30 text-xs font-extrabold tracking-wider text-cyan-300 mb-3 group-hover:bg-sky-400/25 transition-colors">
+                      0{idx + 1} · {item.short}
+                    </span>
+                    <h3 className="font-bold text-lg mb-2 text-white group-hover:text-sky-300 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-slate-300 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </TiltGlassCard>
+                </Reveal>
               ))}
             </div>
 
@@ -314,21 +327,11 @@ export default function AboutPage(): JSX.Element {
         </section>
 
         {/* CLEAN FOOTER TRANSITION CTA */}
-        <section className="relative z-10 py-8 sm:py-10 bg-gradient-to-b from-[#F8FBFF] to-[#EBF3FF] border-t border-slate-200/80 text-center">
-          <div className="lp-wrap flex flex-col sm:flex-row items-center justify-center gap-4">
-            <p className="text-sm sm:text-base font-semibold text-slate-800">
-              Ready to build an ERP system tailored to your business?
-            </p>
-            <Link
-              href="/contact"
-              className="lp-btn lp-btn-primary inline-flex items-center gap-2"
-            >
-              Talk to an Expert
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
-      </main>
+        <EditorialCtaBand
+          heading="Ready to build an ERP system tailored to your business?"
+          primaryLabel="Talk to an Expert"
+        />
+      </LandingRevealObserver>
 
       <Footer />
     </div>

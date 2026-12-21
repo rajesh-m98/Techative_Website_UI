@@ -11,6 +11,8 @@ import { useToast } from "@/hooks/use-toast";
 import { BlogItem } from "@/services/models/blog.models";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
+import Reveal from "@/components/animation/Reveal";
+import { EditorialCtaBand, SplitText } from "@/components/animation/MotionPrimitives";
 import { getBlogById } from "@/services/blog.service";
 
 export default function BlogDetailPage() {
@@ -88,35 +90,40 @@ export default function BlogDetailPage() {
       <Header headerWrapperRef={headerWrapperRef} />
 
       {/* COMPACT DARK HEADER BANNER */}
-      <section className="bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-20 pb-5 sm:pt-28 sm:pb-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <Link
-            href="/insights/blog"
-            className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-white font-semibold text-xs sm:text-sm mb-3 transition"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to blogs
-          </Link>
+      <section className="sp-hero-ambient bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-28 pb-7 sm:pt-36 sm:pb-10">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+          <Reveal immediate variant="fade-up" duration={0.38}>
+            <Link
+              href="/insights/blog"
+              className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-white font-semibold text-xs sm:text-sm mb-3 transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to blogs
+            </Link>
+          </Reveal>
 
-          <div className="flex items-center gap-2 text-xs text-sky-200 font-semibold mb-2">
-            <Calendar className="w-3.5 h-3.5 text-cyan-300" />
-            {format(new Date(blog.created_at), "MMMM d, yyyy")}
-          </div>
+          <Reveal immediate variant="fade-up" delay={0.06} duration={0.4}>
+            <div className="flex items-center gap-2 text-xs text-sky-200 font-semibold mb-2">
+              <Calendar className="w-3.5 h-3.5 text-cyan-300" />
+              {format(new Date(blog.created_at), "MMMM d, yyyy")}
+            </div>
+          </Reveal>
 
           <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug">
-            {blog.heading}
+            <SplitText immediate>{blog.heading}</SplitText>
           </h1>
         </div>
       </section>
 
-      <section className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8">
-        <Card className="overflow-hidden border-blue-200/80 shadow-sm">
-          <div className="relative w-full h-[190px] sm:h-[380px] bg-slate-100">
+      <section className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <Reveal variant="card-pop" immediate delay={0.14}>
+        <Card className="sp-accent-card overflow-hidden border-blue-200/80 shadow-md rounded-2xl">
+          <div className="sp-sheen-dark relative w-full h-[200px] sm:h-[380px] bg-slate-100 overflow-hidden">
             <Image
               src={blog.images?.[0] || "/images/HeroBg.jpg"}
               alt={blog.heading}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-700 ease-out hover:scale-105"
               priority
             />
           </div>
@@ -163,6 +170,7 @@ export default function BlogDetailPage() {
             </div>
           </CardContent>
         </Card>
+        </Reveal>
 
         <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 pb-4">
           <Link
@@ -181,6 +189,7 @@ export default function BlogDetailPage() {
         </div>
       </section>
 
+      <EditorialCtaBand />
       <Footer />
     </main>
   );

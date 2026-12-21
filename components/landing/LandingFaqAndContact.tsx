@@ -129,7 +129,7 @@ export default function LandingFaqAndContact() {
         <div className="lp-wrap lp-faq-grid">
           <div>
             <span className="lp-eyebrow lp-rv">FAQ</span>
-            <h2 id="faq-h" className="lp-rv">
+            <h2 id="faq-h" className="lp-split">
               Questions about SAP Business One with Techative
             </h2>
             <p className="lp-lead lp-rv">
@@ -173,7 +173,7 @@ export default function LandingFaqAndContact() {
             />
             <div className="lp-contact-left-in">
               <span className="lp-eyebrow lp-rv">Book a free demo</span>
-              <h2 id="contact-h" className="lp-rv">
+              <h2 id="contact-h" className="lp-split">
                 See SAP Business One running your business
               </h2>
               {/* Original: Tailored walkthroughs for Retail POS, Manufacturing, Apparel and WMS / AI chatbot deployments. */}

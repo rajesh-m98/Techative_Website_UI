@@ -138,23 +138,22 @@ export const GUIDE_VIDEOS: GuideVideo[] = [
     ],
     link: ["/services/wms-integration", "Explore WMS integration for SAP"],
   },
-  // Commented out SAP Chatbot platform guide video per request
-  // {
-  //   k: "bot",
-  //   tab: "SAP Chatbot",
-  //   url: "chatbot-development",
-  //   img: "chatbot-development.jpg",
-  //   video: "/landing/media/sap-chatbot.mp4",
-  //   kick: "AI chatbot for SAP",
-  //   h: "Your SAP data, one message away",
-  //   p: "A conversational copilot on WhatsApp, Web and Teams for live SAP stock, invoices, orders and approvals.",
-  //   pts: [
-  //     "Live stock, pricing and pending POs in plain language",
-  //     "Approve requests from WhatsApp or Teams",
-  //     "Mapped to SAP user permissions with audit logs",
-  //   ],
-  //   link: ["/services/chatbot-development", "Explore the AI chatbot for SAP"],
-  // },
+  {
+    k: "bot",
+    tab: "Nexativ AI",
+    url: "nexativ-ai",
+    img: "chatbot-development.jpg",
+    video: "/landing/media/sap-chatbot.mp4",
+    kick: "Nexativ AI · chatbot for SAP",
+    h: "Your SAP data, one message away",
+    p: "A conversational copilot on WhatsApp, Web and Teams for live SAP stock, invoices, orders and approvals.",
+    pts: [
+      "Live stock, pricing and pending POs in plain language",
+      "Approve requests from WhatsApp or Teams",
+      "Mapped to SAP user permissions with audit logs",
+    ],
+    link: ["/products/nexativ-ai", "Explore Nexativ AI"],
+  },
 ];
 
 export const BEFORE_AFTER: [string, string, string, string][] = [

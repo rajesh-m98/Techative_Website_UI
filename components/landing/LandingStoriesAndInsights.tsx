@@ -245,6 +245,8 @@ export default function LandingStoriesAndInsights() {
                         <img
                           src={item.img}
                           alt={item.title}
+                          width={640}
+                          height={360}
                           loading="lazy"
                         />
                       </div>

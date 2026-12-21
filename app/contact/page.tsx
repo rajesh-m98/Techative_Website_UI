@@ -7,6 +7,7 @@ import PageTitleContent from "@/components/common/page-title-content";
 import { useRouter } from "next/navigation";
 import { Mail, MapPin, PhoneCall } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import Reveal from "@/components/animation/Reveal";
 import ConvergingHandsCanvas from "@/components/landing/ConvergingHandsCanvas";
 import { OFFICE_MAP_URL } from "@/components/landing/LandingData";
 
@@ -62,7 +63,7 @@ export default function Contact() {
         <section className="relative z-10 py-6 sm:py-14 bg-gradient-to-b from-white via-[#F6FAFF] to-[#E8F1FF]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* INFO COLUMN (Obsidian frosted card with double real human finger Let's Connect visual) */}
-            <div className="lg:col-span-5 relative overflow-hidden rounded-2xl bg-[#070d1e]/95 border border-sky-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_30px_70px_-30px_rgba(14,165,233,0.45)] text-white p-6 space-y-5">
+            <Reveal variant="slide-left" immediate className="lg:col-span-5 relative overflow-hidden rounded-2xl bg-[#070d1e]/95 border border-sky-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_30px_70px_-30px_rgba(14,165,233,0.45)] text-white p-6 space-y-5">
               <div className="relative h-44 -mx-6 -mt-6 mb-2 overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_center,rgba(14,165,233,0.22),#040917_78%)] flex items-end justify-center pb-3">
                 <ConvergingHandsCanvas
                   className="absolute inset-0 w-full h-full"
@@ -91,9 +92,9 @@ export default function Contact() {
                   onClick={() =>
                     trackEvent("phone_call_click", { location: "contact_page" })
                   }
-                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 backdrop-blur-md transition"
+                  className="group flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 hover:-translate-y-0.5 hover:border-cyan-300/45 backdrop-blur-md transition-all duration-300"
                 >
-                  <PhoneCall className="w-5 h-5 text-white shrink-0" />
+                  <PhoneCall className="w-5 h-5 text-cyan-300 shrink-0 group-hover:scale-110 transition-transform" />
                   <div>
                     <p className="text-xs text-sky-100">Phone</p>
                     <p className="text-sm font-bold text-white">
@@ -104,9 +105,9 @@ export default function Contact() {
 
                 <a
                   href="mailto:info@techative.in"
-                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 backdrop-blur-md transition"
+                  className="group flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 hover:-translate-y-0.5 hover:border-cyan-300/45 backdrop-blur-md transition-all duration-300"
                 >
-                  <Mail className="w-5 h-5 text-white shrink-0" />
+                  <Mail className="w-5 h-5 text-cyan-300 shrink-0 group-hover:scale-110 transition-transform" />
                   <div>
                     <p className="text-xs text-sky-100">Email</p>
                     <p className="text-sm font-bold text-white">
@@ -120,22 +121,26 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Navigate to Techative Solutions on Google Maps"
-                  className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.12] border border-white/20 hover:bg-white/20 backdrop-blur-md transition"
+                  className="relative flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.12] border border-white/20 hover:bg-white/20 hover:border-cyan-300/40 backdrop-blur-md transition group"
                 >
-                  <MapPin className="w-5 h-5 text-white shrink-0 mt-0.5" />
-                  <div>
+                  <MapPin className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
+                  <div className="pr-5">
                     <p className="text-xs text-sky-100">Office · View on Map</p>
                     <p className="text-sm text-white leading-snug">
                       11/6, MKN Rd, Ramapuram, Thiruvalluvar Nagar, Alandur,
                       Chennai, Tamil Nadu 600016
                     </p>
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="sp-map-pin absolute right-3.5 top-4 w-2.5 h-2.5 rounded-full bg-cyan-300"
+                  />
                 </a>
               </div>
-            </div>
+            </Reveal>
 
             {/* FORM COLUMN */}
-            <div className="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-8 border border-blue-200/80 card-elevated">
+            <Reveal variant="slide-right" immediate delay={0.1} className="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-8 border border-blue-200/80 card-elevated sp-accent-card">
               <form
                 onSubmit={handleSubmit}
                 className="grid grid-cols-1 sm:grid-cols-2 gap-4"
@@ -221,7 +226,7 @@ export default function Contact() {
                   </button>
                 </div>
               </form>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>

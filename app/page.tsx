@@ -4,6 +4,7 @@ import LandingRevealObserver from "@/components/landing/LandingRevealObserver";
 import LandingHero from "@/components/landing/LandingHero";
 import LandingClientsAndGuide from "@/components/landing/LandingClientsAndGuide";
 import LandingProblemAndServices from "@/components/landing/LandingProblemAndServices";
+import LandingNexativProducts from "@/components/landing/LandingNexativProducts";
 import LandingIndustriesAndCopilot from "@/components/landing/LandingIndustriesAndCopilot";
 import LandingWhyAndProcess from "@/components/landing/LandingWhyAndProcess";
 import LandingStoriesAndInsights from "@/components/landing/LandingStoriesAndInsights";
@@ -18,6 +19,7 @@ export default function Home() {
         <LandingHero />
         <LandingClientsAndGuide />
         <LandingProblemAndServices />
+        <LandingNexativProducts />
         <LandingIndustriesAndCopilot />
         <LandingWhyAndProcess />
         <LandingStoriesAndInsights />

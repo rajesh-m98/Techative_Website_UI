@@ -18,9 +18,22 @@ export const metadata: Metadata = {
 
   title: "Techative Solutions | SAP Business One Partner in Chennai",
   description:
-    "Techative Solutions, a trusted SAP Business One partner in Chennai, offers comprehensive ERP solutions for small and medium-sized businesses",
+    "Techative Solutions, an SAP Business One partner in Chennai, delivers ERP, WMS integration, Power BI dashboards, and Nexativ POS for retail and manufacturing.",
 
-  keywords: ["SAP B1 HANA Partner in Chennai", "SAP B1 Partner Near Me"],
+  keywords: [
+    "SAP Business One Partner in Chennai",
+    "SAP B1 HANA Partner India",
+    "WMS Integration for SAP Business One",
+    "Power BI Dashboard SAP B1",
+    "Nexativ POS",
+    "Retail ERP Software India",
+  ],
+
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+    apple: "/images/TechativeLogo.png",
+  },
 
   authors: [{ name: "Techative Solutions Private Limited" }],
   robots: "index, follow",
@@ -150,6 +163,76 @@ export default function RootLayout({
         </noscript>
 
         <LandingIcons />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.techative.in/#organization",
+                  name: "Techative Solutions Private Limited",
+                  alternateName: "Techative",
+                  url: "https://www.techative.in/",
+                  logo: "https://www.techative.in/landing/techative-logo.png",
+                  email: "info@techative.in",
+                  telephone: "+91 97888 82076",
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "11/6, MKN Rd, Ramapuram, Alandur",
+                    addressLocality: "Chennai",
+                    addressRegion: "Tamil Nadu",
+                    postalCode: "600016",
+                    addressCountry: "IN",
+                  },
+                  sameAs: [
+                    "https://www.linkedin.com/company/techativesolutionspvtltd/",
+                    "https://www.instagram.com/techativesolutions/",
+                  ],
+                  brand: [{ "@type": "Brand", name: "Nexativ" }],
+                },
+                {
+                  "@type": "ProfessionalService",
+                  "@id": "https://www.techative.in/#localbusiness",
+                  name: "Techative Solutions Private Limited",
+                  image: "https://www.techative.in/images/SAPBusinessOne.jpg",
+                  url: "https://www.techative.in/",
+                  telephone: "+91 97888 82076",
+                  email: "info@techative.in",
+                  priceRange: "$$",
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "11/6, MKN Rd, Ramapuram, Alandur",
+                    addressLocality: "Chennai",
+                    addressRegion: "Tamil Nadu",
+                    postalCode: "600016",
+                    addressCountry: "IN",
+                  },
+                  areaServed: ["Tamil Nadu", "Kerala", "Karnataka", "Andhra Pradesh", "Maharashtra", "India"],
+                  openingHoursSpecification: {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                    opens: "09:30",
+                    closes: "18:30",
+                  },
+                  sameAs: [
+                    "https://www.linkedin.com/company/techativesolutionspvtltd/",
+                    "https://www.instagram.com/techativesolutions/",
+                  ],
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.techative.in/#website",
+                  url: "https://www.techative.in/",
+                  name: "Techative Solutions",
+                  publisher: { "@id": "https://www.techative.in/#organization" },
+                  inLanguage: "en-IN",
+                },
+              ],
+            }),
+          }}
+        />
         {children}
         <WhatsAppFloat />
         <EnterpriseChatbot />

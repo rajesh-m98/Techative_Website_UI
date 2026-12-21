@@ -42,6 +42,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/products`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/products/nexativ-pos`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/products/nexativ-ai`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/products/nexativ-app`,
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/industries/manufacturing-erp`,
       lastModified: new Date(),
       priority: 0.8,

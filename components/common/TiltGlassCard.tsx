@@ -49,13 +49,18 @@ export default function TiltGlassCard({
 
   const baseSurface =
     variant === "obsidian"
-      ? "border border-white/15 bg-[#091126]/75 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_26px_60px_-28px_rgba(14,165,233,0.4)] hover:border-sky-400/45"
-      : "border border-blue-200/75 bg-white/85 backdrop-blur-md shadow-[0_14px_34px_-16px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] hover:border-brand-cobalt/50 hover:shadow-[0_24px_48px_-20px_rgba(29,78,216,0.28)]";
+      ? "border border-white/15 bg-[#091126]/80 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_26px_60px_-28px_rgba(14,165,233,0.4)] hover:border-sky-400/55 hover:shadow-[inset_0_1px_0_rgba(125,211,252,0.32),0_32px_70px_-24px_rgba(14,165,233,0.55)]"
+      : "border border-blue-200/80 bg-white/90 backdrop-blur-md shadow-[0_14px_34px_-16px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-brand-cobalt/60 hover:shadow-[0_28px_56px_-20px_rgba(29,78,216,0.32)]";
 
   const gleamColor =
     variant === "obsidian"
-      ? "rgba(103, 232, 249, 0.14)"
-      : "rgba(37, 99, 235, 0.08)";
+      ? "rgba(103, 232, 249, 0.18)"
+      : "rgba(37, 99, 235, 0.11)";
+
+  const ringColor =
+    variant === "obsidian"
+      ? "rgba(56, 189, 248, 0.25)"
+      : "rgba(59, 130, 246, 0.16)";
 
   return (
     <div
@@ -66,18 +71,19 @@ export default function TiltGlassCard({
       style={
         {
           transform: hovering
-            ? "perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale3d(1.012,1.012,1.012)"
-            : "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px) scale3d(1,1,1)",
+            ? "perspective(960px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale3d(1.015,1.015,1.015)"
+            : "perspective(960px) rotateX(0deg) rotateY(0deg) translateY(0px) scale3d(1,1,1)",
           transformStyle: "preserve-3d",
+          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
         } as React.CSSProperties
       }
-      className={`relative overflow-hidden transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform ${baseSurface} ${className}`}
+      className={`relative overflow-hidden transition-[transform,border-color,box-shadow] duration-300 will-change-transform ${baseSurface} ${className}`}
     >
       <div
         aria-hidden="true"
         style={{
           opacity: hovering ? 1 : 0,
-          background: `radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), ${gleamColor}, transparent 68%)`,
+          background: `radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), ${gleamColor}, transparent 65%), radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), ${ringColor}, transparent 70%)`,
         }}
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
       />

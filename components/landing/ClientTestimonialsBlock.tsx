@@ -142,7 +142,13 @@ export default function ClientTestimonialsBlock({
               >
                 <span className="lg">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/landing/clients/${s.logo}`} alt="" />
+                  <img
+                    src={`/landing/clients/${s.logo}`}
+                    alt={`${s.name} mark`}
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                  />
                 </span>
                 {/* {s.res && <span className="tagr">Case study</span>} */}
                 <span className="vt">{s.name}</span>
@@ -155,6 +161,9 @@ export default function ClientTestimonialsBlock({
                     <img
                       src={`/landing/clients/${s.logo}`}
                       alt={`${s.name} logo`}
+                      width={136}
+                      height={56}
+                      loading="lazy"
                     />
                   </span>
                   <span className="kpi">{s.kpi}</span>

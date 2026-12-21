@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { INDUSTRY_SUITES } from "./LandingData";
 // import IndustryCoreOrbit from "./IndustryCoreOrbit";
 
-/* Commented out SAP Chatbot Copilot definitions & helpers per request
 type SourceKey = "sec" | "inv" | "sales" | "ar" | "cust" | "po";
 type ScenarioAction = {
   label: string;
@@ -554,7 +553,6 @@ function ScenarioAnswerContent({ type }: { type: ScenarioDef["type"] }) {
     </>
   );
 }
-*/
 
 export default function LandingIndustriesAndCopilot() {
   const [indIdx, setIndIdx] = useState(0);
@@ -564,7 +562,6 @@ export default function LandingIndustriesAndCopilot() {
   const indPinRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
 
-  /* Commented out Copilot state & effects per request
   const [activePromptIdx, setActivePromptIdx] = useState(0);
   const [turns, setTurns] = useState<ChatTurnState[]>([]);
   const [sourceState, setSourceState] = useState<{
@@ -574,7 +571,6 @@ export default function LandingIndustriesAndCopilot() {
   const logRef = useRef<HTMLDivElement>(null);
   const botRef = useRef<HTMLElement>(null);
   const runTokenRef = useRef(0);
-  */
 
   // Scroll-pinned industry progression + background hand rotation synced to scroll
   useEffect(() => {
@@ -670,7 +666,6 @@ export default function LandingIndustriesAndCopilot() {
     }
   };
 
-  /* Commented out Copilot turn runner & intersection trigger per request
   const scrollChatBottom = () => {
     if (!logRef.current) return;
     logRef.current.scrollTo({
@@ -759,7 +754,6 @@ export default function LandingIndustriesAndCopilot() {
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  */
 
   const currentInd = INDUSTRY_SUITES[indIdx];
 
@@ -781,7 +775,7 @@ export default function LandingIndustriesAndCopilot() {
               <div className="lp-ind-top">
                 <div>
                   <span className="lp-eyebrow lp-rv">Industries</span>
-                  <h2 id="ind-h" className="lp-rv">
+                  <h2 id="ind-h" className="lp-split">
                     Built around how your industry works
                   </h2>
                 </div>
@@ -840,6 +834,8 @@ export default function LandingIndustriesAndCopilot() {
                       <img
                         src={`/landing/media/${currentInd.img}`}
                         alt={`${currentInd.name} business running on SAP Business One`}
+                        width={800}
+                        height={450}
                       />
                       <div className="cap">
                         <span>{currentInd.kick}</span>
@@ -918,7 +914,7 @@ export default function LandingIndustriesAndCopilot() {
         </div>
       </section>
 
-      {/* 7. AI COPILOT LIVE DEMO (Commented out per request)
+      {/* 7. NEXATIV AI COPILOT LIVE DEMO */}
       <section
         ref={botRef}
         className="lp-bot lp-dark lp-pad"
@@ -928,20 +924,20 @@ export default function LandingIndustriesAndCopilot() {
         <div className="lp-wrap">
           <div className="lp-center">
             <span className="lp-eyebrow lp-rv">
-              AI chatbot for SAP · live demo
+              Nexativ AI · live demo
             </span>
             <h2 id="bot-h" className="lp-rv">
               Ask SAP a question. Get the reasoning, the dashboard and the
               forecast.
             </h2>
             <p className="lp-lead lp-rv">
-              The copilot reads live SAP Business One and HANA data, shows how it
+              Nexativ AI reads live SAP Business One and HANA data, shows how it
               got the answer, and lets you act on it in the same chat.
             </p>
           </div>
 
           <div className="lp-bot-grid lp-rv">
-            <aside className="lp-srcs" aria-label="SAP data the copilot reads">
+            <aside className="lp-srcs" aria-label="SAP data Nexativ AI reads">
               <h3>Connected SAP data</h3>
               {[
                 { key: "sec" as SourceKey, label: "User permissions", ic: "i-shield" },
@@ -970,7 +966,7 @@ export default function LandingIndustriesAndCopilot() {
                 );
               })}
               <div className="chan">
-                Same copilot on
+                Same Nexativ AI on
                 <div>
                   <span>WhatsApp</span>
                   <span>Web</span>
@@ -987,7 +983,7 @@ export default function LandingIndustriesAndCopilot() {
                   </svg>
                 </span>
                 <div>
-                  <b>SAP B1 Copilot</b>
+                  <b>Nexativ AI</b>
                   <small>Connected to SAP Business One</small>
                 </div>
                 <span className="lbl">Illustrative · sample data</span>
@@ -1133,7 +1129,6 @@ export default function LandingIndustriesAndCopilot() {
           </div>
         </div>
       </section>
-      */}
     </>
   );
 }
