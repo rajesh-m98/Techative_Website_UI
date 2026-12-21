@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -25,51 +26,76 @@ type ChatMessage = {
   text: string;
   link?: { label: string; href: string };
   suggestConnect?: boolean;
+  autoNavigate?: boolean;
+  openConnectTab?: boolean;
 };
-
 
 function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
   const q = query.toLowerCase();
 
   if (
     q.includes("connect") ||
+    q.includes("agent") ||
     q.includes("specialist") ||
     q.includes("human") ||
     q.includes("person") ||
     q.includes("leave message") ||
     q.includes("call back") ||
+    q.includes("callback") ||
     q.includes("talk")
   ) {
     return {
-      text: "I'd be happy to connect you with a Techative ERP specialist! Click 'Leave a Message' below to share your details for a fast callback, or call +91 97888 82076 directly.",
+      text: "Opening the Connect with Agent form tab so you can share your details right away, or call +91 97888 82076 directly.",
       suggestConnect: true,
+      openConnectTab: true,
     };
   }
 
-  if (q.includes("retail") || q.includes("pos") || q.includes("store")) {
+  if (
+    q.includes("retail") ||
+    q.includes("pos") ||
+    q.includes("store") ||
+    q.includes("billing") ||
+    q.includes("rebate")
+  ) {
     return {
-      text: "Our Retail ERP suite runs on SAP Business One with Online/Hybrid POS, dynamic promotions, vendor rebate automation, and multi-store inventory sync (powering 400+ retail stores).",
-      link: { label: "Explore Retail ERP", href: "/industries/retail-erp" },
+      text: "Opening our Retail ERP page — powered by SAP Business One with Online/Hybrid POS, dynamic promotions, vendor rebate automation, and multi-store inventory sync across 400+ retail stores.",
+      link: { label: "Open Retail ERP", href: "/industries/retail-erp" },
       suggestConnect: true,
+      autoNavigate: true,
     };
   }
 
-  if (q.includes("manufactur") || q.includes("mrp") || q.includes("plant")) {
+  if (
+    q.includes("manufactur") ||
+    q.includes("mrp") ||
+    q.includes("plant") ||
+    q.includes("bom") ||
+    q.includes("production") ||
+    q.includes("factory")
+  ) {
     return {
-      text: "Our Manufacturing ERP covers BOM, MRP, production planning, subcontracting, quality control, gate entry, and plant maintenance on SAP B1.",
+      text: "Opening our Manufacturing ERP page — covering multi-level BOM, MRP, shopfloor planning, subcontracting, quality control, and plant maintenance on SAP B1.",
       link: {
-        label: "Explore Manufacturing ERP",
+        label: "Open Manufacturing ERP",
         href: "/industries/manufacturing-erp",
       },
       suggestConnect: true,
+      autoNavigate: true,
     };
   }
 
-  if (q.includes("apparel") || q.includes("garment") || q.includes("textile")) {
+  if (
+    q.includes("apparel") ||
+    q.includes("garment") ||
+    q.includes("textile") ||
+    q.includes("fashion")
+  ) {
     return {
-      text: "Our Apparel ERP is purpose-built on SAP B1 for garment manufacturers — covering PLM, style/color/size matrices, job work, WIP tracking, and order costing.",
-      link: { label: "Explore Apparel ERP", href: "/industries/apparel-erp" },
+      text: "Opening our Apparel ERP page — purpose-built on SAP B1 for garment brands covering PLM, style/color/size matrices, job work, WIP tracking, and order costing.",
+      link: { label: "Open Apparel ERP", href: "/industries/apparel-erp" },
       suggestConnect: true,
+      autoNavigate: true,
     };
   }
 
@@ -77,48 +103,102 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
     q.includes("wms") ||
     q.includes("warehouse") ||
     q.includes("inventory") ||
-    q.includes("barcode")
+    q.includes("barcode") ||
+    q.includes("dispatch")
   ) {
     return {
-      text: "Our WMS Integration seamlessly connects Warehouse Management Systems with SAP Business One — automating GRN, barcode bin putaway, wave picking, FIFO/batch tracking, and real-time dispatch reconciliation.",
-      link: { label: "Explore WMS Integration", href: "/services/wms-integration" },
+      text: "Opening our WMS Integration page — automating GRN, barcode bin putaway, wave picking, FIFO/batch tracking, and real-time SAP B1 dispatch sync.",
+      link: { label: "Open WMS Integration", href: "/services/wms-integration" },
       suggestConnect: true,
+      autoNavigate: true,
     };
   }
 
-  // Commented out SAP Chatbot service route response per request
-  // if (
-  //   q.includes("ai") ||
-  //   q.includes("chatbot") ||
-  //   q.includes("bot") ||
-  //   q.includes("whatsapp")
-  // ) {
-  //   return {
-  //     text: "We build AI Chatbots directly integrated with SAP Business One — letting teams and dealers check live stock, order status, invoices, and approvals over WhatsApp, Web, or Teams.",
-  //     link: { label: "Explore AI Chatbot for SAP", href: "/services/chatbot-development" },
-  //     suggestConnect: true,
-  //   };
-  // }
+  if (
+    q.includes("power bi") ||
+    q.includes("powerbi") ||
+    q.includes("dashboard") ||
+    q.includes("analytics") ||
+    q.includes("report") ||
+    q.includes("kpi") ||
+    q === "bi"
+  ) {
+    return {
+      text: "Opening our Power BI Dashboard page — live executive KPIs, branch margin trends, inventory ageing, and automated reporting over SAP Business One & HANA.",
+      link: { label: "Open Power BI Dashboard", href: "/services/power-bi" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (
+    q.includes("sap") ||
+    q.includes("erp") ||
+    q.includes("hana") ||
+    q.includes("b1")
+  ) {
+    return {
+      text: "Opening our SAP Business One Services page — covering end-to-end ERP implementation, HANA analytics, GST compliance, and custom B1 add-ons.",
+      link: { label: "Open SAP B1 Services", href: "/services/sap-b1" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
 
   if (
     q.includes("demo") ||
     q.includes("price") ||
     q.includes("cost") ||
     q.includes("quote") ||
-    q.includes("sap") ||
-    q.includes("hana")
+    q.includes("contact") ||
+    q.includes("enquir") ||
+    q.includes("consult")
   ) {
     return {
-      text: "We offer tailored SAP Business One & HANA demos mapped to your workflows. Pricing depends on user licenses, modules, and store/plant count — leave a quick message and our architect will prepare a tailored estimate.",
-      link: { label: "SAP B1 Services", href: "/services/sap-b1" },
+      text: "Opening our Contact & Demo booking page — you can also click Connect with Agent below to submit your request directly from chat.",
+      link: { label: "Open Contact Page", href: "/contact" },
       suggestConnect: true,
+      autoNavigate: true,
     };
   }
 
-  if (q.includes("support") || q.includes("ticket") || q.includes("help")) {
+  if (
+    q.includes("case stud") ||
+    q.includes("client") ||
+    q.includes("testimonial") ||
+    q.includes("story")
+  ) {
+    return {
+      text: "Opening our Client Case Studies page showcasing real outcomes across 30+ retail, apparel, and manufacturing clients.",
+      link: { label: "Open Case Studies", href: "/insights/case-studies" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (q.includes("blog") || q.includes("article") || q.includes("insight")) {
+    return {
+      text: "Opening our Insights & Blog page covering SAP Business One playbooks, HANA optimization, and warehouse automation.",
+      link: { label: "Open Blogs", href: "/insights/blog" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (q.includes("about") || q.includes("company") || q.includes("team")) {
+    return {
+      text: "Opening our About Techative page — 15+ years of SAP Business One excellence & expertise across 400+ live stores.",
+      link: { label: "Open About Page", href: "/about" },
+      suggestConnect: true,
+      autoNavigate: true,
+    };
+  }
+
+  if (q.includes("support") || q.includes("ticket") || q.includes("helpdesk")) {
     return {
       text: "Existing clients can raise or track tickets anytime on our Support Portal (support.techative.in:1762) or reach our support desk at +91 97888 82076.",
       link: { label: "Open Contact Page", href: "/contact" },
+      suggestConnect: true,
     };
   }
 
@@ -127,6 +207,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
     q.includes("location") ||
     q.includes("chennai") ||
     q.includes("office") ||
+    q.includes("map") ||
     q.includes("email") ||
     q.includes("phone")
   ) {
@@ -138,12 +219,14 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
   }
 
   return {
-    text: "Thanks for reaching out to Techative Solutions! We specialize in SAP Business One (HANA), Retail/Manufacturing/Apparel ERP, and custom AI/Cloud engineering. Would you like to explore a solution or leave a message for our team?",
+    text: "Thanks for reaching out to Techative Solutions! Try asking about Retail POS, Manufacturing, Apparel, WMS, or Power BI to jump straight to that page — or click Connect with Agent below to speak with our team.",
     suggestConnect: true,
   };
 }
 
 export default function EnterpriseChatbot() {
+  const router = useRouter();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<"chat" | "connect">("chat");
   const [input, setInput] = useState("");
@@ -151,7 +234,7 @@ export default function EnterpriseChatbot() {
     {
       id: "welcome",
       sender: "bot",
-      text: "Hello! I'm Techative's ERP Assistant. Ask me about SAP Business One, industry suites, or connect directly with our team.",
+      text: "Hello! I'm Techative's ERP Assistant. Ask about Retail POS, Manufacturing, Apparel, WMS, or Power BI to navigate directly, or connect with our agent.",
     },
   ]);
 
@@ -160,6 +243,13 @@ export default function EnterpriseChatbot() {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const navTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (navTimerRef.current) clearTimeout(navTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen && mode === "chat") {
@@ -170,6 +260,11 @@ export default function EnterpriseChatbot() {
   const sendUserMessage = (text: string) => {
     const trimmed = text.trim();
     if (!trimmed) return;
+
+    if (navTimerRef.current) {
+      clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -191,11 +286,20 @@ export default function EnterpriseChatbot() {
       location: "chatbot_widget",
     });
 
-    if (
-      trimmed.toLowerCase() === "connect to a specialist" ||
-      trimmed.toLowerCase().includes("leave message")
+    if (reply.openConnectTab) {
+      navTimerRef.current = setTimeout(() => {
+        setSubmitted(false);
+        setMode("connect");
+      }, 450);
+    } else if (
+      reply.autoNavigate &&
+      reply.link?.href.startsWith("/") &&
+      pathname !== reply.link.href
     ) {
-      setTimeout(() => setMode("connect"), 450);
+      const targetHref = reply.link.href;
+      navTimerRef.current = setTimeout(() => {
+        router.push(targetHref);
+      }, 450);
     }
   };
 
@@ -312,7 +416,7 @@ export default function EnterpriseChatbot() {
                   }`}
               >
                 <UserCheck className="w-3.5 h-3.5" />
-                Leave a Message
+                Connect with Agent
               </button>
             </div>
 
@@ -366,7 +470,7 @@ export default function EnterpriseChatbot() {
                                 }}
                                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-tint text-brand-cobalt text-[11px] font-semibold hover:bg-brand-cobalt hover:text-white transition"
                               >
-                                Leave a Message
+                                Connect with Agent
                               </button>
                             )}
                           </div>
@@ -390,7 +494,7 @@ export default function EnterpriseChatbot() {
                   <input
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask about SAP B1, POS, pricing..."
+                    placeholder="Ask about Retail POS, WMS, Power BI, SAP B1..."
                     className="flex-1 h-10 rounded-xl bg-brand-ice border border-blue-200/80 px-3 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-cobalt focus:bg-white transition"
                   />
                   <button
@@ -440,7 +544,7 @@ export default function EnterpriseChatbot() {
                 ) : (
                   <form onSubmit={handleConnectSubmit} className="space-y-2.5">
                     <p className="text-xs text-slate-600">
-                      Leave your details and an ERP consultant will contact you.
+                      Fill in your details below to connect with an agent.
                     </p>
 
                     <input
@@ -503,7 +607,7 @@ export default function EnterpriseChatbot() {
                       disabled={submitting}
                       className="w-full py-2.5 rounded-full bg-gradient-to-r from-brand-cobalt to-brand-cyan hover:from-brand-cobalt-dark hover:to-sky-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition disabled:opacity-50"
                     >
-                      {submitting ? "Sending..." : "Connect with Specialist"}
+                      {submitting ? "Sending..." : "Connect with Agent"}
                     </button>
                   </form>
                 )}
