@@ -252,7 +252,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
     q.includes("phone")
   ) {
     return {
-      text: "Our HQ is at 11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016. You can call +91 97888 82076 or email info@techative.in anytime.",
+      text: `Our HQ is at 11/6, MKN Rd, Ramapuram, Alandur, Chennai 600016. You can call +91 97888 82076 or reach us via our Contact page or ${["info", "techative.in"].join(String.fromCharCode(64))} anytime.`,
       link: { label: "Navigate on Google Maps", href: OFFICE_MAP_URL },
       suggestConnect: true,
     };
@@ -379,7 +379,7 @@ export default function EnterpriseChatbot() {
   }
 
   return (
-    <div className="fixed bottom-4 right-3.5 sm:bottom-7 sm:right-6 z-40 flex flex-col items-end">
+    <div className="fixed bottom-3 right-2.5 sm:bottom-7 sm:right-6 z-40 flex flex-col items-end">
       {/* CHAT WINDOW */}
       <AnimatePresence>
         {isOpen && (
@@ -668,14 +668,14 @@ export default function EnterpriseChatbot() {
             location: "floating_right",
           });
         }}
-        className="group relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0F172A] via-brand-cobalt to-brand-cyan text-white p-3 sm:p-3.5 shadow-[0_14px_32px_-6px_rgba(29,78,216,0.48)] hover:shadow-[0_18px_38px_-6px_rgba(29,78,216,0.65)] hover:-translate-y-0.5 transition-all duration-200"
+        className="group relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0F172A] via-brand-cobalt to-brand-cyan text-white p-2.5 sm:p-3.5 shadow-[0_14px_32px_-6px_rgba(29,78,216,0.48)] hover:shadow-[0_18px_38px_-6px_rgba(29,78,216,0.65)] hover:-translate-y-0.5 transition-all duration-200"
       >
         <span className="relative flex items-center justify-center">
           {isOpen ? (
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           ) : (
             <>
-              <MessageSquare className="w-5 h-5" />
+              <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0F172A]" />
             </>
           )}

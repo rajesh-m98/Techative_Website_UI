@@ -9,8 +9,53 @@ import LandingIndustriesAndCopilot from "@/components/landing/LandingIndustriesA
 import LandingWhyAndProcess from "@/components/landing/LandingWhyAndProcess";
 import LandingStoriesAndInsights from "@/components/landing/LandingStoriesAndInsights";
 import LandingFaqAndContact from "@/components/landing/LandingFaqAndContact";
+import { CaseStudyItem, GetAllCasestudyRes } from "@/services/models/casestudy.models";
+import { BlogDataRes, BlogItem } from "@/services/models/blog.models";
 
-export default function Home() {
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
+
+async function fetchInitialInsights(): Promise<{
+  caseStudies: CaseStudyItem[];
+  blogs: BlogItem[];
+}> {
+  try {
+    const [csRes, blogRes] = await Promise.allSettled([
+      fetch(`${API_BASE}/casestudy/get_all_casestudy/?is_paginate=true&page=1&size=5`, {
+        next: { revalidate: 300 },
+        signal: AbortSignal.timeout(2200),
+      }),
+      fetch(`${API_BASE}/blog/get_all_blog/?is_paginate=true&page=1&size=5`, {
+        next: { revalidate: 300 },
+        signal: AbortSignal.timeout(2200),
+      }),
+    ]);
+
+    let caseStudies: CaseStudyItem[] = [];
+    let blogs: BlogItem[] = [];
+
+    if (csRes.status === "fulfilled" && csRes.value.ok) {
+      const json: GetAllCasestudyRes = await csRes.value.json();
+      if (json?.status && Array.isArray(json.data?.items)) {
+        caseStudies = json.data.items;
+      }
+    }
+
+    if (blogRes.status === "fulfilled" && blogRes.value.ok) {
+      const json: BlogDataRes = await blogRes.value.json();
+      if (json?.status && Array.isArray(json.data?.items)) {
+        blogs = json.data.items;
+      }
+    }
+
+    return { caseStudies, blogs };
+  } catch {
+    return { caseStudies: [], blogs: [] };
+  }
+}
+
+export default async function Home() {
+  const { caseStudies, blogs } = await fetchInitialInsights();
+
   return (
     <div className="min-h-screen bg-[#040b1d]">
       <Header />
@@ -22,7 +67,10 @@ export default function Home() {
         <LandingNexativProducts />
         <LandingIndustriesAndCopilot />
         <LandingWhyAndProcess />
-        <LandingStoriesAndInsights />
+        <LandingStoriesAndInsights
+          initialCaseStudies={caseStudies}
+          initialBlogs={blogs}
+        />
         <LandingFaqAndContact />
       </LandingRevealObserver>
 

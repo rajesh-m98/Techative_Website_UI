@@ -26,6 +26,7 @@ export default function LandingWhyAndProcess() {
 
     const cards = Array.from(bento.querySelectorAll<HTMLElement>(".lp-b-card"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const finePointer = window.matchMedia(
       "(hover:hover) and (pointer:fine)",
     ).matches;
@@ -56,19 +57,24 @@ export default function LandingWhyAndProcess() {
       card.style.setProperty("--ry", "0deg");
     };
 
-    cards.forEach((c) => {
-      c.addEventListener("transitionend", onTransitionEnd);
-      c.addEventListener("pointermove", onMove);
-      c.addEventListener("pointerleave", onLeave);
-    });
+    if (!isMobile) {
+      cards.forEach((c) => {
+        c.addEventListener("transitionend", onTransitionEnd);
+        c.addEventListener("pointermove", onMove);
+        c.addEventListener("pointerleave", onLeave);
+      });
+    }
 
     if (reduce) {
-      return () =>
-        cards.forEach((c) => {
-          c.removeEventListener("transitionend", onTransitionEnd);
-          c.removeEventListener("pointermove", onMove);
-          c.removeEventListener("pointerleave", onLeave);
-        });
+      return () => {
+        if (!isMobile) {
+          cards.forEach((c) => {
+            c.removeEventListener("transitionend", onTransitionEnd);
+            c.removeEventListener("pointermove", onMove);
+            c.removeEventListener("pointerleave", onLeave);
+          });
+        }
+      };
     }
 
     let animated = false;
@@ -87,11 +93,16 @@ export default function LandingWhyAndProcess() {
           setWhyCounts(targets.map((val) => Math.round(val * eased)));
           if (p < 1) requestAnimationFrame(tick);
         };
+        setWhyCounts([0, 0, 0]);
         requestAnimationFrame(tick);
       },
       { threshold: 0.12 },
     );
     io.observe(bento);
+
+    if (isMobile) {
+      return () => io.disconnect();
+    }
 
     let parRaf = 0;
     const updateParallax = () => {
@@ -140,6 +151,7 @@ export default function LandingWhyAndProcess() {
     if (!el) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const stepEls = Array.from(el.querySelectorAll<HTMLElement>(".lp-step"));
 
     const update = () => {
@@ -149,6 +161,21 @@ export default function LandingWhyAndProcess() {
         return;
       }
       const r = el.getBoundingClientRect();
+      if (isMobile) {
+        const rawMobile =
+          r.height > 0
+            ? (window.innerHeight * 0.8 - r.top) / (r.height * 0.82)
+            : 0;
+        const pm = Math.max(0, Math.min(1, rawMobile));
+        setStepProgress(pm);
+        let latestM = -1;
+        stepEls.forEach((_, i) => {
+          const threshold = (i + 0.12) / HOW_STEPS.length;
+          if (threshold <= pm) latestM = i;
+        });
+        setActiveStepIdx(latestM);
+        return;
+      }
       const raw =
         r.height > 0 ? (window.innerHeight * 0.62 - r.top) / r.height : 0;
       const p = Math.max(0, Math.min(1, raw));
@@ -222,10 +249,7 @@ export default function LandingWhyAndProcess() {
             </article>
             */}
 
-            <article
-              className="lp-b-card lp-b-free lp-b-free-feat lp-rv"
-              style={{ "--o": 0 } as React.CSSProperties}
-            >
+            <article className="lp-b-card lp-b-free lp-b-free-feat lp-rv">
               <span className="lp-free-sheen" aria-hidden="true" />
               <div className="lp-free-rings" aria-hidden="true">
                 <svg viewBox="0 0 210 210">
@@ -257,13 +281,10 @@ export default function LandingWhyAndProcess() {
               </Link>
             </article>
 
-            <article
-              className="lp-b-card lp-b-stat lp-s1 lp-rv lp-d1"
-              style={{ "--o": 1 } as React.CSSProperties}
-            >
+            <article className="lp-b-card lp-b-stat lp-s1 lp-rv lp-d1">
               <span className="lp-viz lp-yrs" aria-hidden="true">
                 {Array.from({ length: 15 }, (_, idx) => (
-                  <i key={idx} style={{ "--n": idx } as React.CSSProperties} />
+                  <i key={idx} />
                 ))}
               </span>
               <span className="k">Track record</span>
@@ -272,10 +293,7 @@ export default function LandingWhyAndProcess() {
               <span>Excellence &amp; Expertise</span>
             </article>
 
-            <article
-              className="lp-b-card lp-b-stat lp-s2 lp-rv lp-d2"
-              style={{ "--o": 2 } as React.CSSProperties}
-            >
+            <article className="lp-b-card lp-b-stat lp-s2 lp-rv lp-d2">
               <span className="lp-viz lp-cdots" aria-hidden="true">
                 {CLIENT_DOT_ORDER.map((n, idx) => (
                   <i key={idx} style={{ "--n": n } as React.CSSProperties} />
@@ -286,13 +304,10 @@ export default function LandingWhyAndProcess() {
               <span>Clients across industries</span>
             </article>
 
-            <article
-              className="lp-b-card lp-b-stat lp-s3 lp-rv lp-d1"
-              style={{ "--o": 3 } as React.CSSProperties}
-            >
+            <article className="lp-b-card lp-b-stat lp-s3 lp-rv lp-d1">
               <span className="lp-viz lp-crew" aria-hidden="true">
                 {[0, 1, 2, 3, 4].map((n) => (
-                  <i key={n} style={{ "--n": n } as React.CSSProperties}>
+                  <i key={n}>
                     <svg>
                       <use href="#i-users" />
                     </svg>
@@ -304,10 +319,7 @@ export default function LandingWhyAndProcess() {
               <span>Employees and consultants</span>
             </article>
 
-            <article
-              className="lp-b-card lp-b-e2e lp-rv"
-              style={{ "--o": 4 } as React.CSSProperties}
-            >
+            <article className="lp-b-card lp-b-e2e lp-rv">
               <span className="k">End to end</span>
               <h3>
                 Your ERP, warehouse and custom software, running as one system
@@ -330,10 +342,7 @@ export default function LandingWhyAndProcess() {
               </div>
             </article>
 
-            <article
-              className="lp-b-card lp-b-bi lp-rv lp-d1"
-              style={{ "--o": 5 } as React.CSSProperties}
-            >
+            <article className="lp-b-card lp-b-bi lp-rv lp-d1">
               <span className="k">Analytics</span>
               <h3>Power BI on SAP B1</h3>
               <p>
@@ -341,32 +350,13 @@ export default function LandingWhyAndProcess() {
                 heavy IT help.
               </p>
               <div className="lp-bars" aria-hidden="true">
-                {[
-                  ["30%", "55%", "0s"],
-                  ["50%", "35%", ".3s"],
-                  ["40%", "70%", ".6s"],
-                  ["65%", "45%", ".9s"],
-                  ["55%", "85%", "1.2s"],
-                  ["75%", "100%", "1.5s"],
-                ].map(([a, b, delay], idx) => (
-                  <i
-                    key={idx}
-                    style={
-                      {
-                        "--a": a,
-                        "--b": b,
-                        animationDelay: delay,
-                      } as React.CSSProperties
-                    }
-                  />
+                {[0, 1, 2, 3, 4, 5].map((idx) => (
+                  <i key={idx} />
                 ))}
               </div>
             </article>
 
-            <article
-              className="lp-b-card lp-b-sup lp-rv lp-d2"
-              style={{ "--o": 6 } as React.CSSProperties}
-            >
+            <article className="lp-b-card lp-b-sup lp-rv lp-d2">
               <span className="k">Managed support</span>
               <h3>Always on, after go-live</h3>
               <div className="lp-ladder" aria-hidden="true">

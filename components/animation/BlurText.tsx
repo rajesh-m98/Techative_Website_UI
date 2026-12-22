@@ -48,10 +48,15 @@ const BlurText: React.FC<BlurTextProps> = ({
 }) => {
   const elements = animateBy === "words" ? text.split(" ") : text.split("");
   const [inView, setInView] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const ref = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    if (!ref.current) return;
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (!ref.current || isMobile) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -63,7 +68,7 @@ const BlurText: React.FC<BlurTextProps> = ({
     );
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [threshold, rootMargin]);
+  }, [threshold, rootMargin, isMobile]);
 
   const defaultFrom = useMemo(
     () =>
@@ -93,6 +98,10 @@ const BlurText: React.FC<BlurTextProps> = ({
   const times = Array.from({ length: stepCount }, (_, i) =>
     stepCount === 1 ? 0 : i / (stepCount - 1)
   );
+
+  if (isMobile) {
+    return <p className={className}>{text}</p>;
+  }
 
   return (
     <p ref={ref} className={`blur-text ${className} flex flex-wrap`}>

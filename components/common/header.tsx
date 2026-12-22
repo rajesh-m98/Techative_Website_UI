@@ -69,6 +69,13 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
   }, [pathname]);
 
   useEffect(() => {
+    document.body.style.overflow = drawerOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
+
+  useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20 || isLightHeroPage);
       const maxH = document.documentElement.scrollHeight - window.innerHeight;
@@ -281,8 +288,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         run on SAP Business One with Techative.
                       </p>
                       <Link
-                        className="lp-link"
-                        style={{ color: "var(--lp-cyan)" }}
+                        className="lp-link lp-link-cyan"
                         href={isHome ? "#clients" : "/#clients"}
                         onClick={closeAll}
                       >
@@ -378,8 +384,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         analytics on SAP Business One.
                       </p>
                       <Link
-                        className="lp-link"
-                        style={{ color: "var(--lp-cyan)" }}
+                        className="lp-link lp-link-cyan"
                         href={isHome ? "#platform" : "/#platform"}
                         onClick={closeAll}
                       >
@@ -541,8 +546,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         natively for SAP Business One.
                       </p>
                       <Link
-                        className="lp-link"
-                        style={{ color: "var(--lp-cyan)" }}
+                        className="lp-link lp-link-cyan"
                         href="/products"
                         onClick={closeAll}
                       >
@@ -653,8 +657,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         your business actually runs.
                       </p>
                       <Link
-                        className="lp-link"
-                        style={{ color: "var(--lp-cyan)" }}
+                        className="lp-link lp-link-cyan"
                         href={isHome ? "#industries" : "/#industries"}
                         onClick={closeAll}
                       >
@@ -769,8 +772,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         practical ERP guides.
                       </p>
                       <Link
-                        className="lp-link"
-                        style={{ color: "var(--lp-cyan)" }}
+                        className="lp-link lp-link-cyan"
                         href={isHome ? "#insights" : "/insights/case-studies"}
                         onClick={closeAll}
                       >

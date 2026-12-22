@@ -27,11 +27,16 @@ export function SplitText({
   immediate?: boolean;
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
 
+  useEffect(() => {
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+  }, []);
+
   const clean = children.replace(/\s+/g, " ").trim();
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || isMobile) {
     return <span className={className}>{clean}</span>;
   }
 
@@ -42,10 +47,7 @@ export function SplitText({
     <span ref={ref} aria-label={clean} className={className}>
       {words.map((word, idx) => (
         <React.Fragment key={`${word}-${idx}`}>
-          <span
-            aria-hidden="true"
-            className="inline-block overflow-hidden align-bottom pt-[0.06em] -mt-[0.06em] pb-[0.26em] -mb-[0.26em]"
-          >
+          <span className="sp-split-w inline-block overflow-hidden align-bottom pt-[0.06em] -mt-[0.06em] pb-[0.26em] -mb-[0.26em]">
             <motion.span
               className="inline-block will-change-transform"
               initial={{ y: "105%", opacity: 0 }}

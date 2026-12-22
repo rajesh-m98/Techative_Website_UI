@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import ProtectedEmailLink from "@/components/common/ProtectedEmailLink";
 import { trackEvent } from "@/lib/analytics";
 import { submitContactTeam } from "@/lib/submitContact";
 import { getAllFaq } from "@/services/faq.service";
@@ -30,7 +31,9 @@ export default function LandingFaqAndContact() {
   } | null>(null);
 
   useEffect(() => {
-    if (wave2Ref.current) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (!isMobile && !reduce && wave2Ref.current) {
       return startWave(wave2Ref.current, 60, 0.8);
     }
   }, []);
@@ -198,14 +201,14 @@ export default function LandingFaqAndContact() {
                   </span>
                   +91 97888 82076
                 </a>
-                <a href="mailto:info@techative.in">
+                <ProtectedEmailLink className="lp-reach-mail">
                   <span className="lp-ico">
                     <svg>
                       <use href="#i-mail" />
                     </svg>
                   </span>
-                  info@techative.in
-                </a>
+                  <span className="lp-mail-mask" data-u="info" data-d="techative.in" />
+                </ProtectedEmailLink>
                 <a
                   href={OFFICE_MAP_URL}
                   target="_blank"

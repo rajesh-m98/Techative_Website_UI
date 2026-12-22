@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import Reveal from "@/components/animation/Reveal";
@@ -26,7 +26,12 @@ export default function FaqAccordion({
   variant = "light",
 }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
+  const [isMobile, setIsMobile] = useState(false);
   const isDark = variant === "dark";
+
+  useEffect(() => {
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+  }, []);
 
   return (
     <div className="space-y-3">
@@ -96,28 +101,40 @@ export default function FaqAccordion({
                 />
               </button>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{
-                      duration: 0.25,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="overflow-hidden"
+              {isMobile ? (
+                isOpen && (
+                  <div
+                    className={`px-4 sm:px-5 pb-4 pl-14 sm:pl-16 text-xs sm:text-sm leading-relaxed ${
+                      isDark ? "text-slate-300" : "text-slate-600"
+                    }`}
                   >
-                    <div
-                      className={`px-4 sm:px-5 pb-4 pl-14 sm:pl-16 text-xs sm:text-sm leading-relaxed ${
-                        isDark ? "text-slate-300" : "text-slate-600"
-                      }`}
+                    {faq.answer}
+                  </div>
+                )
+              ) : (
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{
+                        duration: 0.25,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="overflow-hidden"
                     >
-                      {faq.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      <div
+                        className={`px-4 sm:px-5 pb-4 pl-14 sm:pl-16 text-xs sm:text-sm leading-relaxed ${
+                          isDark ? "text-slate-300" : "text-slate-600"
+                        }`}
+                      >
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              )}
             </div>
           </Reveal>
         );

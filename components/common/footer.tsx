@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ProtectedEmailLink from "@/components/common/ProtectedEmailLink";
 import {
   // BROCHURE_URL,
   OFFICE_ADDRESS,
@@ -143,7 +144,7 @@ export default function Footer() {
                 <a href="tel:+919788882076">+91 97888 82076</a>
               </li>
               <li>
-                <a href="mailto:info@techative.in">info@techative.in</a>
+                <ProtectedEmailLink className="lp-ftr-mail" />
               </li>
             </ul>
           </nav>

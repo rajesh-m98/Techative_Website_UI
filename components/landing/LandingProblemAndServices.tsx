@@ -53,11 +53,15 @@ export default function LandingProblemAndServices() {
   const [activeBeat, setActiveBeat] = useState(0);
   const [layersLock, setLayersLock] = useState(0);
 
-  // Build and animate SVG integration hub synced to scroll inside .lp-prob-pin
+  // Build and animate SVG integration hub synced to scroll inside .lp-prob-pin (desktop/tablet only)
   useEffect(() => {
     const hs = hubSvgRef.current;
     const pinEl = pinRef.current;
     if (!hs || !pinEl) return;
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      hs.innerHTML = "";
+      return;
+    }
 
     hs.innerHTML = "";
     const NS = "http://www.w3.org/2000/svg";
@@ -537,7 +541,7 @@ export default function LandingProblemAndServices() {
               <div className="lp-col-h">
                 <b>1</b>Run the business
               </div>
-              <article className="lp-svc core">
+              <article className="lp-svc core lp-svc-b1">
                 <span className="lp-ico">
                   <svg>
                     <use href="#i-erp" />
@@ -550,6 +554,37 @@ export default function LandingProblemAndServices() {
                   inventory. HANA adds instant executive dashboards and real-time
                   forecasting.
                 </p>
+                <div className="lp-b1-viz" aria-hidden="true">
+                  <div className="lp-b1-top">
+                    <span className="lp-b1-live">
+                      <i />
+                      SAP HANA · Unified Core
+                    </span>
+                    <span className="lp-b1-badge">Real-Time Sync</span>
+                  </div>
+                  <div className="lp-b1-grid">
+                    <div className="cell c1">
+                      <b>Finance &amp; GST</b>
+                      <span>e-Invoice &amp; Ledger</span>
+                      <i className="bar" />
+                    </div>
+                    <div className="cell c2">
+                      <b>Multi-Branch Sales</b>
+                      <span>400+ Retail Outlets</span>
+                      <i className="bar" />
+                    </div>
+                    <div className="cell c3">
+                      <b>Purchasing &amp; MRP</b>
+                      <span>Auto Reorder Flow</span>
+                      <i className="bar" />
+                    </div>
+                    <div className="cell c4">
+                      <b>Live Inventory</b>
+                      <span>Batch &amp; Bin Control</span>
+                      <i className="bar" />
+                    </div>
+                  </div>
+                </div>
                 <div className="tags">
                   <span>Core ERP</span>
                   <span>HANA analytics</span>
@@ -615,7 +650,7 @@ export default function LandingProblemAndServices() {
                 </Link>
               </article>
               */}
-              <article className="lp-svc">
+              <article className="lp-svc lp-svc-pbi">
                 <span className="lp-ico">
                   <svg>
                     <use href="#i-powerbi" />
@@ -627,6 +662,44 @@ export default function LandingProblemAndServices() {
                   and automated financial reporting directly over SAP Business One
                   &amp; HANA.
                 </p>
+                <div className="lp-pbi-viz" aria-hidden="true">
+                  <div className="lp-pbi-bars">
+                    <i style={{ "--s1": "0.42", "--s2": "0.62", "--d": "0s" } as React.CSSProperties} />
+                    <i style={{ "--s1": "0.28", "--s2": "0.46", "--d": "0.2s" } as React.CSSProperties} />
+                    <i style={{ "--s1": "0.62", "--s2": "0.84", "--d": "0.4s" } as React.CSSProperties} />
+                    <i style={{ "--s1": "0.36", "--s2": "0.56", "--d": "0.6s" } as React.CSSProperties} />
+                    <i style={{ "--s1": "0.74", "--s2": "0.94", "--d": "0.8s" } as React.CSSProperties} />
+                    <i style={{ "--s1": "0.86", "--s2": "1", "--d": "1s" } as React.CSSProperties} />
+                  </div>
+                  <svg
+                    className="lp-pbi-line"
+                    viewBox="0 0 220 56"
+                    preserveAspectRatio="none"
+                  >
+                    <defs>
+                      <linearGradient id="pbiLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#1d4ed8" />
+                        <stop offset="55%" stopColor="#0ea5e9" />
+                        <stop offset="100%" stopColor="#22d3ee" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      className="lp-pbi-track"
+                      d="M6 42 C 36 38, 48 48, 76 30 S 118 36, 146 20 S 184 18, 214 8"
+                    />
+                    <path
+                      className="lp-pbi-glow"
+                      d="M6 42 C 36 38, 48 48, 76 30 S 118 36, 146 20 S 184 18, 214 8"
+                    />
+                    <circle className="lp-pbi-dot" r="3.5" fill="#0ea5e9">
+                      <animateMotion
+                        dur="3.4s"
+                        repeatCount="indefinite"
+                        path="M6 42 C 36 38, 48 48, 76 30 S 118 36, 146 20 S 184 18, 214 8"
+                      />
+                    </circle>
+                  </svg>
+                </div>
                 <Link className="lp-link" href="/services/power-bi">
                   Power BI dashboards for SAP
                   <svg>
@@ -648,7 +721,7 @@ export default function LandingProblemAndServices() {
               <div className="lp-col-h">
                 <b>3</b>Ask &amp; act
               </div>
-              <article className="lp-svc">
+              <article className="lp-svc lp-svc-nai">
                 <span className="lp-ico">
                   <svg>
                     <use href="#i-chat" />
@@ -660,6 +733,39 @@ export default function LandingProblemAndServices() {
                   stock, pricing, invoices, orders and approvals, mapped to SAP
                   user permissions.
                 </p>
+                <div className="lp-nai-feed" aria-hidden="true">
+                  <div className="lp-nai-head">
+                    <span className="lp-nai-status">
+                      <i />
+                      SAP B1 Copilot · Live
+                    </span>
+                    <span className="lp-nai-wave">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </div>
+                  <div className="lp-nai-q">
+                    <span className="tag">You</span>
+                    <span>Stock check · Chennai WH?</span>
+                  </div>
+                  <div className="lp-nai-a">
+                    <div className="row r1">
+                      <b>412 units ready</b>
+                      <span>SKU-409</span>
+                    </div>
+                    <div className="row r2">
+                      <b>2 POs awaiting sign-off</b>
+                      <span>₹4.8L</span>
+                    </div>
+                    <div className="row r3">
+                      <b>GST Inv synced</b>
+                      <span>Just now</span>
+                    </div>
+                    <div className="lp-nai-scan" />
+                  </div>
+                </div>
                 <div className="tags">
                   <span>WhatsApp</span>
                   <span>Web</span>

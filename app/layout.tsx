@@ -85,7 +85,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://bat.bing.com" />
 
         {/* ================= 1. Google Tag Manager ================= */}
-        <Script id="gtm-head" strategy="afterInteractive">
+        <Script id="gtm-head" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -98,9 +98,9 @@ export default function RootLayout({
         {/* ================= 2. Google Analytics (gtag.js) ================= */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-3N44YL3PL2"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -158,7 +158,7 @@ export default function RootLayout({
             src="https://www.googletagmanager.com/ns.html?id=GTM-KGVXL6T5"
             height="0"
             width="0"
-            style={{ display: "none", visibility: "hidden" }}
+            className="hidden"
           />
         </noscript>
 
@@ -176,8 +176,15 @@ export default function RootLayout({
                   alternateName: "Techative",
                   url: "https://www.techative.in/",
                   logo: "https://www.techative.in/landing/techative-logo.png",
-                  email: "info@techative.in",
                   telephone: "+91 97888 82076",
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    telephone: "+91-97888-82076",
+                    contactType: "sales",
+                    areaServed: "IN",
+                    availableLanguage: ["English", "Tamil"],
+                    url: "https://www.techative.in/contact",
+                  },
                   address: {
                     "@type": "PostalAddress",
                     streetAddress: "11/6, MKN Rd, Ramapuram, Alandur",
@@ -199,7 +206,6 @@ export default function RootLayout({
                   image: "https://www.techative.in/images/SAPBusinessOne.jpg",
                   url: "https://www.techative.in/",
                   telephone: "+91 97888 82076",
-                  email: "info@techative.in",
                   priceRange: "$$",
                   address: {
                     "@type": "PostalAddress",

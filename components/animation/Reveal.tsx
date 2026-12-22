@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 type RevealVariant = "fade-up" | "card-pop" | "slide-left" | "slide-right";
 
@@ -23,8 +23,14 @@ export default function Reveal({
   immediate = false,
 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
 
-  if (prefersReducedMotion) {
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mq.matches);
+  }, []);
+
+  if (prefersReducedMotion || isMobile) {
     return <div className={className}>{children}</div>;
   }
 
@@ -50,7 +56,7 @@ export default function Reveal({
           delay,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={className}
+        className={`sp-reveal-wrap ${className}`}
       >
         {children}
       </motion.div>
@@ -67,7 +73,7 @@ export default function Reveal({
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={className}
+      className={`sp-reveal-wrap ${className}`}
     >
       {children}
     </motion.div>

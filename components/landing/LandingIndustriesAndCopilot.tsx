@@ -331,15 +331,15 @@ function ScenarioAnswerContent({ type }: { type: ScenarioDef["type"] }) {
         />
         <div className="lp-legend">
           <span>
-            <i style={{ background: "#0ea5e9" }} />
+            <i className="lp-sw-blue" />
             On hand
           </span>
           <span>
-            <i style={{ background: "#f59e0b" }} />
+            <i className="lp-sw-amber" />
             Below reorder level
           </span>
           <span>
-            <i style={{ background: "#fca5a5", width: 3 }} />
+            <i className="lp-sw-ro" />
             Reorder level
           </span>
         </div>
@@ -413,15 +413,15 @@ function ScenarioAnswerContent({ type }: { type: ScenarioDef["type"] }) {
         <ForecastChart />
         <div className="lp-legend">
           <span>
-            <i style={{ background: "#0ea5e9" }} />
+            <i className="lp-sw-blue" />
             Actual sales
           </span>
           <span>
-            <i style={{ background: "#67e8f9" }} />
+            <i className="lp-sw-cyan" />
             Forecast
           </span>
           <span>
-            <i style={{ background: "rgba(103,232,249,.3)" }} />
+            <i className="lp-sw-range" />
             Likely range
           </span>
         </div>
@@ -466,15 +466,15 @@ function ScenarioAnswerContent({ type }: { type: ScenarioDef["type"] }) {
         />
         <div className="lp-legend">
           <span>
-            <i style={{ background: "#0ea5e9" }} />
+            <i className="lp-sw-blue" />
             Forecast, next 4 weeks
           </span>
           <span>
-            <i style={{ background: "#f59e0b" }} />
+            <i className="lp-sw-amber" />
             Stock covers under 25%
           </span>
           <span>
-            <i style={{ background: "#fca5a5", width: 3 }} />
+            <i className="lp-sw-ro" />
             Stock on hand
           </span>
         </div>
@@ -563,11 +563,21 @@ export default function LandingIndustriesAndCopilot() {
   const tabsRef = useRef<HTMLDivElement>(null);
 
   const [activePromptIdx, setActivePromptIdx] = useState(0);
-  const [turns, setTurns] = useState<ChatTurnState[]>([]);
+  const [turns, setTurns] = useState<ChatTurnState[]>(() => [
+    {
+      uid: "initial-stock",
+      scenario: COPILOT_SCENARIOS[0],
+      completedSteps: COPILOT_SCENARIOS[0].steps.length,
+      activeStep: -1,
+      showAnswer: true,
+      actionResult: null,
+      chosenFollowUp: false,
+    },
+  ]);
   const [sourceState, setSourceState] = useState<{
     list: SourceKey[];
     status: "on" | "done";
-  }>({ list: [], status: "on" });
+  }>({ list: COPILOT_SCENARIOS[0].sources, status: "done" });
   const logRef = useRef<HTMLDivElement>(null);
   const botRef = useRef<HTMLElement>(null);
   const runTokenRef = useRef(0);
@@ -735,10 +745,11 @@ export default function LandingIndustriesAndCopilot() {
     }, finishDelay);
   };
 
-  // Start first copilot scenario when scrolled into view
+  // Start animated first copilot reasoning trace on desktop when scrolled into view
   useEffect(() => {
     const el = botRef.current;
     if (!el) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     let started = false;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -1010,7 +1021,7 @@ export default function LandingIndustriesAndCopilot() {
 
               <div ref={logRef} className="lp-log" aria-live="polite">
                 {turns.map((turn) => (
-                  <div key={turn.uid} style={{ display: "contents" }}>
+                  <div key={turn.uid} className="lp-turn-wrap">
                     <div className="lp-m u">{turn.scenario.question}</div>
                     <div className="lp-m b">
                       <div

@@ -19,11 +19,21 @@ export default function LandingRevealObserver({
     if (!root) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const finePointer = window.matchMedia(
       "(hover:hover) and (pointer:fine)",
     ).matches;
 
-    // Split `.lp-split` headings into word spans once (defensively guarded for Fast Refresh)
+    const targets = Array.from(
+      root.querySelectorAll<HTMLElement>(".lp-rv, .lp-split"),
+    );
+
+    if (reduce || isMobile) {
+      targets.forEach((el) => el.classList.add("in"));
+      return;
+    }
+
+    // Split `.lp-split` headings into word spans once on desktop (without hiding text via aria-hidden)
     const splitTargets = Array.from(root.querySelectorAll<HTMLElement>(".lp-split"));
     splitTargets.forEach((el) => {
       if (el.dataset.splitReady === "1" || el.querySelector(":scope > .w")) return;
@@ -45,7 +55,6 @@ export default function LandingRevealObserver({
               }
               const wrap = document.createElement("span");
               wrap.className = "w";
-              wrap.setAttribute("aria-hidden", "true");
               const inner = document.createElement("span");
               inner.style.setProperty("--i", String(wordIdx++));
               inner.textContent = part;
@@ -65,12 +74,8 @@ export default function LandingRevealObserver({
       walk(el);
     });
 
-    const targets = Array.from(
-      root.querySelectorAll<HTMLElement>(".lp-rv, .lp-split"),
-    );
-
     const tiltCleanups: (() => void)[] = [];
-    if (finePointer && !reduce) {
+    if (finePointer) {
       const tiltCards = Array.from(
         root.querySelectorAll<HTMLElement>(
           ".lp-svc, .lp-prod, .lp-ba-card, .lp-ipanel",
@@ -98,11 +103,6 @@ export default function LandingRevealObserver({
           card.removeEventListener("pointerleave", onLeave);
         });
       });
-    }
-
-    if (reduce) {
-      targets.forEach((el) => el.classList.add("in"));
-      return () => tiltCleanups.forEach((fn) => fn());
     }
 
     const io = new IntersectionObserver(

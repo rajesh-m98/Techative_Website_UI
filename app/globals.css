@@ -892,3 +892,23 @@
     scroll-behavior: auto;
   }
 }
+
+@media (max-width: 767px) {
+  .sp-reveal-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sp-hero-ambient::after,
+  .sp-live-dot,
+  .sp-prow,
+  .sp-prow::after,
+  .sp-prow-ok,
+  .sp-spark-line,
+  .sp-spark-area,
+  .sp-cta-band::after,
+  .sp-map-pin {
+    animation: none !important;
+  }
+}

@@ -15,19 +15,30 @@ function pickImageUrl(imgs?: string | string[] | null): string {
   return "/images/company-overview.jpeg";
 }
 
-export default function LandingStoriesAndInsights() {
+type LandingStoriesAndInsightsProps = {
+  initialCaseStudies?: CaseStudyItem[];
+  initialBlogs?: BlogItem[];
+};
+
+export default function LandingStoriesAndInsights({
+  initialCaseStudies = [],
+  initialBlogs = [],
+}: LandingStoriesAndInsightsProps) {
+  const hasInitialData =
+    initialCaseStudies.length > 0 || initialBlogs.length > 0;
   const [activeTab, setActiveTab] = useState<"cases" | "blogs">("cases");
   const [slideIdx, setSlideIdx] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [inViewInsights, setInViewInsights] = useState(false);
   const insightsRef = useRef<HTMLDivElement>(null);
 
-  const [caseStudies, setCaseStudies] = useState<CaseStudyItem[]>([]);
-  const [blogs, setBlogs] = useState<BlogItem[]>([]);
-  const [loadingInsights, setLoadingInsights] = useState(true);
+  const [caseStudies, setCaseStudies] = useState<CaseStudyItem[]>(initialCaseStudies);
+  const [blogs, setBlogs] = useState<BlogItem[]>(initialBlogs);
+  const [loadingInsights, setLoadingInsights] = useState(!hasInitialData);
 
-  // Load live Case Studies & Blogs from API without altering existing backend contracts
+  // Load live Case Studies & Blogs from API only when SSR props were unavailable
   useEffect(() => {
+    if (hasInitialData) return;
     let active = true;
     async function load() {
       try {
@@ -53,7 +64,7 @@ export default function LandingStoriesAndInsights() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [hasInitialData]);
 
   const currentItems =
     activeTab === "cases"
@@ -180,22 +191,10 @@ export default function LandingStoriesAndInsights() {
 
           {loadingInsights ? (
             <div className="lp-ak-stage">
-              <div
-                className="lp-ak-card is-center"
-                style={{ opacity: 0.45, pointerEvents: "none" }}
-              />
+              <div className="lp-ak-card is-center lp-ak-skeleton" />
             </div>
           ) : total === 0 ? (
-            <div
-              className="lp-ak-card is-center"
-              style={{
-                position: "relative",
-                transform: "none",
-                marginInline: "auto",
-                padding: 28,
-                textAlign: "center",
-              }}
-            >
+            <div className="lp-ak-card is-center lp-ak-empty">
               <p>
                 {activeTab === "cases"
                   ? "No published case studies yet."

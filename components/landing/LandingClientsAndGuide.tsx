@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CLIENT_LOGOS, CLIENT_SECTORS, GUIDE_VIDEOS } from "./LandingData";
+import {
+  CLIENT_LOGOS,
+  /* CLIENT_SECTORS, */
+  GUIDE_VIDEOS,
+} from "./LandingData";
 import { startWireframeCube } from "./LandingCanvasHelpers";
 
 function extractLogoGlow(
@@ -85,12 +89,19 @@ export default function LandingClientsAndGuide() {
   // Dynamic hover glow color from each client logo + count-up stats
   useEffect(() => {
     const cleanups: (() => void)[] = [];
-    if (wireRef.current) cleanups.push(startWireframeCube(wireRef.current));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+    if (!isMobile && !reduce && wireRef.current) {
+      cleanups.push(startWireframeCube(wireRef.current));
+    }
 
     const el = trustRef.current;
     if (!el) return () => cleanups.forEach((fn) => fn());
 
-    const cards = Array.from(el.querySelectorAll<HTMLElement>(".lp-lg-card"));
+    const cards = isMobile
+      ? []
+      : Array.from(el.querySelectorAll<HTMLElement>(".lp-lg-card"));
     const onCardMove = (e: PointerEvent) => {
       const card = e.currentTarget as HTMLElement;
       const r = card.getBoundingClientRect();
@@ -107,19 +118,20 @@ export default function LandingClientsAndGuide() {
       card.style.setProperty("--ry", "0deg");
     };
 
-    cards.forEach((card) => {
-      const img = card.querySelector("img");
-      const src = img?.getAttribute("src");
-      if (src) {
-        extractLogoGlow(src, glowCacheRef.current).then((color) => {
-          card.style.setProperty("--g", color);
-        });
-      }
-      card.addEventListener("pointermove", onCardMove);
-      card.addEventListener("pointerleave", onCardLeave);
-    });
+    if (!isMobile) {
+      cards.forEach((card) => {
+        const img = card.querySelector("img");
+        const src = img?.getAttribute("src");
+        if (src) {
+          extractLogoGlow(src, glowCacheRef.current).then((color) => {
+            card.style.setProperty("--g", color);
+          });
+        }
+        card.addEventListener("pointermove", onCardMove);
+        card.addEventListener("pointerleave", onCardLeave);
+      });
+    }
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       return () => {
         cleanups.forEach((fn) => fn());
@@ -130,6 +142,7 @@ export default function LandingClientsAndGuide() {
       };
     }
 
+    const statsEl = el.querySelector<HTMLElement>(".lp-stats") ?? el;
     let animated = false;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -145,11 +158,12 @@ export default function LandingClientsAndGuide() {
           setCounts(targets.map((val) => Math.round(val * eased)));
           if (p < 1) requestAnimationFrame(tick);
         };
+        setCounts([0, 0, 0]);
         requestAnimationFrame(tick);
       },
-      { threshold: 0.2 },
+      { threshold: 0.25 },
     );
-    io.observe(el);
+    io.observe(statsEl);
     return () => {
       io.disconnect();
       cleanups.forEach((fn) => fn());
@@ -164,6 +178,10 @@ export default function LandingClientsAndGuide() {
   useEffect(() => {
     const svg = smapSvgRef.current;
     if (!svg) return;
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      svg.innerHTML = "";
+      return;
+    }
 
     svg.innerHTML = "";
     const NS = "http://www.w3.org/2000/svg";
@@ -424,43 +442,80 @@ export default function LandingClientsAndGuide() {
           </h2>
         </div>
 
-        {[
-          { items: row1, dur: 56, rev: false },
-          { items: row2, dur: 52, rev: true },
-        ].map((marquee, mIdx) => (
-          <div
-            key={mIdx}
-            className={`lp-marquee${marquee.rev ? " rev" : ""}`}
-          >
-            {[0, 1].map((dup) => (
-              <div
-                key={dup}
-                className="lp-track"
-                style={{ "--dur": `${marquee.dur}s` } as React.CSSProperties}
-                aria-hidden={dup === 1}
-              >
-                {marquee.items.map(([file, name]) => (
-                  <div key={`${dup}-${file}`} className="lp-lg-card">
-                    <span className="lp-lg-mark">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`/landing/clients/${file}`}
-                        alt={`${name} logo`}
-                        width={120}
-                        height={60}
-                        loading="lazy"
-                      />
-                    </span>
-                    <span className="lp-lg-text">
-                      <b>{name}</b>
-                      <small>{CLIENT_SECTORS[file] || "SAP B1 Client"}</small>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
+        <div className="lp-marquee-desktop">
+          {[
+            { items: row1, dur: 56, rev: false },
+            { items: row2, dur: 52, rev: true },
+          ].map((marquee, mIdx) => (
+            <div
+              key={mIdx}
+              className={`lp-marquee${marquee.rev ? " rev" : ""}`}
+            >
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  className="lp-track"
+                  style={{ "--dur": `${marquee.dur}s` } as React.CSSProperties}
+                  aria-hidden={dup === 1}
+                >
+                  {marquee.items.map(([file, name]) => (
+                    <div key={`${dup}-${file}`} className="lp-lg-card">
+                      <span className="lp-lg-mark">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={`/landing/clients/${file}`}
+                          alt={`${name} logo`}
+                          width={120}
+                          height={60}
+                          loading="lazy"
+                        />
+                      </span>
+                      {/* Commented out client name & subtitle per request (logo-only marquee)
+                      <span className="lp-lg-text">
+                        <b>{name}</b>
+                        <small>{CLIENT_SECTORS[file] || "SAP B1 Client"}</small>
+                      </span>
+                      */}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {/* Single-line seamless animated marquee for mobile viewports */}
+        <div className="lp-marquee lp-marquee-mobile">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              className="lp-track"
+              style={{ "--dur": "70s" } as React.CSSProperties}
+              aria-hidden={dup === 1}
+            >
+              {CLIENT_LOGOS.map(([file, name]) => (
+                <div key={`m-${dup}-${file}`} className="lp-lg-card">
+                  <span className="lp-lg-mark">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/landing/clients/${file}`}
+                      alt={`${name} logo`}
+                      width={120}
+                      height={60}
+                      loading="lazy"
+                    />
+                  </span>
+                  {/* Commented out client name & subtitle per request (logo-only marquee)
+                  <span className="lp-lg-text">
+                    <b>{name}</b>
+                    <small>{CLIENT_SECTORS[file] || "SAP B1 Client"}</small>
+                  </span>
+                  */}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
 
         <div className="lp-wrap lp-smap" id="smap">
           <div className="lp-smap-copy lp-rv">

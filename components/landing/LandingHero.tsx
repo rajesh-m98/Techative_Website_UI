@@ -16,11 +16,19 @@ export default function LandingHero() {
 
   useEffect(() => {
     const cleanups: (() => void)[] = [];
-    if (starsRef.current) cleanups.push(startStarfield(starsRef.current));
-    if (waveRef.current) cleanups.push(startWave(waveRef.current, 44, 0.9));
-
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const small = window.matchMedia("(max-width: 720px)").matches;
+
+    if (!isMobile && !reduce && starsRef.current) {
+      cleanups.push(startStarfield(starsRef.current));
+    }
+    if (!reduce && waveRef.current) {
+      cleanups.push(
+        startWave(waveRef.current, isMobile ? 34 : 44, isMobile ? 0.85 : 0.9),
+      );
+    }
+
     const heroEl = heroRef.current;
 
     if (!reduce && !small && heroEl) {

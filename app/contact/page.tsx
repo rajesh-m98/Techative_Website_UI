@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { Mail, MapPin, PhoneCall } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import Reveal from "@/components/animation/Reveal";
+import ProtectedEmailLink from "@/components/common/ProtectedEmailLink";
 import ConvergingHandsCanvas from "@/components/landing/ConvergingHandsCanvas";
 import { OFFICE_MAP_URL } from "@/components/landing/LandingData";
 
@@ -103,18 +104,17 @@ export default function Contact() {
                   </div>
                 </a>
 
-                <a
-                  href="mailto:info@techative.in"
-                  className="group flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 hover:-translate-y-0.5 hover:border-cyan-300/45 backdrop-blur-md transition-all duration-300"
+                <ProtectedEmailLink
+                  className="w-full group flex items-center gap-3 p-3.5 rounded-xl bg-white/15 border border-white/25 hover:bg-white/20 hover:-translate-y-0.5 hover:border-cyan-300/45 backdrop-blur-md transition-all duration-300"
                 >
                   <Mail className="w-5 h-5 text-cyan-300 shrink-0 group-hover:scale-110 transition-transform" />
                   <div>
                     <p className="text-xs text-sky-100">Email</p>
                     <p className="text-sm font-bold text-white">
-                      info@techative.in
+                      <span className="lp-mail-mask" data-u="info" data-d="techative.in" />
                     </p>
                   </div>
-                </a>
+                </ProtectedEmailLink>
 
                 <a
                   href={OFFICE_MAP_URL}

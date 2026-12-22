@@ -26,6 +26,7 @@ export default function ConvergingHandsCanvas({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return;
 
     // Key near-black background to true alpha transparency with smooth outer wrist feather
     const processHand = (

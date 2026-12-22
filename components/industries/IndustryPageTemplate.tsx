@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -72,9 +72,14 @@ export default function IndustryPageTemplate({
   highlights,
 }: IndustryPageTemplateProps) {
   const [activeTabId, setActiveTabId] = useState(tabs[0]?.id ?? "");
+  const [isMobile, setIsMobile] = useState(false);
   const activeTab = tabs.find((t) => t.id === activeTabId) ?? tabs[0];
   const prefersReducedMotion = useReducedMotion();
   const telemetrySource = tabs[1]?.items ?? activeTab?.items ?? [];
+
+  useEffect(() => {
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
@@ -223,10 +228,10 @@ export default function IndustryPageTemplate({
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activeTab.id}
-                  initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+                  initial={prefersReducedMotion || isMobile ? undefined : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  exit={prefersReducedMotion || isMobile ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: prefersReducedMotion || isMobile ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {/* MOBILE COMPACT LIST CARD (ZERO HORIZONTAL/LONG SCROLL) */}
                   <div className="md:hidden rounded-2xl border border-blue-200/80 bg-white divide-y divide-slate-100 shadow-sm overflow-hidden">

@@ -42,8 +42,12 @@ export default function LandingNexativProducts() {
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>(".lp-prod"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      cards.forEach((c) => c.classList.add("in"));
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (reduce || isMobile) {
+      cards.forEach((c) => {
+        c.style.transitionDelay = "0s";
+        c.classList.add("in");
+      });
       return;
     }
 
