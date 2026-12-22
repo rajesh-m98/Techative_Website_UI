@@ -3029,8 +3029,8 @@
 .lp-bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  /* Original: "a a s1 s2" "a a s3 f" "e e b u" */
-  grid-template-areas: "a a s1 s2" "a a s3 s3" "e e b u";
+  /* Placed Managed support (u) next to Team (s3) on row 2; End-to-end & Power BI commented out */
+  grid-template-areas: "a a s1 s2" "a a s3 u";
   gap: 14px;
   margin-top: clamp(20px, 2.8vh, 34px);
 }
@@ -3203,9 +3203,12 @@
 .lp-b-stat {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: clamp(138px, 18vh, 174px);
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: clamp(132px, 16vh, 162px);
+}
+.lp-b-stat .k {
+  margin-bottom: auto;
 }
 .lp-b-stat strong {
   font-size: clamp(36px, min(3.8vw, 5.4vh), 54px);
@@ -3242,8 +3245,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(290px, 38vh, 360px);
-  padding: clamp(22px, 2.8vh, 28px);
+  min-height: clamp(248px, 31vh, 308px);
+  padding: clamp(20px, 2.4vh, 26px);
 }
 .lp-b-free.lp-b-free-feat .lp-free-rings {
   position: absolute;
@@ -3404,23 +3407,33 @@
 }
 .lp-b-sup {
   grid-area: u;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
 }
-.lp-ladder {
+.lp-b-sup h3 {
+  font-size: 17px;
+  margin: 4px 0 0;
+  line-height: 1.2;
+}
+.lp-b-sup .lp-ladder {
   display: grid;
-  gap: 6px;
-  margin-top: 14px;
+  gap: 4px;
+  margin-top: 8px;
+  padding-left: 18px;
 }
-.lp-ladder div {
+.lp-b-sup .lp-ladder div {
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 7px 12px;
-  border-radius: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
   background: #fff;
   border: 1px solid var(--lp-line);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: 12px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -3463,20 +3476,21 @@
     opacity: 0;
   }
 }
-.lp-mini {
+.lp-b-sup .lp-mini {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
+  gap: 5px;
+  margin-top: 8px;
 }
-.lp-mini span {
-  font-size: 12.5px;
+.lp-b-sup .lp-mini span {
+  font-size: 11px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: #fff;
   border: 1px solid var(--lp-line);
   color: #1e3a8a;
+  white-space: nowrap;
 }
 
 /* ===== 9. HOW WE WORK ===== */
@@ -5041,7 +5055,7 @@
   }
   .lp-bento {
     grid-template-columns: 1fr 1fr;
-    grid-template-areas: "a a" "s1 s2" "s3 s3" "e e" "b u";
+    grid-template-areas: "a a" "s1 s2" "s3 u";
   }
   .lp-how-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -6706,8 +6720,6 @@
       "a a"
       "s1 s2"
       "s3 s3"
-      "e e"
-      "b b"
       "u u" !important;
     gap: 12px !important;
   }

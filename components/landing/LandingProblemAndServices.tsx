@@ -112,18 +112,18 @@ export default function LandingProblemAndServices() {
       ),
       t: r[2]
         ? mk(
-            "text",
-            {
-              "text-anchor": "middle",
-              "font-size": 13,
-              "font-weight": 700,
-              fill: "#dc2626",
-              stroke: "#f4f8ff",
-              "stroke-width": 5,
-              "paint-order": "stroke",
-            },
-            hs,
-          )
+          "text",
+          {
+            "text-anchor": "middle",
+            "font-size": 13,
+            "font-weight": 700,
+            fill: "#dc2626",
+            stroke: "#f4f8ff",
+            "stroke-width": 5,
+            "paint-order": "stroke",
+          },
+          hs,
+        )
         : null,
       r,
     }));
@@ -490,9 +490,8 @@ export default function LandingProblemAndServices() {
             {BEFORE_AFTER.map((b, i) => (
               <div
                 key={b[0]}
-                className={`lp-ba-card lp-rv${
-                  i ? ` lp-d${Math.min(i, 3)}` : ""
-                }`}
+                className={`lp-ba-card lp-rv${i ? ` lp-d${Math.min(i, 3)}` : ""
+                  }`}
               >
                 <span className="lab">{b[0]}</span>
                 <p>
@@ -766,11 +765,7 @@ export default function LandingProblemAndServices() {
                     <div className="lp-nai-scan" />
                   </div>
                 </div>
-                <div className="tags">
-                  <span>WhatsApp</span>
-                  <span>Web</span>
-                  <span>Teams</span>
-                </div>
+
                 <Link className="lp-link" href="/products/nexativ-ai">
                   Explore Nexativ AI
                   <svg>

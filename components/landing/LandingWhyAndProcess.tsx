@@ -319,6 +319,7 @@ export default function LandingWhyAndProcess() {
               <span>Employees and consultants</span>
             </article>
 
+            {/* Commented out End-to-End and Power BI cards in Why Techative per request; Managed Support moved next to Team
             <article className="lp-b-card lp-b-e2e lp-rv">
               <span className="k">End to end</span>
               <h3>
@@ -355,6 +356,7 @@ export default function LandingWhyAndProcess() {
                 ))}
               </div>
             </article>
+            */}
 
             <article className="lp-b-card lp-b-sup lp-rv lp-d2">
               <span className="k">Managed support</span>
@@ -385,7 +387,7 @@ export default function LandingWhyAndProcess() {
                 <span>Phone</span>
                 <span>Email</span>
                 <span>Chat</span>
-                <span>SLA-based</span>
+                {/* <span>SLA-based</span> */}
               </div>
             </article>
           </div>

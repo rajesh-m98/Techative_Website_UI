@@ -926,7 +926,7 @@ export default function LandingIndustriesAndCopilot() {
       </section>
 
       {/* 7. NEXATIV AI COPILOT LIVE DEMO */}
-      {/* <section
+      <section
         ref={botRef}
         className="lp-bot lp-dark lp-pad"
         id="ai-demo"
@@ -1041,8 +1041,8 @@ export default function LandingIndustriesAndCopilot() {
                               sIdx < turn.completedSteps || turn.showAnswer
                                 ? "ok"
                                 : sIdx === turn.activeStep
-                                ? "on"
-                                : "";
+                                  ? "on"
+                                  : "";
                             return (
                               <li key={step} className={cls}>
                                 {step}
@@ -1057,9 +1057,8 @@ export default function LandingIndustriesAndCopilot() {
                           <ScenarioAnswerContent type={turn.scenario.type} />
                           {turn.actionResult ? (
                             <div
-                              className={`lp-okmsg${
-                                turn.actionResult.isInfo ? " info" : ""
-                              }`}
+                              className={`lp-okmsg${turn.actionResult.isInfo ? " info" : ""
+                                }`}
                             >
                               <svg>
                                 <use
@@ -1098,17 +1097,17 @@ export default function LandingIndustriesAndCopilot() {
                                         prev.map((t) =>
                                           t.uid === turn.uid
                                             ? {
-                                                ...t,
-                                                actionResult: {
-                                                  text:
-                                                    act.doneMessage ||
-                                                    act.infoMessage ||
-                                                    "",
-                                                  isInfo: Boolean(
-                                                    act.infoMessage,
-                                                  ),
-                                                },
-                                              }
+                                              ...t,
+                                              actionResult: {
+                                                text:
+                                                  act.doneMessage ||
+                                                  act.infoMessage ||
+                                                  "",
+                                                isInfo: Boolean(
+                                                  act.infoMessage,
+                                                ),
+                                              },
+                                            }
                                             : t,
                                         ),
                                       );
@@ -1139,7 +1138,7 @@ export default function LandingIndustriesAndCopilot() {
             </div>
           </div>
         </div>
-      </section> */}
+      </section>
     </>
   );
 }

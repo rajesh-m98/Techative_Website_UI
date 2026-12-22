@@ -48,8 +48,7 @@ function extractLogoGlow(
         }
         if (!best) return resolve("#2563eb");
         resolve(
-          `rgb(${(best[0] / best[3]) | 0},${(best[1] / best[3]) | 0},${
-            (best[2] / best[3]) | 0
+          `rgb(${(best[0] / best[3]) | 0},${(best[1] / best[3]) | 0},${(best[2] / best[3]) | 0
           })`,
         );
       } catch {
@@ -517,7 +516,7 @@ export default function LandingClientsAndGuide() {
           ))}
         </div>
 
-        <div className="lp-wrap lp-smap" id="smap">
+        {/* <div className="lp-wrap lp-smap" id="smap">
           <div className="lp-smap-copy lp-rv">
             <span className="lp-eyebrow">Footprint across India</span>
             <h3>Powering multi-branch enterprises across 5 major states</h3>
@@ -563,7 +562,7 @@ export default function LandingClientsAndGuide() {
               aria-label="Map of India highlighting Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Maharashtra"
             />
           </div>
-        </div>
+        </div> */}
 
         <div className="lp-wrap">
           <ul className="lp-stats">

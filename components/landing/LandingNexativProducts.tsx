@@ -22,7 +22,7 @@ const NEXATIV_PRODUCTS = [
     h: 97,
     alt: "Nexativ AI logo",
     title: "Nexativ AI",
-    badge: "WhatsApp · Web · Teams",
+    badge: "",
     desc: "Role-scoped SAP Business One copilot for live stock lookups, invoice reminders, order creation, and management approvals.",
     cta: "Explore Nexativ AI",
   },
@@ -101,7 +101,9 @@ export default function LandingNexativProducts() {
           {NEXATIV_PRODUCTS.map((item) => (
             <Link key={item.href} className="lp-prod lp-rv" href={item.href}>
               <span className="lp-prod-pl">
-                <span className="lp-prod-badge">{item.badge}</span>
+                {item.badge ? (
+                  <span className="lp-prod-badge">{item.badge}</span>
+                ) : null}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.img}
