@@ -38,13 +38,13 @@ async function fetchInitialInsights(): Promise<{
 }> {
   try {
     const [csRes, blogRes] = await Promise.allSettled([
-      fetch(`${API_BASE}/casestudy/get_all_casestudy/?is_paginate=true&page=1&size=5`, {
-        next: { revalidate: 300 },
-        signal: AbortSignal.timeout(2200),
+      fetch(`${API_BASE}/casestudy/get_all_casestudy/?is_paginate=true&page=1&size=6`, {
+        next: { revalidate: 120 },
+        signal: AbortSignal.timeout(4500),
       }),
-      fetch(`${API_BASE}/blog/get_all_blog/?is_paginate=true&page=1&size=5`, {
-        next: { revalidate: 300 },
-        signal: AbortSignal.timeout(2200),
+      fetch(`${API_BASE}/blog/get_all_blog/?is_paginate=true&page=1&size=6`, {
+        next: { revalidate: 120 },
+        signal: AbortSignal.timeout(4500),
       }),
     ]);
 
@@ -53,15 +53,21 @@ async function fetchInitialInsights(): Promise<{
 
     if (csRes.status === "fulfilled" && csRes.value.ok) {
       const json: GetAllCasestudyRes = await csRes.value.json();
-      if (json?.status && Array.isArray(json.data?.items)) {
-        caseStudies = json.data.items;
+      const raw = json?.data as unknown as
+        | { items?: CaseStudyItem[] }
+        | CaseStudyItem[];
+      const list = Array.isArray(raw) ? raw : raw?.items;
+      if (json?.status && Array.isArray(list)) {
+        caseStudies = list.filter((c) => !c.is_deleted);
       }
     }
 
     if (blogRes.status === "fulfilled" && blogRes.value.ok) {
       const json: BlogDataRes = await blogRes.value.json();
-      if (json?.status && Array.isArray(json.data?.items)) {
-        blogs = json.data.items;
+      const raw = json?.data as unknown as { items?: BlogItem[] } | BlogItem[];
+      const list = Array.isArray(raw) ? raw : raw?.items;
+      if (json?.status && Array.isArray(list)) {
+        blogs = list.filter((b) => !b.is_deleted);
       }
     }
 

@@ -24,8 +24,6 @@ export default function LandingStoriesAndInsights({
   initialCaseStudies = [],
   initialBlogs = [],
 }: LandingStoriesAndInsightsProps) {
-  const hasInitialData =
-    initialCaseStudies.length > 0 || initialBlogs.length > 0;
   const [activeTab, setActiveTab] = useState<"cases" | "blogs">("cases");
   const [slideIdx, setSlideIdx] = useState(0);
   const [hoverPaused, setHoverPaused] = useState(false);
@@ -34,37 +32,51 @@ export default function LandingStoriesAndInsights({
 
   const [caseStudies, setCaseStudies] = useState<CaseStudyItem[]>(initialCaseStudies);
   const [blogs, setBlogs] = useState<BlogItem[]>(initialBlogs);
-  const [loadingInsights, setLoadingInsights] = useState(!hasInitialData);
+  const [loadingCases, setLoadingCases] = useState(initialCaseStudies.length === 0);
+  const [loadingBlogs, setLoadingBlogs] = useState(initialBlogs.length === 0);
+  const loadingInsights = activeTab === "cases" ? loadingCases : loadingBlogs;
 
-  // Load live Case Studies & Blogs from API only when SSR props were unavailable
+  // Independently fetch Case Studies and/or Blogs on client if SSR returned empty
   useEffect(() => {
-    if (hasInitialData) return;
+    const needCases = initialCaseStudies.length === 0;
+    const needBlogs = initialBlogs.length === 0;
+    if (!needCases && !needBlogs) return;
     let active = true;
     async function load() {
-      try {
-        setLoadingInsights(true);
-        const [caseRes, blogRes] = await Promise.allSettled([
-          getAllCasestudy({ page: "1", size: "5" }),
-          getAllBlogs({ page: "1", size: "5" }),
-        ]);
+      const [caseRes, blogRes] = await Promise.allSettled([
+        needCases ? getAllCasestudy({ page: "1", size: "6" }) : Promise.resolve(null),
+        needBlogs ? getAllBlogs({ page: "1", size: "6" }) : Promise.resolve(null),
+      ]);
 
-        if (!active) return;
+      if (!active) return;
 
+      if (needCases) {
         if (caseRes.status === "fulfilled" && caseRes.value?.data?.status) {
-          setCaseStudies(caseRes.value.data.data.items ?? []);
+          const raw = caseRes.value.data.data as unknown as
+            | { items?: CaseStudyItem[] }
+            | CaseStudyItem[];
+          const list = Array.isArray(raw) ? raw : raw?.items ?? [];
+          setCaseStudies(list.filter((c) => !c.is_deleted));
         }
+        setLoadingCases(false);
+      }
+
+      if (needBlogs) {
         if (blogRes.status === "fulfilled" && blogRes.value?.data?.status) {
-          setBlogs(blogRes.value.data.data.items ?? []);
+          const raw = blogRes.value.data.data as unknown as
+            | { items?: BlogItem[] }
+            | BlogItem[];
+          const list = Array.isArray(raw) ? raw : raw?.items ?? [];
+          setBlogs(list.filter((b) => !b.is_deleted));
         }
-      } finally {
-        if (active) setLoadingInsights(false);
+        setLoadingBlogs(false);
       }
     }
     load();
     return () => {
       active = false;
     };
-  }, [hasInitialData]);
+  }, [initialCaseStudies.length, initialBlogs.length]);
 
   const currentItems =
     activeTab === "cases"

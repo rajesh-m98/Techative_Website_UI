@@ -6985,6 +6985,11 @@
 }
 .lp-ak-empty {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 200px;
   transform: none;
   margin-inline: auto;
   padding: 28px;
