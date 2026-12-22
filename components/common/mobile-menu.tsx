@@ -134,7 +134,7 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
           </Link>
 
           <Link
-            href="/#testimonials"
+            href="/#stories"
             onClick={close}
             className="py-1.5 border-b border-white/10 hover:text-sky-300 transition"
           >
@@ -178,16 +178,14 @@ export default function MobileMenu({ onNavigate }: MobileMenuProps) {
           +91 97888 82076
         </a>
 
-        <a
-          href="http://support.techative.in:1762"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/support"
           onClick={close}
           className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-sky-400/40 text-sky-100 hover:bg-white/10 hover:text-white transition text-sm font-medium"
         >
           Support Portal
           <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+        </Link>
 
         <Link
           href="/contact"

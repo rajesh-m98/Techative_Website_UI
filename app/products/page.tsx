@@ -16,7 +16,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 const PRODUCTS = [
   {
     href: "/products/nexativ-pos",
-    logo: "/images/nexativ-pos_on-dark_3000px.png",
+    logo: "/landing/nexativ-pos.webp",
     tag: "Retail & Hybrid POS",
     title: "Nexativ POS",
     summary:
@@ -29,7 +29,7 @@ const PRODUCTS = [
   },
   {
     href: "/products/nexativ-ai",
-    logo: "/images/nexativ-ai_on-dark_3000px.png",
+    logo: "/landing/nexativ-ai.webp",
     tag: "SAP B1 AI Copilot",
     title: "Nexativ AI",
     summary:
@@ -42,7 +42,7 @@ const PRODUCTS = [
   },
   {
     href: "/products/nexativ-app",
-    logo: "/images/nexativ-wordmark_on-dark_3000px.png",
+    logo: "/landing/nexativ-app.webp",
     tag: "Mobile & Field Operations",
     title: "Nexativ App",
     summary:

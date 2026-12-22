@@ -16,7 +16,10 @@ const plusJakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.techative.in"),
 
-  title: "Techative Solutions | SAP Business One Partner in Chennai",
+  title: {
+    default: "Techative Solutions | SAP Business One Partner in Chennai",
+    template: "%s | Techative Solutions",
+  },
   description:
     "Techative Solutions, an SAP Business One partner in Chennai, delivers ERP, WMS integration, Power BI dashboards, and Nexativ POS for retail and manufacturing.",
 
@@ -37,10 +40,6 @@ export const metadata: Metadata = {
 
   authors: [{ name: "Techative Solutions Private Limited" }],
   robots: "index, follow",
-
-  alternates: {
-    canonical: "/",
-  },
 
   openGraph: {
     title: "SAP Software Solutions in Tamilnadu",

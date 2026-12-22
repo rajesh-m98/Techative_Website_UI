@@ -6,7 +6,6 @@ import {
   // BROCHURE_URL,
   OFFICE_ADDRESS,
   OFFICE_MAP_URL,
-  SUPPORT_PORTAL_URL,
 } from "@/components/landing/LandingData";
 
 export default function Footer() {
@@ -18,10 +17,10 @@ export default function Footer() {
             <Link href="/" className="lp-logo" aria-label="Techative home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/landing/techative-logo-white.png"
+                src="/landing/techative-logo-white.webp"
                 alt="Techative"
-                width={760}
-                height={100}
+                width={360}
+                height={47}
               />
             </Link>
             <p className="about">
@@ -34,7 +33,7 @@ export default function Footer() {
               <a
                 href="https://www.linkedin.com/company/techativesolutionspvtltd/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 aria-label="Techative on LinkedIn"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -44,7 +43,7 @@ export default function Footer() {
               <a
                 href="https://www.instagram.com/techativesolutions/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 aria-label="Techative on Instagram"
               >
                 <svg
@@ -125,13 +124,9 @@ export default function Footer() {
             <h3 id="f-sup">Support</h3>
             <ul>
               <li>
-                <a
-                  href={SUPPORT_PORTAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <Link href="/support">
                   Client support portal
-                </a>
+                </Link>
               </li>
               {/* Commented out Brochure download per request
               <li>
@@ -158,7 +153,7 @@ export default function Footer() {
           <a
             href={OFFICE_MAP_URL}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             title="Navigate to Techative Solutions on Google Maps"
           >
             {OFFICE_ADDRESS}

@@ -95,18 +95,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   );
 
+  const apiBase =
+    process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
+
   /* ================= BLOG PAGES ================= */
   try {
     const blogRes = await fetch(
-      "https://d1ku09oguen9ca.cloudfront.net/api/v1/blog/get_all_blog/?is_paginate=false&page=1&size=50",
-      { cache: "no-store" }
+      `${apiBase}/blog/get_all_blog/?is_paginate=false&page=1&size=50`,
+      {
+        next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(3000),
+      },
     );
 
     if (blogRes.ok) {
       const blogJson: BlogDataNoPagenate = await blogRes.json();
+      const rawBlogs = blogJson.data as unknown as
+        | BlogItem[]
+        | { items?: BlogItem[] };
+      const items = Array.isArray(rawBlogs) ? rawBlogs : rawBlogs?.items || [];
 
-      blogJson.data
-        ?.filter((blog: BlogItem) => !blog.is_deleted)
+      items
+        .filter((blog: BlogItem) => !blog.is_deleted)
         .forEach((blog: BlogItem) => {
           urls.push({
             url: `${SITE_URL}/insights/blog/${blog.id}`,
@@ -122,15 +132,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   /* ================= CASE STUDY PAGES ================= */
   try {
     const csRes = await fetch(
-      "https://d1ku09oguen9ca.cloudfront.net/api/v1/casestudy/get_all_casestudy/?is_paginate=false&page=1&size=50",
-      { cache: "no-store" }
+      `${apiBase}/casestudy/get_all_casestudy/?is_paginate=false&page=1&size=50`,
+      {
+        next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(3000),
+      },
     );
 
     if (csRes.ok) {
       const csJson: GetAllCasestudyRes = await csRes.json();
+      const rawCases = csJson.data as unknown as
+        | CaseStudyItem[]
+        | { items?: CaseStudyItem[] };
+      const items = Array.isArray(rawCases) ? rawCases : rawCases?.items || [];
 
-      csJson.data?.items
-        ?.filter((cs: CaseStudyItem) => !cs.is_deleted)
+      items
+        .filter((cs: CaseStudyItem) => !cs.is_deleted)
         .forEach((cs: CaseStudyItem) => {
           urls.push({
             url: `${SITE_URL}/insights/case-studies/${cs.id}`,

@@ -125,6 +125,8 @@ function TeamPortrait({ member }: { member: TeamMember }) {
         <img
           src={member.photo}
           alt={member.name}
+          width={400}
+          height={400}
           onError={() => setImgFailed(true)}
           className="w-full h-full object-cover"
         />

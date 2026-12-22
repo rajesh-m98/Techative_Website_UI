@@ -263,18 +263,18 @@ export default function LandingClientsAndGuide() {
       smDots[k] = [];
     });
 
-    for (let la = 36; la >= 7.8; la -= 0.58) {
-      for (let lo = 68.2; lo <= 97.4; lo += 0.58) {
+    for (let la = 36; la >= 7.8; la -= 0.88) {
+      for (let lo = 68.2; lo <= 97.4; lo += 0.88) {
         if (!pip(lo, la, INDIA)) continue;
         const [x, y] = PX(lo, la);
         const k = ORDER.find((s) => pip(lo, la, STATES[s].p));
         if (!k) {
-          mk("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.3, class: "bd" }, bg);
+          mk("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.4, class: "bd" }, bg);
           continue;
         }
         const c = PX(...STATES[k].c);
         smDots[k].push({
-          e: mk("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.7, class: "sd" }, smG[k]),
+          e: mk("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.9, class: "sd" }, smG[k]),
           d: Math.hypot(x - c[0], y - c[1]),
           on: false,
         });
@@ -682,8 +682,8 @@ export default function LandingClientsAndGuide() {
                             <img
                               src={`/landing/media/${v.img}`}
                               alt={v.kick}
-                              width={960}
-                              height={540}
+                              width={1080}
+                              height={715}
                               loading="lazy"
                             />
                           ) : (

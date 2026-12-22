@@ -6,7 +6,7 @@
 - Location: 11/6, MKN Rd, Ramapuram, Alandur, Chennai, Tamil Nadu 600016, India
 - Phone: +91 97888 82076
 - Email: info@techative.in
-- Support Portal: http://support.techative.in:1762
+- Support Portal: https://www.techative.in/support
 
 ## Core Services
 - [SAP Business One Implementation](https://www.techative.in/services/sap-b1): End-to-end ERP implementation, HANA analytics, GST & e-invoicing compliance, and custom SAP B1 add-ons.

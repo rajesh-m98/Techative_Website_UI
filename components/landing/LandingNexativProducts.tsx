@@ -6,7 +6,9 @@ import { useEffect, useRef } from "react";
 const NEXATIV_PRODUCTS = [
   {
     href: "/products/nexativ-pos",
-    img: "/images/nexativ-pos_on-dark_3000px.png",
+    img: "/landing/nexativ-pos.webp",
+    w: 460,
+    h: 85,
     alt: "Nexativ POS logo",
     title: "Nexativ POS",
     badge: "400+ stores",
@@ -15,7 +17,9 @@ const NEXATIV_PRODUCTS = [
   },
   {
     href: "/products/nexativ-ai",
-    img: "/images/nexativ-ai_on-dark_3000px.png",
+    img: "/landing/nexativ-ai.webp",
+    w: 460,
+    h: 97,
     alt: "Nexativ AI logo",
     title: "Nexativ AI",
     badge: "WhatsApp · Web · Teams",
@@ -24,7 +28,9 @@ const NEXATIV_PRODUCTS = [
   },
   {
     href: "/products/nexativ-app",
-    img: "/images/nexativ-wordmark_on-dark_3000px.png",
+    img: "/landing/nexativ-app.webp",
+    w: 460,
+    h: 96,
     alt: "Nexativ App logo",
     title: "Nexativ App",
     badge: "Android & Field Ops",
@@ -100,8 +106,8 @@ export default function LandingNexativProducts() {
                 <img
                   src={item.img}
                   alt={item.alt}
-                  width={3000}
-                  height={505}
+                  width={item.w}
+                  height={item.h}
                   loading="lazy"
                 />
               </span>

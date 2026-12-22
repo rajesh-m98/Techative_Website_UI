@@ -82,10 +82,10 @@ export default function ConvergingHandsCanvas({
 
     let leftCanvas: HTMLCanvasElement | null = null;
     let rightCanvas: HTMLCanvasElement | null = null;
-    processHand("/landing/media/connect-hand-left.jpg", "left", (c) => {
+    processHand("/landing/media/connect-hand-left.webp", "left", (c) => {
       leftCanvas = c;
     });
-    processHand("/landing/media/connect-hand-right.jpg", "right", (c) => {
+    processHand("/landing/media/connect-hand-right.webp", "right", (c) => {
       rightCanvas = c;
     });
 

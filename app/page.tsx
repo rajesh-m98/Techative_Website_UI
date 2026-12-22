@@ -1,5 +1,23 @@
+import type { Metadata } from "next";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Techative Solutions | SAP Business One Partner in Chennai",
+  },
+  description:
+    "Techative Solutions, an SAP Business One partner in Chennai, delivers ERP, WMS integration, Power BI dashboards, and Nexativ POS for retail and manufacturing.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Techative Solutions | SAP Business One Partner in Chennai",
+    description:
+      "ERP with real-time WMS integration, Power BI dashboards, Nexativ POS, and AI copilot for retailers and manufacturers across India.",
+    url: "/",
+  },
+};
 import LandingRevealObserver from "@/components/landing/LandingRevealObserver";
 import LandingHero from "@/components/landing/LandingHero";
 import LandingClientsAndGuide from "@/components/landing/LandingClientsAndGuide";

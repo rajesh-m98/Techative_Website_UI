@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import {
-  // BROCHURE_URL,
-  SUPPORT_PORTAL_URL,
-} from "@/components/landing/LandingData";
+// import {
+//   BROCHURE_URL,
+//   SUPPORT_PORTAL_URL,
+// } from "@/components/landing/LandingData";
 
 type HeaderProps = {
   headerWrapperRef?: React.RefObject<HTMLDivElement>;
@@ -243,10 +243,10 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
           <Link href="/" className="lp-logo" aria-label="Techative home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/landing/techative-logo-white.png"
+              src="/landing/techative-logo-white.webp"
               alt="Techative"
-              width={760}
-              height={100}
+              width={360}
+              height={47}
             />
           </Link>
 
@@ -301,31 +301,31 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                     <div className="lp-mega-list">
                       {[
                         {
-                          logo: "Naiduhall.png",
+                          logo: "Naiduhall.webp",
                           name: "Naidu Hall",
                           metric: "15–20% lower inventory",
                           idx: 0,
                         },
                         {
-                          logo: "Pai.png",
+                          logo: "Pai.webp",
                           name: "Pai International",
                           metric: "20% lower operating cost",
                           idx: 1,
                         },
                         {
-                          logo: "Sathya.png",
+                          logo: "Sathya.webp",
                           name: "Sathya Agencies",
                           metric: "20% increase in sales",
                           idx: 2,
                         },
                         {
-                          logo: "digi1-logo.png",
+                          logo: "digi1-logo.webp",
                           name: "Digi1 Electronics",
                           metric: "Zero pilferage",
                           idx: 3,
                         },
                         {
-                          logo: "Nandilath.png",
+                          logo: "Nandilath.webp",
                           name: "Nandilath G-Mart",
                           metric: "Multi-store sync",
                           idx: 4,
@@ -481,11 +481,9 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                           </span>
                         </span>
                       </Link>
-                      <a
+                      <Link
                         className="lp-mega-item"
-                        href={SUPPORT_PORTAL_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="/support"
                         onClick={closeAll}
                       >
                         <span className="lp-ico">
@@ -499,7 +497,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                             SLA-backed functional and technical helpdesk
                           </span>
                         </span>
-                      </a>
+                      </Link>
                       <Link
                         className="lp-mega-item"
                         href={isHome ? "#guide" : "/#guide"}
@@ -565,10 +563,10 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         <span className="lp-prod-pl">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src="/images/nexativ-pos_on-dark_3000px.png"
+                            src="/landing/nexativ-pos.webp"
                             alt="Nexativ POS"
-                            width={3000}
-                            height={505}
+                            width={460}
+                            height={85}
                             loading="lazy"
                           />
                         </span>
@@ -588,10 +586,10 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         <span className="lp-prod-pl">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src="/images/nexativ-ai_on-dark_3000px.png"
+                            src="/landing/nexativ-ai.webp"
                             alt="Nexativ AI"
-                            width={3000}
-                            height={505}
+                            width={460}
+                            height={97}
                             loading="lazy"
                           />
                         </span>
@@ -611,10 +609,10 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         <span className="lp-prod-pl">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src="/images/nexativ-wordmark_on-dark_3000px.png"
+                            src="/landing/nexativ-app.webp"
                             alt="Nexativ App"
-                            width={3000}
-                            height={505}
+                            width={460}
+                            height={96}
                             loading="lazy"
                           />
                         </span>
@@ -675,10 +673,10 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/landing/media/retail.jpg"
+                          src="/landing/media/retail.webp"
                           alt="Retail ERP"
-                          width={640}
-                          height={360}
+                          width={1080}
+                          height={715}
                           loading="lazy"
                         />
                         <span className="t">
@@ -696,10 +694,10 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/landing/media/Manufacturing.jpg"
+                          src="/landing/media/Manufacturing.webp"
                           alt="Manufacturing ERP"
-                          width={640}
-                          height={360}
+                          width={1080}
+                          height={715}
                           loading="lazy"
                         />
                         <span className="t">
@@ -716,10 +714,10 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src="/landing/media/Textile.jpg"
+                          src="/landing/media/Textile.webp"
                           alt="Apparel ERP"
-                          width={640}
-                          height={360}
+                          width={1080}
+                          height={715}
                           loading="lazy"
                         />
                         <span className="t">
@@ -865,10 +863,8 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
             </a>
             */}
 
-            <a
-              href={SUPPORT_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/support"
               onClick={() =>
                 trackEvent("cta_click", {
                   cta_name: "Support",
@@ -878,7 +874,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
               className="lp-btn lp-btn-ghost lp-btn-desktop-only"
             >
               Support
-            </a>
+            </Link>
 
             <Link
               href={contactHref}
@@ -1034,15 +1030,13 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
           </Link>
 
           <div className="lp-drawer-actions">
-            <a
-              href={SUPPORT_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/support"
               onClick={closeAll}
               className="lp-btn lp-btn-ghost"
             >
               Client Support Portal
-            </a>
+            </Link>
             {/* Commented out Brochure download button per request
             <a
               href={BROCHURE_URL}

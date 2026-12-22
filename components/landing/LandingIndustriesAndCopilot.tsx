@@ -845,8 +845,8 @@ export default function LandingIndustriesAndCopilot() {
                       <img
                         src={`/landing/media/${currentInd.img}`}
                         alt={`${currentInd.name} business running on SAP Business One`}
-                        width={800}
-                        height={450}
+                        width={1080}
+                        height={715}
                       />
                       <div className="cap">
                         <span>{currentInd.kick}</span>

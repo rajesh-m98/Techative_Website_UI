@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BEFORE_AFTER, SUPPORT_PORTAL_URL } from "./LandingData";
+import { BEFORE_AFTER } from "./LandingData";
 
 const HUB_NODES: [string, string][] = [
   ["Stores & POS", "i-pos"],
@@ -792,17 +792,12 @@ export default function LandingProblemAndServices() {
               optimisation, custom B1 add-ons and an SLA-backed functional and
               technical helpdesk.
             </p>
-            <a
-              className="lp-link"
-              href={SUPPORT_PORTAL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="lp-link" href="/support">
               Client Support Portal
               <svg>
                 <use href="#i-arrow" />
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

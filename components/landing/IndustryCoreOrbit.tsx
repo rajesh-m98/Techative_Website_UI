@@ -75,7 +75,7 @@ export default function IndustryCoreOrbit({
         keyedHandCanvas = null;
       }
     };
-    handImg.src = "/landing/media/sapphire-hand.jpg";
+    handImg.src = "/landing/media/sapphire-hand.webp";
 
     const totalPts = 260;
     const pts: [number, number, number][] = [];
