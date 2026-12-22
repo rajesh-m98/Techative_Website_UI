@@ -66,8 +66,10 @@ export default function NexativAiPage() {
       description="Conversational AI built natively for SAP Business One — giving teams and dealers real-time answers on stock, invoices, forecasts, and approvals over WhatsApp, Web, and Teams."
       primaryCtaLabel="Book Nexativ AI Demo"
       secondaryCtaLabel="Discuss Use Cases"
-      heroImage="/images/chatbot-development.jpg"
+      heroImage="/landing/media/chatbot-development.webp"
       heroImageAlt="Nexativ AI conversational copilot for SAP Business One"
+      heroVideo="/landing/media/NexativWide.mp4"
+      heroVideoTitle="Nexativ AI for SAP Business One — Full Walkthrough"
       capabilitiesHeading="Nexativ AI Capabilities"
       capabilities={capabilities}
       faqs={faqs}

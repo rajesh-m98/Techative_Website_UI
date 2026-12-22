@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CLIENT_LOGOS,
@@ -62,6 +63,7 @@ function extractLogoGlow(
 }
 
 export default function LandingClientsAndGuide() {
+  const router = useRouter();
   const trustRef = useRef<HTMLElement>(null);
   const guideStageRef = useRef<HTMLDivElement>(null);
   const wireRef = useRef<HTMLCanvasElement>(null);
@@ -75,6 +77,7 @@ export default function LandingClientsAndGuide() {
   const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [autoAdvance, setAutoAdvance] = useState(true);
   const [inViewGuide, setInViewGuide] = useState(false);
+  const [previewPaused, setPreviewPaused] = useState(false);
   /* Commented out placeholderNotice state (play button overlay removed per request)
   const [placeholderNotice, setPlaceholderNotice] = useState<
     Record<number, boolean>
@@ -401,12 +404,17 @@ export default function LandingClientsAndGuide() {
     }
   }, []);
 
-  // Pause non-active videos & auto-advance slides
+  // Auto-play active muted preview video (unless stopped) and pause non-active videos
   useEffect(() => {
     videoRefs.current.forEach((vid, i) => {
-      if (vid && i !== activeVideoIdx) vid.pause();
+      if (!vid) return;
+      if (i === activeVideoIdx && !previewPaused && inViewGuide) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
     });
-  }, [activeVideoIdx]);
+  }, [activeVideoIdx, previewPaused, inViewGuide]);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -419,6 +427,7 @@ export default function LandingClientsAndGuide() {
 
   const handleSelectVideo = useCallback((idx: number) => {
     setAutoAdvance(false);
+    setPreviewPaused(false);
     setActiveVideoIdx(idx);
   }, []);
 
@@ -660,20 +669,76 @@ export default function LandingClientsAndGuide() {
                       className={`lp-slot${isOn ? " on" : ""}`}
                     >
                       {v.video ? (
-                        <video
-                          ref={(el) => {
-                            videoRefs.current[idx] = el;
+                        <div
+                          role="link"
+                          tabIndex={0}
+                          aria-label={`Open ${v.tab} full walkthrough`}
+                          className={`lp-preview-stage${previewPaused ? " paused" : ""}`}
+                          onClick={() => router.push(v.link[0])}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              router.push(v.link[0]);
+                            }
                           }}
-                          src={v.video}
-                          poster={
-                            v.img ? `/landing/media/${v.img}` : undefined
-                          }
-                          preload="none"
-                          playsInline
-                          controls
-                          onPlay={() => setAutoAdvance(false)}
-                          aria-label={`${v.kick} video`}
-                        />
+                        >
+                          <video
+                            ref={(el) => {
+                              videoRefs.current[idx] = el;
+                            }}
+                            src={v.video}
+                            poster={
+                              v.img ? `/landing/media/${v.img}` : undefined
+                            }
+                            preload="metadata"
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            aria-label={`${v.kick} preview`}
+                          />
+                          {previewPaused && (
+                            <span className="lp-preview-paused-mark" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5.14v14l11-7-11-7Z" />
+                              </svg>
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            className="lp-preview-stop"
+                            aria-label={
+                              previewPaused
+                                ? `Play ${v.tab} preview`
+                                : `Pause ${v.tab} preview`
+                            }
+                            title={previewPaused ? "Play preview" : "Pause preview"}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setAutoAdvance(false);
+                              const vid = videoRefs.current[idx];
+                              setPreviewPaused((prev) => {
+                                const next = !prev;
+                                if (vid) {
+                                  if (next) vid.pause();
+                                  else vid.play().catch(() => {});
+                                }
+                                return next;
+                              });
+                            }}
+                          >
+                            {previewPaused ? (
+                              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M8 5.14v14l11-7-11-7Z" />
+                              </svg>
+                            ) : (
+                              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <rect x="6" y="5" width="4" height="14" rx="1" />
+                                <rect x="14" y="5" width="4" height="14" rx="1" />
+                              </svg>
+                            )}
+                          </button>
+                        </div>
                       ) : (
                         <>
                           {v.img ? (

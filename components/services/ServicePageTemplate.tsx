@@ -34,6 +34,8 @@ type ServicePageTemplateProps = {
   secondaryCtaLabel?: string;
   heroImage: string;
   heroImageAlt: string;
+  heroVideo?: string;
+  heroVideoTitle?: string;
   unoptimizedImage?: boolean;
   capabilitiesHeading: string;
   capabilities: ServiceCapability[];
@@ -49,6 +51,8 @@ export default function ServicePageTemplate({
   primaryCtaLabel,
   heroImage,
   heroImageAlt,
+  heroVideo,
+  heroVideoTitle,
   unoptimizedImage = false,
   capabilitiesHeading,
   capabilities,
@@ -66,7 +70,7 @@ export default function ServicePageTemplate({
             className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-sky-500/20 blur-3xl"
           />
           <div className="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
-            <div className="md:col-span-7 space-y-2.5 sm:space-y-4">
+            <div className={`${heroVideo ? "md:col-span-6" : "md:col-span-7"} space-y-2.5 sm:space-y-4`}>
               <Reveal immediate variant="fade-up" duration={0.38}>
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300">
                   <span className="sp-live-dot w-1.5 h-1.5 rounded-full bg-cyan-300" />
@@ -93,31 +97,51 @@ export default function ServicePageTemplate({
               </Reveal>
             </div>
 
-            <Reveal variant="card-pop" delay={0.18} immediate className="hidden md:block md:col-span-5">
-              <TiltGlassCard
-                variant="obsidian"
-                className="rounded-2xl p-3 space-y-3"
-              >
-                <div className="sp-sheen-dark relative h-44 lg:h-48 w-full rounded-xl overflow-hidden border border-white/10">
-                  <Image
-                    src={heroImage}
-                    alt={heroImageAlt}
-                    fill
-                    className="object-cover"
-                    unoptimized={unoptimizedImage}
-                  />
+            {heroVideo ? (
+              <Reveal variant="card-pop" delay={0.12} immediate className="md:col-span-6">
+                <div className="rounded-2xl overflow-hidden border border-sky-400/25 bg-[#050d24] shadow-[0_32px_90px_-30px_rgba(14,165,233,0.45)]">
+                  <div className="relative aspect-video w-full bg-black">
+                    <video
+                      src={heroVideo}
+                      poster={heroImage}
+                      controls
+                      autoPlay
+                      muted
+                      playsInline
+                      preload="auto"
+                      className="w-full h-full object-contain"
+                      aria-label={heroVideoTitle || `${title} full walkthrough video`}
+                    />
+                  </div>
                 </div>
-                <LiveTelemetryCard
-                  headerTitle="SAP Business One · Live Sync"
-                  headerSubtitle={eyebrow}
-                  rows={capabilities.slice(0, 3).map((cap) => ({
-                    icon: cap.icon,
-                    title: cap.title,
-                    subtitle: "Service Layer connected",
-                  }))}
-                />
-              </TiltGlassCard>
-            </Reveal>
+              </Reveal>
+            ) : (
+              <Reveal variant="card-pop" delay={0.18} immediate className="hidden md:block md:col-span-5">
+                <TiltGlassCard
+                  variant="obsidian"
+                  className="rounded-2xl p-3 space-y-3"
+                >
+                  <div className="sp-sheen-dark relative h-44 lg:h-48 w-full rounded-xl overflow-hidden border border-white/10">
+                    <Image
+                      src={heroImage}
+                      alt={heroImageAlt}
+                      fill
+                      className="object-cover"
+                      unoptimized={unoptimizedImage}
+                    />
+                  </div>
+                  <LiveTelemetryCard
+                    headerTitle="SAP Business One · Live Sync"
+                    headerSubtitle={eyebrow}
+                    rows={capabilities.slice(0, 3).map((cap) => ({
+                      icon: cap.icon,
+                      title: cap.title,
+                      subtitle: "Service Layer connected",
+                    }))}
+                  />
+                </TiltGlassCard>
+              </Reveal>
+            )}
           </div>
         </section>
 
