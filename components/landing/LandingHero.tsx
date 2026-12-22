@@ -163,7 +163,7 @@ export default function LandingHero() {
             <Link href="/services/wms-integration">WMS</Link>
             <Link href="/products/nexativ-pos">Nexativ POS</Link>
             <Link href="/products/nexativ-ai">Nexativ AI</Link>
-            <Link href="/services/chatbot-development">AI chatbot</Link>
+            {/* <Link href="/services/chatbot-development">AI chatbot</Link> */}
           </nav>
         </div>
 

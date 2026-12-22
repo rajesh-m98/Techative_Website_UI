@@ -723,11 +723,11 @@ export default function LandingIndustriesAndCopilot() {
         prev.map((t) =>
           t.uid === uid
             ? {
-                ...t,
-                activeStep: -1,
-                completedSteps: scenario.steps.length,
-                showAnswer: true,
-              }
+              ...t,
+              activeStep: -1,
+              completedSteps: scenario.steps.length,
+              showAnswer: true,
+            }
             : t,
         ),
       );
@@ -915,7 +915,7 @@ export default function LandingIndustriesAndCopilot() {
       </section>
 
       {/* 7. NEXATIV AI COPILOT LIVE DEMO */}
-      <section
+      {/* <section
         ref={botRef}
         className="lp-bot lp-dark lp-pad"
         id="ai-demo"
@@ -1128,7 +1128,7 @@ export default function LandingIndustriesAndCopilot() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </>
   );
 }
