@@ -17,8 +17,20 @@ export function ensureThree(): Promise<any> {
         resolve(w.THREE);
         return;
       }
-      existing.addEventListener("load", () => resolve(w.THREE), { once: true });
-      existing.addEventListener("error", () => resolve(null), { once: true });
+      let settled = false;
+      const done = (val: any) => {
+        if (settled) return;
+        settled = true;
+        window.clearInterval(poll);
+        resolve(val);
+      };
+      // Handle Next.js <Script> whose load event may fire before or right around mount
+      const poll = window.setInterval(() => {
+        if (w.THREE) done(w.THREE);
+      }, 60);
+      window.setTimeout(() => done(w.THREE || null), 5000);
+      existing.addEventListener("load", () => done(w.THREE || null), { once: true });
+      existing.addEventListener("error", () => done(null), { once: true });
       return;
     }
     const script = document.createElement("script");

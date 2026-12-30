@@ -3,6 +3,7 @@ import Link from "next/link";
 import PublishSubpageShell from "@/components/landing/PublishSubpageShell";
 import PublishContactForm from "@/components/landing/PublishContactForm";
 import ProtectedEmailLink from "@/components/common/ProtectedEmailLink";
+import { WHATSAPP_URL } from "@/components/common/WhatsAppFloat";
 
 export const metadata: Metadata = {
   title: "Book a Free SAP Business One Demo | Contact Techative Chennai",
@@ -92,7 +93,12 @@ export default function ContactPage() {
                 </span>
               </ProtectedEmailLink>
 
-              <a className="ct-item" href="https://wa.me/919788882076">
+              <a
+                className="ct-item"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span className="ico">
                   <svg aria-hidden="true">
                     <use href="#i-chat" />
