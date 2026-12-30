@@ -1,62 +1,64 @@
-"use client";
+import type { Metadata } from "next";
+import PublishSubpageShell from "@/components/landing/PublishSubpageShell";
 
-import { useEffect } from "react";
-import Link from "next/link";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import { SUPPORT_PORTAL_URL } from "@/components/landing/LandingData";
+export const metadata: Metadata = {
+  title: "SAP Business One Support | Techative Chennai",
+  description:
+    "Get help with SAP Business One and Nexativ. Open a support ticket, track an existing request or reach the Techative team by phone or email.",
+  alternates: { canonical: "/support" },
+};
 
-export default function SupportPortalHandoffPage() {
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      window.location.assign(SUPPORT_PORTAL_URL);
-    }, 350);
-    return () => window.clearTimeout(timer);
-  }, []);
-
+export default function SupportPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#040b1d] text-white">
-      <Header />
-
-      <main className="flex-1 flex items-center justify-center px-4 pt-28 pb-20">
-        <div className="max-w-lg w-full rounded-3xl border border-sky-400/20 bg-white/[0.04] backdrop-blur-xl p-8 text-center shadow-[0_30px_90px_-30px_rgba(14,165,233,0.35)]">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-sky-500/15 text-cyan-300 border border-cyan-400/25">
-            Client Support Desk
-          </span>
-
-          <h1 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Opening Techative Support Portal
-          </h1>
-
-          <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-            Redirecting you to our SLA helpdesk portal. If your browser or
-            network blocks the portal port, use the buttons or contact options
-            below.
+    <PublishSubpageShell page="support">
+      <section className="pg-hero" style={{ paddingBottom: "92px" }}>
+        <div className="wrap">
+          <span className="eyebrow">support</span>
+          <h1>Get help with your SAP system</h1>
+          <p className="lead">
+            Already working with Techative? Sign in to raise a request or check
+            an existing ticket.
           </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="ctas">
             <a
-              href={SUPPORT_PORTAL_URL}
-              rel="nofollow noopener noreferrer"
-              className="lp-btn lp-btn-primary"
+              className="btn btn-primary"
+              href="https://support.techative.in/"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Open Support Portal
-            </a>
-            <a href="tel:+919788882076" className="lp-btn lp-btn-ghost">
-              Call +91 97888 82076
+              Open client portal ↗
             </a>
           </div>
-
-          <p className="mt-5 text-xs text-slate-400">
-            Need assistance immediately?{" "}
-            <Link href="/contact" className="text-cyan-300 hover:underline">
-              Submit a ticket via Contact Us
-            </Link>
-          </p>
         </div>
-      </main>
+      </section>
 
-      <Footer />
-    </div>
+      <section className="pad-s light">
+        <div className="wrap">
+          <div className="cap-grid">
+            <article className="cap">
+              <h3>Open a ticket</h3>
+              <p>
+                Include the SAP module, the steps you took and any error message.
+                Leave out passwords and sensitive data.
+              </p>
+            </article>
+            <article className="cap">
+              <h3>Check a request</h3>
+              <p>
+                Use the support portal to follow an existing issue and share an
+                update.
+              </p>
+            </article>
+            <article className="cap">
+              <h3>Talk to the team</h3>
+              <p>
+                Call +91 97888 82076 or email info@techative.in if you need help
+                accessing the portal.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </PublishSubpageShell>
   );
 }

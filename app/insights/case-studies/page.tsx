@@ -1,211 +1,353 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
-import { format } from "date-fns";
+import PublishSubpageShell from "@/components/landing/PublishSubpageShell";
 import { getAllCasestudy } from "@/services/casestudy.service";
 import { CaseStudyItem } from "@/services/models/casestudy.models";
-import TablePaginations from "@/components/common/TablePagination";
-import BookFlipContainer from "@/components/animation/BookFlipContainer";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import Reveal from "@/components/animation/Reveal";
-import TiltGlassCard from "@/components/common/TiltGlassCard";
-import { EditorialCtaBand, SplitText } from "@/components/animation/MotionPrimitives";
+
+const CASE_STUDIES_BRIEF = JSON.stringify([
+  "Retail|Production|Trading",
+  "See how store teams handled festive queues, discounts and replenishment.",
+  "Follow a garment through inspection or trace labour costs through a steel sink production line.",
+  "See how a steel trader in Palladam linked freight and purchase costs to the margin on each order.",
+]);
+
+const PUBLISH_CARDS = [
+  {
+    href: "/insights/case-studies/apparel-retail-festive-billing-nexativ-pos",
+    cat: "apparel retail pos",
+    kicker: "Apparel retail · Nexativ POS",
+    title: "Faster Festive Billing for a 20-Outlet Apparel Retailer",
+    summary:
+      "A legacy apparel retailer with 20 outlets across South India and approx ₹300 crore turnover, upgraded from Wondersoft POS to Nexativ POS, a high-speed SAP Business One integrated checkout.",
+    kpis: ["~60% faster · Billing speed", ">98% accurate HO visibility"],
+  },
+  {
+    href: "/insights/case-studies/kerala-electronics-retail-promotions",
+    cat: "retail pos",
+    kicker: "Electronics retail · Nexativ POS · promotions",
+    title: "Central Promotions Across 60 Electronics Outlets",
+    summary:
+      "Kerala's electronics retail leader with 60 outlets and ₹1,000 crore turnover transformed promotional management using Nexativ POS by Techative on SAP Business One.",
+    kpis: ["63% gain · Discount Consistency", "100% faster · Error Detection Time"],
+  },
+  {
+    href: "/insights/case-studies/karnataka-electronics-retail-vendor-rebates",
+    cat: "retail",
+    kicker: "Electronics retail · Purchase schemes",
+    title: "Automated Vendor Rebates for a 250+ Outlet Retailer",
+    summary:
+      "A leading electronics retail group in Karnataka with 250+ outlets and ₹2,500 crore turnover automated purchase schemes and vendor rebate calculations inside SAP Business One.",
+    kpis: ["29% accuracy gain · Scheme Calculation Accuracy", "90% reduction · Human Resource Requirement"],
+  },
+  {
+    href: "/insights/case-studies/karnataka-electronics-retail-rol-automation",
+    cat: "retail",
+    kicker: "Electronics retail · ROL & inventory",
+    title: "ROL Automation Across 250+ Electronics Outlets",
+    summary:
+      "Karnataka's electronics retail leader with 250+ outlets and ₹2,500 crore turnover eliminated stockouts and excess inventory using Techative Solutions' ROL automation in SAP Business One.",
+    kpis: ["80% reduction · Stockout Incidents", "67% freed · Overstock Capital Tie-up"],
+  },
+  {
+    href: "/insights/case-studies/steel-trading-profitability-sap-b1",
+    cat: "trading",
+    kicker: "Steel trading · SAP B1 customisation",
+    title: "Precision Profitability for a Steel Trader on SAP B1",
+    summary:
+      "A steel products trader in Palladam, Tiruppur transformed low-margin operations by eliminating manual errors through Techative Solutions' customised SAP Business One implementation.",
+    kpis: ["+31% · Inventory Accuracy", "95% accuracy · Discount Calculation"],
+  },
+  {
+    href: "/insights/case-studies/apparel-manufacturing-production-management",
+    cat: "apparel manufacturing",
+    kicker: "Apparel manufacturing · Production management",
+    title: "Production Tracking for a 40,000-Garment-a-Day Plant",
+    summary:
+      "An Ambur-based apparel manufacturer producing 30,000–40,000 garments daily with approx ₹200 crore turnover implemented Techative’s Production Management System on SAP Business One.",
+    kpis: ["~15% reduction · Defects / Rework", "~25% improvement · Overall line efficiency"],
+  },
+  {
+    href: "/insights/case-studies/apparel-retail-capex-opex-automation",
+    cat: "apparel retail",
+    kicker: "Apparel retail · Budget control",
+    title: "CAPEX/OPEX Budget Control for an Apparel Retailer",
+    summary:
+      "An 85-year legacy apparel retailer with 20 outlets across South India and ₹300 crore turnover automated CAPEX and OPEX tracking using Techative Solutions' SAP Business One controls.",
+    kpis: ["33% gain · Data Accuracy", "85% faster · Approval Process"],
+  },
+  {
+    href: "/insights/case-studies/kerala-electronics-retail-fast-pos",
+    cat: "retail pos",
+    kicker: "Electronics retail · Nexativ POS",
+    title: "Fast POS for Seasonal Rush Across 60 Outlets",
+    summary:
+      "Kerala's electronics retail leader with 60 outlets and ₹1,000 crore turnover transformed peak-season checkout queues into smooth operations using Nexativ POS integrated with SAP Business One.",
+    kpis: ["85% faster · Billing Time / Transaction", "52% gain · Data Accuracy"],
+  },
+  {
+    href: "/insights/case-studies/tamil-nadu-electronics-retail-supplier-portal",
+    cat: "retail",
+    kicker: "Electronics retail · Supplier portal",
+    title: "Supplier Portal for a 330+ Outlet Retailer",
+    summary:
+      "South India's electronics retail leader with 330+ outlets and ₹6,000+ crore turnover eliminated email chaos using Techative Solutions' smart supplier portal on SAP Business One.",
+    kpis: ["95% faster · Request Response Time", "100% autonomous · Document Access"],
+  },
+  {
+    href: "/insights/case-studies/tamil-nadu-electronics-retail-sales-incentives",
+    cat: "retail",
+    kicker: "Electronics retail · Sales incentives",
+    title: "Automated Sales Incentives Across 330+ Outlets",
+    summary:
+      "South India's electronics retail leader with 330+ outlets and ₹6,000+ crore turnover automated sales team incentives using Techative Solutions' custom SAP Business One engine.",
+    kpis: ["43% gain · Incentive Accuracy", "95% faster · Slab Update Time"],
+  },
+  {
+    href: "/insights/case-studies/steel-sink-manufacturing-routing",
+    cat: "manufacturing",
+    kicker: "Steel manufacturing · Routing & costing",
+    title: "Routing-Based Costing for a Steel Sink Maker",
+    summary:
+      "A stainless steel sink manufacturer supplying domestic and project markets mapped stage-wise production costing, payroll, and delivery planning in SAP Business One.",
+    kpis: ["Stage-wise labour costing", "Real-time delivery schedules"],
+  },
+  {
+    href: "/insights/case-studies/tamil-nadu-electronics-retail-rol-po-portal",
+    cat: "retail",
+    kicker: "Electronics retail · ROL & PO portal",
+    title: "ROL and PO Portal for a 330+ Outlet Retailer",
+    summary:
+      "South India's electronics retail leader with 330+ outlets and ₹6,000+ crore turnover aligned store replenishment and purchase orders using Techative Solutions' upgraded ROL with PO portal.",
+    kpis: ["95% reduction · Cancelled POs", "100% clarity · Warehouse Space Planning"],
+  },
+];
 
 export default function CaseStudiesPageClient() {
-  const gridRef = useRef<HTMLElement>(null);
-  const [items, setItems] = useState<CaseStudyItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const [page, setPage] = useState(1);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const [row, setRow] = useState(6);
-  const [totalPage, setTotalPage] = useState(0);
-  const [totalCount, setTotalCount] = useState(0);
+  const [cmsItems, setCmsItems] = useState<CaseStudyItem[]>([]);
 
   useEffect(() => {
-    loadCaseStudies();
-  }, [page, row]);
-
-  const loadCaseStudies = async () => {
-    try {
-      setLoading(true);
-
-      const res = await getAllCasestudy({
-        page: String(page),
-        size: String(row),
+    let active = true;
+    getAllCasestudy({ page: "1", size: "12" })
+      .then((res) => {
+        if (!active) return;
+        if (res?.data?.status && Array.isArray(res.data.data?.items)) {
+          const items = res.data.data.items;
+          const knownTitles = new Set(PUBLISH_CARDS.map((c) => c.title.toLowerCase()));
+          // Surface additional dynamic CMS items not already covered by static curated studies
+          const extra = items.filter(
+            (item) => item.heading && !knownTitles.has(item.heading.toLowerCase()),
+          );
+          setCmsItems(extra);
+        }
+      })
+      .catch(() => {
+        // Static curated archive remains complete and interactive even if CMS API is offline
       });
-
-      if (res?.data?.status) {
-        setItems(res.data.data.items ?? []);
-        setTotalPage(res.data.data.pages);
-        setTotalCount(res.data.data.total);
-      } else {
-        setItems([]);
-      }
-    } catch (err) {
-      console.error("Failed to load case studies", err);
-      setItems([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleSetPage: React.Dispatch<React.SetStateAction<number>> = (
-    nextOrUpdater,
-  ) => {
-    setPage((prev) => {
-      const next =
-        typeof nextOrUpdater === "function"
-          ? nextOrUpdater(prev)
-          : nextOrUpdater;
-      setDirection(next >= prev ? 1 : -1);
-      return next;
-    });
-    gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  let startPage = 1;
-  let endPage = totalPage;
-
-  if (totalPage > 5) {
-    if (page <= 3) {
-      endPage = 5;
-    } else if (page >= totalPage - 2) {
-      startPage = totalPage - 4;
-    } else {
-      startPage = page - 2;
-      endPage = page + 2;
-    }
-  }
-  const headerWrapperRef = useRef<HTMLDivElement>(null);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
-    <main className="min-h-screen bg-white">
-      <Header headerWrapperRef={headerWrapperRef} />
-
-      {/* ===== DARK HERO ===== */}
-      <section className="sp-hero-ambient relative z-10 bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-28 pb-9 sm:pt-36 sm:pb-14 px-4 sm:px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <Reveal immediate variant="fade-up" duration={0.4}>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-3">
-              Client Outcomes
-            </span>
-          </Reveal>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            <SplitText immediate>Case</SplitText>{" "}
-            <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
-              Studies
-            </span>
-          </h1>
-          <Reveal variant="fade-up" delay={0.14} immediate>
-            <p className="text-xs sm:text-base text-slate-300 mt-2.5 sm:mt-3 max-w-2xl mx-auto leading-relaxed">
-              Real client outcomes — how we solved complex business problems.
-            </p>
-          </Reveal>
-          <Reveal variant="fade-up" delay={0.22} immediate>
-            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-400 mt-5">
-              <Link href="/" className="hover:text-sky-300 transition font-medium">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-white font-semibold">Case Studies</span>
+    <PublishSubpageShell page="case-studies" brief={CASE_STUDIES_BRIEF}>
+      <section className="pg-hero" aria-labelledby="h1">
+        <div className="wrap">
+          <div className="pg-grid solo">
+            <div>
+              <nav className="crumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li>
+                    <Link href="/">Home</Link>
+                  </li>
+                  <li>
+                    <span aria-current="page">Case studies</span>
+                  </li>
+                </ol>
+              </nav>
+              <span className="eyebrow rv">Client outcomes</span>
+              <h1 id="h1">SAP Business One case studies</h1>
+              <p className="lead rv d1">
+                Explore 12 Techative projects covering retail checkout, apparel
+                production, purchasing, manufacturing and steel trading in India.
+              </p>
+              <div className="ctas rv d2">
+                <Link className="btn btn-primary" href="/contact">
+                  Book a free demo{" "}
+                  <svg className="arr" aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </Link>
+              </div>
             </div>
-          </Reveal>
+          </div>
+
+          <div className="pstats" style={{ "--n": 3 } as React.CSSProperties}>
+            <div className="pstat">
+              <b>
+                <span className="count" data-to="12">
+                  12
+                </span>
+                <span className="u"></span>
+              </b>
+              <span>Published case studies</span>
+            </div>
+            <div className="pstat">
+              <b>
+                <span className="count" data-to="330">
+                  330
+                </span>
+                <span className="u">+</span>
+              </b>
+              <span>Outlets in the largest rollout</span>
+            </div>
+            <div className="pstat">
+              <b>
+                <span className="count" data-to="25">
+                  25
+                </span>
+                <span className="u"> days</span>
+              </b>
+              <span>Fastest build, live ROL system</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ===== GRID WITH 3D BOOK FLIP ===== */}
-      <section
-        ref={gridRef}
-        className="scroll-mt-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-6 sm:py-12"
-      >
-        <BookFlipContainer pageKey={`${page}-${row}`} direction={direction}>
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[0, 1, 2].map((n) => (
-                <div
-                  key={n}
-                  className="h-72 rounded-2xl bg-white border border-blue-200/80 animate-pulse"
-                />
-              ))}
-            </div>
-          ) : items.length === 0 ? (
-            <p className="text-center text-slate-500">No case studies found.</p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-6">
-              {items.map((c, idx) => (
-                <Reveal key={c.id} variant="card-pop" delay={(idx % 6) * 0.06} immediate className="h-full">
+      <section className="pad-s light" aria-labelledby="ci-h">
+        <div className="wrap">
+          <h2 className="sr-only" id="ci-h" style={{ position: "absolute", left: -9999 }}>
+            All case studies
+          </h2>
+          <div className="filters rv" role="group" aria-label="Filter case studies" data-for="#cs-list">
+            <button type="button" data-f="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" data-f="retail" aria-pressed="false">
+              Retail
+            </button>
+            <button type="button" data-f="manufacturing" aria-pressed="false">
+              Manufacturing
+            </button>
+            <button type="button" data-f="trading" aria-pressed="false">
+              Trading
+            </button>
+            <button type="button" data-f="apparel" aria-pressed="false">
+              Apparel
+            </button>
+            <button type="button" data-f="pos" aria-pressed="false">
+              Nexativ POS
+            </button>
+          </div>
+
+          <div className="rel-grid" id="cs-list" data-stagger>
+            {PUBLISH_CARDS.map((card) => (
+              <Link className="rel" key={card.href} href={card.href} data-cat={card.cat}>
+                <span className="k">{card.kicker}</span>
+                <h3>{card.title}</h3>
+                <p>{card.summary}</p>
+                <span className="kpis">
+                  {card.kpis.map((kpi) => (
+                    <span key={kpi}>{kpi}</span>
+                  ))}
+                </span>
+                <span className="link">
+                  Read the case study{" "}
+                  <svg aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {cmsItems.length > 0 && (
+            <div style={{ marginTop: 48 }}>
+              <div className="sec-h">
+                <span className="eyebrow">Recent updates</span>
+                <h2>More project notes</h2>
+              </div>
+              <div className="rel-grid">
+                {cmsItems.slice(0, 6).map((cs) => (
                   <Link
-                    href={`/insights/case-studies/${c.id}`}
-                    className="block group h-full"
+                    key={cs.id}
+                    className="rel"
+                    href={`/insights/case-studies/${cs.id}`}
                   >
-                    <TiltGlassCard
-                      variant="light"
-                      className="sp-accent-card h-full rounded-2xl overflow-hidden flex flex-row md:flex-col bg-white"
-                    >
-                      <div className="sp-sheen-dark relative w-24 shrink-0 md:w-full min-h-[104px] md:h-48 bg-slate-100 overflow-hidden">
-                        <Image
-                          src={
-                            Array.isArray(c.images)
-                              ? c.images[0] || "/images/company-overview.jpeg"
-                              : String(c.images || "/images/company-overview.jpeg")
-                          }
-                          alt={c.heading}
-                          fill
-                          className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
-                        />
-                        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-brand-navy/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      </div>
-
-                      <CardContent className="p-3.5 md:p-5 flex-1 min-w-0 flex flex-col">
-                        <div className="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-brand-tint border border-blue-100 text-[11px] md:text-xs text-brand-cobalt font-semibold mb-1.5 md:mb-2">
-                          {c.created_at
-                            ? format(new Date(c.created_at), "MMM d, yyyy")
-                            : "Case Study"}
-                        </div>
-
-                        <h2 className="text-sm md:text-lg font-bold text-slate-900 group-hover:text-brand-cobalt transition-colors mb-1.5 md:mb-2 line-clamp-2">
-                          {c.heading}
-                        </h2>
-
-                        <p className="hidden md:line-clamp-3 text-sm text-slate-600 mb-4 leading-relaxed">
-                          {c.subheading}
-                        </p>
-
-                        <span className="mt-auto text-brand-cobalt text-xs md:text-sm font-semibold inline-flex items-center gap-1.5 group-hover:underline">
-                          Read case study{" "}
-                          <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
-                        </span>
-                      </CardContent>
-                    </TiltGlassCard>
+                    <span className="k">SAP Business One · Client story</span>
+                    <h3>{cs.heading}</h3>
+                    <p>
+                      {(cs.subheading?.[0] || "")
+                        .replace(/\s+/g, " ")
+                        .slice(0, 150)}
+                      {(cs.subheading?.[0] || "").length > 150 ? "…" : ""}
+                    </p>
+                    <span className="link">
+                      Read the case study{" "}
+                      <svg aria-hidden="true">
+                        <use href="#i-arrow" />
+                      </svg>
+                    </span>
                   </Link>
-                </Reveal>
-              ))}
+                ))}
+              </div>
             </div>
           )}
-        </BookFlipContainer>
+        </div>
       </section>
 
-      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pb-10">
-        <TablePaginations
-          startPage={startPage}
-          endPage={endPage}
-          page={page}
-          row={row}
-          setPage={handleSetPage}
-          setRow={setRow}
-          totalPage={totalPage}
-          totalCount={totalCount}
-        />
-      </div>
+      <section className="pad-s" aria-labelledby="cta-h">
+        <div className="wrap">
+          <div className="cta-band rv">
+            <div>
+              <h2 id="cta-h">Want results like these?</h2>
+              <p>
+                Choose a task your team handles every day. We’ll walk through it
+                together in SAP Business One.
+              </p>
+            </div>
+            <div className="ctas">
+              <Link className="btn btn-primary" href="/contact">
+                Book a free demo{" "}
+                <svg className="arr" aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </Link>
+              <a className="btn btn-ghost" href="tel:+919788882076">
+                <svg aria-hidden="true">
+                  <use href="#i-phone" />
+                </svg>
+                +91 97888 82076
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <EditorialCtaBand />
-      <Footer />
-    </main>
+      <section className="brief-faq">
+        <div className="wrap">
+          <h2>Common questions</h2>
+          <div>
+            <details>
+              <summary>Which project should I read first?</summary>
+              <div className="a">
+                For checkout queues, start with the Kerala Nexativ POS project.
+                For factory operations, read the Ambur apparel or steel sink
+                routing study. For order margins, see steel trading in Palladam.
+              </div>
+            </details>
+            <details>
+              <summary>Do the results apply to every business?</summary>
+              <div className="a">
+                The figures describe individual projects. Compare the number of
+                outlets, existing systems and workflow with your own before
+                setting a target.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </PublishSubpageShell>
   );
 }

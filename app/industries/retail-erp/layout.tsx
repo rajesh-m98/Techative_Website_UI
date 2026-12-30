@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Retail ERP on SAP Business One | Techative Solutions",
     description:
-      "Real-time POS billing, multi-branch inventory visibility, and supplier rebate automation across 400+ retail stores.",
+      "Real-time POS billing, multi-branch inventory visibility, and supplier rebate automation across 1000+ retail stores.",
     url: "/industries/retail-erp",
   },
 };

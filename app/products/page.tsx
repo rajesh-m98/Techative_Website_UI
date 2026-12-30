@@ -1,162 +1,132 @@
-"use client";
-
+/* eslint-disable @next/next/no-img-element */
+import type { Metadata } from "next";
 import Link from "next/link";
-import { useRef } from "react";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import TiltGlassCard from "@/components/common/TiltGlassCard";
-import Reveal from "@/components/animation/Reveal";
-import {
-  DeliveryStepper,
-  EditorialCtaBand,
-  SplitText,
-} from "@/components/animation/MotionPrimitives";
-import { ArrowRight, Sparkles } from "lucide-react";
+import PublishSubpageShell from "@/components/landing/PublishSubpageShell";
+import PublishNexativWalkSection from "@/components/landing/PublishNexativWalkSection";
+import { PublishCtaBand } from "@/components/landing/PublishSubpageBlocks";
 
-const PRODUCTS = [
-  {
-    href: "/products/nexativ-pos",
-    logo: "/landing/nexativ-pos.webp",
-    tag: "Retail & Hybrid POS",
-    title: "Nexativ POS",
-    summary:
-      "Online and hybrid multi-store POS billing, dynamic promotions, loyalty, and supplier rebate automation synced directly to SAP Business One across 400+ retail stores.",
-    highlights: [
-      "Offline-resilient billing with instant SAP B1 sync",
-      "Combos, happy-hour rules & gift voucher workflows",
-      "Automated brand scheme & vendor rebate claims",
-    ],
-  },
-  {
-    href: "/products/nexativ-ai",
-    logo: "/landing/nexativ-ai.webp",
-    tag: "SAP B1 AI Copilot",
-    title: "Nexativ AI",
-    summary:
-      "Conversational AI assistant connected to live SAP Business One & HANA via Service Layer — enabling instant stock checks, overdue alerts, and document approvals.",
-    highlights: [
-      "Works on WhatsApp, Web & Microsoft Teams",
-      "Strict role-scoped SAP user permissions & audit trail",
-      "Automated receivables follow-ups & demand summaries",
-    ],
-  },
-  {
-    href: "/products/nexativ-app",
-    logo: "/landing/nexativ-app.webp",
-    tag: "Mobile & Field Operations",
-    title: "Nexativ App",
-    summary:
-      "Android & iOS companion app extending SAP Business One to warehouse floors, field sales reps, delivery teams, and leadership approvals.",
-    highlights: [
-      "Barcode GRN, bin putaway & wave picking on mobile",
-      "Field order capture, dealer collections & GPS POD",
-      "Real-time PO, SO & discount approvals from anywhere",
-    ],
-  },
-];
+export const metadata: Metadata = {
+  title: "Nexativ Products for SAP Business One | Techative Chennai",
+  description:
+    "Techative implements and supports SAP Business One. Nexativ AI, Nexativ POS, Nexativ WMS, Nexativ App and Nexativ BI connect your teams to the same SAP data.",
+  alternates: { canonical: "/products" },
+};
 
 export default function ProductsOverviewPage() {
-  const headerWrapperRef = useRef<HTMLDivElement>(null);
-
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
-      <Header headerWrapperRef={headerWrapperRef} />
-
-      <main className="flex-1">
-        <section className="sp-hero-ambient relative z-10 bg-[radial-gradient(ellipse_at_top,#0b1738,#040917_75%)] text-white border-b border-sky-400/20 pt-28 pb-12 sm:pt-36 sm:pb-16 overflow-hidden">
-          <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 text-center">
-            <Reveal immediate variant="fade-up" duration={0.38}>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-3">
-                <Sparkles className="w-3.5 h-3.5" />
-                Nexativ Product Suite
+    <PublishSubpageShell page="products">
+      <section
+        className="pg-hero"
+        aria-labelledby="h1"
+        style={{ paddingBottom: "96px" }}
+      >
+        <div className="wrap">
+          <div className="pg-grid solo">
+            <div>
+              <nav className="crumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li>
+                    <Link href="/">Home</Link>
+                  </li>
+                  <li>
+                    <span aria-current="page">Products</span>
+                  </li>
+                </ol>
+              </nav>
+              <img
+                loading="lazy"
+                className="pg-logo rv"
+                src="/assets/nexativ/nexativ-logo_on-dark.png"
+                alt="Nexativ, a product by Techative"
+                width={1973}
+                height={505}
+              />
+              <span className="eyebrow rv">
+                Nexativ · products by Techative
               </span>
-            </Reveal>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-[1.12]">
-              <SplitText immediate>Products Built by Techative for</SplitText>{" "}
-              <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-300 bg-clip-text text-transparent">
-                SAP Business One
-              </span>
-            </h1>
-            <Reveal variant="fade-up" delay={0.16} immediate>
-              <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mt-4 leading-relaxed">
-                Nexativ unites store billing, conversational AI, and mobile
-                warehouse &amp; field operations natively around your SAP Business
-                One core.
+              <h1 id="h1">Nexativ for SAP Business One</h1>
+              <p className="lead rv d1">
+                Techative implements and supports SAP Business One. Nexativ AI,
+                Nexativ POS, Nexativ WMS, Nexativ App and Nexativ BI connect
+                your teams to the same SAP data.
               </p>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="py-12 sm:py-16 bg-gradient-to-b from-white via-[#F6FAFF] to-[#E8F1FF]">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRODUCTS.map((item, idx) => (
-              <Reveal key={item.href} variant="card-pop" delay={0.14 + idx * 0.08} immediate className="h-full">
-                <TiltGlassCard
-                  variant="light"
-                  className="sp-accent-card group h-full rounded-2xl overflow-hidden flex flex-col bg-white border border-slate-200 shadow-sm"
-                >
-                  <div className="sp-sheen-dark h-36 bg-gradient-to-br from-[#0a1229] to-[#040917] flex items-center justify-center p-6 border-b border-slate-800/40">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.logo}
-                      alt={item.title}
-                      width={3000}
-                      height={505}
-                      className="max-h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-cobalt">
-                      {item.tag}
-                    </span>
-                    <h2 className="text-xl font-bold text-slate-900 mt-1 group-hover:text-brand-cobalt transition-colors">
-                      {item.title}
-                    </h2>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                      {item.summary}
-                    </p>
-                    <ul className="mt-4 space-y-1.5 text-xs text-slate-700 flex-1">
-                      {item.highlights.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2">
-                          <span className="mt-1 w-1.5 h-1.5 rounded-full bg-brand-cobalt shrink-0" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link
-                      href={item.href}
-                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand-cobalt hover:underline"
-                    >
-                      Explore {item.title}
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </TiltGlassCard>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section className="relative z-10 py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#09142f,#040814_78%)] text-white border-b border-white/10 overflow-hidden">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
-              <div>
-                <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">
-                  Rollout Methodology
-                </span>
-                <h2 className="text-xl sm:text-3xl font-bold text-white">
-                  <SplitText>Deployed Around Your SAP Core</SplitText>
-                </h2>
+              <div className="ctas rv d2">
+                <Link className="btn btn-primary" href="/contact">
+                  Book a free demo{" "}
+                  <svg className="arr" aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </Link>
               </div>
             </div>
-            <DeliveryStepper />
           </div>
-        </section>
+        </div>
+      </section>
 
-        <EditorialCtaBand />
-      </main>
+      <PublishNexativWalkSection />
 
-      <Footer />
-    </div>
+      <section className="pad-s light" aria-labelledby="rl-h">
+        <div className="wrap">
+          <div className="sec-h">
+            <span className="eyebrow rv">Keep exploring</span>
+            <h2 className="split" id="rl-h">
+              Works best together
+            </h2>
+          </div>
+          <div className="rel-grid" data-stagger="">
+            <Link className="rel" href="/services/sap-b1">
+              <span className="k">Service</span>
+              <h3>SAP Business One</h3>
+              <p>
+                Build stronger operations and customer relationships with
+                scalable, intelligent and fully integrated SAP Business One and
+                CRM solutions.
+              </p>
+              <span className="link">
+                Explore{" "}
+                <svg aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </span>
+            </Link>
+            <Link className="rel" href="/services/wms-integration">
+              <span className="k">Integration</span>
+              <h3>Nexativ WMS</h3>
+              <p>
+                Unify your warehouse floor and SAP Business One in real time,
+                automating GRN, barcode bin putaway, wave picking and dispatch
+                reconciliation with zero stock mismatch.
+              </p>
+              <span className="link">
+                Explore{" "}
+                <svg aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </span>
+            </Link>
+            <Link className="rel" href="/services/power-bi">
+              <span className="k">Integration</span>
+              <h3>Nexativ BI</h3>
+              <p>
+                Turn live SAP Business One and HANA data into executive Nexativ
+                BI dashboards covering branch sales, gross margins, inventory
+                ageing and receivables.
+              </p>
+              <span className="link">
+                Explore{" "}
+                <svg aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <PublishCtaBand
+        heading="See Nexativ running on SAP Business One"
+        ctaLabel="Book a product demo"
+      />
+    </PublishSubpageShell>
   );
 }

@@ -104,7 +104,7 @@ export default function LandingHero() {
           <p className="sub">
             ERP with real-time WMS integration, Power BI dashboards, and{" "}
             <strong>Nexativ POS</strong> for SAP. 15+ years of excellence &amp;
-            expertise across 30+ clients and 400+ live retail stores.
+            expertise across 30+ clients and 1000+ live retail stores.
           </p>
 
           <div className="ctas">
@@ -233,7 +233,7 @@ export default function LandingHero() {
           <span className="tag t3">
             <i />
             <span>
-              Nexativ POS &amp; AI<small>400+ live retail stores</small>
+              Nexativ POS &amp; AI<small>1000+ live retail stores</small>
             </span>
           </span>
         </div>

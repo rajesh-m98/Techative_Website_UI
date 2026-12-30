@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Techative Solutions | SAP Business One Partner in Chennai",
     description:
-      "30+ enterprise clients, 400+ live retail stores, and dedicated SAP Business One & HANA consulting across India.",
+      "30+ enterprise clients, 1000+ live retail stores, and dedicated SAP Business One & HANA consulting across India.",
     url: "/about",
   },
 };

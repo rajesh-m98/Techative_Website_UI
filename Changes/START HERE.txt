@@ -1,0 +1,18 @@
+TECHATIVE SOLUTIONS   /   WEBSITE HANDOFF
+
+Please stage the full 32-page Techative website, complete the launch checks below and send a staging link for review before switching traffic.
+
+Review copy
+Open Review/index.html in a current browser with JavaScript enabled. This single file includes all 32 pages, fonts, imagery and animation code. External links and services still need internet access. This copy uses hash navigation and has indexing disabled.
+
+Deployment files
+Publish the CONTENTS of Publish/ to the site root. Its index.html is the homepage. Keep the subfolders, assets, favicon.svg, robots.txt and sitemap.xml together. No build step is required. Keep Review/, this note and the audit outside the public web root.
+
+Launch checks
+1. Back up the existing site and prepare a rollback. Keep staging private.
+2. Connect the preview forms on the homepage and Contact page to an approved enquiry service. Replace the demo submit handlers and preview notices. Verify server-side validation, spam protection, delivery and success/error states with a test enquiry.
+3. Confirm the business details, client permissions, project figures, contact channels and support portal with Techative.
+4. Confirm the production domain. Canonicals and the sitemap currently use https://www.techative.in. The site uses directory index files. Test direct visits, page refreshes and internal links on the chosen host. Align trailing slashes, index.html redirects, canonical tags and sitemap URLs. Map previous URLs to their replacements.
+5. Test navigation, scroll animations, reduced motion and forms in desktop and mobile browsers including Safari. Check HTTPS, compression, cache settings and broken links. After approval, publish, verify indexing is allowed and submit the sitemap.
+
+Page-checks.csv records local automated checks. Recheck on the live domain after deployment.

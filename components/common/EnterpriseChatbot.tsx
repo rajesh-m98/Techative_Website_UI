@@ -75,7 +75,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
 
   if (q.includes("nexativ pos") || (q.includes("nexativ") && q.includes("pos"))) {
     return {
-      text: "Opening our Nexativ POS page — online & hybrid retail billing that writes directly into SAP Business One across 400+ stores.",
+      text: "Opening our Nexativ POS page — online & hybrid retail billing that writes directly into SAP Business One across 1000+ stores.",
       link: { label: "Open Nexativ POS", href: "/products/nexativ-pos" },
       suggestConnect: true,
       autoNavigate: true,
@@ -99,7 +99,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
     q.includes("rebate")
   ) {
     return {
-      text: "Opening our Retail ERP page — powered by SAP Business One with Online/Hybrid POS, dynamic promotions, vendor rebate automation, and multi-store inventory sync across 400+ retail stores.",
+      text: "Opening our Retail ERP page — powered by SAP Business One with Online/Hybrid POS, dynamic promotions, vendor rebate automation, and multi-store inventory sync across 1000+ retail stores.",
       link: { label: "Open Retail ERP", href: "/industries/retail-erp" },
       suggestConnect: true,
       autoNavigate: true,
@@ -227,7 +227,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
 
   if (q.includes("about") || q.includes("company") || q.includes("team")) {
     return {
-      text: "Opening our About Techative page — 15+ years of SAP Business One excellence & expertise across 400+ live stores.",
+      text: "Opening our About Techative page — 15+ years of SAP Business One excellence & expertise across 1000+ live stores.",
       link: { label: "Open About Page", href: "/about" },
       suggestConnect: true,
       autoNavigate: true,

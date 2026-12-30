@@ -15,7 +15,7 @@
 
 ## Nexativ Products (Built by Techative for SAP Business One)
 - [Nexativ Products Overview](https://www.techative.in/products): Product family built directly on SAP Business One Service Layer.
-- [Nexativ POS](https://www.techative.in/products/nexativ-pos): Online and hybrid retail POS billing, dynamic promotions, and vendor rebate automation synced live with SAP B1 across 400+ retail stores.
+- [Nexativ POS](https://www.techative.in/products/nexativ-pos): Online and hybrid retail POS billing, dynamic promotions, and vendor rebate automation synced live with SAP B1 across 1000+ retail stores.
 - [Nexativ AI](https://www.techative.in/products/nexativ-ai): Conversational SAP Business One assistant for stock lookups, order status, receivables, and document approvals on WhatsApp, Web, and Microsoft Teams.
 - [Nexativ App](https://www.techative.in/products/nexativ-app): Mobile warehouse, barcode scanning, field-sales, and management approval companion app synced live with SAP Business One.
 

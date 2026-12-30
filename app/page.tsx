@@ -1,104 +1,120 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
+import PublishFilmHero from "@/components/landing/PublishFilmHero";
+import PublishTrustAndServices from "@/components/landing/PublishTrustAndServices";
+import PublishAiAndStories from "@/components/landing/PublishAiAndStories";
+import PublishWhyAndHow from "@/components/landing/PublishWhyAndHow";
+import PublishFaqAndContact from "@/components/landing/PublishFaqAndContact";
+import PublishRuntimeEffects from "@/components/landing/PublishRuntimeEffects";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Techative Solutions | SAP Business One Partner in Chennai",
+    absolute: "SAP Business One Partner in Chennai | Techative",
   },
   description:
-    "Techative Solutions, an SAP Business One partner in Chennai, delivers ERP, WMS integration, Power BI dashboards, and Nexativ POS for retail and manufacturing.",
+    "Techative implements SAP Business One, custom chatbots and Nexativ integrations for manufacturing, apparel, trading and retail businesses across India.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Techative Solutions | SAP Business One Partner in Chennai",
+    title: "SAP Business One Partner in Chennai | Techative",
     description:
-      "ERP with real-time WMS integration, Power BI dashboards, Nexativ POS, and AI copilot for retailers and manufacturers across India.",
+      "Techative implements SAP Business One, custom chatbots and Nexativ integrations for manufacturing, apparel, trading and retail businesses across India.",
     url: "/",
   },
 };
-import LandingRevealObserver from "@/components/landing/LandingRevealObserver";
-import LandingHero from "@/components/landing/LandingHero";
-import LandingClientsAndGuide from "@/components/landing/LandingClientsAndGuide";
-import LandingProblemAndServices from "@/components/landing/LandingProblemAndServices";
-import LandingNexativProducts from "@/components/landing/LandingNexativProducts";
-import LandingIndustriesAndCopilot from "@/components/landing/LandingIndustriesAndCopilot";
-import LandingWhyAndProcess from "@/components/landing/LandingWhyAndProcess";
-import LandingStoriesAndInsights from "@/components/landing/LandingStoriesAndInsights";
-import LandingFaqAndContact from "@/components/landing/LandingFaqAndContact";
-import { CaseStudyItem, GetAllCasestudyRes } from "@/services/models/casestudy.models";
-import { BlogDataRes, BlogItem } from "@/services/models/blog.models";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What does Techative do?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Techative is an SAP Business One partner in Chennai. We implement ERP systems for manufacturers, apparel companies, traders and retailers across India. We also migrate data, connect existing software and support teams after launch.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can SAP Business One fit our industry?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. A factory can plan materials against production orders. An apparel team can trace a fabric lot by style and size. Traders can check margin after freight, while retailers can compare branch stock before reordering.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do you migrate existing business data?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We map your items, customers, suppliers and opening balances to SAP Business One. Your team can check a sample order and reconcile stock and accounts before switching over.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does Nexativ WMS connect to SAP Business One?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Nexativ WMS checks barcode scans against SAP orders and warehouse locations. For example, a picker can confirm the bin and quantity before dispatching a shipment.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can we keep our existing warehouse software?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We can assess your warehouse system and its integration options. Start with one goods receipt or dispatch so we can identify which item codes, quantities and locations need to match SAP.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What can I ask Nexativ AI?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "You can ask which warehouse has stock, which invoices are overdue or which purchase requests need approval. Nexativ AI uses the SAP data your account can access.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do SAP permissions affect an AI answer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The user’s permissions determine which records Nexativ AI can read. For example, access to inventory does not automatically grant access to customer balances.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Where can teams use Nexativ AI?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Techative can connect Nexativ AI to WhatsApp, Microsoft Teams or a website. The right channel depends on who needs to ask questions and which SAP records they can access.",
+      },
+    },
+  ],
+};
 
-async function fetchInitialInsights(): Promise<{
-  caseStudies: CaseStudyItem[];
-  blogs: BlogItem[];
-}> {
-  try {
-    const [csRes, blogRes] = await Promise.allSettled([
-      fetch(`${API_BASE}/casestudy/get_all_casestudy/?is_paginate=true&page=1&size=6`, {
-        next: { revalidate: 120 },
-        signal: AbortSignal.timeout(4500),
-      }),
-      fetch(`${API_BASE}/blog/get_all_blog/?is_paginate=true&page=1&size=6`, {
-        next: { revalidate: 120 },
-        signal: AbortSignal.timeout(4500),
-      }),
-    ]);
-
-    let caseStudies: CaseStudyItem[] = [];
-    let blogs: BlogItem[] = [];
-
-    if (csRes.status === "fulfilled" && csRes.value.ok) {
-      const json: GetAllCasestudyRes = await csRes.value.json();
-      const raw = json?.data as unknown as
-        | { items?: CaseStudyItem[] }
-        | CaseStudyItem[];
-      const list = Array.isArray(raw) ? raw : raw?.items;
-      if (json?.status && Array.isArray(list)) {
-        caseStudies = list.filter((c) => !c.is_deleted);
-      }
-    }
-
-    if (blogRes.status === "fulfilled" && blogRes.value.ok) {
-      const json: BlogDataRes = await blogRes.value.json();
-      const raw = json?.data as unknown as { items?: BlogItem[] } | BlogItem[];
-      const list = Array.isArray(raw) ? raw : raw?.items;
-      if (json?.status && Array.isArray(list)) {
-        blogs = list.filter((b) => !b.is_deleted);
-      }
-    }
-
-    return { caseStudies, blogs };
-  } catch {
-    return { caseStudies: [], blogs: [] };
-  }
-}
-
-export default async function Home() {
-  const { caseStudies, blogs } = await fetchInitialInsights();
-
+export default function Home() {
   return (
-    <div className="min-h-screen bg-[#040b1d]">
+    <>
       <Header />
-
-      <LandingRevealObserver>
-        <LandingHero />
-        <LandingClientsAndGuide />
-        <LandingProblemAndServices />
-        <LandingNexativProducts />
-        <LandingIndustriesAndCopilot />
-        <LandingWhyAndProcess />
-        <LandingStoriesAndInsights
-          initialCaseStudies={caseStudies}
-          initialBlogs={blogs}
-        />
-        <LandingFaqAndContact />
-      </LandingRevealObserver>
-
+      <PublishRuntimeEffects />
+      <main id="main">
+        <PublishFilmHero />
+        <PublishTrustAndServices />
+        <PublishAiAndStories />
+        <PublishWhyAndHow />
+        <PublishFaqAndContact />
+      </main>
       <Footer />
-    </div>
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+      />
+    </>
   );
 }

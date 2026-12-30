@@ -1,27 +1,23 @@
 import "./globals.css";
 import "./landing.css";
+import "./publish.css";
 
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import Script from "next/script";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import EnterpriseChatbot from "@/components/common/EnterpriseChatbot";
 import LandingIcons from "@/components/landing/LandingIcons";
-
-const plusJakarta = localFont({
-  src: "./fonts/PlusJakartaSans-Regular.ttf",
-  display: "swap",
-});
+import PublishRouteTransition from "@/components/landing/PublishRouteTransition";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.techative.in"),
 
   title: {
-    default: "Techative Solutions | SAP Business One Partner in Chennai",
-    template: "%s | Techative Solutions",
+    default: "SAP Business One Partner in Chennai | Techative",
+    template: "%s | Techative",
   },
   description:
-    "Techative Solutions, an SAP Business One partner in Chennai, delivers ERP, WMS integration, Power BI dashboards, and Nexativ POS for retail and manufacturing.",
+    "Techative implements and supports SAP Business One across India for manufacturing, apparel, trading and retail. Explore Nexativ integrations and book a demo.",
 
   keywords: [
     "SAP Business One Partner in Chennai",
@@ -35,23 +31,24 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     shortcut: "/favicon.svg",
-    apple: "/images/TechativeLogo.png",
+    apple: "/assets/apple-touch-icon.png",
   },
 
   authors: [{ name: "Techative Solutions Private Limited" }],
-  robots: "index, follow",
+  robots: "index, follow, max-image-preview:large",
 
   openGraph: {
-    title: "SAP Software Solutions in Tamilnadu",
-    description: "Trusted SAP Business One Partner in Chennai",
+    title: "SAP Business One Partner in Chennai | Techative",
+    description:
+      "Techative implements and supports SAP Business One across India for manufacturing, apparel, trading and retail. Explore Nexativ integrations and book a demo.",
     url: "/",
-    siteName: "www.techative.in",
+    siteName: "Techative",
     images: [
       {
-        url: "/images/SAPBusinessOne.jpg",
+        url: "/assets/og/techative-og.png",
         width: 1200,
         height: 630,
-        alt: "Techative Solutions - SAP Business One Partner in Chennai",
+        alt: "Techative Solutions, SAP Business One partner in Chennai",
       },
     ],
     locale: "en_IN",
@@ -60,9 +57,10 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "SAP Software Solutions in Tamilnadu",
-    description: "Trusted SAP Business One Partner in Chennai",
-    images: ["/images/SAPBusinessOne.jpg"],
+    title: "SAP Business One Partner in Chennai | Techative",
+    description:
+      "Techative implements and supports SAP Business One across India for manufacturing, apparel, trading and retail.",
+    images: ["/assets/og/techative-og.png"],
   },
 
   verification: {
@@ -76,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
@@ -150,7 +148,7 @@ export default function RootLayout({
         </Script>
       </head>
 
-      <body className={plusJakarta.className}>
+      <body>
         {/* ================= 1. Google Tag Manager (noscript) ================= */}
         <noscript>
           <iframe
@@ -161,6 +159,9 @@ export default function RootLayout({
           />
         </noscript>
 
+        <Script src="/assets/three.min.js" strategy="afterInteractive" />
+
+        <PublishRouteTransition />
         <LandingIcons />
         <script
           type="application/ld+json"
@@ -174,7 +175,8 @@ export default function RootLayout({
                   name: "Techative Solutions Private Limited",
                   alternateName: "Techative",
                   url: "https://www.techative.in/",
-                  logo: "https://www.techative.in/landing/techative-logo.png",
+                  logo: "https://www.techative.in/assets/techative-logo.png",
+                  email: "info@techative.in",
                   telephone: "+91 97888 82076",
                   contactPoint: {
                     "@type": "ContactPoint",
@@ -202,7 +204,7 @@ export default function RootLayout({
                   "@type": "ProfessionalService",
                   "@id": "https://www.techative.in/#localbusiness",
                   name: "Techative Solutions Private Limited",
-                  image: "https://www.techative.in/images/SAPBusinessOne.jpg",
+                  image: "https://www.techative.in/assets/og/techative-og.png",
                   url: "https://www.techative.in/",
                   telephone: "+91 97888 82076",
                   priceRange: "$$",

@@ -569,7 +569,7 @@ export default function LandingProblemAndServices() {
                     </div>
                     <div className="cell c2">
                       <b>Multi-Branch Sales</b>
-                      <span>400+ Retail Outlets</span>
+                      <span>1000+ Retail Outlets</span>
                       <i className="bar" />
                     </div>
                     <div className="cell c3">
@@ -639,7 +639,7 @@ export default function LandingProblemAndServices() {
                 <h3>Retail &amp; Hybrid POS</h3>
                 <p>
                   Online and hybrid POS billing with dynamic promotions and
-                  supplier rebate automation, live across 400+ outlets.
+                  supplier rebate automation, live across 1000+ outlets.
                 </p>
                 <Link className="lp-link" href="/industries/retail-erp">
                   SAP B1 for retail

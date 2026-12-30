@@ -20,8 +20,11 @@ export async function generateMetadata({
     });
     if (res.ok) {
       const json = await res.json();
-      if (json?.data?.title) title = json.data.title;
-      if (json?.data?.short_description) description = json.data.short_description;
+      const rawTitle = json?.data?.heading || json?.data?.title;
+      const rawDesc =
+        json?.data?.short_description || json?.data?.description?.[0];
+      if (rawTitle) title = rawTitle;
+      if (rawDesc) description = String(rawDesc).slice(0, 160);
     }
   } catch {
     // Keep clean fallback metadata

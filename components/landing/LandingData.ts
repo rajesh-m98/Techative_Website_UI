@@ -88,7 +88,7 @@ export const GUIDE_VIDEOS: GuideVideo[] = [
     p: "Unify multi-store POS billing, central warehouse WMS, dynamic promotions and real-time profitability across your retail chain.",
     pts: [
       "Online and hybrid POS billing synced to SAP B1",
-      "Unified multi-branch sync across 400+ stores",
+      "Unified multi-branch sync across 1000+ stores",
       "Instant supplier scheme and rebate claims",
     ],
     link: ["/industries/retail-erp", "Explore SAP B1 for retail"],

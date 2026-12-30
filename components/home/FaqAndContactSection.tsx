@@ -333,7 +333,7 @@ export default function FaqAndContactSection() {
                   15+ Yrs SAP Partner
                 </span>
                 <span className="text-white/40">•</span>
-                <span>400+ Live Rollouts</span>
+                <span>1000+ Live Rollouts</span>
                 <span className="text-white/40">•</span>
                 <span>NDA Protected</span>
               </div>
@@ -468,11 +468,10 @@ export default function FaqAndContactSection() {
                           key={option}
                           type="button"
                           onClick={() => setInquiryType(option)}
-                          className={`py-2 rounded-lg text-xs font-semibold transition ${
-                            active
+                          className={`py-2 rounded-lg text-xs font-semibold transition ${active
                               ? "bg-brand-cobalt text-white shadow-sm"
                               : "text-slate-600 hover:text-slate-900"
-                          }`}
+                            }`}
                         >
                           {option}
                         </button>

@@ -1,215 +1,325 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
 import { format } from "date-fns";
-import { useToast } from "@/hooks/use-toast";
+import PublishSubpageShell from "@/components/landing/PublishSubpageShell";
 import { getAllBlogs } from "@/services/blog.service";
 import { BlogItem } from "@/services/models/blog.models";
-import TablePaginations from "@/components/common/TablePagination";
-import BookFlipContainer from "@/components/animation/BookFlipContainer";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import Reveal from "@/components/animation/Reveal";
-import TiltGlassCard from "@/components/common/TiltGlassCard";
-import { EditorialCtaBand, SplitText } from "@/components/animation/MotionPrimitives";
 
 export default function BlogPageClient() {
-  const { toast } = useToast();
-  const gridRef = useRef<HTMLElement>(null);
-
   const [blogs, setBlogs] = useState<BlogItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const [row, setRow] = useState(6);
   const [totalPage, setTotalPage] = useState(0);
-  const [totalCount, setTotalCount] = useState(0);
 
   useEffect(() => {
-    loadBlogs();
-  }, [page, row]);
-
-  const loadBlogs = async () => {
-    try {
-      setLoading(true);
-
-      const res = await getAllBlogs({
-        page: String(page),
-        size: String(row),
+    let active = true;
+    setLoading(true);
+    getAllBlogs({ page: String(page), size: "6" })
+      .then((res) => {
+        if (!active) return;
+        if (res?.data?.status && Array.isArray(res.data.data?.items)) {
+          setBlogs(res.data.data.items);
+          setTotalPage(res.data.data.pages || 1);
+        } else {
+          setBlogs([]);
+        }
+      })
+      .catch(() => {
+        if (active) setBlogs([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-
-      if (res?.data?.status) {
-        setBlogs(res.data.data.items);
-        setTotalPage(res.data.data.pages);
-        setTotalCount(res.data.data.total);
-      } else {
-        setBlogs([]);
-      }
-    } catch (err) {
-      console.error(err);
-      toast({
-        title: "Failed to load blogs",
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleSetPage: React.Dispatch<React.SetStateAction<number>> = (
-    nextOrUpdater,
-  ) => {
-    setPage((prev) => {
-      const next =
-        typeof nextOrUpdater === "function"
-          ? nextOrUpdater(prev)
-          : nextOrUpdater;
-      setDirection(next >= prev ? 1 : -1);
-      return next;
-    });
-    gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  let startPage = 1;
-  let endPage = totalPage;
-
-  if (totalPage > 5) {
-    if (page <= 3) {
-      startPage = 1;
-      endPage = 5;
-    } else if (page >= totalPage - 2) {
-      startPage = totalPage - 4;
-      endPage = totalPage;
-    } else {
-      startPage = page - 2;
-      endPage = page + 2;
-    }
-  }
-
-  const filteredBlogs = useMemo(() => blogs, [blogs]);
-  const headerWrapperRef = useRef<HTMLDivElement>(null);
+    return () => {
+      active = false;
+    };
+  }, [page]);
 
   return (
-    <main className="min-h-screen bg-white">
-      <Header headerWrapperRef={headerWrapperRef} />
-
-      {/* ===== DARK HERO ===== */}
-      <section className="sp-hero-ambient relative z-10 bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-28 pb-9 sm:pt-36 sm:pb-14 px-4 sm:px-6 text-center overflow-hidden">
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <Reveal immediate variant="fade-up" duration={0.4}>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-3">
-              Insights &amp; Stories
-            </span>
-          </Reveal>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            <SplitText immediate>Technology &amp;</SplitText>{" "}
-            <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300 bg-clip-text text-transparent">
-              ERP Blogs
-            </span>
-          </h1>
-          <Reveal variant="fade-up" delay={0.14} immediate>
-            <p className="text-xs sm:text-base text-slate-300 mt-2.5 sm:mt-3 max-w-2xl mx-auto leading-relaxed">
-              Practical guides, SAP Business One updates, and digital transformation
-              perspectives.
-            </p>
-          </Reveal>
-          <Reveal variant="fade-up" delay={0.22} immediate>
-            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-400 mt-5">
-              <Link href="/" className="hover:text-sky-300 transition font-medium">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-white font-semibold">Blogs</span>
+    <PublishSubpageShell page="blog">
+      <section className="pg-hero" aria-labelledby="h1" style={{ paddingBottom: 96 }}>
+        <div className="wrap">
+          <div className="pg-grid solo">
+            <div>
+              <nav className="crumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li>
+                    <Link href="/">Home</Link>
+                  </li>
+                  <li>
+                    <span aria-current="page">Blog</span>
+                  </li>
+                </ol>
+              </nav>
+              <span className="eyebrow rv">Insights &amp; stories</span>
+              <h1 id="h1">Field notes on SAP Business One</h1>
+              <p className="lead rv d1">
+                Practical guides, SAP Business One updates and digital
+                transformation perspectives.
+              </p>
+              <div className="ctas rv d2">
+                <Link className="btn btn-primary" href="/insights/case-studies">
+                  Read our case studies{" "}
+                  <svg className="arr" aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </Link>
+              </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* ===== BLOG GRID WITH 3D BOOK FLIP ===== */}
-      <section
-        ref={gridRef}
-        className="scroll-mt-20 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-6 sm:py-12"
-      >
-        <BookFlipContainer pageKey={`${page}-${row}`} direction={direction}>
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[0, 1, 2].map((n) => (
-                <div
-                  key={n}
-                  className="h-72 rounded-2xl bg-white border border-blue-200/80 animate-pulse"
-                />
-              ))}
-            </div>
-          ) : filteredBlogs.length === 0 ? (
-            <p className="text-center text-slate-500">No blogs found.</p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-6">
-              {filteredBlogs.map((blog, idx) => (
-                <Reveal key={blog.id} variant="card-pop" delay={(idx % 6) * 0.06} immediate className="h-full">
-                  <Link
-                    href={`/insights/blog/${blog.id}`}
-                    className="block group h-full"
-                  >
-                    <TiltGlassCard
-                      variant="light"
-                      className="sp-accent-card h-full rounded-2xl overflow-hidden flex flex-row md:flex-col bg-white"
-                    >
-                      <div className="sp-sheen-dark relative w-24 shrink-0 md:w-full min-h-[104px] md:h-48 bg-slate-100 overflow-hidden">
-                        <Image
-                          src={blog.images?.[0] || "/images/company-overview.jpeg"}
-                          alt={blog.heading}
-                          fill
-                          className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
-                        />
-                        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-brand-navy/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      </div>
-
-                      <CardContent className="p-3.5 md:p-5 flex-1 min-w-0 flex flex-col">
-                        <div className="inline-flex w-fit items-center px-2.5 py-0.5 rounded-full bg-brand-tint border border-blue-100 text-[11px] md:text-xs text-brand-cobalt font-semibold mb-1.5 md:mb-2">
-                          {format(new Date(blog.created_at), "MMM d, yyyy")}
-                        </div>
-
-                        <h2 className="text-sm md:text-lg font-bold text-slate-900 group-hover:text-brand-cobalt transition-colors mb-1.5 md:mb-2 line-clamp-2">
-                          {blog.heading}
-                        </h2>
-
-                        <p className="hidden md:line-clamp-3 text-sm text-slate-600 mb-4 leading-relaxed">
-                          {blog.description?.[0] || ""}
-                        </p>
-
-                        <span className="mt-auto text-brand-cobalt text-xs md:text-sm font-semibold inline-flex items-center gap-1.5 group-hover:underline">
-                          Read article
-                          <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
-                        </span>
-                      </CardContent>
-                    </TiltGlassCard>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </BookFlipContainer>
+      <section className="pad-s">
+        <div className="wrap">
+          <div className="sec-h">
+            <span className="eyebrow">Implementation guide</span>
+            <h2>Three checks before connecting a warehouse to SAP</h2>
+          </div>
+          <div className="cap-grid">
+            <article className="cap">
+              <h3>Match item codes</h3>
+              <p>
+                Scan a carton and a single unit. Check which SAP item each
+                barcode returns and how many units the warehouse receives.
+              </p>
+            </article>
+            <article className="cap">
+              <h3>Trace a transfer</h3>
+              <p>
+                Move a test item between bins. Compare the available quantity at
+                each location with the stock shown to the sales team.
+              </p>
+            </article>
+            <article className="cap">
+              <h3>Rehearse a return</h3>
+              <p>
+                Send a damaged item back from a store. Check that staff can
+                trace its batch and that it stays out of saleable stock until
+                inspection.
+              </p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pb-10">
-        <TablePaginations
-          startPage={startPage}
-          endPage={endPage}
-          page={page}
-          row={row}
-          setPage={handleSetPage}
-          setRow={setRow}
-          totalPage={totalPage}
-          totalCount={totalCount}
-        />
-      </div>
+      {(loading || blogs.length > 0) && (
+        <section className="pad-s light" aria-labelledby="blog-articles-h">
+          <div className="wrap">
+            <div className="sec-h">
+              <span className="eyebrow rv">Articles</span>
+              <h2 className="split" id="blog-articles-h">
+                Published notes &amp; updates
+              </h2>
+            </div>
 
-      <EditorialCtaBand />
-      <Footer />
-    </main>
+            {loading ? (
+              <div className="rel-grid">
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className="rel"
+                    style={{
+                      minHeight: 280,
+                      background: "#f1f5fb",
+                      borderColor: "#e2ebf5",
+                    }}
+                  >
+                    <span className="k">Loading article…</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <>
+                <div className="rel-grid" data-stagger>
+                  {blogs.map((blog) => {
+                    const summary = (blog.description?.[0] || "")
+                      .replace(/\s+/g, " ")
+                      .slice(0, 155);
+                    return (
+                      <Link
+                        key={blog.id}
+                        className="rel"
+                        href={`/insights/blog/${blog.id}`}
+                      >
+                        {blog.images?.[0] && (
+                          <div
+                            style={{
+                              position: "relative",
+                              width: "100%",
+                              aspectRatio: "16 / 9",
+                              borderRadius: 10,
+                              overflow: "hidden",
+                              marginBottom: 14,
+                              background: "#0f172a",
+                            }}
+                          >
+                            <Image
+                              src={blog.images[0]}
+                              alt={blog.heading}
+                              fill
+                              sizes="(max-width: 768px) 100vw, 400px"
+                              style={{
+                                objectFit: "cover",
+                              }}
+                            />
+                          </div>
+                        )}
+                        <span className="k">
+                          {blog.created_at
+                            ? format(new Date(blog.created_at), "MMM d, yyyy")
+                            : "SAP Business One"}
+                        </span>
+                        <h3>{blog.heading}</h3>
+                        <p>
+                          {summary}
+                          {(blog.description?.[0] || "").length > 155 ? "…" : ""}
+                        </p>
+                        <span className="link">
+                          Read article{" "}
+                          <svg aria-hidden="true">
+                            <use href="#i-arrow" />
+                          </svg>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                {totalPage > 1 && (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "center",
+                      gap: 10,
+                      marginTop: 28,
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      disabled={page <= 1}
+                      onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    >
+                      Previous
+                    </button>
+                    <span
+                      style={{
+                        alignSelf: "center",
+                        fontSize: 13,
+                        color: "var(--muted)",
+                      }}
+                    >
+                      Page {page} of {totalPage}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      disabled={page >= totalPage}
+                      onClick={() => setPage((p) => Math.min(totalPage, p + 1))}
+                    >
+                      Next
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className="pad-s light" aria-labelledby="cs-h">
+        <div className="wrap">
+          <div className="sec-h">
+            <span className="eyebrow rv">Case studies</span>
+            <h2 className="split" id="cs-h">
+              More from our client projects
+            </h2>
+          </div>
+          <div className="rel-grid" data-stagger>
+            <Link
+              className="rel"
+              href="/insights/case-studies/apparel-retail-festive-billing-nexativ-pos"
+            >
+              <span className="k">Apparel retail · Nexativ POS</span>
+              <h3>Faster Festive Billing for a 20-Outlet Apparel Retailer</h3>
+              <p>
+                A legacy apparel retailer with 20 outlets across South India and
+                approx ₹300 crore turnover upgraded from Wondersoft POS to
+                Nexativ POS, a high-speed SAP Business One checkout…
+              </p>
+              <span className="kpis">
+                <span>~60% faster · Billing speed</span>
+                <span>&gt;98% accurate HO visibility</span>
+              </span>
+              <span className="link">
+                Read the case study{" "}
+                <svg aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </span>
+            </Link>
+
+            <Link
+              className="rel"
+              href="/insights/case-studies/karnataka-electronics-retail-rol-automation"
+            >
+              <span className="k">Electronics retail · ROL &amp; inventory</span>
+              <h3>ROL Automation Across 250+ Electronics Outlets</h3>
+              <p>
+                Karnataka&apos;s electronics retail leader with 250+ outlets and
+                ₹2,500 crore turnover eliminated inventory chaos using Techative
+                Solutions&apos; ROL automation in SAP Business One…
+              </p>
+              <span className="kpis">
+                <span>80% reduction · Stockout Incidents</span>
+                <span>67% freed · Overstock Capital Tie-up</span>
+              </span>
+              <span className="link">
+                Read the case study{" "}
+                <svg aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </span>
+            </Link>
+
+            <Link
+              className="rel"
+              href="/insights/case-studies/apparel-manufacturing-production-management"
+            >
+              <span className="k">Apparel manufacturing · Production management</span>
+              <h3>Production Tracking for a 40,000-Garment-a-Day Plant</h3>
+              <p>
+                An Ambur-based apparel manufacturer producing 30,000–40,000
+                garments daily with approx ₹200 crore turnover implemented
+                Techative’s Production Management System…
+              </p>
+              <span className="kpis">
+                <span>~15% reduction · Defects / Rework</span>
+                <span>~25% improvement · Overall line efficiency</span>
+              </span>
+              <span className="link">
+                Read the case study{" "}
+                <svg aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </span>
+            </Link>
+          </div>
+          <p className="rv" style={{ marginTop: 28 }}>
+            <Link className="link" href="/insights/case-studies">
+              All case studies{" "}
+              <svg aria-hidden="true">
+                <use href="#i-arrow" />
+              </svg>
+            </Link>
+          </p>
+        </div>
+      </section>
+    </PublishSubpageShell>
   );
 }

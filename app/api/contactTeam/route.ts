@@ -148,15 +148,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let phoneDigits = phone.replace(/\D/g, "");
-    if (phoneDigits.length === 12 && phoneDigits.startsWith("91")) {
-      phoneDigits = phoneDigits.slice(2);
-    } else if (phoneDigits.length === 11 && phoneDigits.startsWith("0")) {
-      phoneDigits = phoneDigits.slice(1);
-    }
-    if (phone && phoneDigits.length !== 10) {
+    const rawDigits = phone.replace(/\D/g, "");
+    const phoneDigits =
+      rawDigits.length === 12 && rawDigits.startsWith("91")
+        ? rawDigits.slice(2)
+        : rawDigits.length === 11 && rawDigits.startsWith("0")
+          ? rawDigits.slice(1)
+          : rawDigits;
+
+    if (phone && (rawDigits.length < 7 || rawDigits.length > 15)) {
       return Response.json(
-        { error: "Please enter a valid 10-digit mobile number." },
+        { error: "Please enter a valid phone number." },
         { status: 400 },
       );
     }

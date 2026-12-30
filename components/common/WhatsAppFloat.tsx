@@ -28,7 +28,7 @@ export default function WhatsAppFloat() {
           location: "floating_left",
         })
       }
-      className="group fixed bottom-3 left-2.5 sm:bottom-7 sm:left-6 z-40 inline-flex items-center justify-center rounded-full bg-[#25D366] hover:bg-[#1EBE5B] text-white p-2.5 sm:p-3.5 shadow-[0_12px_28px_-6px_rgba(37,211,102,0.55)] hover:shadow-[0_16px_34px_-6px_rgba(37,211,102,0.7)] hover:-translate-y-0.5 transition-all duration-200"
+      className="wa group fixed bottom-3 left-2.5 sm:bottom-7 sm:left-6 z-40 inline-flex items-center justify-center rounded-full bg-[#25D366] hover:bg-[#1EBE5B] text-white p-2.5 sm:p-3.5 shadow-[0_12px_28px_-6px_rgba(37,211,102,0.55)] hover:shadow-[0_16px_34px_-6px_rgba(37,211,102,0.7)] hover:-translate-y-0.5 transition-all duration-200"
     >
       <span className="relative flex items-center justify-center">
         <span className="absolute inline-flex h-full w-full rounded-full bg-white/40 opacity-60 animate-ping" />

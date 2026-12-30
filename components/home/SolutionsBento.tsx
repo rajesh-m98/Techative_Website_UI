@@ -112,7 +112,7 @@ export default function SolutionsBento() {
             {
               icon: Store,
               title: "Retail & Hybrid POS",
-              sub: "400+ Live Outlets",
+              sub: "1000+ Live Outlets",
               href: "/industries/retail-erp",
             },
           ].map((m) => {

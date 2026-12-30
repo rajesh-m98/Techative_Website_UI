@@ -4,96 +4,47 @@ import {
   GetAllCasestudyRes,
   CaseStudyItem,
 } from "@/services/models/casestudy.models";
+import { PUBLISH_CASE_STUDIES } from "@/components/landing/publishCaseStudiesData";
 
 const SITE_URL = "https://www.techative.in";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const urls: MetadataRoute.Sitemap = [];
+  const seen = new Set<string>();
 
-  urls.push(
-    {
-      url: `${SITE_URL}/`,
-      lastModified: new Date(),
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/about`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/industries/retail-erp`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/services/sap-b1`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/services/wms-integration`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/services/power-bi`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/products`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/products/nexativ-pos`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/products/nexativ-ai`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/products/nexativ-app`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/industries/manufacturing-erp`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/industries/apparel-erp`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/insights/blog`,
-      lastModified: new Date(),
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/insights/case-studies`,
-      lastModified: new Date(),
-      priority: 0.9,
-    },
-    /* Commented out Careers route per request
-    {
-      url: `${SITE_URL}/careers`,
-      lastModified: new Date(),
-      priority: 0.9,
-    },
-    */
-    {
-      url: `${SITE_URL}/contact`,
-      lastModified: new Date(),
-      priority: 0.9,
-    }
-  );
+  const add = (path: string, priority: number, lastModified = new Date()) => {
+    const full = `${SITE_URL}${path}`;
+    if (seen.has(full)) return;
+    seen.add(full);
+    urls.push({ url: full, lastModified, priority });
+  };
+
+  add("/", 1.0);
+  add("/services/sap-b1", 0.9);
+  add("/services/wms-integration", 0.9);
+  add("/services/power-bi", 0.9);
+  add("/services/chatbot-development", 0.9);
+  add("/products", 0.9);
+  add("/products/nexativ-pos", 0.9);
+  add("/products/nexativ-ai", 0.9);
+  add("/products/nexativ-app", 0.9);
+  add("/industries/retail-erp", 0.9);
+  add("/industries/manufacturing-erp", 0.9);
+  add("/industries/apparel-erp", 0.9);
+  add("/industries/trading-erp", 0.9);
+
+  add("/clients", 0.8);
+  add("/about", 0.8);
+  add("/insights/case-studies", 0.8);
+  add("/insights/blog", 0.8);
+
+  Object.keys(PUBLISH_CASE_STUDIES).forEach((slug) => {
+    add(`/insights/case-studies/${slug}`, 0.8);
+  });
+
+  add("/support", 0.7);
+  add("/careers", 0.7);
+  add("/contact", 0.7);
 
   const apiBase =
     process.env.NEXT_PUBLIC_API_URL || "https://api.techative.in/api/v1";
@@ -118,11 +69,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       items
         .filter((blog: BlogItem) => !blog.is_deleted)
         .forEach((blog: BlogItem) => {
-          urls.push({
-            url: `${SITE_URL}/insights/blog/${blog.id}`,
-            lastModified: new Date(blog.updated_at),
-            priority: 0.7,
-          });
+          add(
+            `/insights/blog/${blog.id}`,
+            0.7,
+            blog.updated_at ? new Date(blog.updated_at) : new Date(),
+          );
         });
     }
   } catch (error) {
@@ -149,11 +100,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       items
         .filter((cs: CaseStudyItem) => !cs.is_deleted)
         .forEach((cs: CaseStudyItem) => {
-          urls.push({
-            url: `${SITE_URL}/insights/case-studies/${cs.id}`,
-            lastModified: new Date(cs.updated_at),
-            priority: 0.7,
-          });
+          add(
+            `/insights/case-studies/${cs.id}`,
+            0.7,
+            cs.updated_at ? new Date(cs.updated_at) : new Date(),
+          );
         });
     }
   } catch (error) {

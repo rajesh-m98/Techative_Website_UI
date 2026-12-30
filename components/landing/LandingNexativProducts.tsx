@@ -11,7 +11,7 @@ const NEXATIV_PRODUCTS = [
     h: 85,
     alt: "Nexativ POS logo",
     title: "Nexativ POS",
-    badge: "400+ stores",
+    badge: "1000+ stores",
     desc: "Online and hybrid retail billing with dynamic promotions and vendor rebates that writes straight into SAP Business One.",
     cta: "Explore Nexativ POS",
   },

@@ -1,196 +1,200 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { format } from "date-fns";
-import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
+import PublishSubpageShell from "@/components/landing/PublishSubpageShell";
 import { BlogItem } from "@/services/models/blog.models";
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import Reveal from "@/components/animation/Reveal";
-import { EditorialCtaBand, SplitText } from "@/components/animation/MotionPrimitives";
 import { getBlogById } from "@/services/blog.service";
 
 export default function BlogDetailPage() {
-  const headerWrapperRef = useRef<HTMLDivElement>(null);
   const { id } = useParams<{ id: string }>();
-  const { toast } = useToast();
 
   const [blog, setBlog] = useState<BlogItem | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (id) fetchBlog();
-  }, [id]);
-
-  const fetchBlog = async () => {
-    try {
-      setLoading(true);
-      const res = await getBlogById(id);
-
-      if (res?.data?.status) {
-        setBlog(res.data.data);
-      } else {
-        toast({
-          title: "Blog not found",
-          variant: "destructive",
-        });
-      }
-    } catch (err) {
-      console.error(err);
-      toast({
-        title: "Failed to load blog",
-        variant: "destructive",
+    if (!id) return;
+    let active = true;
+    setLoading(true);
+    getBlogById(id)
+      .then((res) => {
+        if (!active) return;
+        if (res?.data?.status) {
+          setBlog(res.data.data);
+        } else {
+          setBlog(null);
+        }
+      })
+      .catch(() => {
+        if (active) setBlog(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-    } finally {
-      setLoading(false);
-    }
-  };
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   if (loading) {
     return (
-      <main className="min-h-screen flex flex-col bg-white">
-        <Header headerWrapperRef={headerWrapperRef} />
-        <div className="bg-navy-cobalt-mesh pt-24 pb-8 px-4 sm:px-6" />
-        <section className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
-          <div className="h-64 sm:h-96 rounded-2xl border border-blue-100 bg-slate-50 animate-pulse" />
+      <PublishSubpageShell page="blog" skipCinemaHero>
+        <section className="pg-hero">
+          <div className="wrap">
+            <span className="eyebrow">Insights</span>
+            <h1>Loading article…</h1>
+          </div>
         </section>
-        <Footer />
-      </main>
+        <section className="pad-s light">
+          <div className="wrap">
+            <div style={{ height: 320, borderRadius: 16, background: "#eef3fa" }} />
+          </div>
+        </section>
+      </PublishSubpageShell>
     );
   }
 
   if (!blog) {
     return (
-      <main className="min-h-screen flex flex-col bg-white">
-        <Header headerWrapperRef={headerWrapperRef} />
-        <section className="flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-12 text-center">
-          <p className="text-lg font-bold text-slate-900 mb-3">
-            Blog article not found
-          </p>
-          <Link
-            href="/insights/blog"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-cobalt px-5 py-2.5 text-sm font-semibold text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to all blogs
-          </Link>
+      <PublishSubpageShell page="blog" skipCinemaHero>
+        <section className="pg-hero">
+          <div className="wrap">
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <ol>
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+                <li>
+                  <Link href="/insights/blog">Blog</Link>
+                </li>
+                <li>
+                  <span aria-current="page">Not found</span>
+                </li>
+              </ol>
+            </nav>
+            <span className="eyebrow">Blog</span>
+            <h1>Article not found</h1>
+            <p className="lead">
+              The article you requested could not be found. Browse our field
+              notes or client case studies below.
+            </p>
+            <div className="ctas">
+              <Link className="btn btn-primary" href="/insights/blog">
+                All blog posts{" "}
+                <svg className="arr" aria-hidden="true">
+                  <use href="#i-arrow" />
+                </svg>
+              </Link>
+            </div>
+          </div>
         </section>
-        <Footer />
-      </main>
+      </PublishSubpageShell>
     );
   }
 
   return (
-    <main className="min-h-screen flex flex-col bg-white">
-      <Header headerWrapperRef={headerWrapperRef} />
-
-      {/* COMPACT DARK HEADER BANNER */}
-      <section className="sp-hero-ambient bg-navy-cobalt-mesh text-white border-b border-sky-400/20 pt-28 pb-7 sm:pt-36 sm:pb-10">
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
-          <Reveal immediate variant="fade-up" duration={0.38}>
-            <Link
-              href="/insights/blog"
-              className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-white font-semibold text-xs sm:text-sm mb-3 transition"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to blogs
-            </Link>
-          </Reveal>
-
-          <Reveal immediate variant="fade-up" delay={0.06} duration={0.4}>
-            <div className="flex items-center gap-2 text-xs text-sky-200 font-semibold mb-2">
-              <Calendar className="w-3.5 h-3.5 text-cyan-300" />
-              {format(new Date(blog.created_at), "MMMM d, yyyy")}
-            </div>
-          </Reveal>
-
-          <h1 className="text-xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug">
-            <SplitText immediate>{blog.heading}</SplitText>
-          </h1>
-        </div>
-      </section>
-
-      <section className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
-        <Reveal variant="card-pop" immediate delay={0.14}>
-        <Card className="sp-accent-card overflow-hidden border-blue-200/80 shadow-md rounded-2xl">
-          <div className="sp-sheen-dark relative w-full h-[200px] sm:h-[380px] bg-slate-100 overflow-hidden">
-            <Image
-              src={blog.images?.[0] || "/images/HeroBg.jpg"}
-              alt={blog.heading}
-              fill
-              className="object-cover transition-transform duration-700 ease-out hover:scale-105"
-              priority
-            />
-          </div>
-
-          <CardContent className="p-4 sm:p-8">
-            <div className="prose max-w-none text-slate-700 text-sm sm:text-base">
-              <div className="flex flex-col gap-5 sm:gap-7">
-                {blog.description?.map((block, index) => (
-                  <div key={index} className="flex flex-col gap-2.5 sm:gap-3.5">
-                    {block.split("\n").map((line, i) => {
-                      if (!line.trim()) return null;
-
-                      if (line === line.toUpperCase() || line.endsWith(":")) {
-                        return (
-                          <h3
-                            key={i}
-                            className="text-base sm:text-lg font-semibold text-slate-900 mt-2 sm:mt-4"
-                          >
-                            {line.replace(":", "")}
-                          </h3>
-                        );
-                      }
-
-                      if (line.includes(": ")) {
-                        return (
-                          <p
-                            key={i}
-                            className="pl-3.5 border-l-2 border-brand-cobalt leading-relaxed"
-                          >
-                            {line}
-                          </p>
-                        );
-                      }
-
-                      return (
-                        <p key={i} className="leading-relaxed">
-                          {line}
-                        </p>
-                      );
-                    })}
-                  </div>
-                ))}
+    <PublishSubpageShell page="blog" skipCinemaHero>
+      <section className="pg-hero" aria-labelledby="h1">
+        <div className="wrap">
+          <div className="pg-grid solo">
+            <div>
+              <nav className="crumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li>
+                    <Link href="/">Home</Link>
+                  </li>
+                  <li>
+                    <Link href="/insights/blog">Blog</Link>
+                  </li>
+                  <li>
+                    <span aria-current="page">{blog.heading}</span>
+                  </li>
+                </ol>
+              </nav>
+              <span className="eyebrow">
+                {blog.created_at
+                  ? format(new Date(blog.created_at), "MMMM d, yyyy")
+                  : "Insights"}
+              </span>
+              <h1 id="h1">{blog.heading}</h1>
+              <div className="ctas">
+                <Link className="btn btn-primary" href="/contact">
+                  Book a free demo{" "}
+                  <svg className="arr" aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </Link>
               </div>
             </div>
-          </CardContent>
-        </Card>
-        </Reveal>
-
-        <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 pb-4">
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-cobalt to-brand-cyan px-6 py-2.5 text-sm text-white font-semibold hover:from-brand-cobalt-dark hover:to-sky-600 shadow-md btn-hover-lift"
-          >
-            Get a Free Demo
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/insights/blog"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm text-slate-700 font-semibold hover:border-brand-cobalt hover:text-brand-cobalt transition"
-          >
-            All Blogs
-          </Link>
+          </div>
         </div>
       </section>
 
-      <EditorialCtaBand />
-      <Footer />
-    </main>
+      <section className="pad-s light">
+        <div className="wrap">
+          <div className="art-grid">
+            <article className="prose">
+              {blog.images?.[0] && (
+                <div
+                  style={{
+                    position: "relative",
+                    marginBottom: 28,
+                    borderRadius: 14,
+                    overflow: "hidden",
+                    aspectRatio: "16 / 9",
+                    background: "#0a0d11",
+                  }}
+                >
+                  <Image
+                    src={blog.images[0]}
+                    alt={blog.heading}
+                    fill
+                    priority
+                    sizes="(max-width: 900px) 100vw, 820px"
+                    style={{
+                      objectFit: "cover",
+                    }}
+                  />
+                </div>
+              )}
+
+              {blog.description?.map((block, index) => (
+                <div key={index}>
+                  {block.split("\n").map((line, i) => {
+                    const trimmed = line.trim();
+                    if (!trimmed) return null;
+                    if (trimmed === trimmed.toUpperCase() || trimmed.endsWith(":")) {
+                      return <h2 key={i}>{trimmed.replace(/:$/, "")}</h2>;
+                    }
+                    return <p key={i}>{trimmed}</p>;
+                  })}
+                </div>
+              ))}
+            </article>
+
+            <aside className="aside">
+              <div className="aside-card dark">
+                <h3>Talk to an SAP specialist</h3>
+                <p>
+                  Want a walkthrough of SAP Business One tailored to your
+                  operations?
+                </p>
+                <div className="ctas">
+                  <Link className="btn btn-primary" href="/contact">
+                    Book a free demo{" "}
+                    <svg className="arr" aria-hidden="true">
+                      <use href="#i-arrow" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </PublishSubpageShell>
   );
 }

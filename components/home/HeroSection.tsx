@@ -274,7 +274,7 @@ export default function HeroSection() {
 
               <div className="text-xs sm:text-sm text-slate-300">
                 <span className="font-bold text-white">
-                  Trusted by 400+ retail stores
+                  Trusted by 1000+ retail stores
                 </span>{" "}
                 &amp; manufacturers •{" "}
                 <span className="text-emerald-300 font-semibold">

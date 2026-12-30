@@ -4,54 +4,31 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-// import {
-//   BROCHURE_URL,
-//   SUPPORT_PORTAL_URL,
-// } from "@/components/landing/LandingData";
 
 type HeaderProps = {
   headerWrapperRef?: React.RefObject<HTMLDivElement>;
 };
 
-type MenuKey = "industries" | "services" | "products" | "clients" | "insights" | null;
-type NavKey = Exclude<MenuKey, null> | "about" | "contact";
+type MenuKey = "ind" | "svc" | "cli" | "prod" | null;
 
-const HOME_SECTION_MAP: Array<[string, NavKey]> = [
-  ["contact", "contact"],
-  ["faq", "contact"],
-  ["insights", "insights"],
-  ["stories", "insights"],
-  ["how", "about"],
-  ["why", "about"],
-  ["ai-demo", "industries"],
-  ["industries", "industries"],
-  ["products", "products"],
-  ["platform", "services"],
-  ["problem", "services"],
-  ["guide", "services"],
-  ["clients", "clients"],
+const CLIENTS = [
+  { logo: "Naiduhall.png", name: "Naidu Hall", metric: "15–20% lower inventory", idx: 0 },
+  { logo: "Pai.png", name: "Pai International", metric: "20% lower operating cost", idx: 1 },
+  { logo: "Sathya.png", name: "Sathya Agencies", metric: "20% increase in sales", idx: 2 },
+  { logo: "digi1-logo.png", name: "Digi1 Electronics", metric: "Zero pilferage", idx: 3 },
+  { logo: "Nandilath.png", name: "Nandilath G-Mart", metric: "Multi-store sync", idx: 4 },
 ];
 
 export default function Header({ headerWrapperRef }: HeaderProps) {
   const internalRef = useRef<HTMLDivElement>(null);
-  const navListRef = useRef<HTMLUListElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const wrapperRef = headerWrapperRef ?? internalRef;
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isLightHeroPage = pathname === "/contact/success";
 
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollPct, setScrollPct] = useState(0);
-  const [homeSection, setHomeSection] = useState<NavKey | null>(null);
-  const [indicatorStyle, setIndicatorStyle] = useState({
-    left: 0,
-    top: 0,
-    width: 0,
-    height: 0,
-    visible: false,
-  });
 
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openedAtRef = useRef(0);
@@ -64,39 +41,24 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
   };
 
   useEffect(() => {
+    document.body.classList.toggle("sub", !isHome);
+    return () => {
+      document.body.classList.remove("sub");
+    };
+  }, [isHome]);
+
+  useEffect(() => {
     setOpenMenu(null);
     setDrawerOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = drawerOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [drawerOpen]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20 || isLightHeroPage);
-      const maxH = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollPct(maxH > 0 ? Math.min(1, Math.max(0, window.scrollY / maxH)) : 0);
-
-      if (isHome) {
-        if (window.scrollY < 200) {
-          setHomeSection(null);
-        } else {
-          let matched: NavKey | null = null;
-          for (const [id, navKey] of HOME_SECTION_MAP) {
-            const el = document.getElementById(id);
-            if (!el) continue;
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= 170) {
-              matched = navKey;
-              break;
-            }
-          }
-          setHomeSection(matched);
-        }
+    const updateScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.setProperty("--sp", String(h > 0 ? y / h : 0));
       }
     };
 
@@ -113,18 +75,27 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
       }
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const onRouteClosing = () => {
+      setOpenMenu(null);
+      setDrawerOpen(false);
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("techative:route-closing", onRouteClosing);
     document.addEventListener("mousedown", onClickOutside);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("techative:route-closing", onRouteClosing);
       document.removeEventListener("mousedown", onClickOutside);
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
-  }, [isHome, isLightHeroPage, wrapperRef]);
+  }, [wrapperRef]);
 
   const handleEnter = (key: Exclude<MenuKey, null>) => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
@@ -136,7 +107,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
   };
 
   const handleToggleClick = (key: Exclude<MenuKey, null>) => {
-    if (openMenu === key && performance.now() - openedAtRef.current > 350) {
+    if (openMenu === key && performance.now() - openedAtRef.current > 400) {
       setOpenMenu(null);
     } else {
       openMega(key);
@@ -148,203 +119,296 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
     setDrawerOpen(false);
   };
 
-  const handleSelectStory = (index: number) => {
+  const handleSelectStory = (idx: number) => {
     closeAll();
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("techative:select-story", { detail: index }),
-      );
+    if (isHome) {
+      window.dispatchEvent(new CustomEvent("techative:select-story", { detail: idx }));
     }
   };
 
-  const routeNav: NavKey | null = isHome
-    ? homeSection
-    : pathname.startsWith("/industries")
-      ? "industries"
-      : pathname.startsWith("/services")
-        ? "services"
-        : pathname.startsWith("/products")
-          ? "products"
-          : pathname.startsWith("/insights")
-            ? "insights"
-            : pathname.startsWith("/about")
-              ? "about"
-              : pathname.startsWith("/contact")
-                ? "contact"
-                : null;
-
-  const contactHref = "/contact";
-
-  useEffect(() => {
-    const updateIndicator = () => {
-      const hdrEl = wrapperRef.current;
-      const listEl = navListRef.current;
-      if (!hdrEl || !listEl) return;
-      const activeBtn = listEl.querySelector<HTMLElement>(".lp-nav-btn.is-active");
-      if (!activeBtn) {
-        setIndicatorStyle((prev) =>
-          prev.visible ? { ...prev, visible: false } : prev,
-        );
-        return;
-      }
-      const hdrRect = hdrEl.getBoundingClientRect();
-      const btnRect = activeBtn.getBoundingClientRect();
-      setIndicatorStyle({
-        left: btnRect.left - hdrRect.left,
-        top: btnRect.top - hdrRect.top,
-        width: btnRect.width,
-        height: btnRect.height,
-        visible: true,
-      });
-    };
-
-    const raf = window.requestAnimationFrame(updateIndicator);
-    const settleTimer = window.setTimeout(updateIndicator, 380);
-    document.fonts?.ready.then(updateIndicator).catch(() => {});
-    window.addEventListener("resize", updateIndicator);
-
-    const hdrEl = wrapperRef.current;
-    const onTransitionEnd = (e: TransitionEvent) => {
-      if (e.target === hdrEl) updateIndicator();
-    };
-    hdrEl?.addEventListener("transitionend", onTransitionEnd);
-
-    let ro: ResizeObserver | null = null;
-    if (hdrEl && typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(updateIndicator);
-      ro.observe(hdrEl);
-    }
-
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.clearTimeout(settleTimer);
-      window.removeEventListener("resize", updateIndicator);
-      hdrEl?.removeEventListener("transitionend", onTransitionEnd);
-      ro?.disconnect();
-    };
-  }, [routeNav, scrolled, openMenu, drawerOpen, pathname, wrapperRef]);
+  const isHeaderOpen = Boolean(openMenu) || drawerOpen;
 
   return (
     <>
       <div
-        className="lp-progress"
-        style={{ "--sp": scrollPct } as React.CSSProperties}
+        className="progress"
+        id="progress"
+        ref={progressRef}
         aria-hidden="true"
       />
 
       <header
         ref={wrapperRef}
-        className={`lp-hdr${scrolled ? " scrolled" : ""}${
-          openMenu ? " menu-open open" : ""
-        }${drawerOpen ? " drawer-open open" : ""}`}
+        className={`hdr${scrolled ? " scrolled" : ""}${isHeaderOpen ? " open" : ""}`}
         id="hdr"
       >
-        <div className="lp-wrap lp-hdr-row">
-          <Link href="/" className="lp-logo" aria-label="Techative home">
+        <div className="wrap hdr-row">
+          <Link href="/" className="logo" aria-label="Techative home" onClick={closeAll}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/landing/techative-logo-white.webp"
+              className="night"
+              src="/assets/techative-logo-white.png"
               alt="Techative"
-              width={360}
-              height={47}
+              width={760}
+              height={100}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="day"
+              src="/assets/techative-logo.png"
+              alt="Techative"
+              width={760}
+              height={100}
             />
           </Link>
 
           <nav aria-label="Main">
-            <ul ref={navListRef} className="lp-nav">
+            <ul className="nav" id="nav">
               <li
-                aria-hidden="true"
-                className="lp-nav-indicator"
-                style={{
-                  transform: `translate3d(${indicatorStyle.left}px, ${indicatorStyle.top}px, 0)`,
-                  width: `${indicatorStyle.width}px`,
-                  height: `${indicatorStyle.height}px`,
-                  opacity: indicatorStyle.visible ? 1 : 0,
-                }}
-              />
-              {/* 1. CLIENTS */}
-              <li
-                className={openMenu === "clients" ? "on" : ""}
-                onMouseEnter={() => handleEnter("clients")}
+                className={openMenu === "ind" ? "on" : ""}
+                onMouseEnter={() => handleEnter("ind")}
                 onMouseLeave={handleLeave}
               >
                 <button
                   type="button"
-                  className={`lp-nav-btn${routeNav === "clients" ? " is-active" : ""}`}
-                  aria-expanded={openMenu === "clients"}
-                  onClick={() => handleToggleClick("clients")}
+                  className="nav-btn"
+                  aria-expanded={openMenu === "ind"}
+                  aria-controls="m-ind"
+                  onClick={() => handleToggleClick("ind")}
                 >
-                  Clients
+                  Industries{" "}
                   <svg>
                     <use href="#i-down" />
                   </svg>
                 </button>
-                <div className="lp-mega">
-                  <div className="lp-wrap lp-mega-in">
-                    <div className="lp-mega-intro">
-                      <p className="lp-mega-title">Clients</p>
-                      <p>
-                        30+ businesses across retail, apparel and manufacturing
-                        run on SAP Business One with Techative.
-                      </p>
+                <div className="mega" id="m-ind">
+                  <div className="wrap mega-in">
+                    <div className="mega-intro">
+                      <h3>Industries</h3>
+                      <p>Explore how SAP fits your operations.</p>
                       <Link
-                        className="lp-link lp-link-cyan"
-                        href={isHome ? "#clients" : "/#clients"}
+                        className="link"
+                        href="/industries/trading-erp"
                         onClick={closeAll}
                       >
-                        See all clients
+                        Trading · Order margins ↗
+                      </Link>
+                      <p />
+                      <Link
+                        className="link"
+                        href={isHome ? "#industries" : "/#industries"}
+                        onClick={closeAll}
+                      >
+                        Compare industries{" "}
                         <svg>
                           <use href="#i-arrow" />
                         </svg>
                       </Link>
                     </div>
-                    <div className="lp-mega-list">
-                      {[
-                        {
-                          logo: "Naiduhall.webp",
-                          name: "Naidu Hall",
-                          metric: "15–20% lower inventory",
-                          idx: 0,
-                        },
-                        {
-                          logo: "Pai.webp",
-                          name: "Pai International",
-                          metric: "20% lower operating cost",
-                          idx: 1,
-                        },
-                        {
-                          logo: "Sathya.webp",
-                          name: "Sathya Agencies",
-                          metric: "20% increase in sales",
-                          idx: 2,
-                        },
-                        {
-                          logo: "digi1-logo.webp",
-                          name: "Digi1 Electronics",
-                          metric: "Zero pilferage",
-                          idx: 3,
-                        },
-                        {
-                          logo: "Nandilath.webp",
-                          name: "Nandilath G-Mart",
-                          metric: "Multi-store sync",
-                          idx: 4,
-                        },
-                      ].map((c) => (
+                    <div className="mega-grid">
+                      <Link
+                        className="mega-card"
+                        href="/industries/retail-erp"
+                        onClick={closeAll}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/assets/media/retail.jpg" alt="" loading="lazy" />
+                        <span className="t">
+                          <b>Retail ERP</b>
+                          <span>
+                            Multi-store POS, inventory, promotions and vendor rebates
+                          </span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="mega-card"
+                        href="/industries/manufacturing-erp"
+                        onClick={closeAll}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/assets/media/Manufacturing.jpg"
+                          alt=""
+                          loading="lazy"
+                        />
+                        <span className="t">
+                          <b>Manufacturing ERP</b>
+                          <span>
+                            BOMs, MRP, subcontracting, QC and batch traceability
+                          </span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="mega-card"
+                        href="/industries/apparel-erp"
+                        onClick={closeAll}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/assets/media/Textile.jpg" alt="" loading="lazy" />
+                        <span className="t">
+                          <b>Apparel ERP</b>
+                          <span>
+                            Style, colour and size matrix, job work and lot traceability
+                          </span>
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li
+                className={openMenu === "svc" ? "on" : ""}
+                onMouseEnter={() => handleEnter("svc")}
+                onMouseLeave={handleLeave}
+              >
+                <button
+                  type="button"
+                  className="nav-btn"
+                  aria-expanded={openMenu === "svc"}
+                  aria-controls="m-svc"
+                  onClick={() => handleToggleClick("svc")}
+                >
+                  Services{" "}
+                  <svg>
+                    <use href="#i-down" />
+                  </svg>
+                </button>
+                <div className="mega" id="m-svc">
+                  <div className="wrap mega-in">
+                    <div className="mega-intro">
+                      <h3>Services</h3>
+                      <p>
+                        Plan your SAP implementation, connect your tools and get
+                        support after launch.
+                      </p>
+                      <Link
+                        className="link"
+                        href={isHome ? "#platform" : "/#platform"}
+                        onClick={closeAll}
+                      >
+                        Our approach{" "}
+                        <svg aria-hidden="true">
+                          <use href="#i-arrow" />
+                        </svg>
+                      </Link>
+                    </div>
+                    <div className="mega-list">
+                      <Link
+                        className="mega-item"
+                        href="/services/sap-b1"
+                        onClick={closeAll}
+                      >
+                        <span className="ico">
+                          <svg aria-hidden="true">
+                            <use href="#i-erp" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>SAP Business One</b>
+                          <span>Implementation and migration</span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="mega-item"
+                        href="/products"
+                        onClick={closeAll}
+                      >
+                        <span className="ico">
+                          <svg aria-hidden="true">
+                            <use href="#i-layers" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Nexativ integrations</b>
+                          <span>Connect five tools to SAP</span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="mega-item"
+                        href="/services/chatbot-development"
+                        onClick={closeAll}
+                      >
+                        <span className="ico">
+                          <svg aria-hidden="true">
+                            <use href="#i-chat" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>Chatbot development</b>
+                          <span>Custom conversations for your team</span>
+                        </span>
+                      </Link>
+                      <Link
+                        className="mega-item"
+                        href="/support"
+                        onClick={closeAll}
+                      >
+                        <span className="ico">
+                          <svg aria-hidden="true">
+                            <use href="#i-support" />
+                          </svg>
+                        </span>
+                        <span>
+                          <b>SAP support</b>
+                          <span>Help after launch</span>
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li
+                className={openMenu === "cli" ? "on" : ""}
+                onMouseEnter={() => handleEnter("cli")}
+                onMouseLeave={handleLeave}
+              >
+                <button
+                  type="button"
+                  className="nav-btn"
+                  aria-expanded={openMenu === "cli"}
+                  aria-controls="m-cli"
+                  onClick={() => handleToggleClick("cli")}
+                >
+                  Clients{" "}
+                  <svg>
+                    <use href="#i-down" />
+                  </svg>
+                </button>
+                <div className="mega" id="m-cli">
+                  <div className="wrap mega-in">
+                    <div className="mega-intro">
+                      <h3>Clients</h3>
+                      <p>
+                        30+ businesses across retail, apparel and manufacturing run on
+                        SAP Business One with Techative.
+                      </p>
+                      <Link className="link" href="/clients" onClick={closeAll}>
+                        See all clients{" "}
+                        <svg>
+                          <use href="#i-arrow" />
+                        </svg>
+                      </Link>
+                    </div>
+                    <div className="mega-list">
+                      {CLIENTS.map((c) => (
                         <Link
                           key={c.name}
-                          className="lp-mega-item lp-mega-client"
-                          href={isHome ? "#stories" : "/#stories"}
+                          className="mega-item mega-client"
+                          href={isHome ? "#stories" : "/clients#stories"}
+                          data-story={c.idx}
                           onClick={() => handleSelectStory(c.idx)}
                         >
                           <span className="lg">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                              src={`/landing/clients/${c.logo}`}
-                              alt={c.name}
-                              width={112}
-                              height={72}
                               loading="lazy"
+                              width={120}
+                              height={60}
+                              decoding="async"
+                              src={`/assets/clients/trim/${c.logo}`}
+                              alt=""
                             />
                           </span>
                           <span>
@@ -358,461 +422,120 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                 </div>
               </li>
 
-              {/* 2. SERVICES */}
               <li
-                className={openMenu === "services" ? "on" : ""}
-                onMouseEnter={() => handleEnter("services")}
+                className={openMenu === "prod" ? "on" : ""}
+                onMouseEnter={() => handleEnter("prod")}
                 onMouseLeave={handleLeave}
               >
                 <button
                   type="button"
-                  className={`lp-nav-btn${routeNav === "services" ? " is-active" : ""}`}
-                  aria-expanded={openMenu === "services"}
-                  onClick={() => handleToggleClick("services")}
+                  className="nav-btn"
+                  aria-expanded={openMenu === "prod"}
+                  aria-controls="m-prod"
+                  onClick={() => handleToggleClick("prod")}
                 >
-                  Services
+                  Products{" "}
                   <svg>
                     <use href="#i-down" />
                   </svg>
                 </button>
-                <div className="lp-mega">
-                  <div className="lp-wrap lp-mega-in">
-                    <div className="lp-mega-intro">
-                      <p className="lp-mega-title">Services</p>
-                      <p>
-                        One partner for ERP, warehouse integration and Power BI
-                        analytics on SAP Business One.
-                      </p>
-                      <Link
-                        className="lp-link lp-link-cyan"
-                        href={isHome ? "#platform" : "/#platform"}
-                        onClick={closeAll}
-                      >
-                        See how they connect
-                        <svg>
+                <div className="mega" id="m-prod">
+                  <div className="wrap mega-in">
+                    <div className="mega-intro">
+                      <h3>Products</h3>
+                      <p>Five Nexativ integrations for SAP Business One.</p>
+                      <Link className="link" href="/products" onClick={closeAll}>
+                        All products{" "}
+                        <svg aria-hidden="true">
                           <use href="#i-arrow" />
                         </svg>
                       </Link>
                     </div>
-                    <div className="lp-mega-list">
+                    <div className="mega-list">
                       <Link
-                        className="lp-mega-item"
-                        href="/services/sap-b1"
-                        onClick={closeAll}
-                      >
-                        <span className="lp-ico">
-                          <svg>
-                            <use href="#i-erp" />
-                          </svg>
-                        </span>
-                        <span>
-                          <b>SAP Business One</b>
-                          <span>
-                            Implementation, HANA analytics and custom add-ons
-                          </span>
-                        </span>
-                      </Link>
-                      <Link
-                        className="lp-mega-item"
-                        href="/services/wms-integration"
-                        onClick={closeAll}
-                      >
-                        <span className="lp-ico">
-                          <svg>
-                            <use href="#i-wms" />
-                          </svg>
-                        </span>
-                        <span>
-                          <b>WMS Integration</b>
-                          <span>
-                            Barcode and bin sync between SAP B1 and your
-                            warehouse
-                          </span>
-                        </span>
-                      </Link>
-                      <Link
-                        className="lp-mega-item"
+                        className="mega-item"
                         href="/products/nexativ-ai"
                         onClick={closeAll}
                       >
-                        <span className="lp-ico">
-                          <svg>
+                        <span className="ico">
+                          <svg aria-hidden="true">
                             <use href="#i-chat" />
                           </svg>
                         </span>
                         <span>
-                          <b>Nexativ AI · Chatbot for SAP</b>
-                          <span>Live SAP data on WhatsApp, Web and Teams</span>
+                          <b>Nexativ AI</b>
+                          <span>Ask a question about SAP data</span>
                         </span>
                       </Link>
-                      {/* Commented out Retail & Hybrid POS link per request — replaced with Power BI Dashboard
                       <Link
-                        className="lp-mega-item"
-                        href="/industries/retail-erp"
+                        className="mega-item"
+                        href="/products/nexativ-pos"
                         onClick={closeAll}
                       >
-                        <span className="lp-ico">
-                          <svg>
+                        <span className="ico">
+                          <svg aria-hidden="true">
                             <use href="#i-pos" />
                           </svg>
                         </span>
                         <span>
-                          <b>Retail &amp; Hybrid POS</b>
-                          <span>
-                            Online and hybrid billing synced to SAP B1
-                          </span>
-                        </span>
-                      </Link>
-                      */}
-                      <Link
-                        className="lp-mega-item"
-                        href="/services/power-bi"
-                        onClick={closeAll}
-                      >
-                        <span className="lp-ico">
-                          <svg>
-                            <use href="#i-powerbi" />
-                          </svg>
-                        </span>
-                        <span>
-                          <b>Power BI Dashboard</b>
-                          <span>
-                            Live KPIs, margin trends &amp; stock analytics on SAP B1
-                          </span>
-                        </span>
-                      </Link>
-                      <Link
-                        className="lp-mega-item"
-                        href="/support"
-                        onClick={closeAll}
-                      >
-                        <span className="lp-ico">
-                          <svg>
-                            <use href="#i-support" />
-                          </svg>
-                        </span>
-                        <span>
-                          <b>Dedicated SAP Support</b>
-                          <span>
-                            SLA-backed functional and technical helpdesk
-                          </span>
-                        </span>
-                      </Link>
-                      <Link
-                        className="lp-mega-item"
-                        href={isHome ? "#guide" : "/#guide"}
-                        onClick={closeAll}
-                      >
-                        <span className="lp-ico">
-                          <svg>
-                            <use href="#i-layers" />
-                          </svg>
-                        </span>
-                        <span>
-                          <b>Platform guide</b>
-                          <span>Explore the product suites</span>
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </li>
-
-              {/* 3. PRODUCTS (NEXATIV SUITE) */}
-              <li
-                className={openMenu === "products" ? "on" : ""}
-                onMouseEnter={() => handleEnter("products")}
-                onMouseLeave={handleLeave}
-              >
-                <button
-                  type="button"
-                  className={`lp-nav-btn${routeNav === "products" ? " is-active" : ""}`}
-                  aria-expanded={openMenu === "products"}
-                  onClick={() => handleToggleClick("products")}
-                >
-                  Products
-                  <svg>
-                    <use href="#i-down" />
-                  </svg>
-                </button>
-                <div className="lp-mega">
-                  <div className="lp-wrap lp-mega-in">
-                    <div className="lp-mega-intro">
-                      <p className="lp-mega-title">Nexativ</p>
-                      <p>
-                        Nexativ is a product family by Techative, built
-                        natively for SAP Business One.
-                      </p>
-                      <Link
-                        className="lp-link lp-link-cyan"
-                        href="/products"
-                        onClick={closeAll}
-                      >
-                        See all products
-                        <svg>
-                          <use href="#i-arrow" />
-                        </svg>
-                      </Link>
-                    </div>
-                    <div className="lp-mega-grid">
-                      <Link
-                        className="lp-mega-card prod"
-                        href="/products/nexativ-pos"
-                        onClick={closeAll}
-                      >
-                        <span className="lp-prod-pl">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src="/landing/nexativ-pos.webp"
-                            alt="Nexativ POS"
-                            width={460}
-                            height={85}
-                            loading="lazy"
-                          />
-                        </span>
-                        <span className="t">
                           <b>Nexativ POS</b>
-                          <span>
-                            Online and hybrid billing that writes straight into
-                            SAP Business One
-                          </span>
+                          <span>Bill and update stock at checkout</span>
                         </span>
                       </Link>
                       <Link
-                        className="lp-mega-card prod"
-                        href="/products/nexativ-ai"
+                        className="mega-item"
+                        href="/services/wms-integration"
                         onClick={closeAll}
                       >
-                        <span className="lp-prod-pl">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src="/landing/nexativ-ai.webp"
-                            alt="Nexativ AI"
-                            width={460}
-                            height={97}
-                            loading="lazy"
-                          />
+                        <span className="ico">
+                          <svg aria-hidden="true">
+                            <use href="#i-wms" />
+                          </svg>
                         </span>
-                        <span className="t">
-                          <b>Nexativ AI</b>
-                          <span>
-                            Live SAP data, approvals and alerts on WhatsApp, Web
-                            and Teams
-                          </span>
+                        <span>
+                          <b>Nexativ WMS</b>
+                          <span>Track goods from receipt to dispatch</span>
                         </span>
                       </Link>
                       <Link
-                        className="lp-mega-card prod"
+                        className="mega-item"
                         href="/products/nexativ-app"
                         onClick={closeAll}
                       >
-                        <span className="lp-prod-pl">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src="/landing/nexativ-app.webp"
-                            alt="Nexativ App"
-                            width={460}
-                            height={96}
-                            loading="lazy"
-                          />
+                        <span className="ico">
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            style={{
+                              stroke: "currentColor",
+                              strokeWidth: 1.8,
+                              fill: "none",
+                              width: "1.3em",
+                              height: "1.3em",
+                            }}
+                          >
+                            <rect x="6" y="2" width="12" height="20" rx="3" />
+                            <path d="M10 18H14" />
+                          </svg>
                         </span>
-                        <span className="t">
+                        <span>
                           <b>Nexativ App</b>
-                          <span>
-                            Mobile warehouse, field sales and SAP approvals on
-                            the move
-                          </span>
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </li>
-
-              {/* 4. INDUSTRIES */}
-              <li
-                className={openMenu === "industries" ? "on" : ""}
-                onMouseEnter={() => handleEnter("industries")}
-                onMouseLeave={handleLeave}
-              >
-                <button
-                  type="button"
-                  className={`lp-nav-btn${routeNav === "industries" ? " is-active" : ""}`}
-                  aria-expanded={openMenu === "industries"}
-                  onClick={() => handleToggleClick("industries")}
-                >
-                  Industries
-                  <svg>
-                    <use href="#i-down" />
-                  </svg>
-                </button>
-                <div className="lp-mega">
-                  <div className="lp-wrap lp-mega-in">
-                    <div className="lp-mega-intro">
-                      <p className="lp-mega-title">Industries</p>
-                      <p>
-                        Industry-ready SAP Business One accelerators for how
-                        your business actually runs.
-                      </p>
-                      <Link
-                        className="lp-link lp-link-cyan"
-                        href={isHome ? "#industries" : "/#industries"}
-                        onClick={closeAll}
-                      >
-                        Compare industries
-                        <svg>
-                          <use href="#i-arrow" />
-                        </svg>
-                      </Link>
-                    </div>
-                    <div className="lp-mega-grid">
-                      <Link
-                        className="lp-mega-card"
-                        href="/industries/retail-erp"
-                        onClick={closeAll}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/landing/media/retail.webp"
-                          alt="Retail ERP"
-                          width={1080}
-                          height={715}
-                          loading="lazy"
-                        />
-                        <span className="t">
-                          <b>Retail ERP</b>
-                          <span>
-                            Multi-store POS, inventory, promotions and vendor
-                            rebates
-                          </span>
+                          <span>Check prices and availability on the go</span>
                         </span>
                       </Link>
                       <Link
-                        className="lp-mega-card"
-                        href="/industries/manufacturing-erp"
+                        className="mega-item"
+                        href="/services/power-bi"
                         onClick={closeAll}
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/landing/media/Manufacturing.webp"
-                          alt="Manufacturing ERP"
-                          width={1080}
-                          height={715}
-                          loading="lazy"
-                        />
-                        <span className="t">
-                          <b>Manufacturing ERP</b>
-                          <span>
-                            BOMs, MRP, subcontracting, QC and batch traceability
-                          </span>
-                        </span>
-                      </Link>
-                      <Link
-                        className="lp-mega-card"
-                        href="/industries/apparel-erp"
-                        onClick={closeAll}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/landing/media/Textile.webp"
-                          alt="Apparel ERP"
-                          width={1080}
-                          height={715}
-                          loading="lazy"
-                        />
-                        <span className="t">
-                          <b>Apparel ERP</b>
-                          <span>
-                            Style, colour and size matrix, job work and lot
-                            traceability
-                          </span>
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </li>
-
-              {/* 5. ABOUT */}
-              <li>
-                <Link
-                  className={`lp-nav-btn${routeNav === "about" ? " is-active" : ""}`}
-                  href="/about"
-                  onClick={closeAll}
-                >
-                  About
-                </Link>
-              </li>
-
-              {/* 6. INSIGHTS (BLOGS + CASE STUDIES) */}
-              <li
-                className={openMenu === "insights" ? "on" : ""}
-                onMouseEnter={() => handleEnter("insights")}
-                onMouseLeave={handleLeave}
-              >
-                <button
-                  type="button"
-                  className={`lp-nav-btn${routeNav === "insights" ? " is-active" : ""}`}
-                  aria-expanded={openMenu === "insights"}
-                  onClick={() => handleToggleClick("insights")}
-                >
-                  Insights
-                  <svg>
-                    <use href="#i-down" />
-                  </svg>
-                </button>
-                <div className="lp-mega">
-                  <div className="lp-wrap lp-mega-in">
-                    <div className="lp-mega-intro">
-                      <p className="lp-mega-title">Insights</p>
-                      <p>
-                        Real SAP Business One case studies, client outcomes, and
-                        practical ERP guides.
-                      </p>
-                      <Link
-                        className="lp-link lp-link-cyan"
-                        href={isHome ? "#insights" : "/insights/case-studies"}
-                        onClick={closeAll}
-                      >
-                        Explore insights
-                        <svg>
-                          <use href="#i-arrow" />
-                        </svg>
-                      </Link>
-                    </div>
-                    <div className="lp-mega-list lp-mega-list-2">
-                      <Link
-                        className="lp-mega-item"
-                        href="/insights/case-studies"
-                        onClick={closeAll}
-                      >
-                        <span className="lp-ico">
-                          <svg>
+                        <span className="ico">
+                          <svg aria-hidden="true">
                             <use href="#i-trend" />
                           </svg>
                         </span>
                         <span>
-                          <b>Case Studies</b>
-                          <span>
-                            Measured outcomes from SAP B1, WMS &amp; POS rollouts
-                          </span>
-                        </span>
-                      </Link>
-                      <Link
-                        className="lp-mega-item"
-                        href="/insights/blog"
-                        onClick={closeAll}
-                      >
-                        <span className="lp-ico">
-                          <svg>
-                            <use href="#i-book" />
-                          </svg>
-                        </span>
-                        <span>
-                          <b>Blogs &amp; Articles</b>
-                          <span>
-                            Implementation playbooks, HANA tips &amp; ERP updates
-                          </span>
+                          <b>Nexativ BI</b>
+                          <span>Analyse sales, margins and stock</span>
                         </span>
                       </Link>
                     </div>
@@ -820,81 +543,49 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                 </div>
               </li>
 
-              {/* Commented out Careers nav link per request
-              <li>
-                <Link className="lp-nav-btn" href="/careers" onClick={closeAll}>
-                  Careers
-                </Link>
-              </li>
-              */}
-
-              {/* 7. CONTACT */}
               <li>
                 <Link
-                  className={`lp-nav-btn${routeNav === "contact" ? " is-active" : ""}`}
-                  href={contactHref}
+                  className="nav-btn"
+                  href="/insights/case-studies"
                   onClick={closeAll}
                 >
+                  Case studies
+                </Link>
+              </li>
+              <li>
+                <Link className="nav-btn" href="/about" onClick={closeAll}>
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link className="nav-btn" href="/contact" onClick={closeAll}>
                   Contact
                 </Link>
               </li>
             </ul>
           </nav>
 
-          {/* ACTIONS */}
-          <div className="lp-hdr-cta">
-            {/* Commented out Brochure download button per request
-            <a
-              href={BROCHURE_URL}
-              download="Techative-Brochure.pdf"
-              onClick={() =>
-                trackEvent("cta_click", {
-                  cta_name: "Download Brochure",
-                  location: "navbar",
-                })
-              }
-              className="lp-btn lp-btn-ghost lp-btn-desktop-only"
-              title="Download Techative Company Brochure (PDF)"
-            >
-              <svg>
-                <use href="#i-download" />
-              </svg>
-              Brochure
-            </a>
-            */}
-
+          <div className="hdr-cta">
             <Link
-              href="/support"
-              onClick={() =>
-                trackEvent("cta_click", {
-                  cta_name: "Support",
-                  location: "navbar",
-                })
-              }
-              className="lp-btn lp-btn-ghost lp-btn-desktop-only"
-            >
-              Support
-            </Link>
-
-            <Link
-              href={contactHref}
-              onClick={() =>
+              href={isHome ? "#contact" : "/contact"}
+              onClick={() => {
+                closeAll();
                 trackEvent("cta_click", {
                   cta_name: "Book a free demo",
                   location: "navbar",
-                })
-              }
-              className="lp-btn lp-btn-primary lp-btn-desktop-only"
+                });
+              }}
+              className="btn btn-primary"
             >
               Book a free demo
             </Link>
-
             <button
               type="button"
-              className="lp-menu-btn"
+              className="menu-btn"
+              id="menuBtn"
               aria-expanded={drawerOpen}
-              aria-controls="lp-mobile-drawer"
-              aria-label={drawerOpen ? "Close menu" : "Open menu"}
+              aria-controls="drawer"
+              aria-label="Open menu"
               onClick={() => setDrawerOpen((prev) => !prev)}
             >
               <svg
@@ -906,91 +597,23 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                 strokeWidth="2"
                 strokeLinecap="round"
               >
-                {drawerOpen ? (
-                  <path d="M6 6l12 12M18 6L6 18" />
-                ) : (
-                  <path d="M4 7h16M4 12h16M4 17h16" />
-                )}
+                <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </button>
           </div>
         </div>
 
-        {/* MOBILE DRAWER (ordered to match Home page sections) */}
-        <div
-          id="lp-mobile-drawer"
-          className={`lp-drawer${drawerOpen ? " open" : ""}`}
-        >
+        <div className={`drawer${drawerOpen ? " open" : ""}`} id="drawer">
           <details>
             <summary>
-              Clients
+              Industries{" "}
               <svg width="14" height="14">
                 <use href="#i-down" />
               </svg>
             </summary>
-            <Link href={isHome ? "#clients" : "/#clients"} onClick={closeAll}>
-              All clients
+            <Link href="/industries/trading-erp" onClick={closeAll}>
+              Trading · Order margins
             </Link>
-            <Link href={isHome ? "#stories" : "/#stories"} onClick={closeAll}>
-              Customer stories
-            </Link>
-          </details>
-
-          <details>
-            <summary>
-              Services
-              <svg width="14" height="14">
-                <use href="#i-down" />
-              </svg>
-            </summary>
-            <Link href="/services/sap-b1" onClick={closeAll}>
-              SAP Business One
-            </Link>
-            <Link href="/services/wms-integration" onClick={closeAll}>
-              WMS Integration
-            </Link>
-            <Link href="/products/nexativ-ai" onClick={closeAll}>
-              Nexativ AI · Chatbot for SAP
-            </Link>
-            {/* <Link href="/industries/retail-erp" onClick={closeAll}>
-              Retail &amp; Hybrid POS
-            </Link> */}
-            <Link href="/services/power-bi" onClick={closeAll}>
-              Power BI Dashboard
-            </Link>
-            <Link href={isHome ? "#guide" : "/#guide"} onClick={closeAll}>
-              Platform guide
-            </Link>
-          </details>
-
-          <details>
-            <summary>
-              Products
-              <svg width="14" height="14">
-                <use href="#i-down" />
-              </svg>
-            </summary>
-            <Link href="/products" onClick={closeAll}>
-              All Nexativ Products
-            </Link>
-            <Link href="/products/nexativ-pos" onClick={closeAll}>
-              Nexativ POS
-            </Link>
-            <Link href="/products/nexativ-ai" onClick={closeAll}>
-              Nexativ AI
-            </Link>
-            <Link href="/products/nexativ-app" onClick={closeAll}>
-              Nexativ App
-            </Link>
-          </details>
-
-          <details>
-            <summary>
-              Industries
-              <svg width="14" height="14">
-                <use href="#i-down" />
-              </svg>
-            </summary>
             <Link href="/industries/retail-erp" onClick={closeAll}>
               Retail ERP
             </Link>
@@ -1001,63 +624,91 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
               Apparel ERP
             </Link>
           </details>
-
-          <Link href="/about" onClick={closeAll}>
-            About
-          </Link>
-
           <details>
             <summary>
-              Insights
+              Services{" "}
+              <svg aria-hidden="true">
+                <use href="#i-down" />
+              </svg>
+            </summary>
+            <Link href="/services/sap-b1" onClick={closeAll}>
+              SAP Business One
+            </Link>
+            <Link href="/products" onClick={closeAll}>
+              Nexativ integrations
+            </Link>
+            <Link href="/services/chatbot-development" onClick={closeAll}>
+              Chatbot development
+            </Link>
+            <Link href="/support" onClick={closeAll}>
+              SAP support
+            </Link>
+            <Link href={isHome ? "#platform" : "/#platform"} onClick={closeAll}>
+              Our approach
+            </Link>
+          </details>
+          <details>
+            <summary>
+              Products{" "}
+              <svg aria-hidden="true">
+                <use href="#i-down" />
+              </svg>
+            </summary>
+            <Link href="/products/nexativ-ai" onClick={closeAll}>
+              Nexativ AI
+            </Link>
+            <Link href="/products/nexativ-pos" onClick={closeAll}>
+              Nexativ POS
+            </Link>
+            <Link href="/services/wms-integration" onClick={closeAll}>
+              Nexativ WMS
+            </Link>
+            <Link href="/products/nexativ-app" onClick={closeAll}>
+              Nexativ App
+            </Link>
+            <Link href="/services/power-bi" onClick={closeAll}>
+              Nexativ BI
+            </Link>
+            <Link href="/products" onClick={closeAll}>
+              All products
+            </Link>
+          </details>
+          <details>
+            <summary>
+              Clients{" "}
               <svg width="14" height="14">
                 <use href="#i-down" />
               </svg>
             </summary>
             <Link href="/insights/case-studies" onClick={closeAll}>
-              Case Studies
+              Case studies
             </Link>
-            <Link href="/insights/blog" onClick={closeAll}>
-              Blogs
+            <Link href="/clients" onClick={closeAll}>
+              All clients
+            </Link>
+            <Link
+              href={isHome ? "#stories" : "/clients#stories"}
+              onClick={closeAll}
+            >
+              Customer stories
             </Link>
           </details>
-          {/* Commented out Careers drawer link per request
-          <Link href="/careers" onClick={closeAll}>
-            Careers
+          <Link href={isHome ? "#faq" : "/#faq"} onClick={closeAll}>
+            FAQ
           </Link>
-          */}
-          <Link href={contactHref} onClick={closeAll}>
+          <Link href="/about" onClick={closeAll}>
+            About
+          </Link>
+          <Link href="/contact" onClick={closeAll}>
             Contact
           </Link>
-
-          <div className="lp-drawer-actions">
-            <Link
-              href="/support"
-              onClick={closeAll}
-              className="lp-btn lp-btn-ghost"
-            >
-              Client Support Portal
-            </Link>
-            {/* Commented out Brochure download button per request
-            <a
-              href={BROCHURE_URL}
-              download="Techative-Brochure.pdf"
-              onClick={closeAll}
-              className="lp-btn lp-btn-ghost"
-            >
-              <svg>
-                <use href="#i-download" />
-              </svg>
-              Download Brochure (PDF)
-            </a>
-            */}
-            <Link
-              href={contactHref}
-              onClick={closeAll}
-              className="lp-btn lp-btn-primary"
-            >
-              Book a free demo
-            </Link>
-          </div>
+          <Link
+            href={isHome ? "#contact" : "/contact"}
+            className="btn btn-primary"
+            onClick={closeAll}
+          >
+            Book a free demo
+          </Link>
         </div>
       </header>
     </>

@@ -1,71 +1,60 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import PublishSubpageShell from "@/components/landing/PublishSubpageShell";
 
-import { Bot, Brain, Cloud, MessageSquare, Shield, Workflow } from "lucide-react";
-import ServicePageTemplate from "@/components/services/ServicePageTemplate";
+export const metadata: Metadata = {
+  title: "Chatbot Development for SAP Business One | Techative Chennai",
+  description:
+    "Give your team a way to check orders and approve requests on WhatsApp, Teams or Web using existing SAP Business One permissions.",
+  alternates: { canonical: "/services/chatbot-development" },
+};
 
-const capabilities = [
-  {
-    icon: <Bot />,
-    title: "SAP B1 Conversational Copilot",
-    desc: "Query live SAP Business One stock, pricing, pending POs, and customer aging directly in natural language.",
-  },
-  {
-    icon: <MessageSquare />,
-    title: "WhatsApp & Web Order Bots",
-    desc: "24/7 dealer, retail store, and customer bots for instant order status, invoice PDFs, and support ticketing.",
-  },
-  {
-    icon: <Brain />,
-    title: "SAP HANA Intent Intelligence",
-    desc: "Context-aware LLM orchestration grounded in your SKU catalog, warehouse rules, and customer master data.",
-  },
-  {
-    icon: <Workflow />,
-    title: "Instant Approval Workflows",
-    desc: "Approve purchase requests, credit limits, and discount exceptions right from WhatsApp or Microsoft Teams.",
-  },
-  {
-    icon: <Cloud />,
-    title: "Omnichannel Deployment",
-    desc: "Unified deployment across Web, WhatsApp Business API, Slack, Microsoft Teams, and internal ERP portals.",
-  },
-  {
-    icon: <Shield />,
-    title: "Role-Based SAP Security",
-    desc: "Mapped to SAP user permissions with encrypted APIs, PII masking, and complete conversation audit logs.",
-  },
-];
-
-const faqs = [
-  {
-    q: "What can an AI Chatbot do inside SAP Business One?",
-    a: "Authorized staff, field reps, or dealers can ask for live stock across warehouses, check overdue invoices, place repeat orders, or approve documents via WhatsApp, Web, or Teams — synced live with SAP B1.",
-  },
-  {
-    q: "Does the chatbot connect securely to live SAP B1 / HANA data?",
-    a: "Yes. Every query runs through authenticated, role-scoped SAP Service Layer endpoints with strict access control so users only see data permitted for their role.",
-  },
-  {
-    q: "Which channels are supported?",
-    a: "We deploy on WhatsApp Business, company websites, Microsoft Teams, Slack, and custom internal portals.",
-  },
-];
-
-export default function ChatbotDevelopmentPageClient() {
+export default function ChatbotDevelopmentPage() {
   return (
-    <ServicePageTemplate
-      eyebrow="AI Copilot for SAP Business One"
-      title="AI Chatbot for SAP B1"
-      description="Deploy intelligent conversational assistants connected directly to SAP Business One & HANA — automating stock lookups, approvals, dealer self-service, and 24/7 customer support."
-      primaryCtaLabel="Book AI Chatbot Demo"
-      secondaryCtaLabel="Explore Capabilities"
-      heroImage="/images/chatbot-development.jpg"
-      heroImageAlt="AI Chatbot for SAP Business One"
-      capabilitiesHeading="AI Chatbot Modules for SAP"
-      capabilities={capabilities}
-      faqs={faqs}
-      formTitle="Launch Your SAP AI Chatbot"
-      formSubtitle="Share your WhatsApp, Teams, or ERP automation goals — we’ll walk you through a live SAP B1 chatbot demo."
-    />
+    <PublishSubpageShell page="chatbot-development">
+      <section className="pg-hero" style={{ paddingBottom: "92px" }}>
+        <div className="wrap">
+          <span className="eyebrow">chatbot development</span>
+          <h1>Connect your chat channels to SAP</h1>
+          <p className="lead">
+            Give your team a way to check orders and approve requests where they
+            already communicate.
+          </p>
+          <div className="ctas">
+            <Link className="btn btn-primary" href="/products/nexativ-ai">
+              Explore Nexativ AI ↗
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="pad-s light">
+        <div className="wrap">
+          <div className="cap-grid">
+            <article className="cap">
+              <h3>Stock and order enquiries</h3>
+              <p>
+                Let staff look up available stock, order status and invoices
+                from WhatsApp or the web.
+              </p>
+            </article>
+            <article className="cap">
+              <h3>Approvals</h3>
+              <p>
+                Route requests to the right manager and record their decision in
+                SAP.
+              </p>
+            </article>
+            <article className="cap">
+              <h3>Access controls</h3>
+              <p>
+                Use existing SAP permissions to limit the data each person can
+                see.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </PublishSubpageShell>
   );
 }
