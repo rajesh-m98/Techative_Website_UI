@@ -41,21 +41,53 @@ export default function PublishFilmHero() {
     const filmEl = filmRef.current;
     if (!filmEl) return;
     let cancelled = false;
+    let started = false;
     let cleanup: (() => void) | undefined;
+    let timerId: number | undefined;
+    let idleId: number | undefined;
 
-    ensureThree().then((THREE) => {
-      if (cancelled || !filmEl) return;
-      if (!THREE) {
-        filmEl.classList.add("still");
-        const explain = filmEl.querySelector<HTMLElement>(".explain");
-        if (explain) (explain as unknown as { inert: boolean }).inert = false;
-        return;
-      }
-      cleanup = mountFilmStage(filmEl, THREE);
-    });
+    const startStage = () => {
+      if (started || cancelled) return;
+      started = true;
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      const ricCancel = (window as unknown as { cancelIdleCallback?: (id: number) => void })
+        .cancelIdleCallback;
+      if (idleId !== undefined && ricCancel) ricCancel(idleId);
+      interactionEvents.forEach((ev) => window.removeEventListener(ev, startStage));
+
+      ensureThree().then((THREE) => {
+        if (cancelled || !filmEl) return;
+        if (!THREE) {
+          filmEl.classList.add("still");
+          const explain = filmEl.querySelector<HTMLElement>(".explain");
+          if (explain) (explain as unknown as { inert: boolean }).inert = false;
+          return;
+        }
+        cleanup = mountFilmStage(filmEl, THREE);
+      });
+    };
+
+    const interactionEvents = ["pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+    interactionEvents.forEach((ev) =>
+      window.addEventListener(ev, startStage, { passive: true, once: true }),
+    );
+
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const isNarrow = window.innerWidth <= 800;
+    if (w.requestIdleCallback) {
+      idleId = w.requestIdleCallback(startStage, { timeout: isNarrow ? 1500 : 350 });
+    } else {
+      timerId = window.setTimeout(startStage, isNarrow ? 900 : 120);
+    }
 
     return () => {
       cancelled = true;
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      if (idleId !== undefined && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+      interactionEvents.forEach((ev) => window.removeEventListener(ev, startStage));
       cleanup?.();
     };
   }, []);

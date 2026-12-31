@@ -469,8 +469,9 @@ h3{font-size:20px;font-weight:700}
 .step.on .num{background:linear-gradient(180deg,#fff,#7fd6f7);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0 transparent}
 .step h3{font-size:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .step p{color:var(--ondark);margin-top:6px}
-.free{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.12em;padding:4px 11px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#3a5fb0,#4373bf 40%,#d4f1fc 50%,#4373bf 60%,#3a5fb0);background-size:250% 100%;animation:shine 3.2s linear infinite;box-shadow:0 0 18px rgba(99,102,241,.55)}
-@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.free{position:relative;overflow:hidden;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.12em;padding:4px 11px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#3a5fb0,#4373bf);box-shadow:0 0 18px rgba(99,102,241,.55)}
+.free::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(212,241,252,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s linear infinite;pointer-events:none}
+@keyframes shine{to{transform:translateX(120%)}}
 .step .sico{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;border:1px solid rgba(203,213,225,.14);color:var(--mute);transition:all .6s}
 .step .sico svg{width:22px;height:22px}
 .step.on .sico{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 30px -10px rgba(59,143,214,.9)}
@@ -1552,7 +1553,7 @@ body.sub .pg-hero .feature-spread,body.sub .pg-hero .report-grid{grid-template-c
 .service-title em{font-style:normal;color:#2063cd}
 .service-title>small:before{content:"";display:inline-block;width:22px;height:2px;background:#2c97fd;margin:0 11px 4px 0}
 #platform .service-list{margin:26px 0}
-#platform .service-list a{padding:16px;gap:15px;border:0;border-radius:15px;transition:background .45s,box-shadow .5s;animation:none;align-items:baseline;color:#425874}
+#platform .service-list a{padding:16px;gap:15px;border:0;border-radius:15px;transition:background-color .45s,color .35s;animation:none;align-items:baseline;color:#425874}
 #platform .service-list a:is(.lit,:hover,:focus-visible){background:white;color:#122444;box-shadow:0 14px 36px #174e9f13}
 #platform .service-list a.lit:before{color:#1069fc}
 .service-list h3{font-size:19px}
@@ -1560,13 +1561,14 @@ body.sub .pg-hero .feature-spread,body.sub .pg-hero .report-grid{grid-template-c
 .assembly{width:100%;overflow:visible;background:radial-gradient(ellipse,#c4e1ff,transparent 70%);font-size:17px;font-weight:650;fill:#163565}
 .terminal,.processor{filter:drop-shadow(0 12px 12px #1254b421)}
 .signal{animation:send-data 2.6s linear infinite}
+.nx:not(.nx-visible) .signal{animation:none}
 @keyframes send-data{to{stroke-dashoffset:-325}}
 .walk .scene{border-radius:26px;background:radial-gradient(ellipse at 60% 26%,#205fc2,#0c2856 63%,#071833);box-shadow:0 24px 50px -22px #163f8666}
 .walk .scene:after{background:linear-gradient(#9abaff21 1px,transparent 1px),linear-gradient(90deg,#9abaff21 1px,transparent 1px);background-size:48px 48px;transform:perspective(450px) rotateX(57deg) scale(2);mask-image:linear-gradient(transparent,#000)}
 .walk .scene span{color:#bfd9ff;font-size:9px}
 .nx-tabs{gap:8px;border:none;margin:28px 0 24px}
 .nx-tabs:after{display:none}
-.nx-tabs button{display:flex;justify-content:center;align-items:center;gap:.3em;padding:15px 0;border-radius:13px;background:#e5effd;color:#354e71;border:0;transition:.45s}
+.nx-tabs button{display:flex;justify-content:center;align-items:center;gap:.3em;padding:15px 0;border-radius:13px;background:#e5effd;color:#354e71;border:0;transition:color .4s,background-color .35s,opacity .35s}
 .nx-tabs svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;margin-right:.25em}
 .nx-tabs button[aria-pressed=true]{background:#1655c1;color:white;box-shadow:0 8px 24px #1854bb26}
 .sample>div{position:relative;border-radius:20px;box-shadow:0 22px 35px #04173761,0 6px #b5d3ff}

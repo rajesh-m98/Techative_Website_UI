@@ -1,5 +1,6 @@
 "use client";
 
+import "@/app/landing.css";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import Link from "next/link";

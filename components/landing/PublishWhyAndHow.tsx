@@ -177,8 +177,10 @@ export default function PublishWhyAndHow() {
       if (reduce || !dv || document.hidden || !dots.length) return;
       const d = dots[Math.floor(Math.random() * dots.length)];
       d.classList.remove("ping");
-      void d.offsetWidth;
-      d.classList.add("ping");
+      requestAnimationFrame(() => {
+        if (!d.isConnected) return;
+        d.classList.add("ping");
+      });
     }, 700);
 
     let moMedal: MutationObserver | null = null;

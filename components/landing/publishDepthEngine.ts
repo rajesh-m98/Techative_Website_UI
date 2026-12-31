@@ -1252,7 +1252,9 @@ export function mountSubpageDepthScene(
     camera.left = (-range * w) / (2 * h);
     camera.right = -camera.left;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(1.8, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(
+      window.innerWidth <= 800 ? 1 : Math.min(1.5, window.devicePixelRatio || 1),
+    );
     renderer.setSize(w, h, false);
     schedule();
   }

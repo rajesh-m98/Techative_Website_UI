@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ProtectedEmailLink from "@/components/common/ProtectedEmailLink";
+import { OFFICE_MAP_URL } from "@/components/landing/LandingData";
 import { trackEvent } from "@/lib/analytics";
 
 const TOPICS = [
@@ -89,8 +90,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-const MAP_URL =
-  "https://maps.google.com/?q=Techative+Solutions+Private+Limited,+11/6,+MKN+Rd,+Ramapuram,+Alandur,+Chennai+600016";
+const MAP_URL = OFFICE_MAP_URL;
 
 export default function PublishFaqAndContact() {
   const faqSecRef = useRef<HTMLElement>(null);
@@ -573,8 +573,8 @@ export default function PublishFaqAndContact() {
               <a
                 href={MAP_URL}
                 target="_blank"
-                rel="noopener noreferrer"
-                title="Open in Google Maps"
+                rel="noopener noreferrer nofollow"
+                title="Navigate to Techative Solutions on Google Maps"
               >
                 <span className="ico">
                   <svg>

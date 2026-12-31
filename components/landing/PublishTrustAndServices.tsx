@@ -5,38 +5,42 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import PublishNexativWalkSection from "./PublishNexativWalkSection";
 
-const LOGOS: [string, string][] = [
-  ["digi1-logo.png", "Digi1 Electronics"],
-  ["Naiduhall.png", "Naidu Hall"],
-  ["Nandilath.png", "Nandilath G-Mart"],
-  ["Pai.png", "Pai International"],
-  ["Malabar-Group-1.png", "Malabar Group"],
-  ["Sathya.png", "Sathya"],
-  ["Kitser.png", "Kitser"],
-  ["KICLLogo.png", "KICL"],
-  ["Valli.png", "Valli"],
-  ["A1-Steels-Logo.png", "A1 Steels"],
-  ["Angelform.png", "Angelform"],
-  ["krea.png", "Krea University"],
-  ["IMRF.png", "IFMR"],
+const LOGOS: [string, string, number, number][] = [
+  ["digi1-logo.png", "Digi1 Electronics", 2737, 1126],
+  ["Naiduhall.png", "Naidu Hall", 217, 52],
+  ["Nandilath.png", "Nandilath G-Mart", 222, 83],
+  ["Pai.png", "Pai International", 225, 131],
+  ["Malabar-Group-1.png", "Malabar Group", 600, 400],
+  ["Sathya.png", "Sathya", 207, 120],
+  ["Kitser.png", "Kitser", 225, 141],
+  ["KICLLogo.png", "KICL", 758, 252],
+  ["Valli.png", "Valli", 166, 132],
+  ["A1-Steels-Logo.png", "A1 Steels", 250, 91],
+  ["Angelform.png", "Angelform", 225, 58],
+  ["krea.png", "Krea University", 134, 57],
+  ["IMRF.png", "IFMR", 220, 61],
   [
     "Maharashtra-Electronics-Corporation.png",
     "Maharashtra Electronics Corporation",
+    556,
+    166,
   ],
   [
     "Giri-Trading-Agency-Private-Limited-Chennai.png",
     "Giri Trading Agency",
+    535,
+    196,
   ],
-  ["NRE-Electronics-_-Manjeri.png", "NRE Electronics"],
-  ["kwalitycoil-logo.png", "Kwality Coil"],
-  ["VSL-India.png", "VSL India"],
-  ["Within-Logo.png", "Within"],
-  ["Naachiyars.png", "Naachiyars"],
-  ["Bondwell.png", "Bondwell"],
-  ["Patel-Retail.png", "Patel Retail"],
-  ["Megatrade.png", "Megatrade"],
-  ["Kalinga.png", "Kalinga"],
-  ["KCP.png", "KCP"],
+  ["NRE-Electronics-_-Manjeri.png", "NRE Electronics", 447, 447],
+  ["kwalitycoil-logo.png", "Kwality Coil", 764, 82],
+  ["VSL-India.png", "VSL India", 738, 210],
+  ["Within-Logo.png", "Within", 240, 74],
+  ["Naachiyars.png", "Naachiyars", 328, 208],
+  ["Bondwell.png", "Bondwell", 360, 185],
+  ["Patel-Retail.png", "Patel Retail", 335, 130],
+  ["Megatrade.png", "Megatrade", 333, 157],
+  ["Kalinga.png", "Kalinga", 334, 212],
+  ["KCP.png", "KCP", 227, 158],
 ];
 
 const TERMINAL_WIRES = [
@@ -195,11 +199,13 @@ export default function PublishTrustAndServices() {
 
         <div className="marquee" id="mq1">
           <div className="track" style={{ ["--dur" as string]: "85s" }}>
-            {LOGOS.map(([file, name]) => (
+            {LOGOS.map(([file, name, w, h]) => (
               <div className="lg-card" key={name}>
                 <img
                   src={`/assets/clients/trim/${file}`}
                   alt={name}
+                  width={w}
+                  height={h}
                   loading="lazy"
                 />
               </div>
@@ -210,11 +216,13 @@ export default function PublishTrustAndServices() {
             style={{ ["--dur" as string]: "85s" }}
             aria-hidden="true"
           >
-            {LOGOS.map(([file, name]) => (
+            {LOGOS.map(([file, name, w, h]) => (
               <div className="lg-card" key={`dup-${name}`}>
                 <img
                   src={`/assets/clients/trim/${file}`}
                   alt=""
+                  width={w}
+                  height={h}
                   loading="lazy"
                 />
               </div>

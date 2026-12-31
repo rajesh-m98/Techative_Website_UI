@@ -292,7 +292,7 @@ export function mountFilmStage(
     cam.right = (h * width) / height / 2;
     cam.left = -cam.right;
     cam.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(small ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height, false);
   }
 
@@ -887,6 +887,14 @@ export function mountFilmStage(
     run = 0;
   };
 
+  let lastDraw = 0;
+  const schedule = () => {
+    if (!disposed && !rafId && !paused && active && !document.hidden) {
+      prev = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
   watch.onclick = () => {
     if (run) {
       stop();
@@ -897,6 +905,7 @@ export function mountFilmStage(
       pos = 0;
     }
     run = performance.now() - pos * 26500;
+    schedule();
   };
 
   const stopEvents = ["wheel", "touchstart", "keydown"] as const;
@@ -907,6 +916,7 @@ export function mountFilmStage(
     px = ((e.clientX - r.left) / width) * 2 - 1;
     py = 1 - ((e.clientY - r.top) / height) * 2;
     hover = true;
+    schedule();
   };
   const onPointerLeave = () => {
     hover = false;
@@ -915,45 +925,69 @@ export function mountFilmStage(
   screen.addEventListener("pointerleave", onPointerLeave);
 
   function tick(now: number) {
-    if (disposed) return;
-    const dt = Math.min(0.07, (now - prev) / 1000);
+    rafId = 0;
+    if (disposed || document.hidden || !active) return;
+
+    const dt = Math.min(0.07, Math.max(0.001, (now - prev) / 1000));
     prev = now;
-    if (active && !document.hidden) {
-      if (run) {
-        const f = clamp((now - run) / 26500);
-        window.scrollTo({ top: distance * f, behavior: "instant" });
-        if (f === 1) stop();
-      }
-      pos = mix(pos, clamp(travel() / Math.max(distance, 1)), 1 - Math.exp(-dt * 7.8));
-      const label = run
-        ? "Pause　Ⅱ"
-        : pos > 0.975
-          ? "Replay　↻"
-          : pos > 0.02
-            ? "Continue　▷"
-            : "Play the journey　▷";
-      if (watch!.textContent !== label) watch!.textContent = label;
+
+    if (run) {
+      const f = clamp((now - run) / 26500);
+      window.scrollTo({ top: distance * f, behavior: "instant" });
+      if (f === 1) stop();
+    }
+
+    const target = clamp(travel() / Math.max(distance, 1));
+    const settling = Math.abs(target - pos) > 0.0008;
+    pos = settling ? mix(pos, target, 1 - Math.exp(-dt * 7.8)) : target;
+
+    const label = run
+      ? "Pause　Ⅱ"
+      : pos > 0.975
+        ? "Replay　↻"
+        : pos > 0.02
+          ? "Continue　▷"
+          : "Play the journey　▷";
+    if (watch!.textContent !== label) watch!.textContent = label;
+
+    const idleDesktop = !run && !settling && !hover && !small && pos < 0.25;
+    if (!idleDesktop || now - lastDraw >= 40) {
       time += dt;
       draw(time, pos, dt);
+      lastDraw = now;
     }
-    rafId = requestAnimationFrame(tick);
+
+    if (run || settling || hover || !small) {
+      schedule();
+    }
   }
 
   let ioActive: IntersectionObserver | null = null;
+  const onScroll = () => schedule();
+  const onVisibility = () => {
+    if (!document.hidden) schedule();
+  };
   if (paused) {
     filmEl.classList.add("still");
     (end as any).inert = false;
   } else {
     layout();
-    document.fonts?.ready.then(() => !disposed && layout());
+    document.fonts?.ready.then(() => {
+      if (disposed) return;
+      layout();
+      draw(time, pos, 0.016);
+    });
     window.addEventListener("resize", layout);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
     ioActive = new IntersectionObserver(([e]) => {
       active = e.isIntersecting;
+      if (active) schedule();
     });
     ioActive.observe(filmEl);
     pos = clamp(travel() / Math.max(distance, 1));
     draw(0, pos, 1);
-    rafId = requestAnimationFrame(tick);
+    if (!small) schedule();
   }
 
   const ioInFilm = new IntersectionObserver(([e]) => {
@@ -969,6 +1003,8 @@ export function mountFilmStage(
     document.body.classList.remove("in-film");
     stopEvents.forEach((name) => window.removeEventListener(name, stop));
     window.removeEventListener("resize", layout);
+    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("visibilitychange", onVisibility);
     screen.removeEventListener("pointermove", onPointerMove);
     screen.removeEventListener("pointerleave", onPointerLeave);
     buttons.forEach((b) => (b.onclick = null));

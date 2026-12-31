@@ -1,5 +1,4 @@
 import "./globals.css";
-import "./landing.css";
 import "./publish.css";
 
 import type { Metadata } from "next";
@@ -76,7 +75,6 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <head>
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
         <link rel="dns-prefetch" href="https://bat.bing.com" />
@@ -158,8 +156,6 @@ export default function RootLayout({
             className="hidden"
           />
         </noscript>
-
-        <Script src="/assets/three.min.js" strategy="afterInteractive" />
 
         <PublishRouteTransition />
         <LandingIcons />
