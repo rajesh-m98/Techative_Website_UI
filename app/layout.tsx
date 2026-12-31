@@ -2,9 +2,9 @@ import "./globals.css";
 import "./publish.css";
 
 import type { Metadata } from "next";
-import Script from "next/script";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import EnterpriseChatbot from "@/components/common/EnterpriseChatbot";
+import DeferredAnalytics from "@/components/common/DeferredAnalytics";
 import LandingIcons from "@/components/landing/LandingIcons";
 import PublishRouteTransition from "@/components/landing/PublishRouteTransition";
 
@@ -78,72 +78,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
         <link rel="dns-prefetch" href="https://bat.bing.com" />
-
-        {/* ================= 1. Google Tag Manager ================= */}
-        <Script id="gtm-head" strategy="lazyOnload">
-          {`
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-KGVXL6T5');
-          `}
-        </Script>
-
-        {/* ================= 2. Google Analytics (gtag.js) ================= */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-3N44YL3PL2"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-3N44YL3PL2', { send_page_view: true });
-          `}
-        </Script>
-
-        {/* ================= 3. Google Ads Phone Conversion Tag ================= */}
-        <Script id="google-ads-phone" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('config', 'AW-17860772548/jz9DCI7Gx4McEMSF18RC', {
-              'phone_conversion_number': '+91 9788882076'
-            });
-          `}
-        </Script>
-
-        {/* ================= 4. Microsoft UET Tag (Microsoft Ads) ================= */}
-        <Script id="bing-uet" strategy="lazyOnload">
-          {`
-            (function(w,d,t,r,u){
-              var f,n,i;
-              w[u]=w[u]||[],f=function(){
-                var o={ti:"343226818", enableAutoSpaTracking:true};
-                o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad");
-              },
-              n=d.createElement(t),n.src=r,n.async=1,
-              n.onload=n.onreadystatechange=function(){
-                var s=this.readyState;
-                s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null);
-              },
-              i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i);
-            })(window,document,"script","https://bat.bing.com/bat.js","uetq");
-          `}
-        </Script>
-
-        {/* ================= 5. Microsoft Clarity ================= */}
-        <Script id="microsoft-clarity" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "v09az0yu36");
-          `}
-        </Script>
       </head>
 
       <body>
@@ -239,6 +173,7 @@ export default function RootLayout({
         {children}
         <WhatsAppFloat />
         <EnterpriseChatbot />
+        <DeferredAnalytics />
       </body>
     </html>
   );

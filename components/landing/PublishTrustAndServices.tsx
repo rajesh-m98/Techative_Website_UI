@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import PublishNexativWalkSection from "./PublishNexativWalkSection";
 
@@ -201,11 +201,12 @@ export default function PublishTrustAndServices() {
           <div className="track" style={{ ["--dur" as string]: "85s" }}>
             {LOGOS.map(([file, name, w, h]) => (
               <div className="lg-card" key={name}>
-                <img
+                <Image
                   src={`/assets/clients/trim/${file}`}
                   alt={name}
                   width={w}
                   height={h}
+                  sizes="140px"
                   loading="lazy"
                 />
               </div>
@@ -218,11 +219,12 @@ export default function PublishTrustAndServices() {
           >
             {LOGOS.map(([file, name, w, h]) => (
               <div className="lg-card" key={`dup-${name}`}>
-                <img
+                <Image
                   src={`/assets/clients/trim/${file}`}
                   alt=""
                   width={w}
                   height={h}
+                  sizes="140px"
                   loading="lazy"
                 />
               </div>

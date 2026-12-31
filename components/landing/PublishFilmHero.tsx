@@ -67,6 +67,15 @@ export default function PublishFilmHero() {
       });
     };
 
+    const watchBtn = filmEl.querySelector<HTMLButtonElement>("#watch");
+    const onWatchEarly = () => {
+      if (!started) {
+        filmEl.dataset.autoplay = "1";
+        startStage();
+      }
+    };
+    watchBtn?.addEventListener("click", onWatchEarly);
+
     const interactionEvents = ["pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
     interactionEvents.forEach((ev) =>
       window.addEventListener(ev, startStage, { passive: true, once: true }),
@@ -78,15 +87,16 @@ export default function PublishFilmHero() {
     };
     const isNarrow = window.innerWidth <= 800;
     if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(startStage, { timeout: isNarrow ? 1500 : 350 });
+      idleId = w.requestIdleCallback(startStage, { timeout: isNarrow ? 2800 : 2000 });
     } else {
-      timerId = window.setTimeout(startStage, isNarrow ? 900 : 120);
+      timerId = window.setTimeout(startStage, isNarrow ? 2400 : 1600);
     }
 
     return () => {
       cancelled = true;
       if (timerId !== undefined) window.clearTimeout(timerId);
       if (idleId !== undefined && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+      watchBtn?.removeEventListener("click", onWatchEarly);
       interactionEvents.forEach((ev) => window.removeEventListener(ev, startStage));
       cleanup?.();
     };

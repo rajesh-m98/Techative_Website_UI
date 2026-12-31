@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import ProtectedEmailLink from "@/components/common/ProtectedEmailLink";
@@ -86,12 +87,12 @@ export default function Footer() {
         <div className="ftr-grid">
           <div>
             <Link href="/" className="logo" aria-label="Techative home">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/assets/techative-logo-white.png"
                 alt="Techative"
                 width={760}
                 height={100}
+                sizes="180px"
               />
             </Link>
             <p className="about">

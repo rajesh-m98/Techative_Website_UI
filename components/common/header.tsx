@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -27,6 +28,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
   const isHome = pathname === "/";
 
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
+  const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -34,6 +36,7 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
   const openedAtRef = useRef(0);
 
   const openMega = (menu: MenuKey) => {
+    if (menu) setHasOpenedMenu(true);
     if (menu && openMenu !== menu) {
       openedAtRef.current = performance.now();
     }
@@ -144,21 +147,22 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
       >
         <div className="wrap hdr-row">
           <Link href="/" className="logo" aria-label="Techative home" onClick={closeAll}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               className="night"
               src="/assets/techative-logo-white.png"
               alt="Techative"
               width={760}
               height={100}
+              sizes="180px"
+              priority
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               className="day"
               src="/assets/techative-logo.png"
               alt="Techative"
               width={760}
               height={100}
+              sizes="180px"
             />
           </Link>
 
@@ -211,8 +215,15 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         href="/industries/retail-erp"
                         onClick={closeAll}
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/assets/media/retail.jpg" alt="" loading="lazy" />
+                        {hasOpenedMenu && (
+                          <Image
+                            src="/assets/media/retail.jpg"
+                            alt=""
+                            width={400}
+                            height={220}
+                            sizes="240px"
+                          />
+                        )}
                         <span className="t">
                           <b>Retail ERP</b>
                           <span>
@@ -225,12 +236,15 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         href="/industries/manufacturing-erp"
                         onClick={closeAll}
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/assets/media/Manufacturing.jpg"
-                          alt=""
-                          loading="lazy"
-                        />
+                        {hasOpenedMenu && (
+                          <Image
+                            src="/assets/media/Manufacturing.jpg"
+                            alt=""
+                            width={400}
+                            height={220}
+                            sizes="240px"
+                          />
+                        )}
                         <span className="t">
                           <b>Manufacturing ERP</b>
                           <span>
@@ -243,8 +257,15 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                         href="/industries/apparel-erp"
                         onClick={closeAll}
                       >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/assets/media/Textile.jpg" alt="" loading="lazy" />
+                        {hasOpenedMenu && (
+                          <Image
+                            src="/assets/media/Textile.jpg"
+                            alt=""
+                            width={400}
+                            height={220}
+                            sizes="240px"
+                          />
+                        )}
                         <span className="t">
                           <b>Apparel ERP</b>
                           <span>
@@ -401,15 +422,15 @@ export default function Header({ headerWrapperRef }: HeaderProps) {
                           onClick={() => handleSelectStory(c.idx)}
                         >
                           <span className="lg">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              loading="lazy"
-                              width={120}
-                              height={60}
-                              decoding="async"
-                              src={`/assets/clients/trim/${c.logo}`}
-                              alt=""
-                            />
+                            {hasOpenedMenu && (
+                              <Image
+                                width={120}
+                                height={60}
+                                sizes="60px"
+                                src={`/assets/clients/trim/${c.logo}`}
+                                alt=""
+                              />
+                            )}
                           </span>
                           <span>
                             <b>{c.name}</b>

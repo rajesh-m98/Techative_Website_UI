@@ -1553,7 +1553,7 @@ body.sub .pg-hero .feature-spread,body.sub .pg-hero .report-grid{grid-template-c
 .service-title em{font-style:normal;color:#2063cd}
 .service-title>small:before{content:"";display:inline-block;width:22px;height:2px;background:#2c97fd;margin:0 11px 4px 0}
 #platform .service-list{margin:26px 0}
-#platform .service-list a{padding:16px;gap:15px;border:0;border-radius:15px;transition:background-color .45s,color .35s;animation:none;align-items:baseline;color:#425874}
+#platform .service-list a{padding:16px;gap:15px;border:0;border-radius:15px;transition:background-color .35s,border-color .35s;animation:none;align-items:baseline;color:#425874}
 #platform .service-list a:is(.lit,:hover,:focus-visible){background:white;color:#122444;box-shadow:0 14px 36px #174e9f13}
 #platform .service-list a.lit:before{color:#1069fc}
 .service-list h3{font-size:19px}

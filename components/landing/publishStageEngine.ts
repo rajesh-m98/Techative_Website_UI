@@ -957,7 +957,7 @@ export function mountFilmStage(
       lastDraw = now;
     }
 
-    if (run || settling || hover || !small) {
+    if (run || settling || hover) {
       schedule();
     }
   }
@@ -987,7 +987,11 @@ export function mountFilmStage(
     ioActive.observe(filmEl);
     pos = clamp(travel() / Math.max(distance, 1));
     draw(0, pos, 1);
-    if (!small) schedule();
+    if (filmEl.dataset.autoplay === "1") {
+      delete filmEl.dataset.autoplay;
+      run = performance.now() - pos * 26500;
+      schedule();
+    }
   }
 
   const ioInFilm = new IntersectionObserver(([e]) => {
