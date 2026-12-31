@@ -133,7 +133,7 @@ export default function PublishWhyAndHow() {
     };
     if (!reduce) {
       window.addEventListener("scroll", onScroll, { passive: true });
-      par();
+      onScroll();
     } else {
       crowd.forEach((el) => (el.style.opacity = "1"));
     }
@@ -282,13 +282,16 @@ export default function PublishWhyAndHow() {
     });
     ioView.observe(howSec);
 
-    placeBlueprint();
-    paint();
+    const rafInit = requestAnimationFrame(() => {
+      placeBlueprint();
+      paint();
+    });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", placeBlueprint);
     window.addEventListener("resize", schedule);
 
     return () => {
+      cancelAnimationFrame(rafInit);
       if (frame) cancelAnimationFrame(frame);
       ioView.disconnect();
       window.removeEventListener("scroll", schedule);

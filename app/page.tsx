@@ -1,13 +1,29 @@
+import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import Script from "next/script";
 import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
 import PublishFilmHero from "@/components/landing/PublishFilmHero";
-import PublishTrustAndServices from "@/components/landing/PublishTrustAndServices";
-import PublishAiAndStories from "@/components/landing/PublishAiAndStories";
-import PublishWhyAndHow from "@/components/landing/PublishWhyAndHow";
-import PublishFaqAndContact from "@/components/landing/PublishFaqAndContact";
 import PublishRuntimeEffects from "@/components/landing/PublishRuntimeEffects";
+
+const PublishTrustAndServices = dynamic(
+  () => import("@/components/landing/PublishTrustAndServices"),
+  { ssr: true },
+);
+const PublishAiAndStories = dynamic(
+  () => import("@/components/landing/PublishAiAndStories"),
+  { ssr: true },
+);
+const PublishWhyAndHow = dynamic(
+  () => import("@/components/landing/PublishWhyAndHow"),
+  { ssr: true },
+);
+const PublishFaqAndContact = dynamic(
+  () => import("@/components/landing/PublishFaqAndContact"),
+  { ssr: true },
+);
+const Footer = dynamic(() => import("@/components/common/footer"), {
+  ssr: true,
+});
 
 export const metadata: Metadata = {
   title: {

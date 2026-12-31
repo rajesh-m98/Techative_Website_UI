@@ -60,7 +60,7 @@ export default function Footer() {
       if (!frame) frame = requestAnimationFrame(paint);
     };
 
-    paint();
+    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
 

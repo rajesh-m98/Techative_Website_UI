@@ -87,9 +87,9 @@ export default function PublishFilmHero() {
     };
     const isNarrow = window.innerWidth <= 800;
     if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(startStage, { timeout: isNarrow ? 2800 : 2000 });
+      idleId = w.requestIdleCallback(startStage, { timeout: isNarrow ? 3400 : 3000 });
     } else {
-      timerId = window.setTimeout(startStage, isNarrow ? 2400 : 1600);
+      timerId = window.setTimeout(startStage, isNarrow ? 3200 : 2800);
     }
 
     return () => {

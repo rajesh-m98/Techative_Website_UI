@@ -165,7 +165,7 @@ export default function PublishFaqAndContact() {
     );
     io.observe(faqSec);
 
-    paint();
+    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
 
@@ -209,6 +209,7 @@ export default function PublishFaqAndContact() {
 
     let w = 0;
     let h = 0;
+    let sized = false;
     let vis = false;
     let raf = 0;
     let t = 0;
@@ -221,6 +222,7 @@ export default function PublishFaqAndContact() {
       canvas.width = w * d;
       canvas.height = h * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
+      sized = true;
     };
 
     const COLS = small ? 44 : 96;
@@ -257,23 +259,27 @@ export default function PublishFaqAndContact() {
       raf = vis ? requestAnimationFrame(loop) : 0;
     };
 
-    size();
-    drawWave();
-
     const onResize = () => {
+      if (!vis) return;
       size();
       drawWave();
     };
     window.addEventListener("resize", onResize);
 
-    let ioWave: IntersectionObserver | null = null;
-    if (!reduce) {
-      ioWave = new IntersectionObserver(([e]) => {
+    const ioWave = new IntersectionObserver(
+      ([e]) => {
         vis = e.isIntersecting;
-        if (vis && !raf) raf = requestAnimationFrame(loop);
-      });
-      ioWave.observe(canvas);
-    }
+        if (vis) {
+          if (!sized) {
+            size();
+            drawWave();
+          }
+          if (!reduce && !raf) raf = requestAnimationFrame(loop);
+        }
+      },
+      { rootMargin: "250px 0px" },
+    );
+    ioWave.observe(canvas);
 
     let rFrame = 0;
     const paintJoin = () => {
@@ -293,7 +299,7 @@ export default function PublishFaqAndContact() {
     const scheduleJoin = () => {
       if (!rFrame) rFrame = requestAnimationFrame(paintJoin);
     };
-    paintJoin();
+    scheduleJoin();
     window.addEventListener("scroll", scheduleJoin, { passive: true });
 
     const ioView = new IntersectionObserver(([e]) =>
@@ -306,7 +312,7 @@ export default function PublishFaqAndContact() {
       if (rFrame) cancelAnimationFrame(rFrame);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", scheduleJoin);
-      ioWave?.disconnect();
+      ioWave.disconnect();
       ioView.disconnect();
     };
   }, []);

@@ -314,8 +314,11 @@ export default function PublishAiAndStories() {
     if (!grid) return;
     const ro = new ResizeObserver(routeLayout);
     ro.observe(grid);
-    routeLayout();
-    return () => ro.disconnect();
+    const routeRaf = requestAnimationFrame(routeLayout);
+    return () => {
+      cancelAnimationFrame(routeRaf);
+      ro.disconnect();
+    };
   }, [routeLayout]);
 
   const turn = useCallback(async (scn: ScenarioItem, tok: number) => {
@@ -468,7 +471,7 @@ export default function PublishAiAndStories() {
     );
     io.observe(aiSec);
     window.addEventListener("scroll", schedule, { passive: true });
-    paint();
+    schedule();
     return () => {
       if (frame) cancelAnimationFrame(frame);
       io.disconnect();
@@ -556,13 +559,14 @@ export default function PublishAiAndStories() {
       schedule();
     };
 
-    setup();
+    const rafSetup = requestAnimationFrame(setup);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", setup);
     motion.addEventListener("change", setup);
     document.fonts?.ready.then(setup);
 
     return () => {
+      cancelAnimationFrame(rafSetup);
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", setup);

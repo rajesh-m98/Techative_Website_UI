@@ -120,8 +120,8 @@ export function mountFilmStage(
       depth: d,
       bevelThickness: b,
       bevelSize: b,
-      bevelSegments: 6,
-      curveSegments: 8,
+      bevelSegments: 3,
+      curveSegments: 5,
     });
 
   const mat = (c: number, m = 0.42, r = 0.29) =>
@@ -165,16 +165,16 @@ export function mountFilmStage(
     return t;
   }
 
-  const env = tex(512, (c) => {
+  const env = tex(256, (c) => {
     c.fillStyle = "#212a40";
-    c.fillRect(0, 0, 512, 512);
+    c.fillRect(0, 0, 256, 256);
     const bands: [number, number, number, number, string][] = [
-      [0, 20, 512, 90, "#637696"],
-      [0, 116, 512, 20, "white"],
-      [20, 155, 115, 122, "#c1d9ff"],
-      [195, 100, 23, 320, "white"],
-      [340, 128, 124, 70, "#fff"],
-      [0, 310, 512, 30, "#336ec9"],
+      [0, 10, 256, 45, "#637696"],
+      [0, 58, 256, 10, "white"],
+      [10, 78, 58, 61, "#c1d9ff"],
+      [98, 50, 12, 160, "white"],
+      [170, 64, 62, 35, "#fff"],
+      [0, 155, 256, 15, "#336ec9"],
     ];
     for (const [x, y, w, h, col] of bands) {
       c.fillStyle = col;
@@ -911,15 +911,19 @@ export function mountFilmStage(
   const stopEvents = ["wheel", "touchstart", "keydown"] as const;
   stopEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
 
+  let leaveTicks = 0;
   const onPointerMove = (e: PointerEvent) => {
     const r = screen.getBoundingClientRect();
     px = ((e.clientX - r.left) / width) * 2 - 1;
     py = 1 - ((e.clientY - r.top) / height) * 2;
     hover = true;
+    leaveTicks = 0;
     schedule();
   };
   const onPointerLeave = () => {
     hover = false;
+    leaveTicks = 28;
+    schedule();
   };
   screen.addEventListener("pointermove", onPointerMove);
   screen.addEventListener("pointerleave", onPointerLeave);
@@ -939,6 +943,8 @@ export function mountFilmStage(
 
     const target = clamp(travel() / Math.max(distance, 1));
     const settling = Math.abs(target - pos) > 0.0008;
+    const easingBack = !hover && leaveTicks > 0;
+    if (easingBack) leaveTicks -= 1;
     pos = settling ? mix(pos, target, 1 - Math.exp(-dt * 7.8)) : target;
 
     const label = run
@@ -950,14 +956,14 @@ export function mountFilmStage(
           : "Play the journey　▷";
     if (watch!.textContent !== label) watch!.textContent = label;
 
-    const idleDesktop = !run && !settling && !hover && !small && pos < 0.25;
+    const idleDesktop = !run && !settling && !hover && !easingBack && !small && pos < 0.25;
     if (!idleDesktop || now - lastDraw >= 40) {
       time += dt;
       draw(time, pos, dt);
       lastDraw = now;
     }
 
-    if (run || settling || hover) {
+    if (run || settling || hover || easingBack) {
       schedule();
     }
   }

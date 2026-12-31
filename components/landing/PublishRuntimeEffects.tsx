@@ -9,9 +9,7 @@ export default function PublishRuntimeEffects() {
     body.dataset.page = "home";
     body.classList.remove("sub");
 
-    // Split headings (.split -> .w > span)
-    const splitTargets = Array.from(document.querySelectorAll<HTMLElement>(".split"));
-    splitTargets.forEach((el) => {
+    const splitNode = (el: HTMLElement) => {
       if (el.dataset.splitDone === "1") return;
       el.dataset.splitDone = "1";
       let i = 0;
@@ -45,9 +43,9 @@ export default function PublishRuntimeEffects() {
         });
       };
       walk(el);
-    });
+    };
 
-    // Reveal + count-up observer (.rv, .split)
+    // Reveal + count-up observer (.rv, .split) — split words lazily right before reveal
     const countUp = (el: HTMLElement) => {
       const to = Number(el.dataset.to || 0);
       if (reduce || !to) return;
@@ -66,17 +64,20 @@ export default function PublishRuntimeEffects() {
       (es) => {
         es.forEach((e) => {
           if (!e.isIntersecting) return;
-          e.target.classList.add("in");
-          ioRv.unobserve(e.target);
-          e.target
-            .querySelectorAll<HTMLElement>(".count")
-            .forEach(countUp);
+          const el = e.target as HTMLElement;
+          if (el.classList.contains("split")) splitNode(el);
+          el.classList.add("in");
+          ioRv.unobserve(el);
+          el.querySelectorAll<HTMLElement>(".count").forEach(countUp);
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -60px" },
+      { threshold: 0.12, rootMargin: "120px 0px -40px" },
     );
 
-    document.querySelectorAll(".rv,.split").forEach((el) => ioRv.observe(el));
+    const observeTargets = () => {
+      document.querySelectorAll(".rv,.split").forEach((el) => ioRv.observe(el));
+    };
+    const rafObs = requestAnimationFrame(observeTargets);
 
     // Section clip-path reveal (direction.js)
     const ioSec = new IntersectionObserver(
@@ -104,13 +105,17 @@ export default function PublishRuntimeEffects() {
       },
       { rootMargin: "0px 0px -3%" },
     );
-    document
-      .querySelectorAll(
-        "main>section:not(.pg-hero,.film,.nx,.prob,.how),.prose .tbl-wrap,.prose blockquote",
-      )
-      .forEach((s) => ioSec.observe(s));
+    const rafSec = requestAnimationFrame(() => {
+      document
+        .querySelectorAll(
+          "main>section:not(.pg-hero,.film,.nx,.prob,.how),.prose .tbl-wrap,.prose blockquote",
+        )
+        .forEach((s) => ioSec.observe(s));
+    });
 
     return () => {
+      cancelAnimationFrame(rafObs);
+      cancelAnimationFrame(rafSec);
       ioRv.disconnect();
       ioSec.disconnect();
     };
