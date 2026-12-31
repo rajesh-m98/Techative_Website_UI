@@ -264,10 +264,14 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "sender"> {
   };
 }
 
-export default function EnterpriseChatbot() {
+export default function EnterpriseChatbot({
+  defaultOpen = false,
+}: {
+  defaultOpen?: boolean;
+}) {
   const router = useRouter();
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [mode, setMode] = useState<"chat" | "connect">("chat");
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([

@@ -1,6 +1,9 @@
-"use client";
+import dynamic from "next/dynamic";
 
-import React, { useEffect, useRef } from "react";
+const PublishWhyAndHowEffects = dynamic(
+  () => import("@/components/landing/PublishWhyAndHowEffects"),
+  { ssr: false },
+);
 
 const YEAR_BARS = Array.from({ length: 15 }, (_, i) => i);
 const CLIENT_DOTS = [
@@ -62,246 +65,9 @@ const BLUEPRINT_TIERS = [
 ];
 
 export default function PublishWhyAndHow() {
-  const bentoRef = useRef<HTMLDivElement>(null);
-  const howSecRef = useRef<HTMLElement>(null);
-  const howSideRef = useRef<HTMLDivElement>(null);
-  const howMeterRef = useRef<HTMLDivElement>(null);
-  const stageDockRef = useRef<HTMLDivElement>(null);
-  const blueprintRef = useRef<SVGSVGElement>(null);
-  const stepsElRef = useRef<HTMLDivElement>(null);
-  const howRingRef = useRef<SVGCircleElement>(null);
-  const howNumRef = useRef<HTMLElement>(null);
-  const howNameRef = useRef<HTMLElement>(null);
-
-  // Why Techative bento motion: parallax, cursor tilt, client-dot pings, medal landing, people fill
-  useEffect(() => {
-    const bento = bentoRef.current;
-    if (!bento) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const cards = Array.from(bento.querySelectorAll<HTMLElement>(".b-card"));
-    const peopleGroup = bento.querySelector<SVGSVGElement>(".people");
-    const crowd = peopleGroup
-      ? Array.from(peopleGroup.querySelectorAll<SVGGElement>("g"))
-      : [];
-    const dots = Array.from(bento.querySelectorAll<HTMLElement>(".cdots i"));
-    const award = bento.querySelector<HTMLElement>(".b-award");
-    const medalB = award?.querySelector<HTMLElement>(".medal b");
-
-    const onTransEnd = (c: HTMLElement) => (e: TransitionEvent) => {
-      if (e.propertyName === "clip-path" && c.classList.contains("in")) {
-        c.classList.add("settled");
-      }
-    };
-    const handlers = cards.map((c) => {
-      const fn = onTransEnd(c);
-      c.addEventListener("transitionend", fn);
-      return { c, fn };
-    });
-
-    const clamp = (n: number) => Math.max(0, Math.min(1, n));
-    let tick = false;
-    const par = () => {
-      tick = false;
-      const r = bento.getBoundingClientRect();
-      const p = Math.max(
-        -1,
-        Math.min(
-          1,
-          (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight,
-        ),
-      );
-      bento.style.setProperty("--wp", p.toFixed(3));
-      if (peopleGroup) {
-        const vh = window.innerHeight;
-        const count = motion.matches
-          ? clamp(
-              (vh * 0.94 - peopleGroup.getBoundingClientRect().top) /
-                (vh * (0.94 - 0.32)),
-            )
-          : 1;
-        crowd.forEach((el, i) => {
-          el.style.opacity = String(0.1 + 0.9 * clamp(count * 8 - i * 0.115));
-        });
-      }
-    };
-    const onScroll = () => {
-      if (!tick) {
-        tick = true;
-        requestAnimationFrame(par);
-      }
-    };
-    if (!reduce) {
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    } else {
-      crowd.forEach((el) => (el.style.opacity = "1"));
-    }
-
-    const finePointer =
-      !reduce &&
-      window.matchMedia("(hover:hover) and (pointer:fine)").matches;
-    const ptrHandlers: {
-      c: HTMLElement;
-      move: (e: PointerEvent) => void;
-      leave: () => void;
-    }[] = [];
-    if (finePointer) {
-      cards.forEach((c) => {
-        const move = (e: PointerEvent) => {
-          const r = c.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width;
-          const y = (e.clientY - r.top) / r.height;
-          c.style.setProperty("--mx", x * 100 + "%");
-          c.style.setProperty("--my", y * 100 + "%");
-          c.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg");
-          c.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
-        };
-        const leave = () => {
-          c.style.setProperty("--rx", "0deg");
-          c.style.setProperty("--ry", "0deg");
-        };
-        c.addEventListener("pointermove", move);
-        c.addEventListener("pointerleave", leave);
-        ptrHandlers.push({ c, move, leave });
-      });
-    }
-
-    let dv = false;
-    const ioDv = new IntersectionObserver(([e]) => {
-      dv = e.isIntersecting;
-    });
-    ioDv.observe(bento);
-
-    const interval = setInterval(() => {
-      if (reduce || !dv || document.hidden || !dots.length) return;
-      const d = dots[Math.floor(Math.random() * dots.length)];
-      d.classList.remove("ping");
-      requestAnimationFrame(() => {
-        if (!d.isConnected) return;
-        d.classList.add("ping");
-      });
-    }, 700);
-
-    let moMedal: MutationObserver | null = null;
-    let medalTimeout: ReturnType<typeof setTimeout> | null = null;
-    if (award && medalB && !reduce) {
-      moMedal = new MutationObserver((_, o) => {
-        if (award.classList.contains("in")) {
-          o.disconnect();
-          medalTimeout = setTimeout(
-            () => medalB.classList.add("landed"),
-            1450,
-          );
-        }
-      });
-      moMedal.observe(award, { attributes: true, attributeFilter: ["class"] });
-    }
-
-    return () => {
-      handlers.forEach(({ c, fn }) =>
-        c.removeEventListener("transitionend", fn),
-      );
-      window.removeEventListener("scroll", onScroll);
-      ptrHandlers.forEach(({ c, move, leave }) => {
-        c.removeEventListener("pointermove", move);
-        c.removeEventListener("pointerleave", leave);
-      });
-      ioDv.disconnect();
-      clearInterval(interval);
-      moMedal?.disconnect();
-      if (medalTimeout) clearTimeout(medalTimeout);
-    };
-  }, []);
-
-  // How we work: scroll line, ring, blueprint isometric stack, stage-dock responsive swap
-  useEffect(() => {
-    const howSec = howSecRef.current;
-    const stepsEl = stepsElRef.current;
-    const howRing = howRingRef.current;
-    const howNum = howNumRef.current;
-    const howName = howNameRef.current;
-    const blueprint = blueprintRef.current;
-    const stageDock = stageDockRef.current;
-    const howMeter = howMeterRef.current;
-    if (!howSec || !stepsEl || !howRing || !howNum || !howName || !blueprint)
-      return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const stepEls = Array.from(stepsEl.querySelectorAll<HTMLElement>(".step"));
-    const tiers = Array.from(blueprint.querySelectorAll<SVGGElement>(".tier"));
-    let howOn = -1;
-    let frame = 0;
-
-    const placeBlueprint = () => {
-      if (window.innerWidth <= 1024 && stageDock) {
-        if (blueprint.parentElement !== stageDock) stageDock.append(blueprint);
-      } else if (howMeter) {
-        if (blueprint.previousElementSibling !== howMeter.previousElementSibling || blueprint.parentElement !== howMeter.parentElement) {
-          howMeter.before(blueprint);
-        }
-      }
-    };
-
-    const paint = () => {
-      frame = 0;
-      const r = stepsEl.getBoundingClientRect();
-      const p = reduce
-        ? 1
-        : Math.max(0, Math.min(1, (window.innerHeight * 0.62 - r.top) / Math.max(1, r.height)));
-      stepsEl.style.setProperty("--p", String(p));
-      let n = -1;
-      stepEls.forEach((s, i) => {
-        const on =
-          reduce ||
-          (s.offsetTop + s.offsetHeight * 0.35) / Math.max(1, stepsEl.offsetHeight) <= p;
-        s.classList.toggle("on", on);
-        if (on) n = i;
-      });
-      if (n !== howOn) {
-        howOn = n;
-        const k = Math.max(0, n);
-        howNum.textContent = "0" + (k + 1);
-        howName.textContent = HOW_STEPS[k].title;
-        howRing.style.strokeDashoffset = String(
-          264 * (1 - (n + 1) / stepEls.length),
-        );
-      }
-      const builtCount = stepEls.filter((s) => s.classList.contains("on")).length;
-      tiers.forEach((g, i) =>
-        g.classList.toggle("built", i < Math.max(1, builtCount)),
-      );
-    };
-
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-
-    const ioView = new IntersectionObserver(([e]) => {
-      howSec.classList.toggle("in-view", e.isIntersecting);
-    });
-    ioView.observe(howSec);
-
-    const rafInit = requestAnimationFrame(() => {
-      placeBlueprint();
-      paint();
-    });
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", placeBlueprint);
-    window.addEventListener("resize", schedule);
-
-    return () => {
-      cancelAnimationFrame(rafInit);
-      if (frame) cancelAnimationFrame(frame);
-      ioView.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", placeBlueprint);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
-
   return (
     <>
+      <PublishWhyAndHowEffects />
       {/* 7. WHY TECHATIVE */}
       <section className="why-sec pad" id="why" aria-labelledby="why-h">
         <div className="wrap">
@@ -318,7 +84,7 @@ export default function PublishWhyAndHow() {
             </p>
           </div>
 
-          <div className="bento" ref={bentoRef}>
+          <div className="bento">
             <article className="b-card b-award rv" style={{ ["--o" as string]: 0 }}>
               <svg className="people" viewBox="0 0 260 160" aria-hidden="true">
                 {PEOPLE_GRID.map((pt, i) => (
@@ -466,9 +232,9 @@ export default function PublishWhyAndHow() {
       </section>
 
       {/* 8. HOW WE TAKE YOU LIVE */}
-      <section className="how dark pad" id="how" ref={howSecRef} aria-labelledby="how-h">
+      <section className="how dark pad" id="how" aria-labelledby="how-h">
         <div className="wrap how-grid">
-          <div className="how-side" ref={howSideRef}>
+          <div className="how-side">
             <span className="eyebrow rv">How we work</span>
             <h2 id="how-h" className="split">
               How we take you live
@@ -479,7 +245,6 @@ export default function PublishWhyAndHow() {
             </p>
 
             <svg
-              ref={blueprintRef}
               className="blueprint"
               viewBox="0 0 400 300"
               aria-hidden="true"
@@ -538,24 +303,23 @@ export default function PublishWhyAndHow() {
               ))}
             </svg>
 
-            <div className="how-meter rv" ref={howMeterRef} aria-hidden="true">
+            <div className="how-meter rv" aria-hidden="true">
               <svg viewBox="0 0 100 100">
                 <circle className="bg" cx="50" cy="50" r="42" />
                 <circle
                   className="fg"
                   id="howRing"
-                  ref={howRingRef}
                   cx="50"
                   cy="50"
                   r="42"
                 />
               </svg>
               <div>
-                <b id="howNum" ref={howNumRef}>
+                <b id="howNum">
                   01
                 </b>
                 <small>of 05</small>
-                <em id="howName" ref={howNameRef}>
+                <em id="howName">
                   Consultation
                 </em>
               </div>
@@ -569,9 +333,9 @@ export default function PublishWhyAndHow() {
             </a>
           </div>
 
-          <div className="stage-dock" ref={stageDockRef} />
+          <div className="stage-dock" />
 
-          <div className="steps" id="steps" ref={stepsElRef}>
+          <div className="steps" id="steps">
             <span className="line" aria-hidden="true" />
             <span className="tip" aria-hidden="true" />
             <ol className="steps-list">

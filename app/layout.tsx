@@ -3,7 +3,7 @@ import "./publish.css";
 
 import type { Metadata } from "next";
 import WhatsAppFloat from "@/components/common/WhatsAppFloat";
-import EnterpriseChatbot from "@/components/common/EnterpriseChatbot";
+import EnterpriseChatbotLauncher from "@/components/common/EnterpriseChatbotLauncher";
 import DeferredAnalytics from "@/components/common/DeferredAnalytics";
 import LandingIcons from "@/components/landing/LandingIcons";
 import PublishRouteTransition from "@/components/landing/PublishRouteTransition";
@@ -75,6 +75,13 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <head>
+        <link
+          rel="preload"
+          href="/assets/jakarta-27272.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.clarity.ms" />
         <link rel="dns-prefetch" href="https://bat.bing.com" />
@@ -172,7 +179,7 @@ export default function RootLayout({
         />
         {children}
         <WhatsAppFloat />
-        <EnterpriseChatbot />
+        <EnterpriseChatbotLauncher />
         <DeferredAnalytics />
       </body>
     </html>

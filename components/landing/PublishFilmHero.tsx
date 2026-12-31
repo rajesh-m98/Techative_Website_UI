@@ -44,15 +44,11 @@ export default function PublishFilmHero() {
     let started = false;
     let cleanup: (() => void) | undefined;
     let timerId: number | undefined;
-    let idleId: number | undefined;
 
     const startStage = () => {
       if (started || cancelled) return;
       started = true;
       if (timerId !== undefined) window.clearTimeout(timerId);
-      const ricCancel = (window as unknown as { cancelIdleCallback?: (id: number) => void })
-        .cancelIdleCallback;
-      if (idleId !== undefined && ricCancel) ricCancel(idleId);
       interactionEvents.forEach((ev) => window.removeEventListener(ev, startStage));
 
       ensureThree().then((THREE) => {
@@ -81,21 +77,12 @@ export default function PublishFilmHero() {
       window.addEventListener(ev, startStage, { passive: true, once: true }),
     );
 
-    const w = window as unknown as {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
     const isNarrow = window.innerWidth <= 800;
-    if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(startStage, { timeout: isNarrow ? 3400 : 3000 });
-    } else {
-      timerId = window.setTimeout(startStage, isNarrow ? 3200 : 2800);
-    }
+    timerId = window.setTimeout(startStage, isNarrow ? 4500 : 3200);
 
     return () => {
       cancelled = true;
       if (timerId !== undefined) window.clearTimeout(timerId);
-      if (idleId !== undefined && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
       watchBtn?.removeEventListener("click", onWatchEarly);
       interactionEvents.forEach((ev) => window.removeEventListener(ev, startStage));
       cleanup?.();

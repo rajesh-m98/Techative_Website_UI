@@ -79,6 +79,7 @@ export default function PublishNexativWalkSection() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const clamp = (x: number) => Math.min(1, Math.max(0, x));
     let frame = 0;
+    let setupFrame = 0;
 
     function position(el: HTMLElement) {
       const rect = el.getBoundingClientRect();
@@ -113,19 +114,23 @@ export default function PublishNexativWalkSection() {
     function setup() {
       walk!.style.setProperty("--travel", "200svh");
       walk!.classList.add("pinned");
-      const box = walk!.firstElementChild as HTMLElement | null;
-      if (
-        !box ||
-        getComputedStyle(box).position !== "sticky" ||
-        Array.from(box.children).some(
-          (child) =>
-            (child as HTMLElement).offsetTop + (child as HTMLElement).offsetHeight >
-            box.clientHeight + 1,
-        )
-      ) {
-        walk!.classList.remove("pinned");
-      }
-      schedule();
+      if (setupFrame) cancelAnimationFrame(setupFrame);
+      setupFrame = requestAnimationFrame(() => {
+        setupFrame = 0;
+        const box = walk!.firstElementChild as HTMLElement | null;
+        if (
+          !box ||
+          getComputedStyle(box).position !== "sticky" ||
+          Array.from(box.children).some(
+            (child) =>
+              (child as HTMLElement).offsetTop + (child as HTMLElement).offsetHeight >
+              box.clientHeight + 1,
+          )
+        ) {
+          walk!.classList.remove("pinned");
+        }
+        schedule();
+      });
     }
 
     const io = new IntersectionObserver((entries) => {
@@ -144,6 +149,7 @@ export default function PublishNexativWalkSection() {
     reduced.addEventListener("change", setup);
 
     return () => {
+      if (setupFrame) cancelAnimationFrame(setupFrame);
       if (frame) cancelAnimationFrame(frame);
       io.disconnect();
       window.removeEventListener("resize", setup);

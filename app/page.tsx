@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import Script from "next/script";
@@ -120,12 +121,22 @@ export default function Home() {
       <PublishRuntimeEffects />
       <main id="main">
         <PublishFilmHero />
-        <PublishTrustAndServices />
-        <PublishAiAndStories />
-        <PublishWhyAndHow />
-        <PublishFaqAndContact />
+        <Suspense fallback={null}>
+          <PublishTrustAndServices />
+        </Suspense>
+        <Suspense fallback={null}>
+          <PublishAiAndStories />
+        </Suspense>
+        <Suspense fallback={null}>
+          <PublishWhyAndHow />
+        </Suspense>
+        <Suspense fallback={null}>
+          <PublishFaqAndContact />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       <Script
         id="faq-schema"
         type="application/ld+json"
